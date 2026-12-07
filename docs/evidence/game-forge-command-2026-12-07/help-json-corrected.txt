@@ -1,0 +1,10 @@
+✔ leaf JSON help returns one result for single-word and grouped read/write commands (752.289875ms)
+✔ JSON help retains invalid-option rejection instead of bypassing command validation (59.212125ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 849.383875

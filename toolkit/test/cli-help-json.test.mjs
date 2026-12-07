@@ -28,7 +28,7 @@ test('leaf JSON help returns one result for single-word and grouped read/write c
     const text = run([...args, '--help']);
     assert.equal(text.status, 0);
     assert.equal(text.stderr, '');
-    assert.equal(text.stdout, `game-studio ${name}\n${expected.description}\n\n${Object.entries(expected.options).map(([key, value]) => `  --${key}${value.type === 'string' ? ' <value>' : ''}: ${value.description}`).join('\n')}\n`);
+    assert.equal(text.stdout, `game-forge ${name}\n${expected.description}\n\n${Object.entries(expected.options).map(([key, value]) => `  --${key}${value.type === 'string' ? ' <value>' : ''}: ${value.description}`).join('\n')}\n`);
   }
 });
 
