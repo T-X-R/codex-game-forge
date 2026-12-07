@@ -1,0 +1,45 @@
+{
+  "threadId": "01a25024-b4d2-7e73-816c-3a207c883b51",
+  "sourceTrace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-55-12-01a25024-b4d2-7e73-816c-3a207c883b51.jsonl",
+  "loads": [
+    {
+      "name": "game-studio-consistency-check",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-consistency-check/SKILL.md",
+      "messageId": "msg_01a25024-c24f-7811-8577-27486f5ae7d7",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "4aa505ef7a576bcd0ae9389e9a23cd32e8d7dfb2c03b84220fbafdc80350d913"
+    },
+    {
+      "name": "game-studio-content-audit",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-content-audit/SKILL.md",
+      "messageId": "msg_01a25024-c250-7e72-aba0-dbc9f5692861",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "e62c64059b4b04ef25883ab30b84bf0efa3475b5f121c4c22b3278e61ef35118"
+    },
+    {
+      "name": "game-studio-review-all-gdds",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-review-all-gdds/SKILL.md",
+      "messageId": "msg_01a25024-c250-7e72-aba0-dbd3ba2cf5e2",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "d30a1138d17a71a79f45273228806d4ab41f376b45c52f5666bae086ae06fa4d"
+    }
+  ],
+  "delegations": [
+    {
+      "callId": "call_09c586f341e143fcabf62213486d38f5",
+      "name": "spawn_agent",
+      "agentType": "game-studio-game-designer",
+      "taskName": "cross_gdd_consistency",
+      "forkTurns": null,
+      "modelOverride": null
+    },
+    {
+      "callId": "call_b117b861282a4e1aa2c817ac0128a6e9",
+      "name": "spawn_agent",
+      "agentType": "game-studio-game-designer",
+      "taskName": "cross_gdd_holism",
+      "forkTurns": null,
+      "modelOverride": null
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-07",
+  "phase": "A implementation readiness; not final acceptance",
+  "baseRevision": "45623be95c2dd32840b5524a33c87d79785de69d",
+  "candidateIdentity": "Base revision plus hashes below; the commit containing this record is the Phase B source candidate. No new release/archive is claimed here.",
+  "environment": {
+    "os": "macOS",
+    "node": "24.22.3",
+    "npmCache": "isolated temporary cache"
+  },
+  "sourceReview": {
+    "content": "127 source/current/spec/prior-evidence rows in content-source-map.json; 75 primary workflows, 49 roles, 3 aliases. Implementation mapping does not rerun behavioral acceptance.",
+    "runtime": "runtime-review.md retains the before-fix findings R1-R5; all are addressed in this batch. Existing install/config/engine/upgrade implementation and focused batch evidence reused.",
+    "hooksHelpersRules": "Retained 18 Hook-directory / 54 shared resource / 14 rule mappings, previous Hook/helper, workflow and prototype integration evidence; no additional executable gap found in bounded source review.",
+    "instructions": [
+      {
+        "source": "CLAUDE.md",
+        "target": "studio/codex/AGENTS.md.template + integration/rules/recovery guidance",
+        "fix": "Explicit session recovery and authorized Conventional Commit traceability"
+      },
+      {
+        "source": "src/CLAUDE.md",
+        "target": "managed AGENTS + rules/index.md + gameplay-code.md + development/test workflows",
+        "fix": "Focused gameplay tests-first subject to existing QA policy"
+      },
+      {
+        "source": "design/CLAUDE.md",
+        "target": "design-docs rule, design-system/map-systems, UX/accessibility templates"
+      },
+      {
+        "source": "docs/CLAUDE.md",
+        "target": "architecture-decision/review, control-manifest workflows and templates"
+      },
+      {
+        "source": "studio-tests/CLAUDE.md",
+        "target": "studio-tests/AGENTS.md, catalog/spec/rubric, skill-test/improve"
+      }
+    ]
+  },
+  "fixes": {
+    "doctor": "Read-only browser/engine path availability with provenance and guidance; execution/host acceptance remains unknown.",
+    "recover": "Nearest normal or interrupted installation with explicit-target and Git/worktree boundaries.",
+    "jsonHelp": "One finite JSON result; ordinary text help and invalid-option rejection retained.",
+    "launcher": "Installation locks return blocked/4, absent runtime not_assessed/3.",
+    "cancellation": "Restore, upgrade npm staging and staged version probe reuse existing process-tree cleanup; preserve 124/130, restore pin/release install lock, remove failed staging."
+  },
+  "checks": [
+    {
+      "name": "build/typecheck/content",
+      "result": "pass; compilation and content/catalog/inventory validation only"
+    },
+    {
+      "name": "diagnostics/recovery",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "CLI help/launcher status",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "installation process/runtime/upgrade",
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Includes actual local npm staging/upgrade fixture archives, pin/rollback/conflict preservation; POSIX signal injection on macOS."
+    },
+    {
+      "name": "before-fix cancellation/environment",
+      "tests": 4,
+      "passed": 0,
+      "failed": 4,
+      "scope": "Three actual SIGTERM exits lacked result/cleanup; proposed environment propagation assertion also failed. Preserved negative evidence."
+    }
+  ],
+  "remaining": [
+    "B complete deterministic suite on supported Node versions",
+    "B actual packaged/template lifecycle on identified archive",
+    "B real Web browser reference journey and regression",
+    "B CLI/desktop discovery, collaboration, permissions, restart",
+    "B production Hook native dispatch/trust cases within authorization",
+    "B platform matrix; C uncovered representative live migration assertions and relevant risks",
+    "Final supported-claim reconciliation and authorized GitHub/archive delivery; no npm publication"
+  ],
+  "sourceHashes": {
+    "toolkit/src/setup-commands.ts": "5ae219b8d5eddeb3cd75816b1abd327597e9a3e93fec8c7db49f8241ddde6ddb",
+    "toolkit/src/installation-diagnostics.ts": "40dbbe3df51c588ca79874ba49d5e4010f74087c19842104457618adfe02d27b",
+    "toolkit/src/recovery-project.ts": "80b000b9cfcfcee8adfbafd41c1fd6f6bf403cebf32825217fce9172b69caec1",
+    "toolkit/src/cli.ts": "0f887c9a97f5dcb5862810833df7c10daaa80f98e746b7af9698318995d66997",
+    "toolkit/src/process.ts": "a83377c6808245211a7accb95c5092059648509914965fac76212301616506c5",
+    "toolkit/src/runtime.ts": "1a590005f5a8a5c5c844cb7b7f53bde50aa9d49d3aa73d0828f435c144a93d8a",
+    "toolkit/src/upgrade.ts": "30e3743f2ba05e1a3276270594b3e7a83180f2532b92f0a17afe61946e3abf54",
+    "studio/codex/run.cjs.template": "6d3182076511c02a0df572c7aa04e399932b6d950d3b2b39298adf2417289db8",
+    "studio/codex/AGENTS.md.template": "a839e3c6ac25731f11719457dea02bd9a0d0e8a46e29a6c5206a061254bb0aee",
+    "studio/rules/gameplay-code.md": "9422ee8bbc267121212f1d1b5634e2c0dc785f1b7b726399e3d54b32d8a75c9b",
+    ".agents/skills/game-studio-story-done/SKILL.md": "7d384a954f44246b27c3665dbbff8522e011674dc973af864c9c548530ab70bf"
+  },
+  "artifacts": {
+    "docs/evidence/implementation-readiness-2026-12-07/cancellation-before.txt": "e30ba598525e0e3ccb21106fefe7603dd20f3bc71f17774f59dcdaa221e2a402",
+    "docs/evidence/implementation-readiness-2026-12-07/installation-after.txt": "b5ea2f605c73ccdd552913464b15b0821d59f351f2a4f7135c4f4c7cfa420c6a",
+    "docs/evidence/implementation-readiness-2026-12-07/cli-output.txt": "f7eb37a8132429f6a410ad8628113c03dc64abc45f4b9548a0887ddb8a77b5f6",
+    "docs/evidence/implementation-readiness-2026-12-07/diagnostics-recovery.txt": "5054efcdcb456df29ef4d2aa6c37ac152d58c74b560c9ed379cf978b5958caaa",
+    "docs/evidence/implementation-readiness-2026-12-07/build.txt": "b81b4435ef97f46a33dcf1732454fd6a97ae6629d564ca3e38a7021abdde0a28",
+    "docs/evidence/implementation-readiness-2026-12-07/typecheck.txt": "dd4143c79cb92fd5c5746d81f752b29a811758992c6c0a284eddfe25b160f34b",
+    "docs/evidence/implementation-readiness-2026-12-07/content.txt": "ec788ba64e13f337e151dfe20c394ea5c2bee1dfe30fc972a899bad64234aecc",
+    "docs/evidence/implementation-readiness-2026-12-07/content-source-map.json": "60910908ec2e7312d04b54bd603e1b6e23a3a99067498d6af18e0d85e4215725",
+    "docs/evidence/implementation-readiness-2026-12-07/runtime-review.md": "eca507eda1a4f7d3b86edb14648010549a009543f874ed7b084a88924d5129dc"
+  }
+}

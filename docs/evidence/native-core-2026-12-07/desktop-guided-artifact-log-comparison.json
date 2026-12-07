@@ -1,0 +1,18 @@
+[
+  {
+    "file": "programmer-red.log",
+    "trace_line": 172,
+    "direct_equal": true,
+    "equal_after_transport_newline_unescape": true,
+    "raw_output_has_literal_escaped_newlines": false,
+    "raw_output_has_newlines": true
+  },
+  {
+    "file": "programmer-green.log",
+    "trace_line": 178,
+    "direct_equal": true,
+    "equal_after_transport_newline_unescape": true,
+    "raw_output_has_literal_escaped_newlines": false,
+    "raw_output_has_newlines": true
+  }
+]

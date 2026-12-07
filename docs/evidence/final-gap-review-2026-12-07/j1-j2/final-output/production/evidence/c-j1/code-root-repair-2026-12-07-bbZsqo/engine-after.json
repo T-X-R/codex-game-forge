@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "command": "engine inspect",
+  "status": "ok",
+  "data": {
+    "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "engine": {
+      "name": {
+        "value": "Web",
+        "source": "project.yaml"
+      },
+      "version": {
+        "value": null,
+        "source": "unset"
+      },
+      "language": {
+        "value": "JavaScript",
+        "source": "project.yaml"
+      },
+      "path": {
+        "value": null,
+        "source": "unset"
+      }
+    },
+    "layout": {
+      "engine": {
+        "value": "Web",
+        "source": "project.yaml"
+      },
+      "code_root": {
+        "value": "src",
+        "source": "project.yaml",
+        "state": "available"
+      },
+      "test_root": {
+        "value": "tests",
+        "source": "project.yaml",
+        "state": "available"
+      },
+      "asset_root": {
+        "value": "assets",
+        "source": "engine table",
+        "state": "missing",
+        "reason": "Directory does not exist: assets"
+      },
+      "commands": {
+        "run": "npm run dev",
+        "build": "npm run build",
+        "test": "npm test",
+        "smoke": "npm run smoke"
+      },
+      "excluded_code_directories": [
+        ".claude",
+        ".codex",
+        ".agents",
+        ".game-studio",
+        ".git",
+        "toolkit",
+        "studio",
+        "production",
+        "design",
+        "docs",
+        "studio-tests",
+        "prototypes",
+        "tests",
+        "tools",
+        "node_modules",
+        "dist"
+      ]
+    },
+    "execution": {
+      "state": "not_assessed",
+      "reason": "Directory inspection does not prove editor, license, build or test availability."
+    }
+  },
+  "artifacts": [],
+  "warnings": [],
+  "error": null
+}

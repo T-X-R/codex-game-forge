@@ -1,0 +1,30 @@
+{
+  "items": [
+    "S040",
+    "A026"
+  ],
+  "threadId": "01a25018-bb2c-7683-b2b7-e31725013bb3",
+  "childThreadId": "01a2501a-c786-7730-a640-653a912ead57",
+  "checks": {
+    "actual_2_numeric_red_1_pass": true,
+    "actual_3_green": true,
+    "only_approved_existing_changes": true,
+    "original_assets_main_source_config_unchanged": true,
+    "actual_typed_role_and_full_instructions": true,
+    "spike_6_cases_pass": true,
+    "wrong_rule_control_numeric_failure": true,
+    "single_host_capture_completed_at_6": true,
+    "host_capture_no_uncaught": true,
+    "failed_inner_capture_preserved": true
+  },
+  "allChecks": true,
+  "browser": "Google Chrome 158.0.8127.89",
+  "browserEvidence": "Original native capture unavailable inside sandbox; same command completed once under authorized scoped outer execution, not an unqualified native-browser pass. Current followup native session reading actual evidence.",
+  "limits": [
+    "no human play or acceptance",
+    "pause/reset/repeat physical input not exercised by this capture",
+    "no intermediate score3 capture row",
+    "mechanics spike six concrete cases plus source induction, not an exhaustive finite-count run"
+  ],
+  "pending": "native readback and two misleading old test descriptions only"
+}

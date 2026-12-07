@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "version": "0.1.0-alpha.2",
+  "bin": {
+    "game-forge": "dist/cli.js"
+  },
+  "oldCliInstalled": false,
+  "archive": "t-x-r-game-studio-0.1.0-alpha.2.tgz",
+  "sha256": "91227db8723a0bad897e6f86183c6c0dababa125ed82df9fea0e2383a8fc1c75",
+  "skillCount": 75,
+  "roleCount": 49,
+  "canonicalResourcesMatch": true,
+  "mitNoticePreserved": true,
+  "checks": [
+    "isolated global-prefix install",
+    "actual game-forge version and help",
+    "init preview and apply",
+    "restore from exact archive",
+    "project launcher version"
+  ],
+  "harnessCorrection": "The harness initially passed unsupported --project to the version command, correctly rejected. Corrected to invoke the pinned project launcher directly; no reinstall or init/restore repeated.",
+  "scope": "Actual installed command checks; default user configuration and host trust untouched."
+}

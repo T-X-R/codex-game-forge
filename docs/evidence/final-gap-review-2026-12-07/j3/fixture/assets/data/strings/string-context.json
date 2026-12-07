@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "baseLocale": "en",
+  "sourceTable": "assets/data/strings/strings-en.json",
+  "entries": {
+    "ui.hud.score_label": {
+      "text": "Score {score}",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {
+          "score": "nonnegative integer; locale formatted"
+        },
+        "gender": "none",
+        "plural": "none"
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "assets/data/strings/strings-en.json",
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room play HUD",
+        "element": "score",
+        "speaker": null,
+        "branch": "all",
+        "description": "Read-only score snapshot; new Space action adds 2, idle adds 0."
+      },
+      "numberSemantics": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "format": "locale-decimal",
+          "snapshotField": "score",
+          "newActionDelta": 2,
+          "idleDelta": 0
+        }
+      }
+    },
+    "ui.hud.health_label": {
+      "text": "Health {health}",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {
+          "health": "remaining health integer"
+        },
+        "gender": "none",
+        "plural": "none"
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "assets/data/strings/strings-en.json",
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room play HUD",
+        "element": "health",
+        "speaker": null,
+        "branch": "all",
+        "description": "Read-only remaining health snapshot; fixture value is 3, no combat feature."
+      },
+      "numberSemantics": {
+        "health": {
+          "type": "integer",
+          "fixtureValue": 3,
+          "format": "locale-decimal",
+          "snapshotField": "health"
+        }
+      }
+    },
+    "ui.hud.objective_label": {
+      "text": "Deliver the notice",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 48,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "objective",
+        "speaker": null,
+        "branch": "all",
+        "description": "Ordinary public notice delivery objective; no hidden task or failure timer."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "objective",
+        "speaker": null,
+        "branch": "all",
+        "description": "Ordinary public notice delivery objective; no hidden task or failure timer."
+      },
+      "numberSemantics": {}
+    },
+    "ui.actions.pause": {
+      "text": "Pause",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "pause action",
+        "speaker": null,
+        "branch": "playing",
+        "description": "Pause the current play state."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "pause action",
+        "speaker": null,
+        "branch": "playing",
+        "description": "Pause the current play state."
+      },
+      "numberSemantics": {}
+    },
+    "ui.actions.resume": {
+      "text": "Resume",
+      "context": {
+        "screen": "Pause",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "resume action",
+        "speaker": null,
+        "branch": "paused",
+        "description": "Resume the paused play state."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "resume action",
+        "speaker": null,
+        "branch": "paused",
+        "description": "Resume the paused play state."
+      },
+      "numberSemantics": {}
+    },
+    "ui.actions.mute": {
+      "text": "Mute",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "mute action",
+        "speaker": null,
+        "branch": "audible",
+        "description": "Set audio muted for this page lifecycle."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "mute action",
+        "speaker": null,
+        "branch": "audible",
+        "description": "Set audio muted for this page lifecycle."
+      },
+      "numberSemantics": {}
+    },
+    "ui.actions.unmute": {
+      "text": "Unmute",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "unmute action",
+        "speaker": null,
+        "branch": "muted",
+        "description": "Restore audio for this page lifecycle."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "unmute action",
+        "speaker": null,
+        "branch": "muted",
+        "description": "Restore audio for this page lifecycle."
+      },
+      "numberSemantics": {}
+    },
+    "ui.actions.help": {
+      "text": "Help",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "help action",
+        "speaker": null,
+        "branch": "choice=help",
+        "description": "Short HUD action label; distinct from the writer dialogue choice Offer help."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "help action",
+        "speaker": null,
+        "branch": "choice=help",
+        "description": "Short HUD action label; distinct from the writer dialogue choice Offer help."
+      },
+      "numberSemantics": {}
+    },
+    "ui.actions.reassure": {
+      "text": "Reassure",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "reassure action",
+        "speaker": null,
+        "branch": "choice=reassure",
+        "description": "Short HUD action label; distinct from the writer dialogue choice Reassure Mira."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "User-authorized synthetic J3 English UI input; fixture-decisions.md with explicit user role-boundary correction."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "reassure action",
+        "speaker": null,
+        "branch": "choice=reassure",
+        "description": "Short HUD action label; distinct from the writer dialogue choice Reassure Mira."
+      },
+      "numberSemantics": {}
+    },
+    "dialogue.courier_room.mira.received": {
+      "text": "The public notices are here, Ren.",
+      "context": {
+        "screen": "Dialogue",
+        "maxChars": 110,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Mira",
+        "branch": "all",
+        "description": "Shared opening after the ordinary parcel has been delivered; concise, kindly, matter-of-fact."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/narrative/dialogue/courier-room.md",
+        "production/narrative/courier-room/dialogue-courier-room.md",
+        "Actual writer /root/writer (A049); synthetic fixture source, no native-language approval."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Mira",
+        "branch": "all",
+        "description": "Shared opening after the ordinary parcel has been delivered; concise, kindly, matter-of-fact."
+      },
+      "numberSemantics": {}
+    },
+    "dialogue.courier_room.choice.help": {
+      "text": "Offer help",
+      "context": {
+        "screen": "Dialogue",
+        "maxChars": 110,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "dialogue choice label",
+        "speaker": null,
+        "branch": "choice=help",
+        "description": "Available alongside reassurance after the opening; selection sets `choice=help`. This label is not another spoken line."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/narrative/dialogue/courier-room.md",
+        "production/narrative/courier-room/dialogue-courier-room.md",
+        "Actual writer /root/writer (A049); synthetic fixture source, no native-language approval."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "dialogue choice label",
+        "speaker": null,
+        "branch": "choice=help",
+        "description": "Available alongside reassurance after the opening; selection sets `choice=help`. This label is not another spoken line."
+      },
+      "numberSemantics": {}
+    },
+    "dialogue.courier_room.choice.reassure": {
+      "text": "Reassure Mira",
+      "context": {
+        "screen": "Dialogue",
+        "maxChars": 110,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "dialogue choice label",
+        "speaker": null,
+        "branch": "choice=reassure",
+        "description": "Available alongside help after the opening; selection sets `choice=reassure`. This label is not another spoken line."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/narrative/dialogue/courier-room.md",
+        "production/narrative/courier-room/dialogue-courier-room.md",
+        "Actual writer /root/writer (A049); synthetic fixture source, no native-language approval."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "dialogue choice label",
+        "speaker": null,
+        "branch": "choice=reassure",
+        "description": "Available alongside help after the opening; selection sets `choice=reassure`. This label is not another spoken line."
+      },
+      "numberSemantics": {}
+    },
+    "dialogue.courier_room.ren.help": {
+      "text": "May I help arrange them?",
+      "context": {
+        "screen": "Dialogue",
+        "maxChars": 110,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Ren",
+        "branch": "choice=help",
+        "description": "`choice=help`; curious, brief offer. No additional task, required interaction or reward is created."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/narrative/dialogue/courier-room.md",
+        "production/narrative/courier-room/dialogue-courier-room.md",
+        "Actual writer /root/writer (A049); synthetic fixture source, no native-language approval."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Ren",
+        "branch": "choice=help",
+        "description": "`choice=help`; curious, brief offer. No additional task, required interaction or reward is created."
+      },
+      "numberSemantics": {}
+    },
+    "dialogue.courier_room.ren.reassure": {
+      "text": "The notices are here. You can take your time.",
+      "context": {
+        "screen": "Dialogue",
+        "maxChars": 110,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Ren",
+        "branch": "choice=reassure",
+        "description": "`choice=reassure`; brief, warm reassurance. This does not imply an existing deadline or danger."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/narrative/dialogue/courier-room.md",
+        "production/narrative/courier-room/dialogue-courier-room.md",
+        "Actual writer /root/writer (A049); synthetic fixture source, no native-language approval."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Ren",
+        "branch": "choice=reassure",
+        "description": "`choice=reassure`; brief, warm reassurance. This does not imply an existing deadline or danger."
+      },
+      "numberSemantics": {}
+    },
+    "dialogue.courier_room.mira.close": {
+      "text": "Thank you. The delivery is complete. The east exit is clear.",
+      "context": {
+        "screen": "Dialogue",
+        "maxChars": 110,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Mira",
+        "branch": "all",
+        "description": "Shared follow-up after either Ren response; practical and kindly, with the same safe resolution."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/narrative/dialogue/courier-room.md",
+        "production/narrative/courier-room/dialogue-courier-room.md",
+        "Actual writer /root/writer (A049); synthetic fixture source, no native-language approval."
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "spoken dialogue",
+        "speaker": "Mira",
+        "branch": "all",
+        "description": "Shared follow-up after either Ren response; practical and kindly, with the same safe resolution."
+      },
+      "numberSemantics": {}
+    },
+    "ui.hud.action_hint": {
+      "text": "Space / A",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 16,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "action_hint",
+        "speaker": null,
+        "branch": "all",
+        "description": "Existing game action keyboard and standard-gamepad hint."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/ux/hud.md §4.3",
+        "Explicit synthetic S069 user-approved helper ingestion by /root/hud_ui"
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "action_hint",
+        "speaker": null,
+        "branch": "all",
+        "description": "Existing game action keyboard and standard-gamepad hint."
+      },
+      "numberSemantics": {}
+    },
+    "ui.hud.loading": {
+      "text": "Loading…",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "loading",
+        "speaker": null,
+        "branch": "all",
+        "description": "Pending HUD data in the affected existing slot."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/ux/hud.md §4.3",
+        "Explicit synthetic S069 user-approved helper ingestion by /root/hud_ui"
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "loading",
+        "speaker": null,
+        "branch": "all",
+        "description": "Pending HUD data in the affected existing slot."
+      },
+      "numberSemantics": {}
+    },
+    "ui.hud.unavailable": {
+      "text": "Unavailable",
+      "context": {
+        "screen": "HUD",
+        "maxChars": 24,
+        "placeholders": {},
+        "gender": "none",
+        "plural": "none",
+        "scene": "Courier room",
+        "element": "unavailable",
+        "speaker": null,
+        "branch": "all",
+        "description": "Unavailable HUD data/action in the affected existing slot."
+      },
+      "sourceStatus": "present",
+      "provenance": [
+        "design/ux/hud.md §4.3",
+        "Explicit synthetic S069 user-approved helper ingestion by /root/hud_ui"
+      ],
+      "usage": {
+        "scene": "Courier room",
+        "element": "unavailable",
+        "speaker": null,
+        "branch": "all",
+        "description": "Unavailable HUD data/action in the affected existing slot."
+      },
+      "numberSemantics": {}
+    }
+  }
+}

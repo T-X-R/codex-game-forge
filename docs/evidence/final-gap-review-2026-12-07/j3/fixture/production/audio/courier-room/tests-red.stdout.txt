@@ -1,0 +1,180 @@
+TAP version 13
+# Subtest: actual source action dispatches one award and triangle cue; idle is silent with visible score
+not ok 1 - actual source action dispatches one award and triangle cue; idle is silent with visible score
+  ---
+  duration_ms: 4.805709
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   {
+    -     delta: 2,
+    -     score: 2,
+    -     type: 'score_awarded'
+    -   }
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      type: 'score_awarded'
+      score: 2
+      delta: 2
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:109:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: title transition, pause, draws and key repeat produce no false award
+ok 2 - title transition, pause, draws and key repeat produce no false award
+  ---
+  duration_ms: 1.69975
+  type: 'test'
+  ...
+# Subtest: room:ui contract selects sine cue without changing game state or making another context
+not ok 3 - room:ui contract selects sine cue without changing game state or making another context
+  ---
+  duration_ms: 0.945708
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:139:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:145:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: events and programmatic game actions before gesture are dropped and never replayed
+not ok 4 - events and programmatic game actions before gesture are dropped and never replayed
+  ---
+  duration_ms: 0.859041
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:151:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:161:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: shared mute silences active output, drops both cues, persists through pause and never replays
+not ok 5 - shared mute silences active output, drops both cues, persists through pause and never replays
+  ---
+  duration_ms: 0.913916
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:164:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'setMuted')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:167:22)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: mute before first gesture uses the same truth without creating a context
+not ok 6 - mute before first gesture uses the same truth without creating a context
+  ---
+  duration_ms: 0.719916
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:191:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'setMuted')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:192:53)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: suspended context drops both event types without resume or later replay
+not ok 7 - suspended context drops both event types without resume or later replay
+  ---
+  duration_ms: 0.760958
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:201:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:211:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: manager rejects malformed score payloads and disposal removes both listeners
+not ok 8 - manager rejects malformed score payloads and disposal removes both listeners
+  ---
+  duration_ms: 0.249834
+  type: 'test'
+  location: 'fixture/tests/audio-events.test.mjs:214:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'fixture/src/room-audio.js'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:1345:25)
+    async readFile (node:internal/fs/promises:2003:14)
+    async TestContext.<anonymous> (file://fixture/tests/audio-events.test.mjs:216:22)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a new Space press awards exactly two points
+ok 9 - a new Space press awards exactly two points
+  ---
+  duration_ms: 0.45175
+  type: 'test'
+  ...
+# Subtest: a frame without a new press preserves score
+ok 10 - a frame without a new press preserves score
+  ---
+  duration_ms: 0.04725
+  type: 'test'
+  ...
+# Subtest: two presses separated by idle frames award four points
+ok 11 - two presses separated by idle frames award four points
+  ---
+  duration_ms: 0.049916
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 4
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.059292

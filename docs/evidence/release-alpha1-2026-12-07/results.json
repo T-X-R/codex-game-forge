@@ -1,0 +1,57 @@
+[
+  {
+    "check": "ci",
+    "command": [
+      "npm",
+      "--prefix",
+      "toolkit",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exit": 0
+  },
+  {
+    "check": "build",
+    "command": [
+      "npm",
+      "--prefix",
+      "toolkit",
+      "run",
+      "build"
+    ],
+    "exit": 0
+  },
+  {
+    "check": "typecheck",
+    "command": [
+      "npm",
+      "--prefix",
+      "toolkit",
+      "run",
+      "typecheck"
+    ],
+    "exit": 0
+  },
+  {
+    "check": "cli-version-regression",
+    "command": [
+      "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--test",
+      "toolkit/test/cli.test.mjs"
+    ],
+    "exit": 0
+  },
+  {
+    "check": "packed-smoke",
+    "command": [
+      "npm",
+      "--prefix",
+      "toolkit",
+      "run",
+      "test:pack"
+    ],
+    "exit": 0
+  }
+]

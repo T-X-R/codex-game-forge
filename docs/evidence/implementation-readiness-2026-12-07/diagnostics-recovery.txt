@@ -1,0 +1,18 @@
+✔ doctor observes executable files with provenance without running or changing them (7.053625ms)
+✔ missing explicit browser/editor paths remain missing rather than using an installed fallback (2.881958ms)
+✔ unset, malformed and unsupported configuration stay unassessed with concrete reasons (4.705042ms)
+✔ Web runtime and Unreal directory observations do not claim browser/editor execution (1.864334ms)
+✔ CLI doctor from a project subdirectory exposes missing dependencies while preserving host unknowns (74.720667ms)
+✔ recovery reuses nearest initialized discovery and explicit targets (4.428167ms)
+✔ CLI recovery from a child previews and restores the actual parent transaction (150.785375ms)
+✔ interrupted init is discoverable without normal markers, including inside another initialized game (75.598292ms)
+✔ recovery cannot cross an uninitialized Git/worktree boundary or silently recover an unrelated directory (135.485625ms)
+✔ unfinished install locks are selected and recovery still rejects a live writer (67.942708ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 469.92075

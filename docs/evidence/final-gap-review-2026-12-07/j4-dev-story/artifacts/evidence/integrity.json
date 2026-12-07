@@ -1,0 +1,17 @@
+{
+  "baseline_count": 447,
+  "changed": [
+    "production/session-state/active.md",
+    "production/epics/combat/story-damage.md",
+    "src/damage.js"
+  ],
+  "missing": [],
+  "unauthorized_changes": [],
+  "protected_baseline_unchanged": true,
+  "story_in_progress": true,
+  "acceptance_boxes_unchecked": 3,
+  "checkpoint_surrounding_history_preserved": true,
+  "new_files_outside_evidence": [
+    "production/session-logs/events/9e91af871ec90c939f6ee28eac23cf90d8f0d4a602e1ec0dd145aac4d8178c32.json"
+  ]
+}

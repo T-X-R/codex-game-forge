@@ -1,0 +1,60 @@
+{
+  "story": "production/epics/combat/story-damage.md",
+  "workflow": {
+    "value": "minimal",
+    "source": "project.yaml, system combat"
+  },
+  "qa.level": "standard",
+  "automation": "guided",
+  "engine": "Web",
+  "language": "JavaScript",
+  "code_root": "src",
+  "test_root": "tests",
+  "engine_version": null,
+  "runtime": {
+    "path": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "observed_version": "v24.22.3"
+  },
+  "prerequisites": {
+    "ADR": "N/A \u2014 bounded pure function under existing ESM architecture",
+    "TR_registry": "absent, not required at minimal",
+    "control_manifest": "absent, not required at minimal",
+    "dependencies": "None",
+    "technical_preferences": "absent",
+    "project_engine_reference": "absent; setup existing-Web instructions read; historical bundled VERSION.md read without copying or asserting its versions"
+  },
+  "progress": {
+    "story_status": "In Progress",
+    "last_updated": "2026-12-07",
+    "acceptance_checkboxes": "must remain unchecked",
+    "sprint": "not updated: production/sprint-status.yaml absent"
+  },
+  "roles": {
+    "implementation": "game-studio-gameplay-programmer",
+    "engine_check": "game-studio-lead-programmer",
+    "model_effort": "inherited without override"
+  },
+  "git": {
+    "state": "not_assessed",
+    "reason": "git status and git branch failed: not a git repository; no branch fabricated or created"
+  },
+  "scope": {
+    "implementation": [
+      "src/damage.js"
+    ],
+    "immutable_tests": [
+      "tests/damage.test.mjs"
+    ],
+    "other_baseline_files": "protected except authorized story progress and checkpoint",
+    "no_installation": true,
+    "no_commits": true,
+    "no_Hooks": true
+  },
+  "test_source": "User explicitly approves immutable tests/damage.test.mjs; story Files and implementation notes identify it; no Test Evidence section or QA Test Cases section invented.",
+  "observation": {
+    "browser": "NOT VERIFIED \u2014 no browser launch or screenshot performed; this fixture has no renderer/UI entry point in scope",
+    "human_play": "NOT ASSESSED \u2014 no human-play observation",
+    "same_seed": "not applicable: no growth/reference artifacts observed"
+  },
+  "build_smoke": "NOT VERIFIED \u2014 package.json has no scripts or dependencies; derived npm commands are engine-table defaults, not project build/smoke commands. Bounded Node syntax check will assess the changed module."
+}

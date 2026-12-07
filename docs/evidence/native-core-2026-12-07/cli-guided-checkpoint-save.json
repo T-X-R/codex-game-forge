@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "command": "checkpoint save",
+  "status": "ok",
+  "data": {
+    "project": "/private/tmp/game-studio-bhost-guided-4541249/Guided game 测试",
+    "version": "0.1.0-alpha.0",
+    "changes": [
+      {
+        "path": "production/session-state/active.md",
+        "action": "create",
+        "beforeHash": null,
+        "afterHash": "d7b57903b1efb31e9c7748f0a966389f956495e839989f9eeb1f9fb5065ecc1c"
+      },
+      {
+        "path": "production/session-logs/events/guided-fixture-prepare.json",
+        "action": "create",
+        "beforeHash": null,
+        "afterHash": "ac5039069972911e28ceb2efec2d673d56051faedde037e3e76ba61ea8b04a60"
+      }
+    ],
+    "duplicate": false,
+    "eventId": "guided-fixture-prepare",
+    "dryRun": false
+  },
+  "artifacts": [],
+  "warnings": [],
+  "error": null
+}

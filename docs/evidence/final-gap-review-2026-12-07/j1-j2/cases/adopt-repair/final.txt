@@ -1,0 +1,19 @@
+Completed H1 through the installed `engine setup` preview/apply workflow, plus your authorized goal correction through `config set`.
+
+| Readback | Before | After |
+|---|---|---|
+| Code root | `prototypes/imported`, invalid | `src`, **available** |
+| Goal | Invalid free text; effective unset | `hobby` |
+| Engine/version | Web/JavaScript; version absent | Web/JavaScript; explicit `null`, no bundler |
+| Test root/command | `tests`; existing Node command | Unchanged |
+| Stage/policy | Production; standard/guided/solo; QA standard | Unchanged |
+
+Created the technical-preferences mirror and missing Web reference bootstrap. All eight reference files retain their template hashes, provenance and historical dates.
+
+The configured tests ran on Node **v24.22.3**: **3 passed, 0 failed, 0 skipped**. They still test the imported prototype. All **14 protected game/test/package files** have identical before/after SHA-256 hashes, also matching the fixture’s six source-copy pairs.
+
+[Repair outcome, full settings readback and hashes](/private/tmp/game-studio-c-j1-4541249/Shared%20Web%20game/production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/outcome.md)
+
+Remaining gaps: project-specific engine/reference applicability, rendering/physics metadata, requirements registry, control manifest, sprint tracking, traceability, naming conventions, performance budgets and library/pattern policies, plus their design/ADR prerequisites. The reference bootstrap does not complete H2/H3 verification.
+
+Build and live engine observation remain **NOT ASSESSED**. No commits, installs, downloads or source changes occurred. This completes the scoped repair, without full migration, stage or quality approval. The original [adoption plan](/private/tmp/game-studio-c-j1-4541249/Shared%20Web%20game/docs/adoption-plan-2026-12-07.md) remains unchanged; a future fresh assessment uses `$game-studio-adopt infra`.

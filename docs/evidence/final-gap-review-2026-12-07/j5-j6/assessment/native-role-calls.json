@@ -1,0 +1,290 @@
+[
+  {
+    "id": "01a25032-34f8-7a31-8d69-d0f26c7ea5fd",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-09-57-01a25032-34f8-7a31-8d69-d0f26c7ea5fd.jsonl",
+    "agent_role": "game-studio-lead-programmer",
+    "own_boundary_line": 38,
+    "calls": [
+      {
+        "line": 102,
+        "timestamp": "2026-12-07T11:12:10.942Z",
+        "call_id": "call_831fb8f9a3a54345bc3ef76e04d73de5",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "gameplay",
+          "agent_type": "game-studio-gameplay-programmer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      }
+    ]
+  },
+  {
+    "id": "01a25030-4b77-7911-af66-5211c9f4fe3c",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-07-52-01a25030-4b77-7911-af66-5211c9f4fe3c.jsonl",
+    "agent_role": null,
+    "own_boundary_line": 1,
+    "calls": [
+      {
+        "line": 74,
+        "timestamp": "2026-12-07T11:09:39.555Z",
+        "call_id": "call_39839e06aa43493fa8d60593c8565512",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "rollback",
+          "agent_type": "game-studio-release-manager"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 80,
+        "timestamp": "2026-12-07T11:09:57.329Z",
+        "call_id": "call_8b7941e7f2d04d97ad78dd559f45ddbb",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "lead",
+          "agent_type": "game-studio-lead-programmer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 242,
+        "timestamp": "2026-12-07T11:13:35.775Z",
+        "call_id": "call_38ffcd5e95b74625b560f94ad841d37a",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa_tester",
+          "agent_type": "game-studio-qa-tester"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 307,
+        "timestamp": "2026-12-07T11:15:37.410Z",
+        "call_id": "call_318ce3c2b04d447e9746f908dd15aaee",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa_lead",
+          "agent_type": "game-studio-qa-lead"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      }
+    ]
+  },
+  {
+    "id": "01a25026-d9fd-7982-8d7a-cd70e13477de",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-57-33-01a25026-d9fd-7982-8d7a-cd70e13477de.jsonl",
+    "agent_role": null,
+    "own_boundary_line": 1,
+    "calls": [
+      {
+        "line": 54,
+        "timestamp": "2026-12-07T10:58:39.629Z",
+        "call_id": "call_e0de4ecf940e48c382c74198f21565f4",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "liveops",
+          "agent_type": "game-studio-live-ops-designer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 124,
+        "timestamp": "2026-12-07T11:00:35.993Z",
+        "call_id": "call_60ed0925f2ab4e53b25dfa609fff4329",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "economy",
+          "agent_type": "game-studio-economy-designer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 130,
+        "timestamp": "2026-12-07T11:00:51.567Z",
+        "call_id": "call_aa9a8766556b4f9592bb8c6ae48b16cb",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "analytics",
+          "agent_type": "game-studio-analytics-engineer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 269,
+        "timestamp": "2026-12-07T11:04:05.743Z",
+        "call_id": "call_5fdc1dfea4f74651b5f79dd3915faaed",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "community",
+          "agent_type": "game-studio-community-manager"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      }
+    ]
+  },
+  {
+    "id": "01a25040-87f7-73e3-af8f-b1b9ce3ea65d",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-25-36-01a25040-87f7-73e3-af8f-b1b9ce3ea65d.jsonl",
+    "agent_role": null,
+    "own_boundary_line": 1,
+    "calls": [
+      {
+        "line": 52,
+        "timestamp": "2026-12-07T11:26:34.160Z",
+        "call_id": "call_3a69874ecf4142ddb718dad17582c1e4",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "producer",
+          "agent_type": "game-studio-producer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 109,
+        "timestamp": "2026-12-07T11:27:27.436Z",
+        "call_id": "call_5e5082e5b80d4301ac1562e02b50a52e",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "community",
+          "agent_type": "game-studio-community-manager"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 136,
+        "timestamp": "2026-12-07T11:28:16.366Z",
+        "call_id": "call_c7eb4de5dd0648beb8cf07c7c1db1727",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "release_manager",
+          "agent_type": "game-studio-release-manager"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 195,
+        "timestamp": "2026-12-07T11:29:42.402Z",
+        "call_id": "call_32d5abd1d65a4de997a5fcd5a646bc0a",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "devops",
+          "agent_type": "game-studio-devops-engineer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 201,
+        "timestamp": "2026-12-07T11:30:00.309Z",
+        "call_id": "call_7cdd428abe844498a65a87c0a353a1f2",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa",
+          "agent_type": "game-studio-qa-lead"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      }
+    ]
+  },
+  {
+    "id": "01a2502c-a36b-78d3-ba2d-ac3ee336e503",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-03-52-01a2502c-a36b-78d3-ba2d-ac3ee336e503.jsonl",
+    "agent_role": null,
+    "own_boundary_line": 1,
+    "calls": [
+      {
+        "line": 85,
+        "timestamp": "2026-12-07T11:06:21.912Z",
+        "call_id": "call_093d3dcd8825453d8e22f414f326e72a",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "lead_review",
+          "agent_type": "game-studio-lead-programmer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 91,
+        "timestamp": "2026-12-07T11:06:40.824Z",
+        "call_id": "call_696682ce869c4505abd0e9831d19bcef",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa_regression",
+          "agent_type": "game-studio-qa-tester"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 97,
+        "timestamp": "2026-12-07T11:06:55.642Z",
+        "call_id": "call_2f6b9ec9443b41ef86b7d799b9b3c7c0",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "producer_review",
+          "agent_type": "game-studio-producer"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 201,
+        "timestamp": "2026-12-07T11:08:56.001Z",
+        "call_id": "call_fe8a8dfdf37d44bfab08f1c51045b6fe",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa_reentry",
+          "agent_type": "game-studio-qa-lead"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      }
+    ]
+  },
+  {
+    "id": "01a2502d-64a1-7fb2-8810-75a33ec2b817",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-04-43-01a2502d-64a1-7fb2-8810-75a33ec2b817.jsonl",
+    "agent_role": null,
+    "own_boundary_line": 1,
+    "calls": [
+      {
+        "line": 64,
+        "timestamp": "2026-12-07T11:05:51.256Z",
+        "call_id": "call_b02eb6d96cb24623a99664085b3d2c0a",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa_lead",
+          "agent_type": "game-studio-qa-lead"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      },
+      {
+        "line": 128,
+        "timestamp": "2026-12-07T11:08:13.879Z",
+        "call_id": "call_b4f045668afc4dada0bd276d930db500",
+        "name": "spawn_agent",
+        "args": {
+          "task_name": "qa_tester",
+          "agent_type": "game-studio-qa-tester"
+        },
+        "message_present": true,
+        "message_omitted": "host-protected brief; no decryption or private prompt export"
+      }
+    ]
+  }
+]

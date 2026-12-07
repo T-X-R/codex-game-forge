@@ -1,0 +1,127 @@
+{
+  "updatedAt": "2026-12-07T11:48:15.983025+00:00",
+  "scope": "C-J3 one representative scenario each; not full category/all-engine certification",
+  "items": [
+    {
+      "id": "S065",
+      "group": "narrative",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_NARRATIVE_DESIGN",
+      "evidence": "narrative/reviewed-report.json"
+    },
+    {
+      "id": "A022",
+      "group": "narrative",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_NARRATIVE_DESIGN",
+      "evidence": "narrative/reviewed-report.json"
+    },
+    {
+      "id": "A048",
+      "group": "narrative",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_NARRATIVE_DESIGN",
+      "evidence": "narrative/reviewed-report.json"
+    },
+    {
+      "id": "A049",
+      "group": "narrative",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_NARRATIVE_DESIGN",
+      "evidence": "narrative/reviewed-report.json"
+    },
+    {
+      "id": "S004",
+      "group": "visual",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_VISUAL_WORKFLOWS",
+      "evidence": "visual/reviewed-report.json"
+    },
+    {
+      "id": "S006",
+      "group": "visual",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_VISUAL_WORKFLOWS",
+      "evidence": "visual/reviewed-report.json"
+    },
+    {
+      "id": "A033",
+      "group": "visual",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_VISUAL_WORKFLOWS",
+      "evidence": "visual/reviewed-report.json"
+    },
+    {
+      "id": "S005",
+      "group": "visual",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_VISUAL_WORKFLOWS",
+      "evidence": "visual/reviewed-report.json"
+    },
+    {
+      "id": "S029",
+      "group": "localization",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_LOCALIZATION_PIPELINE",
+      "evidence": "localization/reviewed-report.json"
+    },
+    {
+      "id": "A021",
+      "group": "localization",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_LOCALIZATION_PIPELINE",
+      "evidence": "localization/reviewed-report.json"
+    },
+    {
+      "id": "S061",
+      "group": "audio",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_AUDIO_PIPELINE",
+      "evidence": "audio/reviewed-report.json"
+    },
+    {
+      "id": "A031",
+      "group": "audio",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_AUDIO_PIPELINE",
+      "evidence": "audio/reviewed-report.json"
+    },
+    {
+      "id": "S063",
+      "group": "level",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_LEVEL_DESIGN_QA_PLANNING",
+      "evidence": "level/reviewed-report.json"
+    },
+    {
+      "id": "A019",
+      "group": "level",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_LEVEL_DESIGN_QA_PLANNING",
+      "evidence": "level/reviewed-report.json"
+    },
+    {
+      "id": "S075",
+      "group": "ux",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_HUD_AUTHOR_REVIEW",
+      "evidence": "ux/reviewed-report.json"
+    },
+    {
+      "id": "S076",
+      "group": "ux",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_HUD_AUTHOR_REVIEW",
+      "evidence": "ux/reviewed-report.json"
+    },
+    {
+      "id": "S069",
+      "group": "ui-complete",
+      "status": "reviewed scoped result",
+      "reviewedResult": "PASS_SCOPED_UI_PIPELINE",
+      "evidence": "ui-complete/reviewed-report.json"
+    }
+  ],
+  "reviewed": 17,
+  "total": 17
+}

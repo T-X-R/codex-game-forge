@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "projectRoot",
+  "baseLocale": "en",
+  "supportedLocales": [
+    "en",
+    "zh-CN"
+  ],
+  "tables": {
+    "en": "assets/data/strings/strings-en.json",
+    "zh-CN": "assets/data/strings/strings-zh-CN.json"
+  },
+  "contextFile": "assets/data/strings/string-context.json",
+  "fallbacks": {
+    "en": [],
+    "zh-CN": [
+      "en"
+    ]
+  },
+  "unsupportedLocale": "en",
+  "messageFormat": "named-placeholders",
+  "placeholderPattern": "\\{([A-Za-z_][A-Za-z0-9_]*)\\}",
+  "invalidTranslation": {
+    "conditions": [
+      "missing-entry",
+      "empty-text",
+      "placeholder-set-mismatch"
+    ],
+    "action": "continue-fallback",
+    "diagnosticCode": "I18N_INVALID_TRANSLATION"
+  },
+  "missingSource": {
+    "text": "[Missing text]",
+    "diagnosticCode": "I18N_MISSING_SOURCE",
+    "includeKeyInVisibleText": false
+  },
+  "invalidParameters": {
+    "text": "[Missing text]",
+    "diagnosticCode": "I18N_INVALID_PARAMETERS",
+    "includeKeyInVisibleText": false
+  },
+  "numberFormat": {
+    "api": "Intl.NumberFormat",
+    "locale": "active-supported-locale",
+    "options": {
+      "style": "decimal",
+      "useGrouping": true,
+      "minimumFractionDigits": 0,
+      "maximumFractionDigits": 0
+    }
+  },
+  "characterCount": "unicode-code-points-after-interpolation"
+}

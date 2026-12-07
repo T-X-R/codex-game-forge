@@ -1,0 +1,6 @@
+{
+  "command": "\"/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node\" --test tests/scoring.test.mjs tests/unit/*.test.cjs",
+  "cwd": "/private/tmp/game-studio-c-j56-x97e_9fa/hotfix",
+  "exit_code": 1,
+  "time": "2026-12-07T11:05:24.924700+00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "command": "test",
+  "status": "ok",
+  "data": {
+    "command": "node --test --test-reporter=tap tests/scoring.test.mjs",
+    "source": "project.yaml:commands.test",
+    "os": "macos",
+    "reason": null,
+    "kind": "test",
+    "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "output": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run",
+    "timeoutMs": 30000,
+    "durationMs": 70,
+    "engine": "Web",
+    "engineErrorDetected": false,
+    "exitCode": 0,
+    "processExitCode": 0,
+    "portZeroDebuggerExpected": false,
+    "status": "ok",
+    "judgment": "Command execution evidence only; inspect test reports for test coverage. Human play acceptance is not assessed.",
+    "artifacts": {
+      "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+      "directory": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run",
+      "files": [
+        {
+          "path": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run/report.json",
+          "bytes": 641,
+          "sha256": "5be5b9587835946a9a5e4c51c330cafb2b7447f781e8b90920c23506d8629fca"
+        },
+        {
+          "path": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run/stdout.log",
+          "bytes": 611,
+          "sha256": "10f797153ac22da1b25bec3f948293343da8a34f432ce61613c0f855436ee11a"
+        },
+        {
+          "path": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "path": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run/report.json",
+      "type": "evidence",
+      "sha256": "5be5b9587835946a9a5e4c51c330cafb2b7447f781e8b90920c23506d8629fca"
+    },
+    {
+      "path": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run/stdout.log",
+      "type": "evidence",
+      "sha256": "10f797153ac22da1b25bec3f948293343da8a34f432ce61613c0f855436ee11a"
+    },
+    {
+      "path": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run/stderr.log",
+      "type": "evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "warnings": [],
+  "error": null
+}

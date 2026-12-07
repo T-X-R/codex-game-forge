@@ -1,0 +1,13 @@
+✔ rejects actual immutable Chinese placeholder mismatch and missing translations to English fallback (28.05475ms)
+✔ missing source and invalid integer parameters never leak raw keys or braces (1.604208ms)
+✔ approved helpers and all original records match catalog; boundary scores are not truncated (1.772833ms)
+✔ standard gamepad emits fresh edges once, prioritizes Start/B and excludes unsupported mapping (3.283375ms)
+✔ disconnect, reconnect and explicit reset do not replay held buttons (0.622417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.158583

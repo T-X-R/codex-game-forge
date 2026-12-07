@@ -1,0 +1,24 @@
+{
+  "author": "/root/hud_ui",
+  "original15CompleteRecordsPreserved": true,
+  "actualConsumerKeys": 18,
+  "protectedHashes": {
+    "src/rules.js": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+    "tests/scoring.test.mjs": "fb4d30dc04e3f656a151704f29bd357fffe0419874dfc69c308ad83959b1273c",
+    "src/room-audio.js": "19acf11348d1a129260a7ca7c709ff6df45190bab530143dab0ca622eb42529a",
+    "src/room-dialogue.js": "b08079d6028f51745e3e010063411becf603797be6638a78584aca2b12f2953f",
+    "src/config.js": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+    "assets/data/strings/strings-zh-CN.json": "5cfb4bb7c44c85a3e00d185dbbe4912ba3e017f3362fab8560288bfd48f6807a",
+    "assets/data/strings/locales.json": "f7837b79122e0d76af5d069ac8b4e4c67f03481e52f6ab86e662b575eaa65d87",
+    "production/localization/freeze-status.md": "74e40acc06a5680871e742a7f9505fbff43edcea6abf0676fba11224699395e4"
+  },
+  "finalSources": {
+    "src/room-ui.js": "9401b91f7e89a8b21cfa76d485dfcb4a6ba595e914ba8101fcd9332b4590b337",
+    "src/room-ui.css": "ebb34bb583716a55a67dfb640c71a3f8ce3ab7177cc52e0344aee605d9859bcf",
+    "src/room-i18n.js": "6ea5918e57529eb50e866ab3de650be7874f4db882682a819e52501d8080b774",
+    "src/index.html": "47b133c5a52d456ed79c14bee0ab5c445f144692c86f0f4df6e9bd510d6391b0",
+    "tests/ui-adapter.test.mjs": "4c3c2fa6f12ff9bf7031b8112a8e5776645c204335c612318330d561af87ccaa",
+    "tests/ui-browser.mjs": "750b06864ef0a44517085b050352fe998e16fb58675e4cb9e6d9896cf480595b",
+    "design/ux/interaction-patterns.md": "f58d10bb0edbf821896198296cc33f68e3bb3e41dafa32199abce356ce43a4a5"
+  }
+}

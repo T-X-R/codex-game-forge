@@ -1,0 +1,109 @@
+{
+  "kind": "actual CLI executions with asserted outputs and exits; not node:test",
+  "checks": [
+    {
+      "case": "valid",
+      "expectedOk": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "case": "invalid",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "malformed",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "duplicates",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "primitive",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "missing-array",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "wrong-array",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "null-entry",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "numeric-id",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "string-health",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "negative-health",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "nonfinite-health",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "boolean-health",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "empty-array",
+      "expectedOk": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "case": "empty-id",
+      "expectedOk": true,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "case": "no-argument",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "missing-file",
+      "expectedOk": false,
+      "exitCode": 1,
+      "passed": true
+    }
+  ],
+  "passed": 17,
+  "fixtureBytesPreserved": true
+}

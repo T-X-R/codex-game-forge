@@ -1,0 +1,258 @@
+{
+  "algorithm": "SHA-256",
+  "excludedSelf": "production/evidence/c-j1/score-gain-implementation/artifact-hashes.json",
+  "files": [
+    {
+      "path": "design/game-brief.md",
+      "sha256": "ddb229e53e3e70833c3811c8920ac3718a75e983a4bea90cee170f9d2c8e74fe"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/browser-capture.command-result.json",
+      "sha256": "c8645f83d34aafd5897d04c83c6e1ca3f1bcb223ea1870e876a888aae8f50f04"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/browser-capture.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/browser-capture.stdout.log",
+      "sha256": "12acf2c38078f66699c5be2a8e5bfa9ddb29cfec6927bb1849dd02c41b7091a4"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/browser/browser.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/browser/report.json",
+      "sha256": "13e491592117f1138a5c22e206b1387bef415b932bdf57cb0fa436a58a245ff9"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/changed-paths.txt",
+      "sha256": "a62c3d967d3ee9915630c1dddf12df40ff46a31a28385d0fd9168515cc6ce36c"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-after.command-result.json",
+      "sha256": "5869bdb310fce06ecd2eee93dc594754398e11b9cd2e26a0ab35c4fda6a69315"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-after.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-after.stdout.json",
+      "sha256": "682451990a40a913c3a5d38eb3e5da3790f47b72e9c79bb3fd89bbe26d543d13"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-apply.command-result.json",
+      "sha256": "7e5b30871f1056789c7431e12bc599ed777388b98324869692b588980620722f"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-apply.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-apply.stdout.json",
+      "sha256": "c5ff50b47ee86071476d5caa778dc54bc523cbf22ea50b13aca67e0bf16766a8"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-before.command-result.json",
+      "sha256": "5869bdb310fce06ecd2eee93dc594754398e11b9cd2e26a0ab35c4fda6a69315"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-before.stdout.json",
+      "sha256": "6c3802558da5bb78a40af4669c15fb3139e824cf3e8ed7081356853537394488"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-preview.command-result.json",
+      "sha256": "b8c6e248b3e268ead65f0839acee9fea7921a1a16904d7caac38a1d231e32324"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-preview.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-preview.stdout.json",
+      "sha256": "d903334029bcb1bdd9ca81caad2bbffd5358a1a29a042d92c62e403216e989c9"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/child-result-review.json",
+      "sha256": "36f6003f838b9114f1d4bbcc4a3e66e1efa5f60eddc96679331a647f88b5da21"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/doctor.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/doctor.stdout.json",
+      "sha256": "a33415802896abab560ba4202293b02c628dcb7652532c0191dfc5c3144be3a8"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/final-verification.json",
+      "sha256": "27a222c999042ba5227965e46fa196704127d3d8105c2475012a045d1ed31103"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/green/command-result.json",
+      "sha256": "1c38f9bfb0855df5bc10f9576c3fd6590c03f09a4a8574a6471c2a93a4253f36"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/green/source-hashes.json",
+      "sha256": "9dfb462718402c5b467e7a4905f79dfb32b1d43ac1dc969663f1675dabdb8156"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/green/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/green/stdout.log",
+      "sha256": "9b0ce5dea90ef1c06c4e10fb1a104590364d9acb07c683fd9ef94f1d2555d589"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/implementation-record.md",
+      "sha256": "c75c9e7f1a6fe52e610325ca0c4157f177aedfb49b2212efa9176cdf521a1d43"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/inventory-before.json",
+      "sha256": "59d92974ea6da9a1ad03fd071a0b0fce0fd4e7197198ed6bbb65a2d60be5f511"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/originals/game-brief.md",
+      "sha256": "4df7cad58a10e529df70a5e24353da38370d6c89016613a0a1ceaaed6a3a4690"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/originals/rules.js",
+      "sha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/originals/scoring.test.mjs",
+      "sha256": "fb4d30dc04e3f656a151704f29bd357fffe0419874dfc69c308ad83959b1273c"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/read-record.json",
+      "sha256": "85f23babcb99337b4da36f31b1401d627ecc0d2ed3683d0d3448906f72c83e9f"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/red/command-result.json",
+      "sha256": "95194f40136822fd0b451a24cd08986acb162cb8b27f8ddcf3c07cad311509b8"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/red/source-hashes.json",
+      "sha256": "5856c818c7e10131085f8b1ab3b9d7aad1d14e01b7e051e123a753e4b29c0422"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/red/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/red/stdout.log",
+      "sha256": "516fbd8089c7349df8396950282f00728de088f8e9abc777bee737a2c0c89b0d"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/scope-verification.json",
+      "sha256": "6fdf40098c434e398cee74f5424e14d24ec810f22bbc32c3ec26906b2b42676c"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/static-check.command-result.json",
+      "sha256": "cecd6c0d3e2ba1a94d0d457a0324998ef1eefdd103f36d3f23b16e091b994f9b"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/static-check.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/evidence/c-j1/score-gain-implementation/static-check.stdout.log",
+      "sha256": "1586cb1e464ddc0b651b1a6dd961ec61389573f9bc84580183f06eff22dc97f7"
+    },
+    {
+      "path": "production/session-logs/events/3ed18da25ea8ececd5a833ebf94cd47d3c6eeba82d525d2c93695ee80af31db5.json",
+      "sha256": "5880f6073626ec554c62c1c99f3d1ba90cc61a3662b0f6391a571dbf3f25de92"
+    },
+    {
+      "path": "production/session-state/active.md",
+      "sha256": "4171ecc5f53364ad25d1cacbd037b38269fdbb1b6d4c476a7f3b86dd47b6d302"
+    },
+    {
+      "path": "prototypes/imported/evidence/changes.tsv",
+      "sha256": "b248edd7eb2f40e7c403cb078e61d3c62b7857c0ba1f2610e56f4da8768ac7b7"
+    },
+    {
+      "path": "prototypes/imported/feel-log.md",
+      "sha256": "9e167a6eaec1124720fb7d9a5a62fdcc02f3d6d3289b0122785aab8fae69e081"
+    },
+    {
+      "path": "prototypes/imported/rules.js",
+      "sha256": "6609407e6f07d809df43130fe54b602c084272356c95e1b009d56bc6db3d4b1c"
+    },
+    {
+      "path": "prototypes/score-gain-spike/experiment.test.mjs",
+      "sha256": "36301c127ffd83c51fe18f072d776c142f672ca690cdd6fd224f74ff954370b1"
+    },
+    {
+      "path": "prototypes/score-gain-spike/observed-rule.js",
+      "sha256": "54b1fb7545b0ce598592ff110b6dd18982deca24d04945a50afb395d18f85e19"
+    },
+    {
+      "path": "prototypes/score-gain-spike/provenance.json",
+      "sha256": "4eeb4030edb10202329813eca4b315413a22cd484530df94400391f88b1c01af"
+    },
+    {
+      "path": "prototypes/score-gain-spike/README.md",
+      "sha256": "9bda29d725a634812e6cb9423fc4b39bb5abc3a1ff1b87b508c5efe37f327bf3"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/approved-rule.command-result.json",
+      "sha256": "04c5bb7cc22cd53619c52df406fe57ab0d9a9cae1cd7e909b5f6a90ab2b7a7b2"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/approved-rule.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/approved-rule.stdout.log",
+      "sha256": "fcaaf644cc2ead68de2c9d38317faf411a601d92fb0cfb419d73bde3c415b269"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/incorrect-rule-control.command-result.json",
+      "sha256": "2d86586f6040f710d43453b76ecf88069dd05d9e5ee713da927b8ec82b5e0cbd"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/incorrect-rule-control.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/incorrect-rule-control.stdout.log",
+      "sha256": "d9edd122ce34f9587bc42c3b4f78e07d17699c625acd80f4592a2edd86911a38"
+    },
+    {
+      "path": "prototypes/score-gain-spike/results/source-hashes.json",
+      "sha256": "7c685f34735724c25e3c42548f75f5485b18b2f6fcd6ca65a019aa9862e1d407"
+    },
+    {
+      "path": "prototypes/score-gain-spike/run-experiment.mjs",
+      "sha256": "7b8494a35462cb83eff57b4873680d009268156a83359b8d72a82947dc42f1b1"
+    },
+    {
+      "path": "prototypes/score-gain-spike/run.command-result.json",
+      "sha256": "ff77bd0e5b35f40ba324712263be7d5bae55c5729b54a3d986f6b36b4346540a"
+    },
+    {
+      "path": "prototypes/score-gain-spike/run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prototypes/score-gain-spike/run.stdout.log",
+      "sha256": "946288a462d69d8938d3d392710130210e43176196982fcc59453ddddb788465"
+    },
+    {
+      "path": "prototypes/score-gain-spike/SPIKE-NOTE.md",
+      "sha256": "1f97d6d7f660640df8e34e6b5fe67e2a8145fc55b860cff4ef6dd1fb5038a58b"
+    },
+    {
+      "path": "tests/scoring.test.mjs",
+      "sha256": "e09bfd83bb490230b28f476cbaee4dfd9f3d1546aa454cec23d4db170b418b67"
+    }
+  ]
+}

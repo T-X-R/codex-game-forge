@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07T11:18:33.299Z",
+  "existingFileCount": 511,
+  "changedExistingFiles": [
+    "src/rules.js"
+  ],
+  "missingExistingFiles": [],
+  "onlyAuthorizedLiteralDelta": true,
+  "notesCopiesMatch": true,
+  "head": "cc91c98df67985b272d3cc961e44e2274d934041",
+  "tag": "cc91c98df67985b272d3cc961e44e2274d934041",
+  "headAndTagPreserved": true,
+  "stagedFiles": "",
+  "diffCheckExit": 0,
+  "rulesSha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+  "originalRedPreserved": true
+}

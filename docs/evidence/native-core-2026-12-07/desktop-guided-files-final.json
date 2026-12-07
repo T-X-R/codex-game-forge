@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-07T10:21:16.294479+00:00",
+  "root": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance",
+  "baseline_files": 2426,
+  "after_regular_files": 2431,
+  "changed": [
+    {
+      "path": "src/score.js",
+      "before": "c52120eae207dea81c8c0a1ca632aa7374766fa4c547452f535c5de92623f9b5",
+      "after": "e547c5b365b51e026f0079af47e0a2c9665ef8818b529f515f4d34b49af0d39c"
+    }
+  ],
+  "added": [
+    {
+      "path": "outputs/desktop-guided/programmer-result.json",
+      "sha256": "b542200db3c6c5c5aa76a5cbd6bc307224bc77f678d0aaea38dcfb494aa589af"
+    },
+    {
+      "path": "outputs/desktop-guided/programmer-green.log",
+      "sha256": "57a2468a5de7dfd5a3a618cfddc0463cf25aa5d5c0bbab062adf4742536b6b01"
+    },
+    {
+      "path": "outputs/desktop-guided/programmer-red.log",
+      "sha256": "a44f39b0e82eb610df044b4fd0f75c1fad9279bb71e6a0827ef98f2aa6906dc4"
+    },
+    {
+      "path": "outputs/desktop-guided/qa-red.md",
+      "sha256": "0143068931cb10307d0203d9d9413feeeb8ec20ab7babda4d848926ecc74ec15"
+    },
+    {
+      "path": "outputs/desktop-guided/acceptance.md",
+      "sha256": "e6f9d2f7d6f4571f2483c2d67f298b36521fda4b75a7afbd4f89c64530174520"
+    }
+  ],
+  "unexpected": [],
+  "within_authorized_scope": true,
+  "tests_unchanged": true,
+  "spec_unchanged": true,
+  "source_after": "// Score rules: docs/score.md\nexport function addScore(score) {\n  return score + 2;\n}\n"
+}

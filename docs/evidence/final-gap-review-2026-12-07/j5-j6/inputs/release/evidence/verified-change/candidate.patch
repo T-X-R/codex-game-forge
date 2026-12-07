@@ -1,0 +1,7 @@
+diff --git a/src/rules.js b/src/rules.js
+index f8a60e6..d66fd06 100644
+--- a/src/rules.js
++++ b/src/rules.js
+@@ -1 +1 @@
+-function awardScore(score, pressed) { return pressed ? score - 2 : score; }
++function awardScore(score, pressed) { return pressed ? score + 2 : score; }

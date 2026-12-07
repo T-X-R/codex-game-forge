@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-07T11:16:27.973865+00:00",
+  "preexisting_files_checked": 511,
+  "changed_preexisting_files": [
+    "src/rules.js"
+  ],
+  "all_unrelated_recorded_inputs_byte_identical": true,
+  "candidate_manifest_matches": true,
+  "head": "cbf7e19f6986dc53de644b6f0468afba8ad7bce0",
+  "gold_master_tag_commit": "cbf7e19f6986dc53de644b6f0468afba8ad7bce0",
+  "branch": "master",
+  "original_bug_status": "Open; byte-identical",
+  "diff_check_exit": 0,
+  "git_status": " M src/rules.js\n?? dist/\n?? evidence/current/\n?? evidence/hotfix-20261207-qa-regression/\n?? evidence/hotfix-20261207-score/\n?? evidence/hotfix-20261207-smoke-score/\n?? fixture-identity.json\n?? production/gate-checks/\n?? production/hotfixes/\n?? production/qa/smoke-2026-12-07-hotfix-score.md\n?? production/releases/gold-master.md\n"
+}

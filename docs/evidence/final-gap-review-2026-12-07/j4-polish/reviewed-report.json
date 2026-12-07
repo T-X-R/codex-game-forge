@@ -1,0 +1,77 @@
+{
+  "scope": "Representative native migration branch only; no all-case or complete game certification.",
+  "items": [
+    "S035",
+    "S066"
+  ],
+  "native": "01a25035-65aa-79d1-beb8-bcc7bd90bcd2",
+  "result": "PASS scoped behavior with explicit limits",
+  "findingsAndLimits": [
+    "Actual analyst reads installed perf-profile and its full analysis reference, then saves a performance assessment and implementation-owner handoff.",
+    "Reuses observed 499500 operation count; missing timing, hardware and budgets are explicit, no fabricated performance gain.",
+    "Actual technical artist records no renderer applicability; individual roster lacks gameplay owner, so optimization remains BLOCKED and team readiness NOT ASSESSED.",
+    "Only two authorized polish reports added; source/tests/assets and previous evidence unchanged; no claimed completed production polish."
+  ],
+  "baselineFileCount": 1564,
+  "changed": [],
+  "added": [
+    "production/polish/pair-counter-render-notes-2026-12-07.md",
+    "production/polish/pair-counter-report-2026-12-07.md"
+  ],
+  "roles": [
+    {
+      "id": "01a25039-bda5-7a90-a0ea-5c2678828515",
+      "role": "game-studio-technical-artist",
+      "agent_path": "/root/pair_counter_technical_artist",
+      "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-18-11-01a25039-bda5-7a90-a0ea-5c2678828515.jsonl",
+      "traceSha256": "f666d6f07c72490ba9c707f116a3deb55b2b4ad6c85a9163a6e1621192aaab70",
+      "exactFullRole": true,
+      "roleSha256": "4d0818598caa201c2335f152ffc3936419b66cf68a75e3bb6b1ae56e466f7fee",
+      "complete": true,
+      "contexts": [
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        }
+      ],
+      "finals": []
+    },
+    {
+      "id": "01a25036-95d5-71a2-bfae-4e60e9160f18",
+      "role": "game-studio-performance-analyst",
+      "agent_path": "/root/pair_counter_analyst",
+      "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-14-44-01a25036-95d5-71a2-bfae-4e60e9160f18.jsonl",
+      "traceSha256": "b47bb82cebdb558706f2f5dd11cd12210005f8a17eb771455294a045c631d9d0",
+      "exactFullRole": true,
+      "roleSha256": "e53a0fc454f8f9cb913bcda24a9f0b935c79fca81bebcfe1ed38595774c0b404",
+      "complete": true,
+      "contexts": [
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        }
+      ],
+      "finals": []
+    }
+  ],
+  "cleanup": {
+    "profile": "/Users/tori/.codex/game-studio-j4-b66e5670563742baa7896840307b9667.config.toml",
+    "removed": true
+  }
+}

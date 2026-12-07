@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HarborHud.uss" />
+    <ui:VisualElement class="harbor-hud">
+        <ui:VisualElement class="hud-row">
+            <ui:Label name="score-label" text="Score: 0" class="hud-value" />
+            <ui:Label name="health-label" text="Health: 100" class="hud-value" />
+            <ui:Button name="pause-button" text="Pause" class="hud-button" focusable="true" tabindex="0" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pause-menu" class="pause-menu is-hidden">
+            <ui:Label text="Paused" class="menu-title" />
+            <ui:Button name="resume-button" text="Resume" class="hud-button" focusable="false" tabindex="-1" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

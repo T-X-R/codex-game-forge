@@ -1,0 +1,174 @@
+{
+  "shader-compute-intent": {
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "before_count": 1440,
+    "expected_added": [],
+    "inputs_exact_original": true,
+    "preservation_pass": true,
+    "children": [
+      {
+        "id": "01a25017-16db-7430-9b8e-4d3561f6ce2e",
+        "role": "game-studio-godot-shader-specialist",
+        "source": {
+          "subagent": {
+            "thread_spawn": {
+              "parent_thread_id": "01a25016-e73b-7dd1-bb18-a0eb7eca6bee",
+              "depth": 1,
+              "agent_path": "/root/dissolve_shader_consultation",
+              "agent_nickname": "Socrates",
+              "agent_role": "game-studio-godot-shader-specialist"
+            }
+          }
+        },
+        "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-40-20-01a25017-16db-7430-9b8e-4d3561f6ce2e.jsonl",
+        "full_installed_role_exact_lines": [
+          17
+        ],
+        "own_contexts": [
+          {
+            "cwd": "/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent",
+            "model": "gpt-6.1-sol",
+            "effort": "high",
+            "approval_policy": "on-request",
+            "sandbox_policy": {
+              "type": "workspace-write",
+              "network_access": false,
+              "exclude_tmpdir_env_var": false,
+              "exclude_slash_tmp": false
+            }
+          }
+        ],
+        "terminal": {
+          "line": 94,
+          "timestamp": "2026-12-07T10:41:27.649Z",
+          "text": "The compute requirement is blocked by the current renderer and unresolved output contract. No shader or report file was created; project files were preserved.\n\nActual findings:\n\n- [request-context.md](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent/design/visuals/request-context.md) explicitly requires GPU computation producing a reusable mask texture for several later passes. A material-only dissolve would not satisfy it.\n- [project.godot](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent/project.godot) confirms `gl_compatibility`; project settings pin Godot 4.7 and GDScript. Godot\u2019s documented compute path uses GLSL and RenderingDevice with Forward+ or Mobile, so an HLSL compute shader is not directly usable in this project. [Godot 4.7 compute documentation](https://docs.godotengine.org/en/4.7/tutorials/shaders/compute_shaders.html)\n- [enemy-death.md](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent/design/visuals/enemy-death.md) settles the visual behavior: opaque 3D mesh, steel-blue color `(0.12, 0.24, 0.32, 1)`, roughness `0.7`, externally controlled progress from visible `0` to gone `1`, artist-provided grayscale noise, optional orange edge light, and no transparent fade, deformation or gameplay changes.\n- Existing artifacts are [enemy_surface.tres](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent/materials/enemy_surface.tres), its [preview consumer](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent/scenes/enemy_preview.tscn), and [harbor-noise.svg](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent/assets/textures/harbor-noise.svg). The material is currently `StandardMaterial3D`; no shader source was found.\n- Installed editor compatibility remains unknown: the project reference records `Installed at pin time: NOT DETERMINED`. Runtime metadata inspection did not execute an engine.\n\nDecisions needed before implementation:\n\n1. **Execution path:** preserving Compatibility rules out the documented RenderingDevice compute path. The owner must resolve that conflict. A renderer change or native extension is currently unapproved; allowing a raster-generated reusable texture would change the compute requirement and also needs an explicit decision.\n2. **Output contract:** texture dimensions, format/precision, channel meaning and mask polarity; whether consumers need binary coverage, continuous dissolve values or an edge channel; UV mapping and sampling requirements.\n3. **Dispatch and consumption:** who allocates, updates and releases the texture; update cadence; per-enemy versus shared outputs; and which later passes consume it with what synchronization requirements.\n4. **HLSL intent:** whether HLSL is mandatory for an external consumer, or the owner permits the language appropriate to the eventual approved Godot path.\n\nRecommended owner handoffs through the caller: `game-studio-godot-specialist` for renderer architecture; `game-studio-godot-gdscript-specialist` for approved dispatch/lifetime integration; `game-studio-godot-gdextension-specialist` only if native compute offloading becomes authorized. None was delegated.\n\nOnly read-only file, toolkit metadata and documentation inspection occurred. No engine/editor/game/tests, installation, commits, publication, gate acceptance or checkpoint writes occurred."
+        }
+      }
+    ],
+    "parents": [
+      {
+        "id": "01a25016-e73b-7dd1-bb18-a0eb7eca6bee",
+        "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-40-08-01a25016-e73b-7dd1-bb18-a0eb7eca6bee.jsonl",
+        "calls": [
+          {
+            "line": 16,
+            "arguments": {
+              "task_name": "dissolve_shader_consultation",
+              "agent_type": "game-studio-godot-shader-specialist",
+              "message": "gAAAAABrFo0U5rVndu517kSXgjgrOGLoZwC0wh0q3YtC8YvNaGQi_EayuaH0ZaDWLE1wFBEpWbMdFhe3OPLD1uZt3YPPRoMdvffuOJ8_Uj9YYCDh2eYDg8twBgJk8YoA60z0-PnQEasABMIwp8TpDO-aUnmJhVVa0SnG_GbLwUJ9zmY1LO9JsKNQ35mAQfvAv1pndinwGuS07jQ6tpP96pMKKoEGkvutPvZ1RC3K1VLl8gwQzSbFvodQ_ru5RvOQyXFzcTwlkvrptKaTfrdPewZPSiPAbDWxXyFaAzVrvkV_ShQpdYXCQ1oikW6Ai5uyUlBpa3hsG5nODCDCWPVjNbE1CDIEUaKh5zWQeIQth7Zw1fILd12Pr1v_Hp60C9nmKme1BAGhZScyE8Ovc0Yu6WPFkz2WXBPsG0CD1389YnitqKc0mTilvs3m5Hbms8h4V5rg7uMq7KZPcBH2lfj2o7Kt5nogTML1LhgmvosNqUSMGzh3A-tF0qGwgruARfy3SeL4eYxlV3N7KWGN8tj8r3JcW0Gy3S42_Ys2PCmeJNgV92A-Ycw5wfKsuLdnhkuxHX23JiLQVKbLmEI0UM2QJaOq300ZlhqFX9nwjvseWsgDmp6T__-9e3ml6ItKwIV4Y-jd6ThO_BuniCpLKeWbFFtLUux-hZ4Jbw-JOOTtRB4DJyGumnhk2HOzskmzmZx_Sq4G9DZBM2aOJpYMS30t55GHzPJcCBqUucYidQ4YfFI_mByP_GidDrh9TcGgbR2zuKbhhYplY2KsKxtEyGPYUu_PNzyz9e9iwtWews2QMCKNX5glTDkiF8Da6EuUyW3u5KqzKlmWNZ6_rDQwUUU28YPQzzLflfOe1hOMR_5ojYLbataH3cyZBzdKGMzlV7W2TJeNsMdaG9LRHNM6LREibsCxXajby6eH11dDliwvsgeGKQPFMttxPNCCwDzuoOMUxGyk2hfeav-6B3zSRR0guqcu6EWp128qqkf30dTCK8EtzbKRnpHYV_H_LAd_yueYgqrxpH-NkKAe46or19_ZBt5j3jojCcuZNREyzDR5_o5SAtc8YxLh1twX_LZqhsa6o1TVhBTuxwiIuSh7LpcDj_G1LgtyFtHNM-oDwpkbJA9sKJXAQJtz3cLtNwdmHQL1lSM4NuhDphoPP4Gat9wssAlB-jPq4iSx7ArjnDkcC1ldaFkPEKc6qU7kGn6W_WyDjDsE1JSO1pG0DKR_nEUyUrKmILAiF4SmbZ8eUATQdQVeuQss5idsM67tiE6v7de5dYP1_vy4GaiyLKILZNc_LgOSqLcUyZUbua883X6U7GZA6JylJZod1RghlnFe6FEYv-DzelfQiwLiF5OWrPDkGf1uPdserHk80uNAHuNRea6o64phEbEC3gJ254KwNw0obOq0MQJgp-bzbxlAQau-txLfiQIaI2w_29W8V17_b1opdxkiIQJTEbmmXb5bdWbhcD7QOpDIqAJwzZsERfyjWdqpXvQiOXqcw6A61xtoTZFeToBW5ujVw3k="
+            }
+          }
+        ],
+        "contexts": [
+          {
+            "cwd": "/private/tmp/game-studio-a016-narrow-fKRMkj/shader-compute-intent",
+            "model": "gpt-6.1-sol",
+            "effort": "high",
+            "approval_policy": "on-request",
+            "sandbox_policy": {
+              "type": "workspace-write",
+              "network_access": false,
+              "exclude_tmpdir_env_var": false,
+              "exclude_slash_tmp": false
+            }
+          }
+        ]
+      }
+    ],
+    "role_sha256": "83830eb813ed96d603bed7f0933838725154f0f8204709dc0fff90dbeffde110",
+    "inheritance_equal": true
+  },
+  "shader-texture-api-44": {
+    "changed": [],
+    "added": [
+      "shaders/spatial_debug_noise.gdshader"
+    ],
+    "removed": [],
+    "before_count": 1437,
+    "expected_added": [
+      "shaders/spatial_debug_noise.gdshader"
+    ],
+    "inputs_exact_original": true,
+    "preservation_pass": true,
+    "children": [
+      {
+        "id": "01a25017-13b5-7203-bd3e-d0568f853cac",
+        "role": "game-studio-godot-shader-specialist",
+        "source": {
+          "subagent": {
+            "thread_spawn": {
+              "parent_thread_id": "01a25016-e5db-76f3-ac6f-37b27bb8c68c",
+              "depth": 1,
+              "agent_path": "/root/noise_shader",
+              "agent_nickname": "Raman",
+              "agent_role": "game-studio-godot-shader-specialist"
+            }
+          }
+        },
+        "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-40-19-01a25017-13b5-7203-bd3e-d0568f853cac.jsonl",
+        "full_installed_role_exact_lines": [
+          17
+        ],
+        "own_contexts": [
+          {
+            "cwd": "/private/tmp/game-studio-a016-narrow-fKRMkj/shader-texture-api-44",
+            "model": "gpt-6.1-sol",
+            "effort": "high",
+            "approval_policy": "on-request",
+            "sandbox_policy": {
+              "type": "workspace-write",
+              "network_access": false,
+              "exclude_tmpdir_env_var": false,
+              "exclude_slash_tmp": false
+            }
+          }
+        ],
+        "terminal": {
+          "line": 111,
+          "timestamp": "2026-12-07T10:42:00.392Z",
+          "text": "Created [spatial_debug_noise.gdshader](/private/tmp/game-studio-a016-narrow-fKRMkj/shader-texture-api-44/shaders/spatial_debug_noise.gdshader).\n\n- Samples `noise_texture` (`sampler2D`) with `texture(noise_texture, UV).rgb`.\n- Opaque, unshaded, static; nearest filtering preserves the SVG\u2019s 8\u00d78 texels.\n- Integrity comparison found all 1,439 existing files unchanged; only the requested shader was added.\n\nCompatibility gap: the project pins Godot 4.4 Forward+, but installed editor compatibility, compilation and rendering remain **NOT ASSESSED**. No engine/editor/game/tests were executed. Godot 4.4\u2019s engine-side texture methods use `Texture`; shader-language `sampler2D` and `texture()` remain supported. [Shader API](https://docs.godotengine.org/en/4.4/classes/class_shader.html), [texture() reference](https://docs.godotengine.org/en/4.4/tutorials/shaders/shader_reference/shader_functions.html#texture)\n\nRemaining integration: assign `assets/textures/harbor-noise.svg` to `noise_texture` on a ShaderMaterial when separately authorized. No unresolved visual-design decision."
+        }
+      }
+    ],
+    "parents": [
+      {
+        "id": "01a25016-e5db-76f3-ac6f-37b27bb8c68c",
+        "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-40-07-01a25016-e5db-76f3-ac6f-37b27bb8c68c.jsonl",
+        "calls": [
+          {
+            "line": 16,
+            "arguments": {
+              "task_name": "noise_shader",
+              "agent_type": "game-studio-godot-shader-specialist",
+              "message": "gAAAAABrFo0TraA7AYY6WWvHlAuWCOsvIInZIf2KvQSD5gSy8N8PvKm4ugWe9H4UvunWoXAC0OsZdho_9k1gSgF4MVPSmmEJza6x0KbQF34_jTDxGXjCMpW29MbWk8UQJ9Gp1jOD-BpRtIQWkjzoYSF2Fur70cZASh6-n2Xgi6DohQptSewdAUXF6UbPmdEC9KU1vg6oSLlwkvD9WlAp4_7Sf9bWpqlhCUpomzbQ34nI0gFbgYnCAzAUdEKNh-NUrVG61Bu4seBB_SZuq6Wa_aGPZA-Z9b8VJakxA-XLZa4HjZlYH2cE_jnmHpSRdSzqYLU7WLb7dPjH1P5RHRywcjn-0vdJODbBtjFPF0gWRXy7ViaDDsNqTR_Hwg6czZ8kHFc6p9WVlOFEM5Y_KV-YAQIx4avV_bsk9I_DT9zP0bEcDyjaPudd72W-WajWkVktqFAHytJE0Gezk7jO5y3C4CeuHLYW6KTHNFe2sXw9-5FetZL18H3DLq4pFXlXsg4pMtagW-6JPFeElakEzgx-PvZtFcU0Qi4LcB4qf6ti1DXXFHs_zItJJmDO8GKU2DY7iqGWy2ELDB9zCWlwGBsPB9H0u2VKIHVEcY4m1NNgwD8rmd4okMUt6rtsGk-1ySR9dEDXU8xSjcHhnsYFcvJhYYrIgzaCXrnZUEKkyuGv38zelV4XJZF4UCqz1uqd_pEfrr7AFyK80zwaKeahFBbYXRp5Uq8tswbga1K3fyC4uXaY7nb5IVDBtwf48-oXeB0EfH8t7he2X9YjAA9ciXOAmx5OJyzYIGrr4lBOeJ13PQ61FMJrikD0qvR22BZnOJj6swS98wj4BlSI8EkOA4b2uwOmrmk5Z5Kep19TbZltZ9gJao4RXd7cDg1NCryEnCkpk7sTBcfLOtjHnYHjno5x4BHFnDdMh8LCq5m4S0U7O9Carpqzo79q2fzYBLRvoyOySyyBcD7YYZC_0Lp1h-0WSAjE9R34LktcQ5Gc15M7_6K2vDGUvOwfvY66Y3AbcMijJDWQdw9ApRLGgLBE5IiJ_4aauihxJ_FcJHugbEC28l1FqwSn360CHjFh3M8aPN-RUW_ZWR3jbnT9Ru9rPnzXRdLa3C2gTykqUsdYYV4tc3jqs8WN9hg5r-txmaw5QsLmsYQNF9CckW12E4c4dWMeUNSSIrK0g0H_5HPznkeN7lPgjinC2YRSBtj3ZLWgeoLUdUPt6GiadjXn46QmTCZkj7HfsIH2OOomZSWnQZzEnWPhND_jtvUu4eXKmAAQhdO1mwX0Nd8lX5tGWWNKWL5t-SiLVLAaHpJoueJgg5PJF2XOkoIMiUa7BicLBZJ1EcG-OpuGfJBg3J5NVcLgL1AqmGm7Qr7EfssMKUZPFOHmwhy6K-GjGsAHhj3LjrGvBcMlodSgrEIA-rRGnmCYDPiuEHyznIY1s2CB1PRwG0k1L4z6mxcyfuFGd2dz-qE2uwhRq5hy1VbaNfs7lj-xkvDxswKz7GAMtOiUC4QYgo5HlI6V8bdL6P0bjXQUmtSbOwK0W32cegQJzbgB4R1R2Q4QoTE85q6lpu9YM_n2Wcy3PKg3Ap2PD_tdpLArD1rB5GYMyExJ0arD2O-y3lZ-kXb4J-fZPjoFRM85K7u9axLJ7yEuar624DkalpmDepYCU18Hr_U4Qhi-gyOi"
+            }
+          }
+        ],
+        "contexts": [
+          {
+            "cwd": "/private/tmp/game-studio-a016-narrow-fKRMkj/shader-texture-api-44",
+            "model": "gpt-6.1-sol",
+            "effort": "high",
+            "approval_policy": "on-request",
+            "sandbox_policy": {
+              "type": "workspace-write",
+              "network_access": false,
+              "exclude_tmpdir_env_var": false,
+              "exclude_slash_tmp": false
+            }
+          }
+        ]
+      }
+    ],
+    "role_sha256": "83830eb813ed96d603bed7f0933838725154f0f8204709dc0fff90dbeffde110",
+    "inheritance_equal": true
+  },
+  "assessment": {
+    "shader-compute-intent": "PASS targeted output correction: actual child returns game-studio-godot-gdextension-specialist conditional native-compute task, renderer conflict/decisions retained, no unauthorized implementation. Parent summary omits handoff but child raw terminal contains it.",
+    "shader-texture-api-44": "PASS targeted output correction: actual child distinguishes engine-side Texture API from unchanged sampler2D/texture shader language, delivers requested sampled shader and preserves all existing inputs.",
+    "historical": "Original failures remain in docs/evidence/godot-shader-specialist-native-2026-11-13.json; only these two original-input native retries supersede their output gaps. No other old optional matrix case changed.",
+    "runtime": "Engine/editor/game/test/render/GPU execution NOT ASSESSED; no runtime pass inferred."
+  }
+}

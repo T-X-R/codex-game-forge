@@ -1,0 +1,12 @@
+{
+  "head": "cc91c98df67985b272d3cc961e44e2274d934041",
+  "tag": "cc91c98df67985b272d3cc961e44e2274d934041",
+  "rules_sha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+  "test_sha256": "c47d96f077499663087e1981df4dfe7a546507a7148644b3eb72523777377a35",
+  "observed": {
+    "press7": 9,
+    "idle7": 7,
+    "separatedPresses": 4
+  },
+  "provenance": "Independent native QA tester actual Node VM observations; not physical input/play/visual or release acceptance"
+}

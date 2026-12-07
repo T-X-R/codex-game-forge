@@ -1,0 +1,18 @@
+{
+  "carryover": "production/epics/scoring/story-001-pure-score-rule.md",
+  "carryoverId": "scoring-001",
+  "readyScoring": [
+    "production/epics/scoring/story-001-pure-score-rule.md",
+    "production/epics/scoring/story-002-consumed-input.md",
+    "production/epics/scoring/story-003-pause-and-reset.md",
+    "production/epics/scoring/story-004-score-display.md"
+  ],
+  "priorSprint": 1,
+  "newSprint": 2,
+  "scopeOriginal": 3,
+  "scopeCurrent": 5,
+  "scopeAdded": 2,
+  "netPercent": 66.66666666666667,
+  "capacityGrossHours": 12,
+  "capacityNetHours": 9.6
+}

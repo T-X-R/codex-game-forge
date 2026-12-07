@@ -1,0 +1,9 @@
+game-forge restore
+Explicitly install the pinned project runtime with npm scripts disabled
+
+  --json: Return a single JSON result
+  --help: Show command usage
+  --project <value>: Game workspace directory
+  --dry-run: Describe effects without writing files or launching processes
+  --archive <value>: Local npm archive for the initial unpublished development install
+  --offline: Use only the npm cache and local archive

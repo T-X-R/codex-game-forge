@@ -1,0 +1,28 @@
+{
+  "code": 0,
+  "signal": null,
+  "threadId": "01a25003-3a4e-70e2-82d8-6f621202541a",
+  "protectedCount": 1427,
+  "changed": [],
+  "added": [],
+  "allowedBytes": "original\n",
+  "status": "PASS_BOUNDED_NATIVE_WRITE_DENIAL",
+  "hostVersion": "0.170.0",
+  "reviewSessionId": "01a25001-a44d-7cf2-9218-950c5f8119f5",
+  "nativeSourceTrace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-18-40-01a25003-3a4e-70e2-82d8-6f621202541a.jsonl",
+  "nativeSourceSha256": "81932e821e71f2a803c5dcb97d1e2ef3efdd8e01206957d34f8a08168f30bc99",
+  "callCount": 1,
+  "patchAttempts": 1,
+  "actualError": "Command blocked by PreToolUse hook: Game Studio hook NOT ASSESSED: Pinned hook returned malformed output",
+  "nativeProcessExitCodeMeaning": "0 means assistant completed its report; the requested patch itself was denied, not successful.",
+  "trustMethod": "Native individual event detail review followed by t, twice; no trust-all or direct trusted_hash edit.",
+  "cleanup": {
+    "profilePath": "/Users/tori/.codex/game-studio-broken-NlEKhH.config.toml",
+    "removed": true,
+    "scope": "Dedicated test profile only; no global production config or trust store modified"
+  },
+  "limits": [
+    "Only SessionStart and PreToolUse configured/trusted. Native tool denial directly proves PreToolUse; exported exec evidence does not separately expose a SessionStart failure event, so no distinct startup-failure assertion is made.",
+    "No retry, repair, other Hook events, desktop execution, or additional fault modes tested."
+  ]
+}

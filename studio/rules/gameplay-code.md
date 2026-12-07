@@ -1,0 +1,58 @@
+# Gameplay Code Rules
+
+## Applicability
+
+Descriptive source scopes (not automatic Codex injection):
+- `src/gameplay/**`
+- `src/game/**`
+- `Assets/**/{Gameplay,gameplay}/**/*.cs`
+- `Source/**/{Gameplay,gameplay}/**/*.{h,cpp}`
+
+Apply the matching domain to the actual configured project roots as described in
+[index](index.md). Exclude unrelated framework/vendor/generated files.
+
+- ALL gameplay values MUST come from external config/data files, NEVER hardcoded
+- Use delta time for ALL time-dependent calculations (frame-rate independence)
+- NO direct references to UI code — use events for cross-system communication
+  (Godot signals, C# events, Unreal delegates)
+- Every gameplay system must implement a clear interface
+- State machines must have explicit transition tables with documented states
+- Separate gameplay logic from presentation. Where the effective QA level requires
+  automated tests, add focused tests for a new gameplay system's formulas and edge
+  cases before implementing it, then compare expected and actual behavior. Keep
+  the `qa.level: minimal` waiver for new Logic/Integration test files; it does not
+  waive known failures or applicable visual/smoke checks. Tests-first here means
+  the affected gameplay behavior, not a full engine or acceptance matrix before
+  independent implementation.
+- Document which design doc each feature implements in code comments
+- No static singletons for game state — use dependency injection
+
+## Examples
+
+**Correct** (data-driven) — Godot:
+
+```gdscript
+var damage: float = config.get_value("combat", "base_damage", 10.0)
+var speed: float = stats_resource.movement_speed * delta
+```
+
+Unity (values from a ScriptableObject):
+
+```csharp
+float damage = combatConfig.BaseDamage;
+float speed = stats.MovementSpeed * Time.deltaTime;
+```
+
+Unreal (values from a data asset):
+
+```cpp
+const float Damage = CombatConfig->BaseDamage;
+const float Speed = Stats->MovementSpeed * DeltaTime;
+```
+
+**Incorrect** (hardcoded):
+
+```gdscript
+var damage: float = 25.0   # VIOLATION: hardcoded gameplay value
+var speed: float = 5.0      # VIOLATION: not from config, not using delta
+```

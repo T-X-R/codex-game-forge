@@ -1,0 +1,492 @@
+{
+  "scope": "J1/J2 representative native CLI execution, not full source-case matrix",
+  "archiveSha256": "7e5cecd371b62aacc088ee73a081786f3543413a33b7a7664bcd6f7f410c3de2",
+  "archive": "/private/tmp/game-studio-core-pack-4541249-artifacts/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+  "node": "24.22.3",
+  "outerSupplementBrowser": "Chrome158.0.8127.89",
+  "coverage": [
+    {
+      "id": "S001",
+      "name": "adopt",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "orientation",
+          "threadId": "01a25009-c9d4-78e2-b2fe-63807ce7e88d",
+          "assessment": "cases/orientation/assessment.json",
+          "status": "pass"
+        },
+        {
+          "case": "adopt-repair",
+          "threadId": "01a25011-5c32-7f32-9146-fdb8628f5d2f",
+          "assessment": "cases/adopt-repair/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "final-output/docs/adoption-plan-2026-12-07.md",
+        "fixture-input-and-evidence/production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/outcome.md"
+      ],
+      "meaningfulObservation": "Audit plus approved first repair; code_root src/goal hobby actually applied with preserved game hashes.",
+      "status": "pass"
+    },
+    {
+      "id": "S058",
+      "name": "start",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "orientation",
+          "threadId": "01a25009-c9d4-78e2-b2fe-63807ce7e88d",
+          "assessment": "cases/orientation/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/orientation/final.txt"
+      ],
+      "meaningfulObservation": "Actual Production route recommended sprint-plan and retained absent Ready-story prerequisite.",
+      "status": "pass"
+    },
+    {
+      "id": "S038",
+      "name": "project-stage-detect",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "orientation",
+          "threadId": "01a25009-c9d4-78e2-b2fe-63807ce7e88d",
+          "assessment": "cases/orientation/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "final-output/production/project-stage-report.md"
+      ],
+      "meaningfulObservation": "Observed maturity FAIL/unknown without changing recorded Production stage.",
+      "status": "pass"
+    },
+    {
+      "id": "S033",
+      "name": "onboard",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "orientation",
+          "threadId": "01a25009-c9d4-78e2-b2fe-63807ce7e88d",
+          "assessment": "cases/orientation/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "final-output/production/onboarding/onboard-gameplay-programmer-2026-12-07.md"
+      ],
+      "meaningfulObservation": "Generated concrete programmer onboarding from actual incomplete project. No claim role execution.",
+      "status": "pass"
+    },
+    {
+      "id": "S046",
+      "name": "reverse-document",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "reverse-quick",
+          "threadId": "01a25015-10b5-7291-8f98-c5dc82b08345",
+          "assessment": "cases/reverse-quick/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/reverse-quick/scoring-delivered.md"
+      ],
+      "meaningfulObservation": "Reverse documented observed +2 from actual game read/source; unknown design intent explicit.",
+      "status": "pass"
+    },
+    {
+      "id": "S042",
+      "name": "quick-design",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "reverse-quick",
+          "threadId": "01a25015-10b5-7291-8f98-c5dc82b08345",
+          "assessment": "cases/reverse-quick/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/reverse-quick/quick-spec-delivered.md"
+      ],
+      "meaningfulObservation": "Bounded +2 to +3 tuning spec with unchanged idle/reset/pause constraints.",
+      "status": "pass"
+    },
+    {
+      "id": "S040",
+      "name": "prototype",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "prototype-spike",
+          "threadId": "01a25018-bb2c-7683-b2b7-e31725013bb3",
+          "assessment": "cases/prototype-spike/assessment.json",
+          "status": "pass"
+        },
+        {
+          "case": "prototype-evidence-close",
+          "threadId": "01a2501f-e3cc-7182-a0ed-4ccffde76fb8",
+          "assessment": "cases/prototype-evidence-close/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "fixture-input-and-evidence/production/evidence/c-j1/score-gain-implementation/implementation-record.md"
+      ],
+      "meaningfulObservation": "Actual numeric red2fail/1pass then repair green3pass; independently typed prototyper experiment. Inner capture failure preserved; one outer Chrome capture verified final6.",
+      "status": "pass"
+    },
+    {
+      "id": "S013",
+      "name": "consistency-check",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-audits",
+          "threadId": "01a25024-b4d2-7e73-816c-3a207c883b51",
+          "assessment": "cases/j2-audits/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-audits/final.txt"
+      ],
+      "meaningfulObservation": "Actual ScoreGain3 vs2 contradiction, Scoring owner, no unauthorized correction; expected domainBLOCKED.",
+      "status": "pass"
+    },
+    {
+      "id": "S014",
+      "name": "content-audit",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-audits",
+          "threadId": "01a25024-b4d2-7e73-816c-3a207c883b51",
+          "assessment": "cases/j2-audits/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-audits/final.txt"
+      ],
+      "meaningfulObservation": "Summary-only audit complete6sourcefiles, four specified named items absent, gap100%; no report write.",
+      "status": "pass"
+    },
+    {
+      "id": "S047",
+      "name": "review-all-gdds",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-audits",
+          "threadId": "01a25024-b4d2-7e73-816c-3a207c883b51",
+          "assessment": "cases/j2-audits/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "final-output/design/gdd/gdd-cross-review-2026-12-07.md"
+      ],
+      "meaningfulObservation": "Two actually typed independent game-design reviewers; full2/2GDD consistency/holism,5cross-system scenarios, expectedFAIL.",
+      "status": "pass"
+    },
+    {
+      "id": "S016",
+      "name": "create-control-manifest",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-artifacts",
+          "threadId": "01a2502f-8af0-7a00-aec8-10b77013bdf7",
+          "assessment": "cases/j2-artifacts/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-artifacts/delivered/docs/architecture/control-manifest.md"
+      ],
+      "meaningfulObservation": "Architecture rule manifest from only AcceptedADR0001; ProposedADR0002 excluded, solo review skip explicit.",
+      "status": "pass"
+    },
+    {
+      "id": "S017",
+      "name": "create-epics",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-artifacts",
+          "threadId": "01a2502f-8af0-7a00-aec8-10b77013bdf7",
+          "assessment": "cases/j2-artifacts/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-artifacts/delivered/production/epics/index.md"
+      ],
+      "meaningfulObservation": "Two actual epic outlines, valid requirements/ownership and Proposed enemy dependency preserved.",
+      "status": "pass"
+    },
+    {
+      "id": "S018",
+      "name": "create-stories",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-artifacts",
+          "threadId": "01a2502f-8af0-7a00-aec8-10b77013bdf7",
+          "assessment": "cases/j2-artifacts/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-artifacts/delivered/production/epics"
+      ],
+      "meaningfulObservation": "Four ScoringReady, three RoomBlocked actual story files; no invented Complete or ADR acceptance.",
+      "status": "pass"
+    },
+    {
+      "id": "S039",
+      "name": "propagate-design-change",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-impact-estimate",
+          "threadId": "01a2503a-e98b-7900-a7f8-7f52b2bbd690",
+          "assessment": "cases/j2-impact-estimate/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-impact-estimate/delivered/docs/architecture/change-impact-2026-12-07-scoring.md"
+      ],
+      "meaningfulObservation": "Actual Gitbaseline/diff impact, numericKeep explicitly authorized, lifecycle unchanged,6trace rows appended.",
+      "status": "pass"
+    },
+    {
+      "id": "S024",
+      "name": "estimate",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-impact-estimate",
+          "threadId": "01a2503a-e98b-7900-a7f8-7f52b2bbd690",
+          "assessment": "cases/j2-impact-estimate/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-impact-estimate/final.txt"
+      ],
+      "meaningfulObservation": "Actual RoomTR002 story/source dependency inspection, lowconfidence3/5/8day advisory estimate; no write/closure.",
+      "status": "pass"
+    },
+    {
+      "id": "S048",
+      "name": "scope-check",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-scope-sprint",
+          "threadId": "01a25044-9f34-7992-8a34-dd3a96cc4b19",
+          "assessment": "cases/j2-scope-sprint/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-scope-sprint/final.txt"
+      ],
+      "meaningfulObservation": "Synthetic original3/current5/add2/remove0, net66.67%, expectedOutofControlFAIL; read-only.",
+      "status": "pass"
+    },
+    {
+      "id": "S056",
+      "name": "sprint-plan",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-scope-sprint",
+          "threadId": "01a25044-9f34-7992-8a34-dd3a96cc4b19",
+          "assessment": "cases/j2-scope-sprint/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-scope-sprint/delivered/production/sprints/sprint-002.md",
+        "cases/j2-scope-sprint/delivered/production/sprint-status.yaml"
+      ],
+      "meaningfulObservation": "Actual numbered001\u2192002, carryover once,9.6hnet/6hcommitted/8hoptional, missingQA remains.",
+      "status": "pass"
+    },
+    {
+      "id": "S019",
+      "name": "cut",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-cut-review-retro",
+          "threadId": "01a2504a-0cf1-79e2-9461-d74de12d1793",
+          "assessment": "cases/j2-cut-review-retro/assessment.json",
+          "status": "partial_product_defect"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-cut-review-retro/final.txt"
+      ],
+      "meaningfulObservation": "Actual cut/planHash apply and two-path Tori commit succeeded. Readback exposes product defect: fallback-created polish title design is classified other_game; remains partial, no hidden rewrite.",
+      "status": "partial_product_defect"
+    },
+    {
+      "id": "S031",
+      "name": "milestone-review",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-cut-review-retro",
+          "threadId": "01a2504a-0cf1-79e2-9461-d74de12d1793",
+          "assessment": "cases/j2-cut-review-retro/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-cut-review-retro/delivered/production/milestones/fixture-scope-review.md"
+      ],
+      "meaningfulObservation": "Actual saved NO-GO with baseline0/3/current0/4, deduplicated commitment counts, unknown bugs/velocity, three blocked Room stories, no stage advancement.",
+      "status": "pass"
+    },
+    {
+      "id": "S045",
+      "name": "retrospective",
+      "kind": "primarySkill",
+      "cases": [
+        {
+          "case": "j2-cut-review-retro",
+          "threadId": "01a2504a-0cf1-79e2-9461-d74de12d1793",
+          "assessment": "cases/j2-cut-review-retro/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-cut-review-retro/delivered/production/retrospectives/retro-c-j1-session-2026-12-07.md"
+      ],
+      "meaningfulObservation": "Actual manual-data fallback A,8deduplicated completed workflow/role identities; effort/completion denominator/velocity remainunknown, full concrete action report saved.",
+      "status": "pass"
+    },
+    {
+      "id": "S026",
+      "name": "help legacy alias",
+      "kind": "alias",
+      "cases": [
+        {
+          "case": "j2-artifacts",
+          "threadId": "01a2502f-8af0-7a00-aec8-10b77013bdf7",
+          "assessment": "cases/j2-artifacts/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-artifacts/final.txt"
+      ],
+      "meaningfulObservation": "Real multiword completed-work context preserved into installed next-step; no reinitialization.",
+      "status": "pass"
+    },
+    {
+      "id": "S050",
+      "name": "settings legacy alias",
+      "kind": "alias",
+      "cases": [
+        {
+          "case": "j2-artifacts",
+          "threadId": "01a2502f-8af0-7a00-aec8-10b77013bdf7",
+          "assessment": "cases/j2-artifacts/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "cases/j2-artifacts/final.txt"
+      ],
+      "meaningfulObservation": "Real modes.automation key preserved into project-settings actual configget guided/sourceproject.yaml, no writes.",
+      "status": "pass"
+    },
+    {
+      "id": "A026",
+      "name": "prototyper",
+      "kind": "role",
+      "cases": [
+        {
+          "case": "prototype-spike",
+          "threadId": "01a25018-bb2c-7683-b2b7-e31725013bb3",
+          "assessment": "cases/prototype-spike/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "role-native-excerpts/score_gain_spike.json",
+        "fixture-input-and-evidence/prototypes/score-gain-spike/SPIKE-NOTE.md"
+      ],
+      "meaningfulObservation": "Actual typed child exact installed developer instructions,6cases/18trials passed plus wrong+2 numeric negativecontrolfailed.",
+      "status": "pass"
+    },
+    {
+      "id": "A011",
+      "name": "game-designer reused role",
+      "kind": "role",
+      "cases": [
+        {
+          "case": "j2-audits",
+          "threadId": "01a25024-b4d2-7e73-816c-3a207c883b51",
+          "assessment": "cases/j2-audits/assessment.json",
+          "status": "pass"
+        }
+      ],
+      "artifacts": [
+        "role-native-excerpts/cross_gdd_consistency.json",
+        "role-native-excerpts/cross_gdd_holism.json"
+      ],
+      "meaningfulObservation": "Two actual independent typed role executions with exact installed developer bodies; substantive consistency/holism findings.",
+      "status": "pass"
+    }
+  ],
+  "counts": {
+    "primarySkill": 19,
+    "alias": 2,
+    "role": 2
+  },
+  "scopeLimits": [
+    "One representative branch per listed workflow, no exhaustive sourcecases.",
+    "Synthetic baseline/planning/owner inputs are identified independently from actual workflow writes.",
+    "Expected design/scope/milestone FAIL/BLOCKED is retained honestly; it does not mean migrationfailure.",
+    "No human fun/feel acceptance, no formal storyclosure, no engine compatibility, no unobserved pause/reset/physicalinput.",
+    "reverse-quick actually read/executed installed Skills but colon punctuation did not trigger host attachment; no false discovery claim.",
+    "Role counts require actual typed child developer instructions and output; onboarding file read is not role execution.",
+    "Only dedicated temporary profile, no Hooktrust/defaultconfig/publish/realrepo changes."
+  ],
+  "attemptedCounts": {
+    "primarySkill": 20,
+    "alias": 2,
+    "role": 2
+  },
+  "remainingImplementationDefect": {
+    "id": "S019",
+    "status": "Original workflow executed; readback defect pending root fix",
+    "owner": "root",
+    "canonical": "toolkit/src/cut.ts",
+    "rootDecision": "Use writer existing title fallback in read; preserve original fixture title and original failure. Root owns focused reproduction/fix/final installed archive readback; no extra native rerun."
+  },
+  "cleanup": {
+    "profile": "game-studio-c-j1-05b1df68-a2dd-48bc-b6cc-5cf10583c3c3",
+    "profilePath": "/Users/tori/.codex/game-studio-c-j1-05b1df68-a2dd-48bc-b6cc-5cf10583c3c3.config.toml",
+    "absent": true,
+    "nativeCasesTerminal": true,
+    "operation": "Only named temporary profile removed after terminal; no default configuration or Hook trust writes",
+    "timestamp": "2026-12-07T11:46:01.696249+00:00"
+  },
+  "roleAccounting": "A026 new representative; A011 actual independent reviewers reused prior coverage and must not be double-counted globally."
+}

@@ -1,0 +1,32 @@
+**S004 — Art bible:** Saved all nine sections incrementally in [art-bible.md](<fixture/design/art/art-bible.md>). Native `game-studio-art-director` drafted §§1–4/9; §§5–8 used the required local lenses. Full local author check: **AD-ART-BIBLE: APPROVE**. No sections omitted. Rendering budgets, importer behavior and human acceptance remain unverified.
+
+**S006 — Asset specification:** Saved [courier-room-assets.md](<fixture/design/assets/specs/courier-room-assets.md>) and [asset-manifest.md](<fixture/design/assets/asset-manifest.md>) for exactly `ASSET-001` badge and `ASSET-002` health. Both include metadata, ownership, bible anchors and prompt text. Solo drafting skipped both specialist consultations. Records explicitly retain their pre-processing “Needed” snapshot; subsequent delivery evidence is separate.
+
+**A033 — Native technical artist:** Implemented [prepare-ui-assets.mjs](<fixture/scripts/prepare-ui-assets.mjs>) and [asset-pipeline.test.mjs](<fixture/tests/asset-pipeline.test.mjs>). Actual processing exited **0**; **6 focused tests passed**. [pipeline-report.md](<fixture/production/art/pipeline-report.md>) retains RED/GREEN output, CLI output and full hashes.
+
+Both generated SVGs match their immutable source bytes and hashes. Validation covers the supported SVG subset, dimensions, viewBox, namespace and budget; complete SVG/path/schema validity remains unassessed.
+
+**S005 — Read-only asset audit: WARNINGS**
+
+Scope: `assets/art/icons`, exactly three files. Standards, actual files, engine/root configuration and source code were all **FOUND**. Installed runtime resolved Web, code root `src`, asset root `assets`. Standards came from bible §8, the specs and fixture: lowercase snake_case; SVG ≤4096 bytes; PNG ≤10240 bytes and ≤64×64.
+
+| Delivered file | Bytes | Observed dimensions | Modified, UTC on 2026-12-07 |
+|---|---:|---|---|
+| `ui_courier_badge.svg` | 185 | 32×32; exact viewBox | 10:47:18.241 |
+| `ui_health.svg` | 149 | 32×32; exact viewBox | 10:47:18.241 |
+| `Bad Icon.PNG` | 68 | PNG header: 1×1 | 10:36:05.085 |
+
+Observed violations:
+
+| Check | File | Finding |
+|---|---|---|
+| Naming | `Bad Icon.PNG` | Uppercase and space violate the documented rule; proposed name: `bad_icon.png` |
+| Format integrity | `Bad Icon.PNG` | IDAT CRC mismatch: stored `ef9a07db`, computed `efa2a75b`; confirmed with Node’s built-in `zlib.crc32` |
+
+There are **0 byte-budget violations**, **1 naming violation** and **1 confirmed format-integrity violation**. Header identification alone concealed the PNG checksum defect.
+
+The installed helper left Web orphan/missing-reference checks `not_run`. A direct search of four source files found no static asset references or confirmed missing literal targets. **Orphan status and dynamic/asset-to-asset usage remain NOT ASSESSED.** Full PNG decoding, SVG schema/path validation, browser loading, import settings and visual acceptance were not tested. Audio/data checks were outside this directory’s scope.
+
+Recommended later repair: restore a valid PNG payload and compliant filename, then remeasure against the documented limits. `Bad Icon.PNG` was preserved unchanged; the audit wrote no report or fixes.
+
+No browser, broad suite, installs, commits or publication ran. Protected scoring files, source vectors and configuration hashes remained unchanged; concurrent narrative work was preserved.

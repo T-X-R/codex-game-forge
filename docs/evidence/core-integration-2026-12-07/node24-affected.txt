@@ -1,0 +1,26 @@
+✔ normalizes native patch and arbitrary MCP inputs, retaining failed post-tool output (0.727959ms)
+✔ lifecycle input preserves actual identity, startup and already-stopping state (0.11575ms)
+✔ unknown events and invalid native shapes fail instead of accepting Claude payloads (0.2505ms)
+✔ stream reader handles chunk boundaries and rejects malformed, invalid UTF-8 and oversized input (0.326625ms)
+✔ project binding accepts descendants and rejects siblings and symlink escapes (5.444375ms)
+✔ output uses event-specific native denial and never grants permission or continues Stop (0.2165ms)
+✔ dispatch runs handlers in order, stops at denial and refuses empty coverage (1.493125ms)
+✔ handler error or invalid response stops dispatch without a fabricated success (1.427792ms)
+✔ preview serves only the chosen directory and rejects private paths, symlinks and foreign hosts (23.2075ms)
+✔ static checks find syntax errors and missing local scripts without executing the game (5.233291ms)
+✔ dry-run is no-fetch/no-process and exposes exact pins, entry, destination snapshot and no content approval (3.980916ms)
+✔ network opt-in and reviewed snapshot required before acquisition; invalid addons fail (4.620584ms)
+✔ served auto fallback downloads real HTTP fixture bytes, local module wiring, license and provenance; addons explicitly missing (67.844083ms)
+✔ failed download and target changed during download preserve every prior destination (6.320333ms)
+✔ bundled path invokes pinned script-disabled install and IIFE global addon export then writes transaction (38.052083ms)
+✔ unexpected npm dependency and bundler failure fail without partial vendor files or silent fallback (4.995416ms)
+✔ existing provenance retained with warning; malformed YAML never publishes assets (42.713583ms)
+✔ actual scaffold assets mapping composes with vendor while preserving comments and unrelated fields (52.761458ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.626542

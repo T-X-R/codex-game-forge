@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": "temporary-trust-inline",
+      "response_keys": [
+        "config",
+        "origins",
+        "layers"
+      ],
+      "project_layers": [
+        {
+          "name": {
+            "type": "project",
+            "dotCodexFolder": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.codex"
+          },
+          "disabledReason": null,
+          "disabled_reason": null,
+          "agents": null
+        }
+      ],
+      "agents": null,
+      "agents_names": [],
+      "exact_trust": {
+        "trust_level": "trusted"
+      },
+      "hooks_feature": false,
+      "process_exit": 0
+    }
+  ],
+  "global_config_unchanged": true
+}

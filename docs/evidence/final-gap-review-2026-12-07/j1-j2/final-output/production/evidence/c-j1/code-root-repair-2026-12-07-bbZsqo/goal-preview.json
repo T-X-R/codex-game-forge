@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "command": "config set",
+  "status": "ok",
+  "data": {
+    "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "version": "0.1.0-alpha.0",
+    "changes": [
+      {
+        "path": "project.yaml",
+        "action": "update",
+        "beforeHash": "343699f0ef38a4e7cd8f33354e72d4d2de8b34183fd8391f57dcef524d63aa09",
+        "afterHash": "77519614f22c9a90a2f335748fcdcb4850b88786e94b4182fe7dcb3b4ee51623"
+      }
+    ],
+    "dryRun": true
+  },
+  "artifacts": [],
+  "warnings": [],
+  "error": null
+}

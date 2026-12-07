@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-07T10:21:41.360147+00:00",
+  "project": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance",
+  "entry_before": {
+    "trust_level": "trusted"
+  },
+  "entry_after": null,
+  "removed_bytes": 108,
+  "removed_block_sha256": "97cfabb36b5511acf76af1ca90f118bdba890849b3fc0139d236519a1ba1010b",
+  "config_before_sha256": "01da4114912de0981b630802fa23f1baa9bfe66e7ef35c5bd24f69c18f489412",
+  "config_after_sha256": "5d3e096755073a07b721d8bafcec2357354b7ba2113aede6903bf2e159d8ab64",
+  "other_bytes_preserved": true,
+  "other_semantics_preserved": true,
+  "note": "Only the newly authorized exact project trust block was removed. Earlier unexplained other-config semantic changes were preserved."
+}

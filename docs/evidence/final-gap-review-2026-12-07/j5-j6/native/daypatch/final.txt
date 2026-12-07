@@ -1,0 +1,7 @@
+BUG-0001 is repaired: only [src/rules.js](/private/tmp/game-studio-c-j56-x97e_9fa/daypatch/src/rules.js) changed, restoring `+2`. Native lead review approved it; independent Node24 QA completed **6 passed, 0 failed/skipped**. Original red logs remain intact.
+
+- **day-one-patch: BLOCKED.** [Partial patch record](/private/tmp/game-studio-c-j56-x97e_9fa/daypatch/production/releases/day-one-patch-1.0.1.md) saved.
+- **smoke-check: NOT ASSESSED.** [QA lead withheld approval](/private/tmp/game-studio-c-j56-x97e_9fa/daypatch/production/qa/patch-qa-1.0.1.md): actual launch/session, physical input/rendered score, platform and performance observations remain unavailable.
+- **patch-notes: COMPLETE as unpublished drafts.** [Notes](/private/tmp/game-studio-c-j56-x97e_9fa/daypatch/docs/patch-notes/1.0.1.md) and identical archive copy saved.
+
+The native [rollback artifact](/private/tmp/game-studio-c-j56-x97e_9fa/daypatch/production/releases/rollback-plan-1.0.1.md) preceded code changes. Checkpoint saved; baseline tag and unrelated files preserved. Deployment approvals remain pending. No commit, tag, merge, deployment, external message or scheduling occurred.

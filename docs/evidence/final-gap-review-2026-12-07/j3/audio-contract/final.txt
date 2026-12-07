@@ -1,0 +1,7 @@
+The same native `game-studio-technical-artist` (`/root/audio_technical`), with inherited model/effort, appended a dated clarification to [integration-plan.md](<fixture/production/audio/courier-room/integration-plan.md>).
+
+- Audio requires `detail.type === 'ui_activate'` and ignores extra properties. The minimal example is not a closed-object schema.
+- HUD §4.3 requires producer action identity and input origin, but specifies no property names or bounded values. Those remain for S069’s UX owner to confirm.
+- Emit once after acknowledged visible activation; rejected, disabled, hover, focus and held-repeat inputs emit nothing. Existing mute/startup policies still apply.
+
+The listener’s actual type-only check supports compatibility. Original Phase 3 text and test history were preserved. Only the plan was appended; no code changes, tests, browser run or new acceptance claim.

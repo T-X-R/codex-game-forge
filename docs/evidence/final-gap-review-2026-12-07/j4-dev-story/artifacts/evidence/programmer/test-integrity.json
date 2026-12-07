@@ -1,0 +1,6 @@
+{
+  "path": "tests/damage.test.mjs",
+  "baseline": "8db19bc391c0705743dd2129236ff79f438287e0ee532236b33b541f7db98e6f",
+  "after": "8db19bc391c0705743dd2129236ff79f438287e0ee532236b33b541f7db98e6f",
+  "unchanged": true
+}

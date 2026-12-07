@@ -1,0 +1,27 @@
+{
+  "args": [
+    "exec",
+    "--profile",
+    "game-studio-guided-7c59e2f5-0acf-4620-a830-0d0b5d638a29",
+    "--disable",
+    "plugins",
+    "--disable",
+    "apps",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "-c",
+    "skills.include_instructions=true",
+    "--cd",
+    "/private/tmp/game-studio-bhost-guided-4541249/Guided game 测试",
+    "--strict-config",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-o",
+    "/private/tmp/game-studio-bhost-guided-4541249/guided/final.txt",
+    "Coordinate this already-approved, bounded game fix in guided mode. First delegate exactly one task to native game-studio-qa-tester. Only after that actual child completes and returns its defect artifact, delegate exactly one dependent task to native game-studio-gameplay-programmer, relaying the real QA findings/path. Wait for both actual terminal results. Do not invent unavailable role results or substitute a generic agent. No model/effort override, no further delegation. The coordinator only delegates, waits and summarizes: no reading or editing game files, no shell/test execution or checkpoint updates.\nQA task: read docs/score.md, src/score.js, assets/data/score.json, tests/score.test.mjs, production/qa/native-guided/red.tap and red.json. Inspect the executed red assertions and source mismatch; write ONLY production/qa/native-guided/qa.md with concrete defect, source/test/evidence paths and exact approved repair contract. Do not fix code or change tests. Return the actual report path and findings before the programmer begins.\nProgrammer task: read the QA report and approved contract, code/config/tests/red evidence. Fix ONLY src/score.js using the existing imported external increment. Preserve tests/config/other files. Actually run /Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node --test --test-reporter=tap tests/score.test.mjs, retain its stdout in production/qa/native-guided/green.tap and stderr in production/qa/native-guided/green.stderr; write production/qa/native-guided/programmer.md with actual exit/counts and change/evidence/limits. No other files may be added or changed. Scope/API/data choices are settled; these writes/test execution are explicitly authorized, so do not ask permission again per file. Do not add validation for invalid inputs or rewrite architecture. No installs, engine/browser, commits, Hooks, global settings or checkpoint changes. Stop and report a real failed prerequisite instead of expanding scope. This is a pure game-logic fixture, not a human-play or release approval. Node is /Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node."
+  ],
+  "modelOverride": false
+}

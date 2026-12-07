@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-07T10:14:46.979758+00:00",
+  "project": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance",
+  "entry": {
+    "trust_level": "trusted"
+  },
+  "global_sha256": "01da4114912de0981b630802fa23f1baa9bfe66e7ef35c5bd24f69c18f489412",
+  "other_config_semantic_sha256": "3f711676ab877b30363deccf0dc27619ddb72c2d87112d285ce9aa5513ce6a02",
+  "other_config_unchanged": false,
+  "native_ui": "Folder access -> Trust and continue; selected Enter; no-daemon mode; codex_hooks disabled"
+}

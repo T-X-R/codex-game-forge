@@ -1,0 +1,37 @@
+[
+  {
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-15-20-01a25000-31c9-75b3-b735-42ec562c6719.jsonl",
+    "line": 8,
+    "root_aliases": {
+      "r10": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.agents/skills"
+    },
+    "installed_count": 75,
+    "host_listed_fixture_count": 71,
+    "missing": [
+      "game-studio-day-one-patch",
+      "game-studio-dev-story",
+      "game-studio-hotfix",
+      "game-studio-launch-checklist"
+    ],
+    "unexpected": [],
+    "missing_metadata": {
+      "game-studio-day-one-patch": {
+        "frontmatter": "\nname: game-studio-day-one-patch\ndescription: Execute an explicitly requested fix-only launch patch after the gold master, with scope selection, a written rollback plan, actual minimal fixes, independent QA and a complete patch record. Use for known bugs or certification feedback after release gating.\n",
+        "openai_yaml": "policy:\n  allow_implicit_invocation: false\n"
+      },
+      "game-studio-dev-story": {
+        "frontmatter": "\nname: game-studio-dev-story\ndescription: Implement one game story in actual code and appropriate tests, following its decisions, checking the result and retaining run evidence. Use when the user explicitly asks to build, implement or resume a story; not for planning, readiness or closure.\n",
+        "openai_yaml": "policy:\n  allow_implicit_invocation: false\n"
+      },
+      "game-studio-hotfix": {
+        "frontmatter": "\nname: game-studio-hotfix\ndescription: Execute an explicitly requested emergency S1/S2 game fix with released-base isolation, minimal implementation, independent approvals, QA re-entry, authorized patch deployment and verified backport. Use for urgent hotfixes, not ordinary lower-severity bug work.\n",
+        "openai_yaml": "policy:\n  allow_implicit_invocation: false\n"
+      },
+      "game-studio-launch-checklist": {
+        "frontmatter": "\nname: game-studio-launch-checklist\ndescription: Assess game launch readiness across code, content, QA, distribution, infrastructure, community and operations, with scoped certification, factual confirmations and a go/no-go checklist. Use for launch assessment or its dry run, not release execution.\n",
+        "openai_yaml": "policy:\n  allow_implicit_invocation: false\n"
+      }
+    },
+    "verdict": "full_catalog_not_exposed"
+  }
+]

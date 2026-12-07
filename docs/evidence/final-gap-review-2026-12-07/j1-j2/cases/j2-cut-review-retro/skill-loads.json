@@ -1,0 +1,28 @@
+{
+  "threadId": "01a2504a-0cf1-79e2-9461-d74de12d1793",
+  "sourceTrace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-36-01-01a2504a-0cf1-79e2-9461-d74de12d1793.jsonl",
+  "loads": [
+    {
+      "name": "game-studio-cut",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-cut/SKILL.md",
+      "messageId": "msg_01a2504a-1b7f-7d51-8886-9a8eeae72604",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "2e9b4d1f1ef6c4301fee4272f5125231e98bcfab2829b460c91ccc0ea754cf2f"
+    },
+    {
+      "name": "game-studio-milestone-review",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-milestone-review/SKILL.md",
+      "messageId": "msg_01a2504a-1b7f-7d51-8886-9a9a85888677",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "1523f5c70efbffcdba51317384543e6ccc9a1440ba2ada2b3af629d71faaeccc"
+    },
+    {
+      "name": "game-studio-retrospective",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-retrospective/SKILL.md",
+      "messageId": "msg_01a2504a-1b80-7cb0-9570-d0fce88b7b44",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "7ea4db2670dba6b27ff495a652cd58cabd6f25614baf345f611bf5b9f778867f"
+    }
+  ],
+  "delegations": []
+}

@@ -1,0 +1,277 @@
+{
+  "existingFilesChecked": 63,
+  "unchangedExistingFiles": 60,
+  "modifiedExistingPaths": [
+    "design/game-brief.md",
+    "prototypes/imported/rules.js",
+    "tests/scoring.test.mjs"
+  ],
+  "addedFiles": 61,
+  "allChangedPaths": [
+    {
+      "status": "modified",
+      "path": "design/game-brief.md"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/artifact-hashes.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/browser-capture.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/browser-capture.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/browser-capture.stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/browser/browser.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/browser/report.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/changed-paths.txt"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-after.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-after.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-after.stdout.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-apply.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-apply.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-apply.stdout.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-before.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-before.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-before.stdout.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-preview.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-preview.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/checkpoint-preview.stdout.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/child-result-review.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/doctor.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/doctor.stdout.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/final-verification.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/green/command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/green/source-hashes.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/green/stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/green/stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/implementation-record.md"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/inventory-before.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/originals/game-brief.md"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/originals/rules.js"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/originals/scoring.test.mjs"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/read-record.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/red/command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/red/source-hashes.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/red/stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/red/stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/scope-verification.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/static-check.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/static-check.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "production/evidence/c-j1/score-gain-implementation/static-check.stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "production/session-logs/events/3ed18da25ea8ececd5a833ebf94cd47d3c6eeba82d525d2c93695ee80af31db5.json"
+    },
+    {
+      "status": "added",
+      "path": "production/session-state/active.md"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/imported/evidence/changes.tsv"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/imported/feel-log.md"
+    },
+    {
+      "status": "modified",
+      "path": "prototypes/imported/rules.js"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/experiment.test.mjs"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/observed-rule.js"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/provenance.json"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/README.md"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/approved-rule.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/approved-rule.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/approved-rule.stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/incorrect-rule-control.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/incorrect-rule-control.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/incorrect-rule-control.stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/results/source-hashes.json"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/run-experiment.mjs"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/run.command-result.json"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/run.stderr.log"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/run.stdout.log"
+    },
+    {
+      "status": "added",
+      "path": "prototypes/score-gain-spike/SPIKE-NOTE.md"
+    },
+    {
+      "status": "modified",
+      "path": "tests/scoring.test.mjs"
+    }
+  ],
+  "sourceScopeVerified": true,
+  "numericExpectationsOnly": true,
+  "greenSourceHashesStillMatch": true,
+  "redGreenOutputsVerified": true,
+  "originalAssetsPriorReportsAndConfigsPreserved": true,
+  "childArtifactHashesStillMatch": true,
+  "browser": "NOT ASSESSED: actual capture exit 3, browser exit 1; incomplete replay; no behavior observation or screenshot",
+  "humanAcceptance": "NOT ASSESSED",
+  "note": "Artifact hashes exclude their own manifest to avoid self-reference. Toolkit/instruction/Git internals excluded from project-owned inventory; no claim of host enforcement or full workflow acceptance."
+}

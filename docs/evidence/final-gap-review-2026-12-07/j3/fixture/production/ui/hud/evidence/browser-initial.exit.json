@@ -1,0 +1,11 @@
+{
+  "invocation": [
+    "node24",
+    "tests/ui-browser.mjs",
+    "browser-initial"
+  ],
+  "exit": 2,
+  "assertions": 0,
+  "result": "NOT ASSESSED",
+  "reason": "120-second harness timeout before first assertion; no DevTools endpoint or screenshots"
+}

@@ -1,0 +1,22 @@
+{
+  "case": "j2-artifacts",
+  "code": 0,
+  "signal": null,
+  "threadId": "01a2502f-8af0-7a00-aec8-10b77013bdf7",
+  "changed": [],
+  "added": [
+    "production/epics/index.md",
+    "production/epics/scoring/EPIC.md",
+    "production/epics/scoring/story-001-pure-score-rule.md",
+    "production/epics/scoring/story-002-consumed-input.md",
+    "production/epics/scoring/story-003-pause-and-reset.md",
+    "production/epics/scoring/story-004-score-display.md",
+    "production/epics/room/EPIC.md",
+    "production/epics/room/story-001-room-loop.md",
+    "production/epics/room/story-002-enemy-roles.md",
+    "production/epics/room/story-003-welcome-score-branches.md",
+    "docs/architecture/control-manifest.md"
+  ],
+  "status": "not_assessed",
+  "reason": "Actual workflow/role/output assertions require separate evidence review; exit zero is not semantic PASS."
+}

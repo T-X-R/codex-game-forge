@@ -1,0 +1,26 @@
+schema_version: 1
+project:
+  name: Courier room synthetic fixture
+  stage: Production
+engine:
+  name: Web
+  language: JavaScript
+  code_root: src
+  test_root: tests
+modes:
+  rigor: minimal
+  workflow: minimal
+  automation: guided
+  review_mode: full
+team:
+  size: small
+platform:
+  targets: [Web]
+  primary_input: keyboard_mouse
+  gamepad_support: Full
+  touch_support: None
+specialists:
+  primary: game-studio-lead-programmer
+  ui: null
+docs:
+  density: terse

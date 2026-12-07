@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "command": "resource path",
+  "status": "ok",
+  "data": {
+    "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.game-studio/node_modules/@t-x-r/game-studio/resources/studio/scripts/project-coherence.mjs"
+  },
+  "artifacts": [],
+  "warnings": [],
+  "error": null
+}

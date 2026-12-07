@@ -1,0 +1,179 @@
+{
+  "exitCode": 0,
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "seed": 7,
+  "log": "Enter Space wait:1 Space wait:1",
+  "bot": null,
+  "botSource": null,
+  "hookless": false,
+  "stopSteps": null,
+  "quietFromStep": null,
+  "traceFromStep": null,
+  "press": null,
+  "capSeconds": 600,
+  "requestedAudioSeconds": 0,
+  "audioSeconds": 0,
+  "profile": null,
+  "size": "1280x720",
+  "cold": false,
+  "previous": null,
+  "source": "prototypes/imported",
+  "warnings": [],
+  "coldObservation": null,
+  "browserExitCode": 0,
+  "replayComplete": true,
+  "notAssessed": [],
+  "console": [
+    "RUN|ua|HeadlessChrome/158.0.0.0",
+    "RUN|scene|0|title",
+    "RUN|state|0|title|{\"t\":0,\"score\":0,\"gained\":\"\"}",
+    "RUN|scene|1|play",
+    "RUN|state|1|play|{\"t\":0,\"score\":0,\"gained\":\"\"}",
+    "RUN|playinput|4|Space",
+    "RUN|state|162|play|{\"t\":2.68,\"score\":4,\"gained\":\"\"}",
+    "RUN|digits|log|28px sans-serif|proportional|5.572",
+    "RUN|loop|log|none|no loop() step was marked",
+    "RUN|first|log|none|no state.beat",
+    "RUN|pressure|none|the game set no number state.margin in play",
+    "RUN|steptime|162|0.001|0.100",
+    "RUN|frametime|2|1.1|2.1|60|0|0",
+    "RUN|done|162|play|stop|2.7|33",
+    "RUN|measured|1280x633",
+    "RUN|text|play|canvas|99,19,113,37|38.9|21.00|inside|4",
+    "RUN|screen|162|play|e000867a|drawn",
+    "RUN|measured|1280x720",
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "RUN|text|play|canvas|25,22,40,42|38.9|21.00|inside|4",
+    "RUN|screen|162|play|45fb1d97|drawn"
+  ],
+  "rows": [
+    [
+      "ua",
+      "HeadlessChrome/158.0.0.0"
+    ],
+    [
+      "scene",
+      "0",
+      "title"
+    ],
+    [
+      "state",
+      "0",
+      "title",
+      "{\"t\":0,\"score\":0,\"gained\":\"\"}"
+    ],
+    [
+      "scene",
+      "1",
+      "play"
+    ],
+    [
+      "state",
+      "1",
+      "play",
+      "{\"t\":0,\"score\":0,\"gained\":\"\"}"
+    ],
+    [
+      "playinput",
+      "4",
+      "Space"
+    ],
+    [
+      "state",
+      "162",
+      "play",
+      "{\"t\":2.68,\"score\":4,\"gained\":\"\"}"
+    ],
+    [
+      "digits",
+      "log",
+      "28px sans-serif",
+      "proportional",
+      "5.572"
+    ],
+    [
+      "loop",
+      "log",
+      "none",
+      "no loop() step was marked"
+    ],
+    [
+      "first",
+      "log",
+      "none",
+      "no state.beat"
+    ],
+    [
+      "pressure",
+      "none",
+      "the game set no number state.margin in play"
+    ],
+    [
+      "steptime",
+      "162",
+      "0.001",
+      "0.100"
+    ],
+    [
+      "frametime",
+      "2",
+      "1.1",
+      "2.1",
+      "60",
+      "0",
+      "0"
+    ],
+    [
+      "done",
+      "162",
+      "play",
+      "stop",
+      "2.7",
+      "33"
+    ],
+    [
+      "measured",
+      "1280x633"
+    ],
+    [
+      "text",
+      "play",
+      "canvas",
+      "99,19,113,37",
+      "38.9",
+      "21.00",
+      "inside",
+      "4"
+    ],
+    [
+      "screen",
+      "162",
+      "play",
+      "e000867a",
+      "drawn"
+    ],
+    [
+      "measured",
+      "1280x720"
+    ],
+    [
+      "text",
+      "play",
+      "canvas",
+      "25,22,40,42",
+      "38.9",
+      "21.00",
+      "inside",
+      "4"
+    ],
+    [
+      "screen",
+      "162",
+      "play",
+      "45fb1d97",
+      "drawn"
+    ]
+  ],
+  "uncaught": [],
+  "judgment": "Recorded replay evidence; design quality and human play acceptance are not assessed."
+}

@@ -1,0 +1,23 @@
+{
+  "threadId": "01a25018-bb2c-7683-b2b7-e31725013bb3",
+  "sourceTrace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-42-07-01a25018-bb2c-7683-b2b7-e31725013bb3.jsonl",
+  "loads": [
+    {
+      "name": "game-studio-prototype",
+      "path": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/.agents/skills/game-studio-prototype/SKILL.md",
+      "messageId": "msg_01a25018-c7a8-7cf2-aecd-e0c2a1d88ea5",
+      "fullInstalledContentPresent": true,
+      "installedSha256": "95ae7fe232be577c7278a7d75e4ad739a5e45aa17a3531f7feea699dcd037bd5"
+    }
+  ],
+  "delegations": [
+    {
+      "callId": "call_c4c4d08ed4ac4cc5a8764086b997c9b8",
+      "name": "spawn_agent",
+      "agentType": "game-studio-prototyper",
+      "taskName": "score_gain_spike",
+      "forkTurns": "all",
+      "modelOverride": null
+    }
+  ]
+}

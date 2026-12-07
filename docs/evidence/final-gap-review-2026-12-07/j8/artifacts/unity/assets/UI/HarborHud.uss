@@ -1,0 +1,48 @@
+.harbor-hud {
+    flex-grow: 1;
+    padding: 16px;
+    color: white;
+    font-size: 20px;
+}
+
+.hud-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hud-value {
+    margin-right: 24px;
+}
+
+.hud-button {
+    min-width: 120px;
+    min-height: 48px;
+    font-size: 20px;
+    color: white;
+    background-color: rgb(40, 40, 40);
+    border-width: 2px;
+    border-color: rgb(120, 120, 120);
+}
+
+.hud-button:focus {
+    border-width: 4px;
+    border-color: white;
+}
+
+.pause-menu {
+    align-self: center;
+    align-items: center;
+    margin-top: 24px;
+    padding: 24px;
+    background-color: rgb(24, 24, 24);
+}
+
+.menu-title {
+    margin-bottom: 16px;
+    font-size: 24px;
+}
+
+.is-hidden {
+    display: none;
+}

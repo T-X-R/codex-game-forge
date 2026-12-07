@@ -1,0 +1,12 @@
+{
+  "case": "j2-audits",
+  "code": 0,
+  "signal": null,
+  "threadId": "01a25024-b4d2-7e73-816c-3a207c883b51",
+  "changed": [],
+  "added": [
+    "design/gdd/gdd-cross-review-2026-12-07.md"
+  ],
+  "status": "not_assessed",
+  "reason": "Actual workflow/role/output assertions require separate evidence review; exit zero is not semantic PASS."
+}

@@ -1,0 +1,9 @@
+--- before/src/damage.js
++++ after/src/damage.js
+@@ -1 +1,5 @@
+-export const applyDamage = (health, damage) => Math.max(0, health - 1);
++/**
++ * Applies combat damage from design/gdd/combat.md.
++ * Inputs are finite non-negative numbers; returns remaining health clamped at zero.
++ */
++export const applyDamage = (health, damage) => Math.max(0, health - damage);

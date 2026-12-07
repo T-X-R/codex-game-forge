@@ -1,0 +1,33 @@
+{
+  "manifestUrl": "https://nodejs.org/dist/latest-v26.x/SHASUMS256.txt",
+  "archiveUrl": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz",
+  "manifestSha256": "f882e48803b3998d4719332e62cb744d16bed12ccafe58670c7a44942900ae47",
+  "archiveSha256": "1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a1fe",
+  "checksumVerified": true,
+  "node": "/private/tmp/game-studio-node26-4541249/node-v26.14.0-darwin-arm64/bin/node",
+  "version": "v26.14.0",
+  "binarySha256": "dd4bddbcbdb164dad81b35c610223711f43b3ff77c6c93115eb1dfa54aed1c13",
+  "sourceHEAD": "45412492535521f4f439292fec54f1d7528faf2c",
+  "testDelta": "test-delta.patch",
+  "testDeltaSha256": "a75f2462c561c590304b2dd488d12a917a46c675751c9c071d87e3e2f5df52d3",
+  "sourceStatusBefore": " M toolkit/test/hooks-adapter.test.mjs\n",
+  "status": "passed",
+  "exitCode": 0,
+  "command": "npm --prefix toolkit test",
+  "log": "/tmp/game-studio-core-node26-4541249.txt",
+  "logSha256": "7bb635a609b22364413f18260c39c2c98a793d0d81f334f9ea85f62b56c37840",
+  "tests": 873,
+  "passed": 873,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durationMs": 37817.493083,
+  "sourceHEADAfter": "45412492535521f4f439292fec54f1d7528faf2c",
+  "sourceStatusAfter": " M toolkit/test/hooks-adapter.test.mjs\n",
+  "testDeltaSha256After": "a75f2462c561c590304b2dd488d12a917a46c675751c9c071d87e3e2f5df52d3",
+  "notes": [
+    "Single complete deterministic suite run on isolated official Node26.14.0; no Node24 rerun or shared build.",
+    "Temporary localhost fixtures permitted for preview/vendor tests; no live engine/browser/native host acceptance inferred.",
+    "Official checksum download first failed sandbox DNS; authorized scoped network succeeded."
+  ]
+}

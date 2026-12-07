@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-07",
+  "baseline": "3af60d6",
+  "phase": "A",
+  "status": "integrated-focused-checks-passed",
+  "fullMigrationComplete": false,
+  "scope": [
+    "S058 full start workflow and source cases",
+    "S040 full prototype workflow, genre sheets and retained tuning panel",
+    "content registry/found/band/gap and inputs check",
+    "checkpoint append/rotate",
+    "configuration-only bootstrap",
+    "literal tuning and tune.js add-on",
+    "engine-aware test --suite",
+    "PATH-only npm discovery"
+  ],
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "macOS",
+    "npm": "/Users/tori/.hermes/node/lib/node_modules/npm/bin/npm-cli.js"
+  },
+  "canonicalChecks": [
+    {
+      "command": "node --test toolkit/test/content-count.test.mjs toolkit/test/inputs-check.test.mjs toolkit/test/content-observation-cli.test.mjs",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test toolkit/test/config-init.test.mjs",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test toolkit/test/prototype-tune.test.mjs",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test toolkit/test/test-suite.test.mjs",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "environmentNote": "Used real npm_execpath before PATH discovery fix; final actual package used the corrected PATH discovery without that override."
+    },
+    {
+      "command": "node --test toolkit/test/npm-path.test.mjs",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "passed"
+    },
+    {
+      "command": "npm --prefix toolkit run typecheck",
+      "result": "passed",
+      "log": "/tmp/game-studio-workflow-typecheck-20261207.log"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "passed",
+      "log": "/tmp/game-studio-workflow-content-final-20261207.log"
+    }
+  ],
+  "reusedEvidence": [
+    {
+      "scope": "checkpoint history and existing checkpoint behavior",
+      "passed": 15,
+      "failed": 0,
+      "log": "/tmp/game-studio-history-tests.log",
+      "note": "Earlier focused run on the unchanged history implementation; installed append/rotate additionally exercised in this batch."
+    },
+    {
+      "scope": "private generic configured-test regression",
+      "passed": 13,
+      "failed": 0,
+      "log": "/private/tmp/game-studio-test-run-port/focused.log",
+      "note": "Candidate integration preserves the existing generic route; canonical suite mode and actual CLI are checked above."
+    },
+    {
+      "scope": "private tuning source comparisons",
+      "passed": 10,
+      "note": "Eight tuning and one addon source comparison plus the final non-UTF8 kept boundary; no blanket final native-engine claim."
+    }
+  ],
+  "installedArchiveCheck": {
+    "resourceFiles": 99,
+    "installedCommands": [
+      "config init",
+      "content registry/found/band/gap",
+      "inputs check",
+      "checkpoint append/rotate",
+      "prototype tune/tune-add",
+      "test --suite"
+    ],
+    "nativeEngineAssessed": false,
+    "archive": "/private/tmp/game-studio-workflow-packed-TDBIW4/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "archiveSha256": "0da8e1fa3c9ed9223ead84f96920b4e735918d004550803276e77b54655d10aa",
+    "node": "v24.22.3",
+    "npm": "/Users/tori/.hermes/node/lib/node_modules/npm/bin/npm-cli.js",
+    "scope": "One installed/restored archive; only new workflow commands and resources. No full lifecycle or native engine campaign."
+  },
+  "finalArchive": {
+    "archive": "/private/tmp/game-studio-workflow-final-v4nn8vuf/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "archiveSha256": "a0f7d2646840510fb49c9b13056c5e72114b73eae0a660e9363b5f827c8c887a",
+    "exactCompiledAndResourceComparisons": 718,
+    "note": "Final documentation correction only after installed-command check; exact archive comparison, no repeated installation lifecycle."
+  },
+  "sourceDutyMapping": {
+    "content-count.sh / inputs-check.sh": "content-count.ts, inputs-check.ts, content-observation-commands.ts and audit/review consumers; bounded readonly observations, explicit missing coverage",
+    "session-state.sh / rotate-session-state.sh": "checkpoint-history.ts plus append/rotate; hash protection, exact prior bytes, shared transaction, no automatic rotation, generated-pointer rerotation prevented",
+    "set-stage.sh create-then-save": "config-init.ts + existing config-write.ts; schema-only initialization and caller-selected settings, explicit legacy migration",
+    "one-shot-tune.sh / one-shot-new.sh --add": "prototype-tune.ts; static literal spans, old-value/range/other-game protection, config+feel-log transaction, no existing-panel overwrite; unsupported expressions remain unassessed",
+    "test-run.sh": "test-suite.ts/test-results.ts opt-in through existing test command; per-engine preparation, independent Web halves, actual result provenance/counts and original exits",
+    "page-shot.sh": "Existing page-shot.ts and bundled page-shot.mjs reused; S040 now references actual scene/query/size/full capture instead of claiming the capability is missing"
+  },
+  "corrections": [
+    "Before this batch, restored the existing content-commands.ts validator after the new CLI module had occupied its name; new CLI is content-observation-commands.ts. Current build/content validation pass.",
+    "Content validation caught config set ... as an invalid one-argument example. Replaced with <key> <value>; validation passed. The installed-command archive preceded this wording correction; final archive was byte-compared after the correction without repeating installation.",
+    "Initial final pack invocation used the default non-writable npm cache and failed EPERM. Retried with the established /tmp/game-studio-npm-cache; no user cache ownership was changed.",
+    "Private candidate snapshot compile failures and an initial missing npm_execpath test failure were not counted as passes; refreshed snapshots and the shared npm discovery fix address those causes."
+  ],
+  "limitations": [
+    "Phase A still open; no integrated full core suite run in this batch",
+    "No real Codex CLI/desktop Hook delivery or trust operation",
+    "Engine tests use isolated child-process/result fixtures, not actual Godot/Unity/Unreal engines or browser gameplay",
+    "No Windows host execution claim",
+    "Prototype import/ZIP/reference-save candidates are not part of this integrated snapshot; self-check/vendor/growth implementation continues",
+    "No npm publication, main merge or new release"
+  ]
+}

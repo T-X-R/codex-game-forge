@@ -1,0 +1,36 @@
+✖ polish written for a brief without the canonical title is readable with the same fallback (36.875792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.736167
+
+✖ failing tests:
+
+test at toolkit/test/cut-io.test.mjs:65:1
+✖ polish written for a brief without the canonical title is readable with the same fallback (36.875792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'polish_row',
+  -     'open',
+  -     'Clear feedback · from: review'
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/test/cut-io.test.mjs:74:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'polish_row', 'open', 'Clear feedback · from: review' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,29 @@
+{
+  "args": [
+    "/Users/tori/.hermes/node/bin/codex",
+    "exec",
+    "--profile",
+    "game-studio-j4-f7c0ea7ba69a4caa9c9827e7384b814e",
+    "--strict-config",
+    "--disable",
+    "plugins",
+    "--disable",
+    "apps",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "-c",
+    "skills.include_instructions=true",
+    "--cd",
+    "/private/tmp/game-studio-ux-narrow-S4e3Q4/ux-discovery/Game",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "-o",
+    "/private/tmp/game-studio-ux-narrow-S4e3Q4/ux-discovery/retry/final.txt",
+    "-"
+  ],
+  "modelOverride": false
+}

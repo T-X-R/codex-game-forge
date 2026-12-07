@@ -1,0 +1,16 @@
+✔ PATROL enters CHASE for a visible target at the detection radius (0.366541ms)
+✔ CHASE returns to PATROL when the target is invisible (0.054042ms)
+✔ CHASE returns to PATROL beyond the lose radius (0.573708ms)
+✔ CHASE is retained between detection and lose radii (0.042458ms)
+✔ CHASE is retained exactly at the lose radius (0.0415ms)
+✔ PATROL is retained for a visible target beyond detection (0.035667ms)
+✔ supplied configuration controls detection and loss thresholds (0.039917ms)
+✔ identical frozen inputs produce the same result without mutation (0.327292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.364208

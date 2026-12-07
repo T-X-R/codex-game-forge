@@ -1,0 +1,35 @@
+{
+  "kind": "actual completed C-J1 native workflow evidence, not a completed production sprint",
+  "date": "2026-12-07",
+  "tasks": [
+    "S001",
+    "S058",
+    "S038",
+    "S033",
+    "S046",
+    "S042",
+    "S040",
+    "A026"
+  ],
+  "artifactIndex": "/private/tmp/game-studio-c-j1-4541249/j1-summary.json",
+  "observedIssues": [
+    "initial fixture goal/root input errors, corrected by actual adoption repair",
+    "two real numeric red assertions before +3 change; actual three green after repair",
+    "inner sandbox Chrome startup unavailable; one authorized outer capture completed at score6",
+    "two stale test descriptions corrected without assertion changes"
+  ],
+  "effortHours": null,
+  "capacityHistory": null,
+  "humanAcceptance": false,
+  "remaining": [
+    "pause/reset/physical-input coverage",
+    "formal story closure and QA signoff"
+  ],
+  "existingReferences": {
+    "orientation": "/private/tmp/game-studio-c-j1-4541249/orientation/assessment.json",
+    "adopt-repair": "/private/tmp/game-studio-c-j1-4541249/adopt-repair/assessment.json",
+    "reverse-quick": "/private/tmp/game-studio-c-j1-4541249/reverse-quick/assessment.json",
+    "prototype-spike": "/private/tmp/game-studio-c-j1-4541249/prototype-spike/assessment.json",
+    "prototype-evidence-close": "/private/tmp/game-studio-c-j1-4541249/prototype-evidence-close/assessment.json"
+  }
+}

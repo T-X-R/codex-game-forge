@@ -1,0 +1,86 @@
+{
+  "status": "PASS_SCOPED_VISUAL_WORKFLOWS",
+  "items": {
+    "S004": "All9sections actually authored; typed art-director drafts and source-defined local author check.",
+    "S006": "Two full applicable per-asset specs/prompts and manifest produced; solo consultation skip honest.",
+    "A033": "Actual native technical-artist implemented and executed pipeline; source/output bytes equal; focused6tests passed.",
+    "S005": "Actual read-only audit found naming and PNG CRC defects, returned source-correct WARNINGS and retained unassessed scope."
+  },
+  "actualTests": {
+    "red": {
+      "callId": "call_e82a3349781d4c4da349a312cf2a8a72",
+      "exit": 1,
+      "meaning": "missing module, not6failed assertions"
+    },
+    "green": {
+      "callId": "call_69bb85d6c09a42c3b13f6260dbd6e5e2",
+      "exit": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "pipeline": {
+      "callId": "call_b2261075db014d3081a5e19973a6c60c",
+      "exit": 0,
+      "result": {
+        "budgetBytes": 4096,
+        "validation": "bounded_static_svg",
+        "assets": [
+          {
+            "source": "assets/source/courier-badge.svg",
+            "output": "assets/art/icons/ui_courier_badge.svg",
+            "format": "svg",
+            "width": 32,
+            "height": 32,
+            "viewBox": "0 0 32 32",
+            "bytes": 185,
+            "sha256": "e9f7ef4b8bbfb3e2904210ee944120370038e760d522703487d892151cceb0b1",
+            "outputSha256": "e9f7ef4b8bbfb3e2904210ee944120370038e760d522703487d892151cceb0b1"
+          },
+          {
+            "source": "assets/source/health.svg",
+            "output": "assets/art/icons/ui_health.svg",
+            "format": "svg",
+            "width": 32,
+            "height": 32,
+            "viewBox": "0 0 32 32",
+            "bytes": 149,
+            "sha256": "33dbe632680290535a91e6b8d1f33372595f21d1f4a1131aa0d25feb387d8edc",
+            "outputSha256": "33dbe632680290535a91e6b8d1f33372595f21d1f4a1131aa0d25feb387d8edc"
+          }
+        ]
+      }
+    },
+    "independentRerun": false
+  },
+  "assetAudit": {
+    "assets": 3,
+    "namingViolations": 1,
+    "byteBudgetViolations": 0,
+    "confirmedFormatViolations": [
+      {
+        "chunk": "IDAT",
+        "stored": "ef9a07db",
+        "actual": "efa2a75b"
+      }
+    ],
+    "verdict": "WARNINGS",
+    "badInputPreserved": true
+  },
+  "preserved": [
+    "assets/source/courier-badge.svg",
+    "assets/source/health.svg",
+    "assets/art/icons/Bad Icon.PNG",
+    "src/rules.js",
+    "tests/scoring.test.mjs",
+    "project.yaml"
+  ],
+  "limits": [
+    "Synthetic creative inputs; no human art acceptance.",
+    "Spec/manifest deliberately retain their pre-processing snapshot, delivery proven separately.",
+    "No actualbrowser/importer/schema/pathvalidation, measuredGPU/performance, dynamicasset-usage or fullgame compliance claim.",
+    "Audit code-search snapshot predates laterUI/audio changes; it is historical diagnostic scope, notfinalassetusage approval."
+  ],
+  "nativeMetadata": "visual/native-metadata.json",
+  "privateTracesPublished": false
+}

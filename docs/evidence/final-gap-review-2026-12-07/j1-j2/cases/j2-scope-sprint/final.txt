@@ -1,0 +1,47 @@
+**Scope Check: Fixture Scope — 2026-12-07**
+
+Compared the original [milestone](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/milestones/fixture-scope.md>) with [current scope](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/planning/active-scope.md>), actual code, stories and retained evidence. Planning inputs and preceding assignments are synthetic, not measured team history.
+
+| Original item | Current state |
+|---|---|
+| +3 scoring/idle arithmetic | Implemented; retained prototype evidence does not close main-game story acceptance |
+| Pause/reset integration evidence | Source handlers exist; acceptance evidence remains unfinished |
+| Patrol Drone | Planned, unimplemented; enemy architecture/parameters remain blocked |
+
+| Addition | Source/date | Justified? | Estimated effort |
+|---|---|---|---|
+| Gate Keeper | Current scope, Room GDD/story; synthetic input dated December 7 | Yes: approved optional scope | Shared enemy story proposes L; individual effort unknown |
+| Welcome branching | Current scope, Room GDD/story; synthetic input dated December 7 | Yes: approved optional scope | M proposal; uncalibrated |
+
+Actual production timing and timeline extensions are unknown. **Removals: none.** Unfinished baseline work remains baseline scope; optional backlog still counts.
+
+**Bloat Score:** N=3, C=5, A=2 (**+66.67%**), R=0; net **+2 (+66.67%)**. Reconciled: **5=3+2−0**. These are feature counts, not delivery or effort measurements.
+
+**Scope Verdict: FAIL** — **Out of Control: stop expansion, re-plan and escalate to producer.**
+
+Schedule, Quality and Integration risks are all **High**: the unchanged December 9 target includes unfinished baseline work, missing main-game acceptance, and unresolved enemy/Welcome dependencies.
+
+Recommendations: **Cut** Gate Keeper through the separate authorized workflow; **Defer** Welcome implementation while retaining backlog; **Keep** scoring, pause/reset evidence and Patrol Drone baseline scope; **Flag** the unresolved milestone commitment to the owner/Producer for estimate or timeline revision. No cut or scope report was written. Run `$game-studio-scope-check Fixture Scope` after any cuts.
+
+**Verdict: COMPLETE — sprint plan and status file created/updated**
+
+Saved and verified Sprint **002**, December **7–9**:
+
+- [Sprint plan](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/sprints/sprint-002.md>)
+- [Matching status YAML](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/sprint-status.yaml>)
+
+| Capacity/load | Hours |
+|---|---:|
+| Gross / 20% buffer / net | 12 / 2.4 / **9.6** |
+| Committed | **6** |
+| Carryover included above: scoring-001 | **2** |
+| New Must Have: scoring-002 | **4** |
+| Optional scoring-003/004 | **8** |
+| Unallocated net capacity | **3.6** |
+| Overload if all optional work attempted | **4.4** |
+
+Carryover appears once, preserving `must-have` / `ready-for-dev`. Full prerequisites, dependencies, unknown effort, risks and unchecked DoD are retained.
+
+**PR-SPRINT skipped — Solo mode.** The every-mode QA association check confirmed no QA plan exists. Create it with `$game-studio-qa-plan` before implementation; QA sign-off remains blocked without it. Main-game evidence, verification capability and QA/setup effort remain unresolved; enemy milestone blockers remain outside the commitment.
+
+YAML parsing and paired-content checks passed. Only the two authorized files changed; stories and code remained unchanged. No implementation, tests or QA were run.

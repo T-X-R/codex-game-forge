@@ -1,0 +1,17 @@
+✔ rejects actual immutable Chinese placeholder mismatch and missing translations to English fallback (28.74175ms)
+✔ missing source and invalid integer parameters never leak raw keys or braces (2.588334ms)
+✔ approved helpers and all original records match catalog; boundary scores are not truncated (2.098125ms)
+✔ bootstrap exposes keyed pending slots after source load, then completes without accepting missing translations (1.336125ms)
+✔ pending data/catalog and invalid audio state use keyed same-slot feedback and disabled controls (29.052292ms)
+✔ held keyboard edges, same-frame pause priority and blur cannot queue a game action (3.339291ms)
+✔ mute uses shared acknowledgement and emits one exact metadata event per accepted edge (1.383958ms)
+✔ standard gamepad emits fresh edges once, prioritizes Start/B and excludes unsupported mapping (3.307959ms)
+✔ disconnect, reconnect and explicit reset do not replay held buttons (0.757084ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.531792

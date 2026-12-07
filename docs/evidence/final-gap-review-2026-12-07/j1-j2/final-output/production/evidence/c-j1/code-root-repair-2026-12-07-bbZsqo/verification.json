@@ -1,0 +1,15 @@
+{
+  "runtime": {
+    "path": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "version": "v24.22.3"
+  },
+  "protectedFileCount": 14,
+  "mismatches": [],
+  "fixtureHashesMatch": true,
+  "codeRoot": {
+    "value": "src",
+    "source": "project.yaml",
+    "state": "available"
+  },
+  "settingsWarnings": []
+}

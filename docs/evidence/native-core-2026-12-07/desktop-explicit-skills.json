@@ -1,0 +1,44 @@
+{
+  "threadId": "01a24fdf-a192-7b10-bc47-770721292522",
+  "turnId": "01a2500c-5d30-7dd0-b3d2-9388b1a58aea",
+  "sourceTrace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T17-39-47-01a24fdf-a192-7b10-bc47-770721292522.jsonl",
+  "sourceTraceSha256": "f0c1ca01bb64be3050ee5a0910c866e3a42ab40f2d8e1557731dfe20029b98b7",
+  "input": "Human sent the four explicit Skill mentions from the normal Desktop composer.",
+  "attachments": [
+    {
+      "line": 216,
+      "name": "game-studio-day-one-patch",
+      "path": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.agents/skills/game-studio-day-one-patch/SKILL.md",
+      "sourceSha256": "70436249cf0a7d5f2c0c6c174caed3bb98081dad534b8e46e3ca5948166f4d82",
+      "fullInstalledBodyContained": true,
+      "hostAttachmentSha256": "fce95f89584ae0817abb3e3025468ed8f160da49e7087ec365e72f08685aff1c"
+    },
+    {
+      "line": 217,
+      "name": "game-studio-dev-story",
+      "path": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.agents/skills/game-studio-dev-story/SKILL.md",
+      "sourceSha256": "312d4ae0aadfa223ce7630bf66f7cd0a6553863e8f414d9ed907b768210ed8cf",
+      "fullInstalledBodyContained": true,
+      "hostAttachmentSha256": "a4aa6ff8fb95440cae724bc4ece87b43dddd5d39bce4ab917ee636f707cc2bcb"
+    },
+    {
+      "line": 218,
+      "name": "game-studio-hotfix",
+      "path": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.agents/skills/game-studio-hotfix/SKILL.md",
+      "sourceSha256": "2353c6a67d7313f358b2765a10b55a5462863a48405727824b370e4c849161e8",
+      "fullInstalledBodyContained": true,
+      "hostAttachmentSha256": "e2ac46dc9d29a427def2f7a67c8225edb52ed4bf91cc506e875defbc1a6c246b"
+    },
+    {
+      "line": 219,
+      "name": "game-studio-launch-checklist",
+      "path": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.agents/skills/game-studio-launch-checklist/SKILL.md",
+      "sourceSha256": "ff452ebd7484b3c6485d6ac3e0f904c6f34ada36ccbddd52a15ef88eff098757",
+      "fullInstalledBodyContained": true,
+      "hostAttachmentSha256": "3de2db380dbe64050c7e147fe858a42b23e024df78aa8f0316cc48e5c41d173b"
+    }
+  ],
+  "toolCalls": [],
+  "final": "四个显式引用均已收到宿主附加的 `<skill>` 内容，包含名称、路径和完整正文：\n\n| Skill | 内容附加 |\n|---|---|\n| `game-studio-dev-story` | 已证实 |\n| `game-studio-hotfix` | 已证实 |\n| `game-studio-day-one-patch` | 已证实 |\n| `game-studio-launch-checklist` | 已证实 |\n\n未见额外的独立加载状态标识。以上仅确认内容附加，不代表工作流已执行。本次未调用工具、读写文件或派发代理。",
+  "result": "All four explicit-only Skills attached with their full installed bodies; no workflow execution claimed."
+}

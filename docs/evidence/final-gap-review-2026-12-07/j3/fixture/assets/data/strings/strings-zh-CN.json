@@ -1,0 +1,9 @@
+{
+  "ui.hud.score_label": {
+    "text": "分数 {points}",
+    "context": {
+      "screen": "HUD",
+      "maxChars": 24
+    }
+  }
+}

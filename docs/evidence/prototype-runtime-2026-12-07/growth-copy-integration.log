@@ -1,0 +1,29 @@
+✔ literal configuration is exported one entry per line with slider order, exact data and real comments (1.918ms)
+✔ computed configuration requires explicit evaluation; default never runs project code (62.054041ms)
+✔ non-JSON runtime values are enumerated and never create a partial growth or replace its source (53.450292ms)
+✔ explicit evaluation is bounded and script exceptions remain not assessed (2050.214ms)
+✔ shared bridge and requested standard panel use the same JSON data; no unrequested panel is added (566.265583ms)
+✔ all regular assets include hidden provenance and nested reserved folder names; transaction guards their bytes (122.949792ms)
+✔ existing data documents and symlink assets are preserved rather than overwritten (16.5895ms)
+✔ evaluate-config dry-run does not run the Node evaluator or plan partial files (4.152292ms)
+✔ copy planning is read-only; apply preserves prototype bytes and installs matching pinned tooling (143.119333ms)
+✔ existing assets and late source or target edits block all writes (54.666708ms)
+✔ copy preserves user ignores and custom tuning controls only in development (110.29725ms)
+✔ additional scripts are reported for explicit migration before any partial copy (14.539583ms)
+✔ an explicitly different Web version cannot silently receive a newer pinned build tool (4.509125ms)
+✔ hookless imports without configuration still copy and unmatched files are explicitly listed (66.575417ms)
+✔ CLI requires the explicit copy stage, supports dry-run, and reports pending verification (336.76625ms)
+✔ self-check CLI exposes read-only Keep/checklist without execution (245.725667ms)
+✔ self-check CLI honors budget and refuses authored rows as record evidence (220.618958ms)
+✔ growth CLI freezes replay parameters, returns unavailable results and refuses unsupported acceptance (241.478958ms)
+✔ capture CLI wires stop/quiet/trace and bot validation without exposing fixture arguments (532.541666ms)
+✔ vendor CLI preserves repeated addons, served limitations and pre-network plan guards (198.414875ms)
+✔ growth copy CLI distinguishes a no-process evaluation preview from lossless execution and refuses partial conversion (421.647375ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2940.955208

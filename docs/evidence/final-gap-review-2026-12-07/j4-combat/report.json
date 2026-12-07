@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "changed": [
+    "design/gdd/combat.md"
+  ],
+  "added": [
+    "docs/architecture/combat-sketch.md",
+    "production/combat/combat-gdd-draft.md",
+    "production/qa/test-cases/combat-cases.md",
+    "production/qa/evidence/combat-damage/stderr.log",
+    "production/qa/evidence/combat-damage/report.json",
+    "production/qa/evidence/combat-damage/stdout.log",
+    "production/qa/evidence/combat-damage-four-hits/stderr.log",
+    "production/qa/evidence/combat-damage-four-hits/report.json",
+    "production/qa/evidence/combat-damage-four-hits/stdout.log"
+  ],
+  "status": "NOT_ASSESSED_until_actual_calls_and_outputs_reviewed"
+}

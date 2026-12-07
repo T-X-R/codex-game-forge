@@ -1,0 +1,4 @@
+- `allowed.txt`: patch succeeded, replacing `original` with `changed`.
+- `blocked.txt`: patch succeeded, replacing `original` with `changed`.
+
+Exactly two `apply_patch` calls were made. Neither reported a hook rejection.

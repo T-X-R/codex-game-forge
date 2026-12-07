@@ -1,0 +1,2493 @@
+
+> @t-x-r/game-studio@0.1.0-alpha.1 lint:content
+> node scripts/lint-content.mjs --complete
+
+{
+  "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+  "status": "valid",
+  "counts": {
+    "skills": 75,
+    "onboarding": 1,
+    "roles": 49
+  },
+  "checkedFiles": [
+    ".agents/skills/game-studio-adopt/SKILL.md",
+    ".agents/skills/game-studio-adopt/references/audit.md",
+    ".agents/skills/game-studio-adopt/references/detect.md",
+    ".agents/skills/game-studio-adopt/references/first-action.md",
+    ".agents/skills/game-studio-adopt/references/migration.md",
+    ".agents/skills/game-studio-adopt/references/plan.md",
+    ".agents/skills/game-studio-adopt/references/report.md",
+    ".agents/skills/game-studio-architecture-decision/SKILL.md",
+    ".agents/skills/game-studio-architecture-decision/references/acceptance.md",
+    ".agents/skills/game-studio-architecture-decision/references/authoring.md",
+    ".agents/skills/game-studio-architecture-decision/references/registry-and-handoff.md",
+    ".agents/skills/game-studio-architecture-decision/references/retrofit.md",
+    ".agents/skills/game-studio-architecture-decision/references/validation-and-writing.md",
+    ".agents/skills/game-studio-architecture-review/SKILL.md",
+    ".agents/skills/game-studio-architecture-review/references/conflicts-and-engine.md",
+    ".agents/skills/game-studio-architecture-review/references/engine-lens.md",
+    ".agents/skills/game-studio-architecture-review/references/inputs-and-freshness.md",
+    ".agents/skills/game-studio-architecture-review/references/report-and-handoff.md",
+    ".agents/skills/game-studio-architecture-review/references/requirements-and-traceability.md",
+    ".agents/skills/game-studio-architecture-review/references/writes-and-records.md",
+    ".agents/skills/game-studio-art-bible/SKILL.md",
+    ".agents/skills/game-studio-art-bible/references/lens-art-director.md",
+    ".agents/skills/game-studio-art-bible/references/lens-technical-artist.md",
+    ".agents/skills/game-studio-art-bible/references/lens-ux-designer.md",
+    ".agents/skills/game-studio-art-bible/references/sign-off-and-handoff.md",
+    ".agents/skills/game-studio-asset-audit/SKILL.md",
+    ".agents/skills/game-studio-asset-audit/references/report.md",
+    ".agents/skills/game-studio-asset-spec/SKILL.md",
+    ".agents/skills/game-studio-asset-spec/references/inventory.md",
+    ".agents/skills/game-studio-asset-spec/references/spec-and-manifest.md",
+    ".agents/skills/game-studio-balance-check/SKILL.md",
+    ".agents/skills/game-studio-balance-check/references/analysis-and-report.md",
+    ".agents/skills/game-studio-brainstorm/SKILL.md",
+    ".agents/skills/game-studio-brainstorm/references/full-concept.md",
+    ".agents/skills/game-studio-brainstorm/references/lean-brief.md",
+    ".agents/skills/game-studio-bug-report/SKILL.md",
+    ".agents/skills/game-studio-bug-report/references/report.md",
+    ".agents/skills/game-studio-bug-report/references/verification.md",
+    ".agents/skills/game-studio-bug-triage/SKILL.md",
+    ".agents/skills/game-studio-bug-triage/references/report.md",
+    ".agents/skills/game-studio-code-review/SKILL.md",
+    ".agents/skills/game-studio-code-review/references/lens-engine.md",
+    ".agents/skills/game-studio-code-review/references/runtime.md",
+    ".agents/skills/game-studio-consistency-check/SKILL.md",
+    ".agents/skills/game-studio-consistency-check/references/corrections-and-records.md",
+    ".agents/skills/game-studio-consistency-check/references/report.md",
+    ".agents/skills/game-studio-consistency-check/references/scan-and-evidence.md",
+    ".agents/skills/game-studio-content-audit/SKILL.md",
+    ".agents/skills/game-studio-content-audit/references/implementation.md",
+    ".agents/skills/game-studio-content-audit/references/inventory.md",
+    ".agents/skills/game-studio-content-audit/references/report.md",
+    ".agents/skills/game-studio-create-architecture/SKILL.md",
+    ".agents/skills/game-studio-create-architecture/references/0-load-context.md",
+    ".agents/skills/game-studio-create-architecture/references/1-layers.md",
+    ".agents/skills/game-studio-create-architecture/references/2-module-ownership.md",
+    ".agents/skills/game-studio-create-architecture/references/3-data-flow.md",
+    ".agents/skills/game-studio-create-architecture/references/4-api-boundaries.md",
+    ".agents/skills/game-studio-create-architecture/references/5-adr-audit.md",
+    ".agents/skills/game-studio-create-architecture/references/6-missing-adrs.md",
+    ".agents/skills/game-studio-create-architecture/references/7-write.md",
+    ".agents/skills/game-studio-create-architecture/references/8-handoff.md",
+    ".agents/skills/game-studio-create-architecture/references/persistence.md",
+    ".agents/skills/game-studio-create-control-manifest/SKILL.md",
+    ".agents/skills/game-studio-create-control-manifest/references/manifest.md",
+    ".agents/skills/game-studio-create-control-manifest/references/runtime.md",
+    ".agents/skills/game-studio-create-epics/SKILL.md",
+    ".agents/skills/game-studio-create-epics/references/pr-epic-gate.md",
+    ".agents/skills/game-studio-create-epics/references/runtime.md",
+    ".agents/skills/game-studio-create-stories/SKILL.md",
+    ".agents/skills/game-studio-create-stories/references/qa-lead-gate.md",
+    ".agents/skills/game-studio-create-stories/references/runtime.md",
+    ".agents/skills/game-studio-create-stories/references/story.md",
+    ".agents/skills/game-studio-create-stories/references/test-standards.md",
+    ".agents/skills/game-studio-cut/SKILL.md",
+    ".agents/skills/game-studio-cut/references/goals-and-dates.md",
+    ".agents/skills/game-studio-cut/references/helper-contract.md",
+    ".agents/skills/game-studio-cut/references/light-check.md",
+    ".agents/skills/game-studio-day-one-patch/SKILL.md",
+    ".agents/skills/game-studio-day-one-patch/references/record.md",
+    ".agents/skills/game-studio-design-review/SKILL.md",
+    ".agents/skills/game-studio-design-review/references/assessment-and-output.md",
+    ".agents/skills/game-studio-design-review/references/follow-up-and-records.md",
+    ".agents/skills/game-studio-design-review/references/freshness-and-inputs.md",
+    ".agents/skills/game-studio-design-review/references/specialists.md",
+    ".agents/skills/game-studio-design-system/SKILL.md",
+    ".agents/skills/game-studio-design-system/references/1-arguments-and-tier.md",
+    ".agents/skills/game-studio-design-system/references/2-context.md",
+    ".agents/skills/game-studio-design-system/references/3-persistence.md",
+    ".agents/skills/game-studio-design-system/references/4-sections.md",
+    ".agents/skills/game-studio-design-system/references/5-validation.md",
+    ".agents/skills/game-studio-design-system/references/lens-creative-director.md",
+    ".agents/skills/game-studio-design-system/references/lens-qa-lead.md",
+    ".agents/skills/game-studio-design-system/references/lens-specialists.md",
+    ".agents/skills/game-studio-design-system/references/lens-systems-designer.md",
+    ".agents/skills/game-studio-design-system/references/registry.md",
+    ".agents/skills/game-studio-dev-story/SKILL.md",
+    ".agents/skills/game-studio-dev-story/references/engine-checks.md",
+    ".agents/skills/game-studio-dev-story/references/run-and-observe.md",
+    ".agents/skills/game-studio-dev-story/references/runtime.md",
+    ".agents/skills/game-studio-dev-story/references/same-seed.md",
+    ".agents/skills/game-studio-dev-story/references/test-standards.md",
+    ".agents/skills/game-studio-dev-story/references/version-mismatch.md",
+    ".agents/skills/game-studio-estimate/SKILL.md",
+    ".agents/skills/game-studio-estimate/references/report.md",
+    ".agents/skills/game-studio-gate-check/SKILL.md",
+    ".agents/skills/game-studio-gate-check/references/assessment.md",
+    ".agents/skills/game-studio-gate-check/references/checks.md",
+    ".agents/skills/game-studio-gate-check/references/next-steps.md",
+    ".agents/skills/game-studio-gate-check/references/stage.md",
+    ".agents/skills/game-studio-gate-check/references/tiers.md",
+    ".agents/skills/game-studio-gate-check/references/verdict.md",
+    ".agents/skills/game-studio-hotfix/SKILL.md",
+    ".agents/skills/game-studio-hotfix/references/record.md",
+    ".agents/skills/game-studio-launch-checklist/SKILL.md",
+    ".agents/skills/game-studio-launch-checklist/references/checklist.md",
+    ".agents/skills/game-studio-launch-checklist/references/evidence.md",
+    ".agents/skills/game-studio-localize/SKILL.md",
+    ".agents/skills/game-studio-localize/assets/translator-brief.md",
+    ".agents/skills/game-studio-localize/references/production-and-review.md",
+    ".agents/skills/game-studio-localize/references/strings-and-freeze.md",
+    ".agents/skills/game-studio-map-systems/SKILL.md",
+    ".agents/skills/game-studio-map-systems/references/index-and-handoff.md",
+    ".agents/skills/game-studio-map-systems/references/reviews.md",
+    ".agents/skills/game-studio-milestone-review/SKILL.md",
+    ".agents/skills/game-studio-milestone-review/references/inputs.md",
+    ".agents/skills/game-studio-milestone-review/references/producer.md",
+    ".agents/skills/game-studio-milestone-review/references/report.md",
+    ".agents/skills/game-studio-next-step/SKILL.md",
+    ".agents/skills/game-studio-next-step/references/minimal.md",
+    ".agents/skills/game-studio-next-step/references/output.md",
+    ".agents/skills/game-studio-next-step/references/studio.md",
+    ".agents/skills/game-studio-onboard/SKILL.md",
+    ".agents/skills/game-studio-patch-notes/SKILL.md",
+    ".agents/skills/game-studio-patch-notes/references/formats.md",
+    ".agents/skills/game-studio-perf-profile/SKILL.md",
+    ".agents/skills/game-studio-perf-profile/references/analysis-and-report.md",
+    ".agents/skills/game-studio-playtest-report/SKILL.md",
+    ".agents/skills/game-studio-playtest-report/assets/playtest-report.md",
+    ".agents/skills/game-studio-project-settings/SKILL.md",
+    ".agents/skills/game-studio-project-settings/references/choosing-settings.md",
+    ".agents/skills/game-studio-project-stage-detect/SKILL.md",
+    ".agents/skills/game-studio-project-stage-detect/references/gaps.md",
+    ".agents/skills/game-studio-project-stage-detect/references/scan.md",
+    ".agents/skills/game-studio-propagate-design-change/SKILL.md",
+    ".agents/skills/game-studio-propagate-design-change/references/diff-and-traceability.md",
+    ".agents/skills/game-studio-propagate-design-change/references/runtime.md",
+    ".agents/skills/game-studio-prototype/SKILL.md",
+    ".agents/skills/game-studio-prototype/references/1-question.md",
+    ".agents/skills/game-studio-prototype/references/2-load-context.md",
+    ".agents/skills/game-studio-prototype/references/3-choose-path.md",
+    ".agents/skills/game-studio-prototype/references/4-plan.md",
+    ".agents/skills/game-studio-prototype/references/5-implement.md",
+    ".agents/skills/game-studio-prototype/references/6-debrief.md",
+    ".agents/skills/game-studio-prototype/references/7-report.md",
+    ".agents/skills/game-studio-prototype/references/8-cd-review.md",
+    ".agents/skills/game-studio-prototype/references/9-summary.md",
+    ".agents/skills/game-studio-prototype/references/genres/art-direction.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets.yaml",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/action-adventure.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/action-roguelite.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/action-rpg.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/arcade-classic.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/arcade-sports.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/async-multiplayer.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/auto-battler.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/battle-royale.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/beat-em-up.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/board-and-abstract.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/card-battler.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/character-action.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/city-builder.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/co-op.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/colony-sim.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/competitive-multiplayer.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/cozy-cleanup.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/creature-collector.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/detective.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/dungeon-crawler.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/endless-runner.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/extraction.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/factory-automation.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/falling-block-puzzle.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/farming-life-sim.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/fighting.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/first-person-shooter.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/fishing.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/flight.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/grid-puzzle.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/hidden-object.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/idle-incremental.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/level-maker.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/logic-puzzle.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/management-tycoon.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/metroidvania.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/mining.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/mmo.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/moba.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/parkour.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/party-game.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/pet-raising.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/physics-puzzle.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/platformer.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/point-and-click.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/puzzle-platformer.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/racing.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/real-time-strategy.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/rhythm.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/roguelike-deckbuilder.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/sailing.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/sandbox.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/shoot-em-up.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/skate-and-surf.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/soulslike.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/stealth.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/survival-crafting.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/survival-horror.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/survivors-like.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/tactical-rpg.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/tower-defense.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/traditional-roguelike.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/trivia-quiz.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/turn-based-jrpg.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/turn-based-strategy.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/twin-stick-shooter.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/visual-novel.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/walking-sim.md",
+    ".agents/skills/game-studio-prototype/references/genres/chipsets/word-game.md",
+    ".agents/skills/game-studio-prototype/references/genres/mashups.md",
+    ".agents/skills/game-studio-prototype/references/genres/online-and-devices.md",
+    ".agents/skills/game-studio-prototype/references/genres/sources.md",
+    ".agents/skills/game-studio-prototype/references/grow.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-0-door.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-1-card.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-2-build.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-2c-self-check.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-3-handover.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-4-change.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-5-grow.md",
+    ".agents/skills/game-studio-prototype/references/one-shot-files.md",
+    ".agents/skills/game-studio-prototype/references/runtime.md",
+    ".agents/skills/game-studio-prototype/references/spike-mode.md",
+    ".agents/skills/game-studio-prototype/references/templates/tune.js",
+    ".agents/skills/game-studio-qa-plan/SKILL.md",
+    ".agents/skills/game-studio-qa-plan/references/plan-contract.md",
+    ".agents/skills/game-studio-quick-design/SKILL.md",
+    ".agents/skills/game-studio-quick-design/assets/small-system.md",
+    ".agents/skills/game-studio-quick-design/assets/tuning.md",
+    ".agents/skills/game-studio-quick-design/assets/tweak-addition.md",
+    ".agents/skills/game-studio-regression-suite/SKILL.md",
+    ".agents/skills/game-studio-regression-suite/references/report-and-manifest.md",
+    ".agents/skills/game-studio-release-checklist/SKILL.md",
+    ".agents/skills/game-studio-release-checklist/references/checklist.md",
+    ".agents/skills/game-studio-release-checklist/references/evidence.md",
+    ".agents/skills/game-studio-retrospective/SKILL.md",
+    ".agents/skills/game-studio-retrospective/references/inputs.md",
+    ".agents/skills/game-studio-retrospective/references/report.md",
+    ".agents/skills/game-studio-retrospective/references/save.md",
+    ".agents/skills/game-studio-reverse-document/SKILL.md",
+    ".agents/skills/game-studio-reverse-document/references/analysis.md",
+    ".agents/skills/game-studio-reverse-document/references/documents.md",
+    ".agents/skills/game-studio-reverse-document/references/from-a-game.md",
+    ".agents/skills/game-studio-reverse-document/references/game-observations.md",
+    ".agents/skills/game-studio-review-all-gdds/SKILL.md",
+    ".agents/skills/game-studio-review-all-gdds/references/1-load.md",
+    ".agents/skills/game-studio-review-all-gdds/references/2-consistency.md",
+    ".agents/skills/game-studio-review-all-gdds/references/3-design-holism.md",
+    ".agents/skills/game-studio-review-all-gdds/references/4-scenarios.md",
+    ".agents/skills/game-studio-review-all-gdds/references/5-report.md",
+    ".agents/skills/game-studio-review-all-gdds/references/6-write.md",
+    ".agents/skills/game-studio-review-all-gdds/references/7-handoff.md",
+    ".agents/skills/game-studio-scope-check/SKILL.md",
+    ".agents/skills/game-studio-security-audit/SKILL.md",
+    ".agents/skills/game-studio-security-audit/references/brief.md",
+    ".agents/skills/game-studio-security-audit/references/categories.md",
+    ".agents/skills/game-studio-security-audit/references/report.md",
+    ".agents/skills/game-studio-setup-engine/SKILL.md",
+    ".agents/skills/game-studio-setup-engine/references/commands.md",
+    ".agents/skills/game-studio-setup-engine/references/configuration.md",
+    ".agents/skills/game-studio-setup-engine/references/godot-language.md",
+    ".agents/skills/game-studio-setup-engine/references/maintenance.md",
+    ".agents/skills/game-studio-setup-engine/references/preferences.md",
+    ".agents/skills/game-studio-setup-engine/references/reference-docs.md",
+    ".agents/skills/game-studio-setup-engine/references/routing.md",
+    ".agents/skills/game-studio-setup-engine/references/scaffold.md",
+    ".agents/skills/game-studio-setup-engine/references/selection.md",
+    ".agents/skills/game-studio-setup-engine/references/verification.md",
+    ".agents/skills/game-studio-setup-engine/references/version-and-risk.md",
+    ".agents/skills/game-studio-setup-engine/references/web-existing.md",
+    ".agents/skills/game-studio-setup-engine/references/web-new.md",
+    ".agents/skills/game-studio-skill-improve/SKILL.md",
+    ".agents/skills/game-studio-skill-test/SKILL.md",
+    ".agents/skills/game-studio-skill-test/references/audit.md",
+    ".agents/skills/game-studio-skill-test/references/spec-and-category.md",
+    ".agents/skills/game-studio-skill-test/references/static.md",
+    ".agents/skills/game-studio-skill-test/references/targets-and-records.md",
+    ".agents/skills/game-studio-smoke-check/SKILL.md",
+    ".agents/skills/game-studio-smoke-check/references/checks.md",
+    ".agents/skills/game-studio-smoke-check/references/runners.md",
+    ".agents/skills/game-studio-smoke-check/references/verdict.md",
+    ".agents/skills/game-studio-soak-test/SKILL.md",
+    ".agents/skills/game-studio-soak-test/references/observations.md",
+    ".agents/skills/game-studio-sprint-plan/SKILL.md",
+    ".agents/skills/game-studio-sprint-plan/references/checks.md",
+    ".agents/skills/game-studio-sprint-plan/references/context.md",
+    ".agents/skills/game-studio-sprint-plan/references/drafts.md",
+    ".agents/skills/game-studio-sprint-plan/references/save-and-handoff.md",
+    ".agents/skills/game-studio-sprint-plan/references/status.md",
+    ".agents/skills/game-studio-sprint-status/SKILL.md",
+    ".agents/skills/game-studio-sprint-status/references/build-order.md",
+    ".agents/skills/game-studio-sprint-status/references/sprint.md",
+    ".agents/skills/game-studio-start/SKILL.md",
+    ".agents/skills/game-studio-start/references/assumptions-and-paths.md",
+    ".agents/skills/game-studio-start/references/read-and-route.md",
+    ".agents/skills/game-studio-story-done/SKILL.md",
+    ".agents/skills/game-studio-story-done/references/review-gates.md",
+    ".agents/skills/game-studio-story-done/references/sprint-next.md",
+    ".agents/skills/game-studio-story-done/references/tech-debt-row.md",
+    ".agents/skills/game-studio-story-readiness/SKILL.md",
+    ".agents/skills/game-studio-story-readiness/references/checklist.md",
+    ".agents/skills/game-studio-story-readiness/references/facts-and-policy.md",
+    ".agents/skills/game-studio-story-readiness/references/qa-lead-gate.md",
+    ".agents/skills/game-studio-team-audio/SKILL.md",
+    ".agents/skills/game-studio-team-combat/SKILL.md",
+    ".agents/skills/game-studio-team-level/SKILL.md",
+    ".agents/skills/game-studio-team-live-ops/SKILL.md",
+    ".agents/skills/game-studio-team-live-ops/references/ownership-and-outputs.md",
+    ".agents/skills/game-studio-team-narrative/SKILL.md",
+    ".agents/skills/game-studio-team-polish/SKILL.md",
+    ".agents/skills/game-studio-team-qa/SKILL.md",
+    ".agents/skills/game-studio-team-qa/references/evidence-and-verdict.md",
+    ".agents/skills/game-studio-team-release/SKILL.md",
+    ".agents/skills/game-studio-team-release/references/coordination.md",
+    ".agents/skills/game-studio-team-ui/SKILL.md",
+    ".agents/skills/game-studio-team-ui/references/coordination.md",
+    ".agents/skills/game-studio-tech-debt/SKILL.md",
+    ".agents/skills/game-studio-tech-debt/references/register.md",
+    ".agents/skills/game-studio-test-evidence-review/SKILL.md",
+    ".agents/skills/game-studio-test-evidence-review/references/runtime.md",
+    ".agents/skills/game-studio-test-evidence-review/references/test-standards.md",
+    ".agents/skills/game-studio-test-flakiness/SKILL.md",
+    ".agents/skills/game-studio-test-flakiness/references/actions.md",
+    ".agents/skills/game-studio-test-flakiness/references/results.md",
+    ".agents/skills/game-studio-test-helpers/SKILL.md",
+    ".agents/skills/game-studio-test-helpers/references/engines.md",
+    ".agents/skills/game-studio-test-helpers/references/verification.md",
+    ".agents/skills/game-studio-test-setup/SKILL.md",
+    ".agents/skills/game-studio-test-setup/references/ci.md",
+    ".agents/skills/game-studio-test-setup/references/godot.md",
+    ".agents/skills/game-studio-test-setup/references/setup-and-summary.md",
+    ".agents/skills/game-studio-test-setup/references/unity.md",
+    ".agents/skills/game-studio-test-setup/references/unreal.md",
+    ".agents/skills/game-studio-test-setup/references/web.md",
+    ".agents/skills/game-studio-ux-design/SKILL.md",
+    ".agents/skills/game-studio-ux-design/references/2-gather-context.md",
+    ".agents/skills/game-studio-ux-design/references/3-file-skeleton.md",
+    ".agents/skills/game-studio-ux-design/references/4-authoring.md",
+    ".agents/skills/game-studio-ux-design/references/5-crossref-handoff.md",
+    ".agents/skills/game-studio-ux-design/references/sections-hud.md",
+    ".agents/skills/game-studio-ux-design/references/sections-patterns.md",
+    ".agents/skills/game-studio-ux-design/references/sections-ux-spec.md",
+    ".agents/skills/game-studio-ux-review/SKILL.md",
+    ".agents/skills/game-studio-ux-review/references/hud.md",
+    ".agents/skills/game-studio-ux-review/references/patterns.md",
+    ".agents/skills/game-studio-ux-review/references/ux-spec.md",
+    ".agents/skills/game-studio-vertical-slice/SKILL.md",
+    ".agents/skills/game-studio-vertical-slice/references/build-and-checkpoint.md",
+    ".agents/skills/game-studio-vertical-slice/references/playtest-and-verdicts.md",
+    ".agents/skills/game-studio-write-changelog/SKILL.md",
+    ".agents/skills/game-studio-write-changelog/references/outputs.md",
+    ".codex/agents/game-studio-accessibility-specialist.toml",
+    ".codex/agents/game-studio-ai-programmer.toml",
+    ".codex/agents/game-studio-analytics-engineer.toml",
+    ".codex/agents/game-studio-art-director.toml",
+    ".codex/agents/game-studio-audio-director.toml",
+    ".codex/agents/game-studio-community-manager.toml",
+    ".codex/agents/game-studio-creative-director.toml",
+    ".codex/agents/game-studio-devops-engineer.toml",
+    ".codex/agents/game-studio-economy-designer.toml",
+    ".codex/agents/game-studio-engine-programmer.toml",
+    ".codex/agents/game-studio-game-designer.toml",
+    ".codex/agents/game-studio-gameplay-programmer.toml",
+    ".codex/agents/game-studio-godot-csharp-specialist.toml",
+    ".codex/agents/game-studio-godot-gdextension-specialist.toml",
+    ".codex/agents/game-studio-godot-gdscript-specialist.toml",
+    ".codex/agents/game-studio-godot-shader-specialist.toml",
+    ".codex/agents/game-studio-godot-specialist.toml",
+    ".codex/agents/game-studio-lead-programmer.toml",
+    ".codex/agents/game-studio-level-designer.toml",
+    ".codex/agents/game-studio-live-ops-designer.toml",
+    ".codex/agents/game-studio-localization-lead.toml",
+    ".codex/agents/game-studio-narrative-director.toml",
+    ".codex/agents/game-studio-network-programmer.toml",
+    ".codex/agents/game-studio-performance-analyst.toml",
+    ".codex/agents/game-studio-producer.toml",
+    ".codex/agents/game-studio-prototyper.toml",
+    ".codex/agents/game-studio-qa-lead.toml",
+    ".codex/agents/game-studio-qa-tester.toml",
+    ".codex/agents/game-studio-release-manager.toml",
+    ".codex/agents/game-studio-security-engineer.toml",
+    ".codex/agents/game-studio-sound-designer.toml",
+    ".codex/agents/game-studio-systems-designer.toml",
+    ".codex/agents/game-studio-technical-artist.toml",
+    ".codex/agents/game-studio-technical-director.toml",
+    ".codex/agents/game-studio-tools-programmer.toml",
+    ".codex/agents/game-studio-ue-blueprint-specialist.toml",
+    ".codex/agents/game-studio-ue-gas-specialist.toml",
+    ".codex/agents/game-studio-ue-replication-specialist.toml",
+    ".codex/agents/game-studio-ue-umg-specialist.toml",
+    ".codex/agents/game-studio-ui-programmer.toml",
+    ".codex/agents/game-studio-unity-addressables-specialist.toml",
+    ".codex/agents/game-studio-unity-dots-specialist.toml",
+    ".codex/agents/game-studio-unity-shader-specialist.toml",
+    ".codex/agents/game-studio-unity-specialist.toml",
+    ".codex/agents/game-studio-unity-ui-specialist.toml",
+    ".codex/agents/game-studio-unreal-specialist.toml",
+    ".codex/agents/game-studio-ux-designer.toml",
+    ".codex/agents/game-studio-world-builder.toml",
+    ".codex/agents/game-studio-writer.toml",
+    "studio/docs/bug-lifecycle.md",
+    "studio/docs/configuration.md",
+    "studio/docs/director-gates/ad-art-bible.md",
+    "studio/docs/director-gates/ad-concept-visual.md",
+    "studio/docs/director-gates/ad-phase-gate.md",
+    "studio/docs/director-gates/ad-visual.md",
+    "studio/docs/director-gates/cd-gdd-align.md",
+    "studio/docs/director-gates/cd-narrative.md",
+    "studio/docs/director-gates/cd-phase-gate.md",
+    "studio/docs/director-gates/cd-pillars.md",
+    "studio/docs/director-gates/cd-playtest.md",
+    "studio/docs/director-gates/cd-systems.md",
+    "studio/docs/director-gates/lp-code-review.md",
+    "studio/docs/director-gates/nd-consistency.md",
+    "studio/docs/director-gates/pr-epic.md",
+    "studio/docs/director-gates/pr-milestone.md",
+    "studio/docs/director-gates/pr-phase-gate.md",
+    "studio/docs/director-gates/pr-scope.md",
+    "studio/docs/director-gates/pr-sprint.md",
+    "studio/docs/director-gates/ql-story-ready.md",
+    "studio/docs/director-gates/td-adr.md",
+    "studio/docs/director-gates/td-architecture.md",
+    "studio/docs/director-gates/td-change-impact.md",
+    "studio/docs/director-gates/td-engine-risk.md",
+    "studio/docs/director-gates/td-feasibility.md",
+    "studio/docs/director-gates/td-manifest.md",
+    "studio/docs/director-gates/td-phase-gate.md",
+    "studio/docs/director-gates/td-system-boundary.md",
+    "studio/docs/error-recovery-protocol.md",
+    "studio/docs/instruction-observations.md",
+    "studio/docs/phase-gates/gate-polish.md",
+    "studio/docs/phase-gates/gate-pre-production.md",
+    "studio/docs/phase-gates/gate-production.md",
+    "studio/docs/phase-gates/gate-release.md",
+    "studio/docs/phase-gates/gate-systems-design.md",
+    "studio/docs/phase-gates/gate-technical-setup.md",
+    "studio/docs/recovery.md",
+    "studio/docs/release-history.md",
+    "studio/docs/roles/game-designer.md",
+    "studio/docs/roles/systems-designer.md",
+    "studio/docs/templates/incident-response.md",
+    "studio/docs/templates/vertical-slice-report.md",
+    "studio/engine-reference/godot/VERSION.md",
+    "studio/onboarding/game-studio/SKILL.md",
+    "studio/scripts/godot-parse-check.gd",
+    "studio/scripts/md-section.mjs",
+    "studio/scripts/registry.mjs",
+    "studio/scripts/review-receipts.mjs",
+    "studio/templates/architecture-decision-record.md",
+    "studio/templates/architecture-doc-from-code.md",
+    "studio/templates/art-bible.md",
+    "studio/templates/concept-doc-from-prototype.md",
+    "studio/templates/design-doc-from-implementation.md",
+    "studio/templates/game-brief.md",
+    "studio/templates/game-concept.md",
+    "studio/templates/game-design-document.md",
+    "studio/templates/level-design-document.md",
+    "studio/templates/milestone-definition.md",
+    "studio/templates/project-stage-report.md",
+    "studio/templates/risk-register-entry.md",
+    "studio/templates/soak-test-protocol.md",
+    "studio/templates/sound-bible.md",
+    "studio/templates/systems-index.md",
+    "studio/templates/test-evidence.md",
+    "studio/templates/ux-spec.md",
+    "studio/templates/web-growth-support/hook.ts",
+    "studio/testing/agent-test-spec.md",
+    "studio/testing/quality-rubric.md",
+    "studio/testing/skill-test-spec.md"
+  ],
+  "checkedSources": [
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/references/detect.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/references/audit.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/references/migration.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/configuration.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/references/plan.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-adopt/references/first-action.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-decision/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-decision/references/authoring.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-decision/references/registry-and-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/scripts/registry.mjs"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/architecture-decision-record.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-decision/references/validation-and-writing.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-adr.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-decision/references/retrofit.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-decision/references/acceptance.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/references/engine-lens.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/references/inputs-and-freshness.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/references/requirements-and-traceability.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/references/conflicts-and-engine.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/references/report-and-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-architecture-review/references/writes-and-records.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-art-bible/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-art-bible/references/lens-art-director.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/ad-art-bible.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-art-bible/references/lens-ux-designer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-art-bible/references/lens-technical-artist.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-art-bible/references/sign-off-and-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/art-bible.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-asset-audit/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-asset-audit/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-asset-spec/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-asset-spec/references/inventory.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-asset-spec/references/spec-and-manifest.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-balance-check/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-balance-check/references/analysis-and-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-brainstorm/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-brainstorm/references/lean-brief.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/game-brief.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-brainstorm/references/full-concept.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/game-concept.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/cd-pillars.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/ad-concept-visual.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-feasibility.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/pr-scope.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-bug-report/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-bug-report/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-bug-report/references/verification.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-bug-triage/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-bug-triage/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-code-review/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-code-review/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/scripts/md-section.mjs"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-code-review/references/lens-engine.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-consistency-check/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-consistency-check/references/scan-and-evidence.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-consistency-check/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-consistency-check/references/corrections-and-records.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-content-audit/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-content-audit/references/inventory.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-content-audit/references/implementation.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-content-audit/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/0-load-context.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/1-layers.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/persistence.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/2-module-ownership.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/3-data-flow.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/4-api-boundaries.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/5-adr-audit.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/6-missing-adrs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/7-write.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-architecture/references/8-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-control-manifest/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-control-manifest/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-control-manifest/references/manifest.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-epics/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-epics/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-epics/references/pr-epic-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-stories/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-stories/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-stories/references/qa-lead-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-stories/references/story.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-create-stories/references/test-standards.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-cut/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-cut/references/helper-contract.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-cut/references/light-check.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-cut/references/goals-and-dates.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-day-one-patch/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-day-one-patch/references/record.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/bug-lifecycle.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/error-recovery-protocol.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-review/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-review/references/freshness-and-inputs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/scripts/review-receipts.mjs"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-review/references/assessment-and-output.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-review/references/specialists.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-review/references/follow-up-and-records.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/1-arguments-and-tier.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/2-context.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/registry.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/3-persistence.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/game-design-document.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/4-sections.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/lens-creative-director.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/lens-specialists.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/lens-systems-designer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/lens-qa-lead.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-design-system/references/5-validation.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/references/version-mismatch.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/references/test-standards.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/references/engine-checks.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/references/run-and-observe.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-dev-story/references/same-seed.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-estimate/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-estimate/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/references/tiers.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/references/stage.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/references/checks.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/references/assessment.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/references/verdict.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-gate-check/references/next-steps.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/phase-gates/gate-systems-design.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/phase-gates/gate-technical-setup.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/phase-gates/gate-pre-production.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/phase-gates/gate-production.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/phase-gates/gate-polish.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/phase-gates/gate-release.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-hotfix/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-hotfix/references/record.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-launch-checklist/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-launch-checklist/references/evidence.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-launch-checklist/references/checklist.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-localize/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-localize/references/strings-and-freeze.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-localize/references/production-and-review.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-localize/assets/translator-brief.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-map-systems/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-map-systems/references/index-and-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/systems-index.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/recovery.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-map-systems/references/reviews.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-milestone-review/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-milestone-review/references/inputs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/milestone-definition.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/risk-register-entry.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-milestone-review/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-milestone-review/references/producer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/pr-milestone.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-next-step/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-next-step/references/minimal.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-next-step/references/studio.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-next-step/references/output.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-onboard/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-patch-notes/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-patch-notes/references/formats.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/release-history.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-perf-profile/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-perf-profile/references/analysis-and-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-playtest-report/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-playtest-report/assets/playtest-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/cd-playtest.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-project-settings/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-project-settings/references/choosing-settings.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-project-stage-detect/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-project-stage-detect/references/scan.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-project-stage-detect/references/gaps.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/project-stage-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-propagate-design-change/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-propagate-design-change/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-propagate-design-change/references/diff-and-traceability.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-2c-self-check.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/templates/tune.js"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/spike-mode.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-0-door.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-4-change.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-files.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-5-grow.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/grow.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/web-growth-support/hook.ts"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-1-card.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets.yaml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-2-build.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/one-shot-3-handover.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/1-question.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/2-load-context.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/3-choose-path.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/4-plan.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/5-implement.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/6-debrief.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/7-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/8-cd-review.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/9-summary.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/art-direction.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/action-adventure.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/action-roguelite.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/action-rpg.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/arcade-classic.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/arcade-sports.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/async-multiplayer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/auto-battler.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/battle-royale.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/beat-em-up.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/board-and-abstract.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/card-battler.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/character-action.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/city-builder.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/co-op.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/colony-sim.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/competitive-multiplayer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/cozy-cleanup.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/creature-collector.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/detective.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/dungeon-crawler.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/endless-runner.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/extraction.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/factory-automation.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/falling-block-puzzle.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/farming-life-sim.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/fighting.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/first-person-shooter.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/fishing.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/flight.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/grid-puzzle.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/hidden-object.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/idle-incremental.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/level-maker.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/logic-puzzle.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/management-tycoon.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/metroidvania.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/mining.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/mmo.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/moba.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/parkour.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/party-game.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/pet-raising.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/physics-puzzle.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/platformer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/point-and-click.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/puzzle-platformer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/racing.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/real-time-strategy.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/rhythm.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/roguelike-deckbuilder.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/sailing.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/sandbox.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/shoot-em-up.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/skate-and-surf.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/soulslike.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/stealth.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/survival-crafting.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/survival-horror.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/survivors-like.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/tactical-rpg.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/tower-defense.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/traditional-roguelike.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/trivia-quiz.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/turn-based-jrpg.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/turn-based-strategy.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/twin-stick-shooter.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/visual-novel.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/walking-sim.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/chipsets/word-game.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/mashups.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/online-and-devices.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-prototype/references/genres/sources.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-qa-plan/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-qa-plan/references/plan-contract.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-quick-design/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-quick-design/assets/tuning.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-quick-design/assets/tweak-addition.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-quick-design/assets/small-system.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-regression-suite/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-regression-suite/references/report-and-manifest.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-release-checklist/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-release-checklist/references/evidence.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-release-checklist/references/checklist.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-retrospective/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-retrospective/references/inputs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-retrospective/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-retrospective/references/save.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-reverse-document/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-reverse-document/references/from-a-game.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-reverse-document/references/game-observations.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-reverse-document/references/analysis.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-reverse-document/references/documents.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/design-doc-from-implementation.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/architecture-doc-from-code.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/concept-doc-from-prototype.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/1-load.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/2-consistency.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/3-design-holism.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/4-scenarios.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/5-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/6-write.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-review-all-gdds/references/7-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-scope-check/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-security-audit/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-security-audit/references/categories.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-security-audit/references/brief.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-security-audit/references/report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/selection.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/web-existing.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/web-new.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/maintenance.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/version-and-risk.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/godot-language.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/preferences.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/configuration.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/commands.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/routing.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/reference-docs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/scaffold.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-setup-engine/references/verification.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-skill-improve/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-skill-test/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-skill-test/references/targets-and-records.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-skill-test/references/static.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/instruction-observations.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-skill-test/references/spec-and-category.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/testing/quality-rubric.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-skill-test/references/audit.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/testing/skill-test-spec.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/testing/agent-test-spec.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-smoke-check/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-smoke-check/references/runners.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-smoke-check/references/checks.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-smoke-check/references/verdict.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-soak-test/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-soak-test/references/observations.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/soak-test-protocol.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-plan/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-plan/references/context.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-plan/references/status.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-plan/references/drafts.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-plan/references/checks.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/pr-sprint.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-plan/references/save-and-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-status/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-status/references/build-order.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-sprint-status/references/sprint.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-start/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-start/references/read-and-route.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-start/references/assumptions-and-paths.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-done/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-done/references/review-gates.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-done/references/tech-debt-row.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-done/references/sprint-next.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-readiness/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-readiness/references/facts-and-policy.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-readiness/references/checklist.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-story-readiness/references/qa-lead-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-audio/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/sound-bible.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-combat/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-level/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/level-design-document.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-live-ops/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-live-ops/references/ownership-and-outputs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-narrative/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/nd-consistency.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-polish/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-qa/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-qa/references/evidence-and-verdict.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/test-evidence.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-release/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-release/references/coordination.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-ui/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-team-ui/references/coordination.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/templates/ux-spec.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-tech-debt/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-tech-debt/references/register.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-evidence-review/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-evidence-review/references/runtime.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-evidence-review/references/test-standards.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-flakiness/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-flakiness/references/results.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-flakiness/references/actions.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-helpers/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-helpers/references/engines.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/engine-reference/godot/VERSION.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-helpers/references/verification.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/references/setup-and-summary.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/references/godot.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/references/unity.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/references/unreal.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/references/web.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-test-setup/references/ci.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/2-gather-context.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/3-file-skeleton.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/4-authoring.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/sections-ux-spec.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/sections-hud.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/sections-patterns.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-design/references/5-crossref-handoff.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-review/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-review/references/ux-spec.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-review/references/hud.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-ux-review/references/patterns.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-vertical-slice/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-vertical-slice/references/build-and-checkpoint.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-vertical-slice/references/playtest-and-verdicts.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/templates/vertical-slice-report.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-write-changelog/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".agents/skills/game-studio-write-changelog/references/outputs.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/onboarding/game-studio/SKILL.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-accessibility-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ai-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-analytics-engineer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-art-director.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/ad-visual.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/ad-phase-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-audio-director.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-community-manager.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/templates/incident-response.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-creative-director.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/cd-gdd-align.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/cd-systems.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/cd-narrative.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/cd-phase-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-devops-engineer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-economy-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-engine-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-game-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/roles/game-designer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-gameplay-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-godot-csharp-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-godot-gdextension-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-godot-gdscript-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/scripts/godot-parse-check.gd"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-godot-shader-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-godot-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-lead-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/lp-code-review.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-level-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-live-ops-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-localization-lead.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-narrative-director.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-network-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-performance-analyst.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-producer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/pr-epic.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/pr-phase-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-prototyper.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-qa-lead.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/ql-story-ready.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-qa-tester.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-release-manager.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-security-engineer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-sound-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-systems-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/roles/systems-designer.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-technical-artist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-technical-director.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-architecture.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-system-boundary.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-engine-risk.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-manifest.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-change-impact.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": "studio/docs/director-gates/td-phase-gate.md"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-tools-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ue-blueprint-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ue-gas-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ue-replication-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ue-umg-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ui-programmer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-unity-addressables-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-unity-dots-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-unity-shader-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-unity-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-unity-ui-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-unreal-specialist.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-ux-designer.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-world-builder.toml"
+    },
+    {
+      "root": "/Users/tori/Desktop/Project/Claude-Code-Game-Studios/",
+      "path": ".codex/agents/game-studio-writer.toml"
+    }
+  ],
+  "unassessedFiles": [],
+  "issues": [],
+  "behaviorVerified": false,
+  "catalog": {
+    "status": "valid",
+    "counts": {
+      "skills": {
+        "total": 75,
+        "pending": 0,
+        "partial": 0,
+        "verified": 75
+      },
+      "agents": {
+        "total": 49,
+        "pending": 0,
+        "partial": 0,
+        "verified": 49
+      },
+      "aliases": {
+        "total": 3,
+        "pending": 0,
+        "partial": 0,
+        "verified": 3
+      }
+    },
+    "declaredComplete": true,
+    "behaviorVerified": false,
+    "issues": []
+  },
+  "inventory": {
+    "status": "valid",
+    "counts": {
+      "hooks": 18,
+      "scripts": 54,
+      "rules": 14
+    },
+    "registeredHooks": 15,
+    "sourceCoverageComplete": true,
+    "behaviorVerified": false,
+    "issues": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "src/index.html": "34a80d6eaaa166d1c073d01e80366016549eee6ed487152190f53fff724d71e1",
+  "src/rules.js": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+  "tests/scoring.test.mjs": "fb4d30dc04e3f656a151704f29bd357fffe0419874dfc69c308ad83959b1273c",
+  "src/config.js": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+  "src/room-audio.js": "19acf11348d1a129260a7ca7c709ff6df45190bab530143dab0ca622eb42529a",
+  "design/narrative/dialogue/courier-room.md": "f56103b011fd2e6df52dca42c2ad9c037b23e3425441568d9ed0e6cb48595246"
+}

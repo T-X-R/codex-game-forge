@@ -1,0 +1,18 @@
+schema_version: 1
+project:
+  name: Signal Room
+  stage: Production
+  goal: A small replayable Web scoring room
+engine:
+  name: Web
+  language: JavaScript
+  code_root: prototypes/imported
+  test_root: tests
+modes:
+  rigor: standard
+  review_mode: solo
+  automation: guided
+qa:
+  level: standard
+commands:
+  test: node --test --test-reporter=tap tests/scoring.test.mjs

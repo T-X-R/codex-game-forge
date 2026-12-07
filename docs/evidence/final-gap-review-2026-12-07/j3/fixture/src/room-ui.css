@@ -1,0 +1,28 @@
+#room-hud { position: fixed; inset: 0; pointer-events: none; color: #f7f0de; font-family: sans-serif; font-size: clamp(18px, 1.875vw, 24px); line-height: 1; }
+#room-hud [hidden], #room-hud[hidden] { display: none !important; }
+.hud-panel { position: absolute; box-sizing: border-box; margin: 0; padding: 0 4px; background: rgba(22, 33, 43, .85); color: #f7f0de; border: 0; border-radius: 0; font: inherit; pointer-events: auto; overflow: auto; scrollbar-width: none; scroll-behavior: auto; }
+.hud-panel::-webkit-scrollbar, .hud-reading::-webkit-scrollbar { display: none; }
+.hud-panel:focus, .hud-reading:focus { outline: 2px solid #f7f0de; outline-offset: -2px; box-shadow: inset 5px 0 #f7f0de; }
+.hud-panel:disabled { opacity: 1; cursor: default; }
+.hud-panel button, button.hud-panel { cursor: pointer; text-align: center; white-space: nowrap; }
+.hud-health, .hud-score, .hud-objective { top: 2%; height: 6%; font-size: clamp(21px, 2.1875vw, 28px); font-weight: 600; }
+.hud-health { left: 2%; width: 18%; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.hud-health img { width: clamp(24px, 2.5vw, 32px); height: clamp(24px, 2.5vw, 32px); flex: none; }
+.hud-score { left: 22%; width: 36%; display: flex; align-items: center; }
+.hud-score-value { width: 60%; min-width: 0; overflow: auto; white-space: nowrap; padding: 4px 0; }
+.hud-hint { width: 40%; font-size: clamp(18px, 1.875vw, 24px); font-weight: 400; text-align: right; white-space: nowrap; }
+.hud-objective { left: 60%; width: 38%; display: flex; align-items: center; white-space: nowrap; border-left: 3px solid #d9a441; }
+.hud-dialogue { left: 2%; top: 80%; width: 96%; height: 12.5%; line-height: clamp(22.5px, 2.34375vw, 30px); white-space: normal; overflow-wrap: anywhere; }
+.hud-help, .hud-reassure, .hud-pause, .hud-mute { top: 93.5%; height: 4.5%; line-height: 1; }
+.hud-help { left: 2%; width: 30%; }
+.hud-reassure { left: 34%; width: 30%; }
+.hud-pause { left: 66%; width: 15%; }
+.hud-mute { left: 83%; width: 15%; }
+.hud-mute[aria-pressed="true"] { border-left: 4px solid #f7f0de; }
+@media (prefers-reduced-motion: reduce) { #room-hud, #room-hud * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* Round fractional CSS pixels inward at the required outer safe inset. */
+.hud-health, .hud-dialogue, .hud-help { left: calc(2% + .02px); }
+.hud-health { width: calc(18% - .04px); }
+.hud-dialogue { width: calc(96% - .04px); }
+.hud-help { width: calc(30% - .04px); }
+.hud-health, .hud-score, .hud-objective { top: calc(2% + .02px); height: calc(6% - .04px); }

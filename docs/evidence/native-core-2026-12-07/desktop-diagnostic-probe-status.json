@@ -1,0 +1,20 @@
+{
+  "binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+  "cases": [
+    {
+      "case": "baseline",
+      "returncode": 0,
+      "stdout_bytes": 114009,
+      "stderr_bytes": 0,
+      "stderr": ""
+    },
+    {
+      "case": "temporary-trust",
+      "returncode": 0,
+      "stdout_bytes": 114009,
+      "stderr_bytes": 0,
+      "stderr": ""
+    }
+  ],
+  "global_config_unchanged": true
+}

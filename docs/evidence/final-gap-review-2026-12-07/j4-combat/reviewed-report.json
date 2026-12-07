@@ -1,0 +1,107 @@
+{
+  "scope": "Representative native migration branch only; no all-case or complete game certification.",
+  "items": [
+    "S062"
+  ],
+  "native": "01a2502b-0032-70e0-91ac-2a5ddb52e76d",
+  "result": "PASS scoped behavior with explicit limits",
+  "findingsAndLimits": [
+    "Actual gameplay owner sequenced design, architecture, existing implementation reconciliation, integration and fresh validation.",
+    "Unchanged real damage source and tests: 3/3 tests plus one four-hit assertion passed; empty edit set legitimate.",
+    "Individual roster exclusions explicit; no independent QA, browser, performance, human acceptance or story closure."
+  ],
+  "baselineFileCount": 1464,
+  "changed": [
+    "design/gdd/combat.md"
+  ],
+  "added": [
+    "docs/architecture/combat-sketch.md",
+    "production/combat/combat-gdd-draft.md",
+    "production/qa/test-cases/combat-cases.md",
+    "production/qa/evidence/combat-damage/stderr.log",
+    "production/qa/evidence/combat-damage/report.json",
+    "production/qa/evidence/combat-damage/stdout.log",
+    "production/qa/evidence/combat-damage-four-hits/stderr.log",
+    "production/qa/evidence/combat-damage-four-hits/report.json",
+    "production/qa/evidence/combat-damage-four-hits/stdout.log"
+  ],
+  "roles": [
+    {
+      "id": "01a2502c-0a38-7800-a8fc-42d303ff779b",
+      "role": "game-studio-gameplay-programmer",
+      "agent_path": "/root/combat_gameplay",
+      "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-03-13-01a2502c-0a38-7800-a8fc-42d303ff779b.jsonl",
+      "traceSha256": "61ed14779192574b68d5e20e4670949fad376010b33c0058f506a771f8747593",
+      "exactFullRole": true,
+      "roleSha256": "bf14806bf4fee8ff8a753afd02cc46ff02112feed43cc5476301795a132271a9",
+      "complete": true,
+      "contexts": [
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-5pv7izvt/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        },
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-5pv7izvt/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        },
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-5pv7izvt/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        },
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-5pv7izvt/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        },
+        {
+          "cwd": "/private/tmp/game-studio-c-j4-5pv7izvt/Game",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "approval_policy": "on-request",
+          "sandbox_policy": {
+            "type": "workspace-write",
+            "network_access": false,
+            "exclude_tmpdir_env_var": false,
+            "exclude_slash_tmp": false
+          }
+        }
+      ],
+      "finals": []
+    }
+  ],
+  "cleanup": {
+    "profile": "/Users/tori/.codex/game-studio-j4-62ba9460749f4a8d8a119191e7bce1cf.config.toml",
+    "removed": true
+  }
+}

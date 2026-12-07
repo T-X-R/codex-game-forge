@@ -1,0 +1,60 @@
+{
+  "notes": "Raw prompt bodies removed after extraction; no model or hooks executed. Dotted quoted trust key was ineffective; inline TOML was effective.",
+  "cases": [
+    {
+      "case": "baseline",
+      "original_stdout_sha256": "59550c4c9b024557cb1ea5dabf139a3d8a35602ad798627a3607fc02e7e59a4d",
+      "original_stdout_bytes": 114009,
+      "spawn": [
+        {
+          "fields": [
+            "fork_turns",
+            "message",
+            "model",
+            "reasoning_effort",
+            "task_name"
+          ],
+          "studio_role_count": 0,
+          "has_qa_tester": false
+        }
+      ]
+    },
+    {
+      "case": "temporary-trust",
+      "original_stdout_sha256": "881fd40efe7964291dd39fb5f7ec0c9a8ffe6e559cc25e1388ea51aca72da977",
+      "original_stdout_bytes": 114009,
+      "spawn": [
+        {
+          "fields": [
+            "fork_turns",
+            "message",
+            "model",
+            "reasoning_effort",
+            "task_name"
+          ],
+          "studio_role_count": 0,
+          "has_qa_tester": false
+        }
+      ]
+    },
+    {
+      "case": "temporary-trust-inline",
+      "original_stdout_sha256": "99faaa87d189767f06982994bf630e6ab3fbd6670ec26fa91fdcca36bdea61e2",
+      "original_stdout_bytes": 127623,
+      "spawn": [
+        {
+          "fields": [
+            "agent_type",
+            "fork_turns",
+            "message",
+            "model",
+            "reasoning_effort",
+            "task_name"
+          ],
+          "studio_role_count": 49,
+          "has_qa_tester": true
+        }
+      ]
+    }
+  ]
+}

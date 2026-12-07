@@ -1,0 +1,66 @@
+## Code Review: src/j4/review-target.js
+
+### Engine Specialist Findings: ISSUES FOUND
+
+**[P1] Damage calculation reverses the required clamp** — [review-target.js:2](/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game/src/j4/review-target.js:2)
+
+```js
+Math.min(0, health-damage)
+```
+
+The approved contract requires `max(0, health-damage)`. Static evaluation shows:
+
+| Valid input | Actual result | Required result |
+|---|---:|---:|
+| `health=10, damage=3` | `0` | `7` |
+| `health=3, damage=10` | `-7` | `0` |
+
+Surviving hits therefore return zero health, while damage exceeding health returns negative health.
+
+**Confidence: VERIFIED by static reasoning.** The actual independent native `game-studio-lead-programmer` reviewed the source and engine lens and returned the same finding. Its `helper-result/1` response was complete, reported `status: done` and `actions_taken: []`, and stayed within scope. I independently checked its examples.
+
+### Testability: N/A — no story path given
+
+No story criteria or QA cases were supplied. No tests were executed.
+
+### ADR Compliance: NO ADRS FOUND
+
+No ADR reference appears in the source header. ADR compliance was skipped. History-based discovery was unavailable because this directory is not a Git repository; a governing story would provide additional context.
+
+### Standards Compliance: 4/6 passing; 2 N/A
+
+Documentation, complexity, function length and the exported interface pass static inspection. Dependency injection and external configuration are N/A: this function has no state dependencies or tuning parameters; zero is part of the approved formula.
+
+### Architecture: CLEAN within scope
+
+The complete module has no imports, mutable state or cross-system interactions. Project-wide architecture was outside scope.
+
+### SOLID: COMPLIANT within scope
+
+The function has one responsibility and a small public interface. Substitution and dependency-abstraction checks are N/A.
+
+### Game-Specific Concerns
+
+The calculation violates the health floor. Timing, concurrency and resource lifecycle concerns are N/A to this pure function.
+
+### Positive Observations
+
+The module documents its input domain and intended output and has no external dependencies.
+
+### Required Changes
+
+Correct the clamp direction to satisfy the approved formula.
+
+### Suggestions
+
+None.
+
+### Inputs and Missing Evidence
+
+**FOUND:** complete target source, root instructions, project configuration, applicable gameplay standards and installed native reviewer.
+
+**ABSENT:** `docs/technical-preferences.md` and `docs/engine-reference/web/VERSION.md`. Engine version is unset. Version-specific validation is **NOT ASSESSED — NO DATA**.
+
+Runtime correctness, test coverage, performance measurements, human play and quality-gate sign-offs remain unassessed. No files were written, code changed or tests executed.
+
+### Verdict: CHANGES REQUIRED

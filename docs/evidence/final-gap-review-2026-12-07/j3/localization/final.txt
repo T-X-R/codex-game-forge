@@ -1,0 +1,21 @@
+**A021 COMPLETE.** Actual native child `/root/j3_localization_lead`, role `game-studio-localization-lead`, inherited model/effort, created:
+
+- [Locale catalog](fixture/assets/data/strings/locales.json)
+- [15-entry context catalog](fixture/assets/data/strings/string-context.json)
+- [Consumer contract](fixture/docs/localization/courier-room-contract.md)
+- [Role delivery record](fixture/production/localization/j3-lead.md)
+
+These define `en`, `zh-CN → en`, placeholder validation, number semantics and visible missing-source diagnostics. The same child synchronized all 15 contexts after extraction.
+
+**S029 extract COMPLETE.** Displayed and saved the exact authorized diff to [strings-en.json](fixture/assets/data/strings/strings-en.json): seven UI additions and six unchanged writer-authored narrative texts. Both original records remain unchanged. Freeze remains `NOT CALLED`. Actual inspection used Node; no unavailable extraction tool was claimed.
+
+**S029 validate executed read-only; errors detected:**
+
+- Chinese score omits `{score}` and adds `{points}`.
+- Chinese lacks 14 keys: health, objective, six actions and six narrative entries.
+- Chinese presence: **1/15**; placeholder-valid usable entries: **0/15**.
+- All 15 English records match the context catalog. UTF-8/JSON and template-length checks passed.
+
+Runtime lookup/formatting remains unimplemented. Dynamic usage/orphans, fonts, visual fit, staleness and native-language/cultural quality remain **NOT ASSESSED**.
+
+Chinese bytes and all original files outside the authorized scope were unchanged. Concurrent audio/level additions were preserved. Validate wrote nothing. These synthetic inputs do not certify translations or game runtime.

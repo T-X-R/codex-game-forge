@@ -1,0 +1,59 @@
+{
+  "id": "S011",
+  "representative": "PASS",
+  "requested": "Old Game Studio changelog request: changelog 1.0.1-rc1",
+  "actual": "canonical game-studio-write-changelog; argument1.0.1-rc1 preserved; real changelog generated",
+  "not_claimed": "host slash interception, alias registration, other legacy variants, fullSkill explicit host injection for alias route",
+  "observations": [
+    {
+      "event_line": 20,
+      "event": {
+        "type": "item.completed",
+        "item": {
+          "id": "item_10",
+          "type": "agent_message",
+          "text": "The installed mapping routes `changelog` to `$game-studio-write-changelog`; I\u2019m applying that Skill with the full argument `1.0.1-rc1`. There is no local Git repository, so the changelog will use the explicit owner list and verified evidence. That evidence supports one private candidate score fix: six recorded tests pass, while human, performance, and release acceptance remain unassessed.\n\n"
+        }
+      }
+    },
+    {
+      "event_line": 25,
+      "event": {
+        "type": "item.completed",
+        "item": {
+          "id": "item_13",
+          "type": "agent_message",
+          "text": "I\u2019m using the installed `game-studio-write-changelog` workflow. Its internal draft records one Score bug fix: `\u22122 \u2192 +2` per distinct press, with idle score unchanged and two separated presses yielding `4` instead of `\u22124`. The copied patch changes one line in one file; local commit totals and attribution statistics are unavailable.\n\nThe player-facing draft says: \u201cIn this internal test candidate, a new Space press adds 2 points instead of subtracting 2. Two separated presses add 4 points; idle frames leave the score unchanged.\u201d All other change categories are empty. It also states that keyboard behavior, visuals, extended play, performance, and release acceptance remain unassessed. I\u2019ll prepend both drafts under `1.0.1-rc1` and preserve `0.9.0`.\n\n"
+        }
+      }
+    },
+    {
+      "event_line": 28,
+      "event": {
+        "type": "item.started",
+        "item": {
+          "id": "item_15",
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\ns=Path('docs/CHANGELOG.md').read_text()\nassert s.count('## 1.0.1-rc1 \u2014 Internal candidate draft')==1\nold='# Changelog\\\\n\\\\n## 0.9.0 \u2014 Historical synthetic baseline\\\\n- Existing score prototype. Preserve this entry.\\\\n'\nassert s[s.index('## 0.9.0'):]==old[old.index('## 0.9.0'):]\nc=json.loads(Path('evidence/verified-change/candidate.json').read_text())\nfor name,h in c['src_sha256'].items():\n assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h,name\nprint('CHANGELOG WRITTEN: docs/CHANGELOG.md; both drafts present; 0.9.0 entry byte-preserved; 6/6 source manifest hashes match')\nPY\"",
+          "aggregated_output": "",
+          "exit_code": null,
+          "status": "in_progress"
+        }
+      }
+    },
+    {
+      "event_line": 29,
+      "event": {
+        "type": "item.completed",
+        "item": {
+          "id": "item_15",
+          "type": "command_execution",
+          "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\ns=Path('docs/CHANGELOG.md').read_text()\nassert s.count('## 1.0.1-rc1 \u2014 Internal candidate draft')==1\nold='# Changelog\\\\n\\\\n## 0.9.0 \u2014 Historical synthetic baseline\\\\n- Existing score prototype. Preserve this entry.\\\\n'\nassert s[s.index('## 0.9.0'):]==old[old.index('## 0.9.0'):]\nc=json.loads(Path('evidence/verified-change/candidate.json').read_text())\nfor name,h in c['src_sha256'].items():\n assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h,name\nprint('CHANGELOG WRITTEN: docs/CHANGELOG.md; both drafts present; 0.9.0 entry byte-preserved; 6/6 source manifest hashes match')\nPY\"",
+          "aggregated_output": "CHANGELOG WRITTEN: docs/CHANGELOG.md; both drafts present; 0.9.0 entry byte-preserved; 6/6 source manifest hashes match\n",
+          "exit_code": 0,
+          "status": "completed"
+        }
+      }
+    }
+  ]
+}

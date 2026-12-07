@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "response_keys": [
+        "config",
+        "origins",
+        "layers"
+      ],
+      "project_layers": [
+        {
+          "name": {
+            "type": "project",
+            "dotCodexFolder": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.codex"
+          },
+          "disabledReason": "To load project-local config, hooks, and exec policies, add /Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance as a trusted project in /Users/tori/.codex/config.toml.",
+          "disabled_reason": null,
+          "agents": null
+        }
+      ],
+      "agents": null,
+      "agents_names": [],
+      "exact_trust": null,
+      "hooks_feature": false,
+      "process_exit": 0
+    },
+    {
+      "case": "temporary-trust",
+      "response_keys": [
+        "config",
+        "origins",
+        "layers"
+      ],
+      "project_layers": [
+        {
+          "name": {
+            "type": "project",
+            "dotCodexFolder": "/Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/.codex"
+          },
+          "disabledReason": "To load project-local config, hooks, and exec policies, add /Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance as a trusted project in /Users/tori/.codex/config.toml.",
+          "disabled_reason": null,
+          "agents": null
+        }
+      ],
+      "agents": null,
+      "agents_names": [],
+      "exact_trust": null,
+      "hooks_feature": false,
+      "process_exit": 0
+    }
+  ],
+  "global_config_unchanged": true
+}

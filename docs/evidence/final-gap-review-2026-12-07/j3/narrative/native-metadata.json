@@ -1,0 +1,153 @@
+{
+  "group": {
+    "group": "narrative",
+    "code": 0,
+    "signal": null,
+    "threadId": "01a25015-1860-7d31-b688-2ecebb043504",
+    "status": "pending independent per-item/role evidence review"
+  },
+  "roles": [
+    {
+      "role": "game-studio-localization-lead",
+      "threadId": "01a2501b-d8bf-77c0-8e85-6f3b4411bee1",
+      "exactInstalledInstructions": true,
+      "policy": {
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      },
+      "terminalTime": "2026-12-07T10:46:49.247Z"
+    },
+    {
+      "role": "game-studio-narrative-director",
+      "threadId": "01a25015-dd30-7d63-be98-4becadd9c0e8",
+      "exactInstalledInstructions": true,
+      "policy": {
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      },
+      "terminalTime": "2026-12-07T10:44:53.646Z"
+    },
+    {
+      "role": "game-studio-writer",
+      "threadId": "01a25017-9238-7c42-9866-35102fb81c28",
+      "exactInstalledInstructions": true,
+      "policy": {
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      },
+      "terminalTime": "2026-12-07T10:46:07.001Z"
+    },
+    {
+      "role": "game-studio-world-builder",
+      "threadId": "01a25017-395a-7f21-ba11-9348da559011",
+      "exactInstalledInstructions": true,
+      "policy": {
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      },
+      "terminalTime": "2026-12-07T10:47:18.249Z"
+    }
+  ],
+  "spawns": [
+    {
+      "role": "game-studio-narrative-director",
+      "task": "narrative_director",
+      "time": "2026-12-07T10:38:59.868Z"
+    },
+    {
+      "role": "game-studio-world-builder",
+      "task": "world_builder",
+      "time": "2026-12-07T10:40:28.940Z"
+    },
+    {
+      "role": "game-studio-writer",
+      "task": "writer",
+      "time": "2026-12-07T10:40:51.741Z"
+    },
+    {
+      "role": "game-studio-localization-lead",
+      "task": "localization_lead",
+      "time": "2026-12-07T10:45:31.943Z"
+    }
+  ],
+  "privateTraceReferences": [
+    {
+      "privatePath": "narrative/raw/01a25015-1860-7d31-b688-2ecebb043504.jsonl",
+      "sha256": "57027f092d64033630a11130f628b1f74983f85afa428214e86b30e54e82eae8",
+      "published": false
+    },
+    {
+      "privatePath": "narrative/raw/01a25015-dd30-7d63-be98-4becadd9c0e8.jsonl",
+      "sha256": "3bfe699329130b0d8199cab2dfdb5abcada8e554a6c498b1b1a2f384043e31a2",
+      "published": false
+    },
+    {
+      "privatePath": "narrative/raw/01a25017-395a-7f21-ba11-9348da559011.jsonl",
+      "sha256": "c541c400dbe5bc1d367add7e18aa182ae9e2862e0efca7df1eac5209684a6465",
+      "published": false
+    },
+    {
+      "privatePath": "narrative/raw/01a25017-9238-7c42-9866-35102fb81c28.jsonl",
+      "sha256": "69f30900138408de3e000de5fe01f44ab70ca4acad84c460d92fbcd46c6f1a97",
+      "published": false
+    },
+    {
+      "privatePath": "narrative/raw/01a2501b-d8bf-77c0-8e85-6f3b4411bee1.jsonl",
+      "sha256": "22042c1f9897991d5be90610ecb70e66443e69f6fe99d22719749a9e7b4e6eef",
+      "published": false
+    }
+  ],
+  "scope": "Identity/call metadata only; no role instruction bodies, raw host sessions, inherited context or memory content published.",
+  "observedSkillEntryReads": [
+    {
+      "nativeItemId": "item_3",
+      "skill": "game-studio-team-narrative",
+      "installedPath": ".agents/skills/game-studio-team-narrative/SKILL.md",
+      "installedSha256": "f1ecb4b643b6dfdf4ee9c3f8c554a1b32235fdfb7d5fb5068e9f59c66e26a4b0",
+      "commandSha256": "eb20dbd3c11bb658f8f800f440beff84fcd20fe25ef060e0ebc46703a2132ef0",
+      "exitCode": 0,
+      "observation": "Literal installed entry read command completed; matching name header observed in its output. Instruction body excluded."
+    }
+  ],
+  "invocation": {
+    "executable": "codex",
+    "subcommand": "exec",
+    "sandbox": "workspace-write",
+    "strictConfig": true,
+    "skillsInstructionsIncluded": true,
+    "disabled": [
+      "plugins",
+      "apps",
+      "memories",
+      "hooks"
+    ],
+    "modelOverride": false,
+    "profile": "isolated project-only profile, removed",
+    "prompt": "narrative/input.txt",
+    "rawArgumentsSha256": "ace9e20d0faefa130e8cd7e640732e2d44c6b5026b99f738bc26a2a1cd73a39a"
+  }
+}

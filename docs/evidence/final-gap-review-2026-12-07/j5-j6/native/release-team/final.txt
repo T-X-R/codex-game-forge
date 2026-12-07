@@ -1,0 +1,20 @@
+已完成 `1.0.1-rc1` 的授权本地候选准备；整体 **BLOCKED/HOLD，PRODUCER: NO-GO**。目标仍为 2026-12-08 内部 desktop-Web，属于合成 fixture。
+
+实际完成：
+
+- package/lock 仅对齐版本；17 个候选输入哈希保持一致。
+- 新增并实际运行 [verify-candidate.cjs](/private/tmp/game-studio-c-j56-x97e_9fa/release/scripts/verify-candidate.cjs)，配置 [Node 24 CI](/private/tmp/game-studio-c-j56-x97e_9fa/release/.github/workflows/candidate.yml)。
+- 两次构建均为 6 文件、9,558 字节，完整哈希一致；实际测试 **6 pass、0 fail、0 skip**，其中当前 src 与历史 prototype 各 3 项。
+- 原始历史、失败证据、helper/README 均保留，无原文件缺失。
+
+| Skill | 实际状态 |
+|---|---|
+| team-release | 本地流程推进至独立 producer 决策；BLOCKED/HOLD |
+| release-checklist | 已刷新，52 项保留；NOT ASSESSED |
+| smoke-check | 已评估现有证据；NOT ASSESSED |
+| write-changelog / patch-notes | 既有草稿保持原样，未最终化 |
+| setup-engine | 仅只读检测，未完成配置或参考修复 |
+
+完整 smoke、零 open S1 证明、人类/物理输入、视觉、性能及其他保留条件仍缺失。远程 CI 未运行；未创建提交、分支或标签，未部署、公告或开展发布后监控。
+
+全部路径、证据和待办见[最终部分报告](/private/tmp/game-studio-c-j56-x97e_9fa/release/production/releases/release-report-1.0.1-rc1.md)。

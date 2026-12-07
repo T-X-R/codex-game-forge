@@ -1,0 +1,24 @@
+**S065 team-narrative: COMPLETE — narrative design only.** Actual ND-CONSISTENCY returned **APPROVE**; writer and canon polish passed; localization found no narrative blocker.
+
+Compiled finals:
+
+- [Narrative brief](fixture/design/narrative/courier-room-brief.md)
+- [Harbor notice custom](fixture/design/narrative/lore/harbor-notice-custom.md)
+- [Mira/Ren dialogue](fixture/design/narrative/dialogue/courier-room.md)
+- [Routed visual direction](fixture/design/narrative/courier-room-visual-direction.md)
+- [Routed level integration](fixture/design/narrative/courier-room-level-integration.md)
+
+All child drafts and reviews remain under `production/narrative/courier-room/`:
+
+| Observed native role and child identity | Exact artifacts | Outcome |
+|---|---|---|
+| **A022 narrative-director** — `/root/narrative_director` | `brief.md`, `consistency-review.md` | Authored direction; executed full ND-CONSISTENCY; APPROVE. |
+| **A048 world-builder** — `/root/world_builder` | `lore-harbor-notice-custom.md`, `polish-canon.md` | One optional face-up handover custom; remains **Provisional — proposed fixture detail**. |
+| **A049 writer** — `/root/writer` | `dialogue-courier-room.md`, `visual-direction.md`, `level-integration.md`, `polish-writer.md` | Four spoken strings, two choice labels; three spoken lines per path; safe reconvergence; polish PASS. |
+| **Localization lead** — `/root/localization_lead` | `i18n-review.md` | Genuine review completed; no narrative correction required. |
+
+Each selected child returned terminal results. Art-director and level-designer were excluded by small/full configuration; their perspectives were routed through writer without specialist approval claims.
+
+All six displayed strings are **10–60 characters**; +30% planning estimates reach 78. Existing Chinese catalog issues remain open: `ui.hud.score_label` has a placeholder mismatch, and `ui.hud.health_label` is missing. Translation bytes were preserved.
+
+All creative inputs remain synthetic. No engine, code/catalog implementation, browser, hearing, human accessibility, translation-quality, or fun acceptance is claimed. Next handoffs: `$game-studio-design-review`, `$game-studio-localize extract`, and the installed story implementation workflow.

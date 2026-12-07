@@ -1,0 +1,21 @@
+{
+  "item": "S001",
+  "branch": "adoption infra audit/save then selected H1 engine metadata repair",
+  "threadIds": [
+    "01a25009-c9d4-78e2-b2fe-63807ce7e88d",
+    "01a25011-5c32-7f32-9146-fdb8628f5d2f"
+  ],
+  "checks": {
+    "first_repair_actual_engine_preview_apply": true,
+    "actual_goal_apply": true,
+    "code_root_available": true,
+    "fourteen_protected_files_unchanged": true,
+    "original_six_copy_pairs_match": true,
+    "only_project_yaml_prior_file_changed": true,
+    "no_game_test_package_change": true,
+    "test_three_pass": true
+  },
+  "allChecks": true,
+  "scope": "actual CLI settings repair; no broad compatibility claim",
+  "evidence": "/private/tmp/game-studio-c-j1-4541249/Shared Web game/production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo"
+}

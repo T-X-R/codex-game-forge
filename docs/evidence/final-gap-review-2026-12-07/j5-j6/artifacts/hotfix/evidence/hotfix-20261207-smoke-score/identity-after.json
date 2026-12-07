@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-07T11:15:08.647716+00:00",
+  "src_sha256": {
+    "src/assets/fixture.png": "47839320dd68a744e7ff9e91d1c5c5899142dc739320089a668a8df52edc53fe",
+    "src/assets/provenance.yaml": "1ed868e9585e88eddddfd094c9f3610a16fbd218d3ef63437cd38792f1813b67",
+    "src/config.js": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+    "src/index.html": "633d2ee8358cc5088bbef6f79645f0d66065bc97146f26e365420f7221afaf55",
+    "src/rules.js": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+    "src/tune.js": "37055da7d31dbf517245cefa7135559ea855231a64d3dbcd196d3cb86335de91"
+  },
+  "unchanged": true
+}

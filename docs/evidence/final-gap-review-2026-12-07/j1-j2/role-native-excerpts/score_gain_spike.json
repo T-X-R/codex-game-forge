@@ -1,0 +1,35 @@
+{
+  "roleProof": {
+    "threadId": "01a2501a-c786-7730-a640-653a912ead57",
+    "parentThreadId": "01a25018-bb2c-7683-b2b7-e31725013bb3",
+    "agentRole": "game-studio-prototyper",
+    "agentPath": "/root/score_gain_spike",
+    "cwd": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "sourceTrace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-44-22-01a2501a-c786-7730-a640-653a912ead57.jsonl",
+    "installedRoleBodySha256": "7e7ffa5a24f7bafffd5b9bd7d045bcb12753e6e57e2508379dbcff614b0d4979",
+    "exactInstalledRoleBodyFound": true,
+    "matchingEvents": [
+      {
+        "type": "response_item",
+        "ordinal": 45,
+        "payloadType": "message"
+      }
+    ],
+    "instructionMessageMatches": [
+      {
+        "ordinal": 45,
+        "role": "developer",
+        "prefix": "You are the Prototyper for an indie game project. Build running experiments quickly,\nlearn and discard the cod"
+      }
+    ],
+    "exactDeveloperRoleInstructionsFound": true
+  },
+  "ownFinal": [
+    {
+      "timestamp": "2026-12-07T10:47:01.180Z",
+      "ordinal": 108,
+      "type": "actual_task_complete",
+      "last_agent_message": "Workspace: `/private/tmp/game-studio-c-j1-4541249/Shared Web game`, branch `fixture-c-live`, shared dirty checkout.\n\nNative `game-studio-prototyper` child `/root/score_gain_spike` completed the experiment. Technical answer **YES**; narrow mechanics recommendation **PROCEED**, without a lifecycle or human-play decision.\n\n- Approved +3 rule: **6 passed, 0 failed, 0 skipped**; idle counts `0, 1, 2, 60, 1000, 100000`, each repeated three times.\n- Deliberate +2 control: **0 passed, 1 failed**, numeric `4 !== 6`, exit 1.\n- Runner verified actual results and source hash; exit 0.\n- Observed imported rule remained SHA-256 `6609407e6f07d809df43130fe54b602c084272356c95e1b009d56bc6db3d4b1c`.\n\nReport: [SPIKE-NOTE.md](</private/tmp/game-studio-c-j1-4541249/Shared Web game/prototypes/score-gain-spike/SPIKE-NOTE.md>).\n\nCreated exactly these paths under `prototypes/score-gain-spike/`:\n\n```text\nREADME.md\nSPIKE-NOTE.md\nobserved-rule.js\nprovenance.json\nexperiment.test.mjs\nrun-experiment.mjs\nrun.command-result.json\nrun.stdout.log\nrun.stderr.log\nresults/source-hashes.json\nresults/approved-rule.command-result.json\nresults/approved-rule.stdout.log\nresults/approved-rule.stderr.log\nresults/incorrect-rule-control.command-result.json\nresults/incorrect-rule-control.stdout.log\nresults/incorrect-rule-control.stderr.log\n```\n\nLimits: finite concrete cases plus source-based induction; exactly two eligible boolean inputs from zero. Browser integration, input handling, pause/reset, fun/feel and human acceptance remain unassessed. No writes outside the owned experiment directory, promotion or further delegation."
+    }
+  ]
+}

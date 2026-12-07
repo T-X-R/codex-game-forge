@@ -1,0 +1,2098 @@
+{
+  "scope": "Public compact C-J3 domain evidence; private source hashes allow local audit. Manifest excludes itself. No rawhost/memory/installedruntime payloads.",
+  "files": [
+    {
+      "path": "visual/reviewed-report.json",
+      "bytes": 3087,
+      "sha256": "8b1fce84b86b352c058680aecb9614efdbae4a586ec0696ed9cefba962afe7c1",
+      "privateSourceRelativePath": "visual/reviewed-report.json",
+      "privateSourceSha256": "5f30ba897c250ef88e023390e68d8f20f1638ab042fa04c080acd6d56286ca1b",
+      "pathSanitized": true
+    },
+    {
+      "path": "visual/native-metadata.json",
+      "bytes": 5088,
+      "sha256": "cfe6b2764457d1a7becd9cf822a1198b9054fe309c24bce0f3bc830f8887dca5",
+      "privateSourceRelativePath": "visual/native-role-evidence.json",
+      "privateSourceSha256": "ac0b6ae5e13b1ac1abb3b133025c77a7d8a0a26d3ed0fb2492ec5d01bca774eb",
+      "pathSanitized": true
+    },
+    {
+      "path": "visual/input.txt",
+      "bytes": 3918,
+      "sha256": "b782045d918d9e2dd7b227713979da58911ad3c5a22f31a239903d7517b2375a",
+      "privateSourceRelativePath": "visual/input.txt",
+      "privateSourceSha256": "da5c6273b9b13fef25956cabc1bf19fc7875ab0b076d50e00db5e5aaf9964975",
+      "pathSanitized": true
+    },
+    {
+      "path": "visual/final.txt",
+      "bytes": 3399,
+      "sha256": "4ef06e7f0210e2740f165bd9de69deccec4706a2b67fa639d7fea6539bb08d08",
+      "privateSourceRelativePath": "visual/final.txt",
+      "privateSourceSha256": "ba28f451c7245e42ef2b1cbf36711b14bd3f95699ab91bb909c115fc08856fa2",
+      "pathSanitized": true
+    },
+    {
+      "path": "visual/result.json",
+      "bytes": 174,
+      "sha256": "38581b607c80dfee5dbbac780b1b148d454529e0a0f549e2e350ecb20478c35c",
+      "privateSourceRelativePath": "visual/result.json",
+      "privateSourceSha256": "38581b607c80dfee5dbbac780b1b148d454529e0a0f549e2e350ecb20478c35c",
+      "pathSanitized": false
+    },
+    {
+      "path": "narrative/reviewed-report.json",
+      "bytes": 2224,
+      "sha256": "7eab53122ac497fa116462aa96ba502b7e63151b86df4faf098777b995df0a52",
+      "privateSourceRelativePath": "narrative/reviewed-report.json",
+      "privateSourceSha256": "5ae574a3469d6781cbfb496699eeeb472ffac0de50aa48375d44ab289ed74a61",
+      "pathSanitized": true
+    },
+    {
+      "path": "narrative/native-metadata.json",
+      "bytes": 4892,
+      "sha256": "6eb0d70df476fc3d43baf8b8bf11a95c37f955de900fc22b54289a81db2baf0a"
+    },
+    {
+      "path": "narrative/input.txt",
+      "bytes": 3344,
+      "sha256": "9d9d594f9b77df01f53abe294a4e4fcd02e67e5eaef28fdba313acfdc95837b3",
+      "privateSourceRelativePath": "narrative/input.txt",
+      "privateSourceSha256": "60cb10d9057c9af00f1051f83bbc14c8b40b5e32829510f580d67db30c239940",
+      "pathSanitized": true
+    },
+    {
+      "path": "narrative/final.txt",
+      "bytes": 2253,
+      "sha256": "580dd536ef00192fa4153503f528b697c21c9c624375a7e9cc0be0c27efe1378",
+      "privateSourceRelativePath": "narrative/final.txt",
+      "privateSourceSha256": "69c4d6dfb039c4074e05d0c858b4040e6793253d51e62cb5c188d6f911df9d6b",
+      "pathSanitized": true
+    },
+    {
+      "path": "narrative/result.json",
+      "bytes": 177,
+      "sha256": "19188bcf9e9263a77a01fd15c350618c405042070276fcfbe5ab237bf18591af",
+      "privateSourceRelativePath": "narrative/result.json",
+      "privateSourceSha256": "19188bcf9e9263a77a01fd15c350618c405042070276fcfbe5ab237bf18591af",
+      "pathSanitized": false
+    },
+    {
+      "path": "localization/reviewed-report.json",
+      "bytes": 1818,
+      "sha256": "abad5372cf3f7e776d64ac6684bb4e02841c516f26fd9cbb65e5d2984e1fabf2",
+      "privateSourceRelativePath": "localization/reviewed-report.json",
+      "privateSourceSha256": "e50ef4df984396af0c3018ae5fe84c38a5c8f756cbd537e176ddd1f39f7496a6",
+      "pathSanitized": true
+    },
+    {
+      "path": "localization/native-metadata.json",
+      "bytes": 3081,
+      "sha256": "b4f222fd36907f88d8a691773e6ae2961857257a08da75501b843836e3eb7fe6",
+      "privateSourceRelativePath": "localization/native-role-evidence.json",
+      "privateSourceSha256": "2febedd3a9bf0c90c01f530724f2f000ccdb2edcda49f6033d0523131cb53a36",
+      "pathSanitized": true
+    },
+    {
+      "path": "localization/input.txt",
+      "bytes": 3777,
+      "sha256": "d5f8295317c87b0d825b0a32090944192c1cfffa2721039407d3e0072cf5b4cf",
+      "privateSourceRelativePath": "localization/input.txt",
+      "privateSourceSha256": "381f5ae3092d6f67adea63bdbf02a88a43717a9c96725edc485b51c6fe0295f0",
+      "pathSanitized": true
+    },
+    {
+      "path": "localization/final.txt",
+      "bytes": 1707,
+      "sha256": "167e2ea052172981c561fcbdfed6816d7ef0ef623f3e0c9189cfcd7c14bcb949",
+      "privateSourceRelativePath": "localization/final.txt",
+      "privateSourceSha256": "04cf979136ecace921d70c1441e817b96ffaf73ab6479b6c2f91416c5356b390",
+      "pathSanitized": true
+    },
+    {
+      "path": "localization/result.json",
+      "bytes": 180,
+      "sha256": "58d75997c1cf9ed36ada0257d9c314b4b3a5d5da6ac3ac24a8977bf17158a921",
+      "privateSourceRelativePath": "localization/result.json",
+      "privateSourceSha256": "58d75997c1cf9ed36ada0257d9c314b4b3a5d5da6ac3ac24a8977bf17158a921",
+      "pathSanitized": false
+    },
+    {
+      "path": "audio/reviewed-report.json",
+      "bytes": 1574,
+      "sha256": "3aecc9553180db415c2fb00c314bf788b7f49e9191197eaade57d6902759fe5e",
+      "privateSourceRelativePath": "audio/reviewed-report.json",
+      "privateSourceSha256": "c8191581c8abc425f2d2f0f78ef873cc81b24149e6f1f0e8686c7164199b72cb",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio/native-metadata.json",
+      "bytes": 6123,
+      "sha256": "3970f3579f8b91b275f8a096e004e63dba7608e05755e7a24f1e5bde7e7250e2",
+      "privateSourceRelativePath": "audio/native-role-evidence.json",
+      "privateSourceSha256": "36c04b6eff4bec63c95270766491fd1fdc588428c147c1433c38e9ba9d3a1b19",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio/input.txt",
+      "bytes": 3069,
+      "sha256": "250599a7869df5e5b06d5a5fa2fc647b8cc0a531948f4be0f945f10d7b4e3deb",
+      "privateSourceRelativePath": "audio/input.txt",
+      "privateSourceSha256": "228e106844864de5c4e149ea765e182f6126247e57c4beab492b41468f3c88d6",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio/final.txt",
+      "bytes": 1616,
+      "sha256": "8860d2c9d1e9faba081003e8583d13475cfb970d2259b97f7e075d49f6ec897c",
+      "privateSourceRelativePath": "audio/final.txt",
+      "privateSourceSha256": "ea81bbcbd9974a8ccf2a3579b5ecb796c7271ea9d5118a3d3d519388f6a95001",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio/result.json",
+      "bytes": 173,
+      "sha256": "ebfac57d3efd00164a5b81291807d5b673cc4c7b781edd90dbd20ece0e0f9916",
+      "privateSourceRelativePath": "audio/result.json",
+      "privateSourceSha256": "ebfac57d3efd00164a5b81291807d5b673cc4c7b781edd90dbd20ece0e0f9916",
+      "pathSanitized": false
+    },
+    {
+      "path": "audio-contract/reviewed-report.json",
+      "bytes": 1230,
+      "sha256": "ed12b19d9170e3ac14b08f268ee8a79e8b9cafa601e472d1336e6a23a1e95b09",
+      "privateSourceRelativePath": "audio-contract/reviewed-report.json",
+      "privateSourceSha256": "be68a70484ca14731fbc8163e50d8d01ba9a0d2a40488836ec7081e33b0bcf2b",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio-contract/native-metadata.json",
+      "bytes": 5683,
+      "sha256": "0c40e55be3e52f5b6ea4b54200c6268ab76c1634cd0a222a41cf6580141af8b4",
+      "privateSourceRelativePath": "audio-contract/native-role-evidence.json",
+      "privateSourceSha256": "39a8f411d0638fc65e1b35f735389b8786e64fd03afa3141e9f03132804074aa",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio-contract/input.txt",
+      "bytes": 1886,
+      "sha256": "a713313d8757db02feda87513b07bd7636ca76af1b5929be14c090dbd7ceaa95",
+      "privateSourceRelativePath": "audio-contract/input.txt",
+      "privateSourceSha256": "a713313d8757db02feda87513b07bd7636ca76af1b5929be14c090dbd7ceaa95",
+      "pathSanitized": false
+    },
+    {
+      "path": "audio-contract/final.txt",
+      "bytes": 887,
+      "sha256": "c8929d645448efa088f0b6c674e797254a82ee2e0a1b0ee4e2c2538447a8291f",
+      "privateSourceRelativePath": "audio-contract/final.txt",
+      "privateSourceSha256": "752e8c2448518de7a294bd0b1404be9c8e117ec45501bc80190dae9078d98004",
+      "pathSanitized": true
+    },
+    {
+      "path": "audio-contract/result.json",
+      "bytes": 182,
+      "sha256": "96260f9a0f49f52273680215dd377a95c6b0be098e25d7f735b7983e2ba908c4",
+      "privateSourceRelativePath": "audio-contract/result.json",
+      "privateSourceSha256": "96260f9a0f49f52273680215dd377a95c6b0be098e25d7f735b7983e2ba908c4",
+      "pathSanitized": false
+    },
+    {
+      "path": "level/reviewed-report.json",
+      "bytes": 1361,
+      "sha256": "869e59398f2aee0aef215ca38c07dcc9bd99a7cb8549898b01d08f387894322f",
+      "privateSourceRelativePath": "level/reviewed-report.json",
+      "privateSourceSha256": "6f25d466293bbfcd02a758a2015732930d351617eb13c8571712768fa2998c9b",
+      "pathSanitized": true
+    },
+    {
+      "path": "level/native-metadata.json",
+      "bytes": 6095,
+      "sha256": "b81d46a18107dadaf4693f44d7ca9090f4d701555a80dea8204388e4923e6d2f",
+      "privateSourceRelativePath": "level/native-role-evidence.json",
+      "privateSourceSha256": "f6014b4c7c31f09068d261f2847fc83dbfba5b0f39f5e2218c465943a1a5b93a",
+      "pathSanitized": true
+    },
+    {
+      "path": "level/input.txt",
+      "bytes": 2072,
+      "sha256": "84b10a845a6c287f3153a937ef5af07bf1b47733e97be82b6e7fbc7dc80aafe4",
+      "privateSourceRelativePath": "level/input.txt",
+      "privateSourceSha256": "c5ebe68395eb64685e335b0ffb162707475b221f5eeac1d4171f97eb82e61f5c",
+      "pathSanitized": true
+    },
+    {
+      "path": "level/final.txt",
+      "bytes": 892,
+      "sha256": "fd542cd4a3d033cd5f5fb34269a93e3dd4da555815cbe876d90666c3559d3700",
+      "privateSourceRelativePath": "level/final.txt",
+      "privateSourceSha256": "8212f1f9c3b044bb6b3363e4b3762b5c65ce1dbe57e601a49e60c846365e700a",
+      "pathSanitized": true
+    },
+    {
+      "path": "level/result.json",
+      "bytes": 173,
+      "sha256": "cc74cf4a9143a57b4bbe4927c607ffee70a97babe379e36953bb6de906abf7da",
+      "privateSourceRelativePath": "level/result.json",
+      "privateSourceSha256": "cc74cf4a9143a57b4bbe4927c607ffee70a97babe379e36953bb6de906abf7da",
+      "pathSanitized": false
+    },
+    {
+      "path": "ux/reviewed-report.json",
+      "bytes": 1068,
+      "sha256": "7f20e295405e50eb0a9ea67e537376c764f25ddb6a8f7dc905fee79fd9d0b76f",
+      "privateSourceRelativePath": "ux/reviewed-report.json",
+      "privateSourceSha256": "01646619cd1cb7488827ad2f92e333f340336b214bd5d3b4bf154e79921a859a",
+      "pathSanitized": true
+    },
+    {
+      "path": "ux/native-metadata.json",
+      "bytes": 3520,
+      "sha256": "b683b5c0def73f75124fe83354620a2f5e7fd46e863d21dcd82c2031bd980d2b",
+      "privateSourceRelativePath": "ux/native-role-evidence.json",
+      "privateSourceSha256": "238a0de1115e8a6f1b0c8c3ddbf670d947fab4eaa420067ef43c367129867007",
+      "pathSanitized": true
+    },
+    {
+      "path": "ux/input.txt",
+      "bytes": 3246,
+      "sha256": "fe1670a2491f7e91d7245f2ebf8ce3c7d3b266a7016deacce7c728e69cd75670",
+      "privateSourceRelativePath": "ux/input.txt",
+      "privateSourceSha256": "25b56577efc14befb754eca30a1f0135dab6f477f3450a5819dcdd47b1f2f2a7",
+      "pathSanitized": true
+    },
+    {
+      "path": "ux/final.txt",
+      "bytes": 5229,
+      "sha256": "84472d7d2cfd117c0e5653a81a01009e53c7f31aabf11def580a11380f0b2f6e",
+      "privateSourceRelativePath": "ux/final.txt",
+      "privateSourceSha256": "8665b84516959018d49e5c5c1a69cb8bc3e05cdbb1983e201f48d454dd35e557",
+      "pathSanitized": true
+    },
+    {
+      "path": "ux/result.json",
+      "bytes": 170,
+      "sha256": "4bcfb3f474c248fd689e4c49e3c378b8abd72244af134edce452c4dfb811b6c5",
+      "privateSourceRelativePath": "ux/result.json",
+      "privateSourceSha256": "4bcfb3f474c248fd689e4c49e3c378b8abd72244af134edce452c4dfb811b6c5",
+      "pathSanitized": false
+    },
+    {
+      "path": "model/reviewed-report.json",
+      "bytes": 2356,
+      "sha256": "056c8fe31e32c14df95a287a32274270b58243245c3637849ba34cac971e0bfb",
+      "privateSourceRelativePath": "model/reviewed-report.json",
+      "privateSourceSha256": "6d676dbe85ec14cd0afde9b7dba0b1aced84dbc1ec3056b4557bd66c20941d80",
+      "pathSanitized": true
+    },
+    {
+      "path": "model/native-metadata.json",
+      "bytes": 3058,
+      "sha256": "e7d4d1548e0ba21c81e8de911e37837ae18a9769079c618daa45913ec2714977",
+      "privateSourceRelativePath": "model/native-role-evidence.json",
+      "privateSourceSha256": "06564854e3c95e29fb8c5e1b7f43e9532a8baced8d7c1219984e448d0c1bceac",
+      "pathSanitized": true
+    },
+    {
+      "path": "model/input.txt",
+      "bytes": 4602,
+      "sha256": "3dafcda40f4c73e7e870366b77e8e96596998753a7eccbbc6fc5c9dc85bdefe9",
+      "privateSourceRelativePath": "model/input.txt",
+      "privateSourceSha256": "81044d8b853c5f81ac89584547fb4f0e5603fc552b6054d5e6d176c04cd6029b",
+      "pathSanitized": true
+    },
+    {
+      "path": "model/final.txt",
+      "bytes": 1518,
+      "sha256": "2f5fcf29a16683e43d2dd02831f43191fc587838b842363f854a4e0f92959977",
+      "privateSourceRelativePath": "model/final.txt",
+      "privateSourceSha256": "15be241e7fb7278ef579322fd358c91130f3aa02f57f476e919f3657cc8476a6",
+      "pathSanitized": true
+    },
+    {
+      "path": "model/result.json",
+      "bytes": 173,
+      "sha256": "fccf49a7583e59a1c0a6bf0d2af5361e1cc046a61b0029b7c3d185669430c3c1",
+      "privateSourceRelativePath": "model/result.json",
+      "privateSourceSha256": "fccf49a7583e59a1c0a6bf0d2af5361e1cc046a61b0029b7c3d185669430c3c1",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/native-metadata.json",
+      "bytes": 6576,
+      "sha256": "78d19d4cca988babf17c3c3e10b7db335846a9b9f301fe3091827e2a0b49f19d",
+      "privateSourceRelativePath": "ui/native-role-evidence.json",
+      "privateSourceSha256": "045c9ae611e008f926ed17a5b46439bab78a35a72413d1da1dfe9833084401a3",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui/input.txt",
+      "bytes": 11194,
+      "sha256": "d34fbadf65b70401d1ef744ee7c41bbd57b11be1020cba7dd65ad7ace71d8cce",
+      "privateSourceRelativePath": "ui/input.txt",
+      "privateSourceSha256": "ebcd8e529d56d0fa6afa9bfb535aa726ed8ff69e5c635cf6b7df84b784d41b27",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui/final.txt",
+      "bytes": 1283,
+      "sha256": "cd138bdc0d9ccc00e96913c67bab42410bc8c9fd38f594cacb1561688ae90c94",
+      "privateSourceRelativePath": "ui/final.txt",
+      "privateSourceSha256": "1e5e4ea7e16637459ff849e6924bdb55d8fbe09e9d63085de72b466f1da92f5d",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui/result.json",
+      "bytes": 170,
+      "sha256": "39d7dfaeb52d4fa1726628feea4c6f2130101e04e6be249bf651d96ad9b615e2",
+      "privateSourceRelativePath": "ui/result.json",
+      "privateSourceSha256": "39d7dfaeb52d4fa1726628feea4c6f2130101e04e6be249bf651d96ad9b615e2",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/initial-blocked-review.json",
+      "bytes": 632,
+      "sha256": "35719b9715b33b56bbef9fde1df62a2e1ae6081a40f8fc0bbe4ac4788d3be98e",
+      "privateSourceRelativePath": "ui/initial-blocked-review.json",
+      "privateSourceSha256": "9ee9bc66312ebcbde6830fa0e1d83c221d4efb28b5baabc4d6029f39284b5de1",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui-complete/reviewed-report.json",
+      "bytes": 3901,
+      "sha256": "a48f750ab6786112ff37dc2f698744a8fc9b3f04344f16686840375fd1195957",
+      "privateSourceRelativePath": "ui-complete/reviewed-report.json",
+      "privateSourceSha256": "ee4ef35ec92fd327b8db9fc993ee845749faf4ff8dc91e946fcad431153245fd",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui-complete/native-metadata.json",
+      "bytes": 5843,
+      "sha256": "9fb194a642b8782e4d7edffd52ed61d91819107a01c23b449cb9948c95c7b803",
+      "privateSourceRelativePath": "ui-complete/native-role-evidence.json",
+      "privateSourceSha256": "0bd3e1d3e7e5af052c0176142ff9150e30ff23e87103b6077b2b689f3ead68c6",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui-complete/input.txt",
+      "bytes": 5085,
+      "sha256": "b7ec776bb2c8acfcdda35c808e69996ba22d760c029955c72c23762dd8b4dc4b",
+      "privateSourceRelativePath": "ui-complete/input.txt",
+      "privateSourceSha256": "d8de79783655dbb41db78350d72620fabd95954eb100e71275031b169ab45773",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui-complete/final.txt",
+      "bytes": 1405,
+      "sha256": "bbf65a7426999f761119a4ffc91633b8db1141a6ad550f8e024abd942c15c621",
+      "privateSourceRelativePath": "ui-complete/final.txt",
+      "privateSourceSha256": "8836944fc661528f555af7236fe0d908652ab518836504e6d50a010ef3f727f3",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui-complete/result.json",
+      "bytes": 179,
+      "sha256": "b2caf198e24379ea7d24100d291965813a9ed79ce0c93da6ec85e7d609bf2f83",
+      "privateSourceRelativePath": "ui-complete/result.json",
+      "privateSourceSha256": "b2caf198e24379ea7d24100d291965813a9ed79ce0c93da6ec85e7d609bf2f83",
+      "pathSanitized": false
+    },
+    {
+      "path": "visual/logs/red.stdout.txt",
+      "bytes": 1329,
+      "sha256": "339904b0b429be0108c0033c61cf0d4d871a613b48a5f6a6cb1829a02513bde7"
+    },
+    {
+      "path": "visual/logs/red.json",
+      "bytes": 158,
+      "sha256": "701eac4afc88b30956a77f8b884763706049be8de32150fe867bc0558510aabb"
+    },
+    {
+      "path": "visual/logs/green.stdout.txt",
+      "bytes": 629,
+      "sha256": "a4718baed015a2401e9fa838157bac1eaa3fbca482dc46977470819ab8800dd2"
+    },
+    {
+      "path": "visual/logs/green.json",
+      "bytes": 160,
+      "sha256": "1ac06bb8f36713630ab86eab46f4bfd4e8616524aee8682b8c5e9aa5a2f8b68d"
+    },
+    {
+      "path": "visual/logs/pipeline.stdout.txt",
+      "bytes": 880,
+      "sha256": "18c2fb6e6c4da582d6a6f9aae87c7c415ce1dfcb4140352f855b16d2677ec1bd"
+    },
+    {
+      "path": "visual/logs/pipeline.json",
+      "bytes": 163,
+      "sha256": "66f25553e26e1bc977f9a7822bb8ca6ada1e2f71008baf094da6020f43fae944"
+    },
+    {
+      "path": "fixture/design/accessibility-requirements.md",
+      "bytes": 334,
+      "sha256": "4b80c44ad1315c6d34c1f518f62b014bfd277545230a9ff47896aac92b1e8539",
+      "privateSourceRelativePath": "Courier room/design/accessibility-requirements.md",
+      "privateSourceSha256": "4b80c44ad1315c6d34c1f518f62b014bfd277545230a9ff47896aac92b1e8539",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/art/art-bible.md",
+      "bytes": 23515,
+      "sha256": "c2490a3781ddbfc337bdba38da7eeaeb75586727490985841dc672b852bf8917",
+      "privateSourceRelativePath": "Courier room/design/art/art-bible.md",
+      "privateSourceSha256": "c2490a3781ddbfc337bdba38da7eeaeb75586727490985841dc672b852bf8917",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/assets/asset-manifest.md",
+      "bytes": 1440,
+      "sha256": "e42b41af5c1602f1e0c1f4039fb48fe5c434a16ea0ca07d43842f3212f676a7f",
+      "privateSourceRelativePath": "Courier room/design/assets/asset-manifest.md",
+      "privateSourceSha256": "e42b41af5c1602f1e0c1f4039fb48fe5c434a16ea0ca07d43842f3212f676a7f",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/assets/specs/courier-room-assets.md",
+      "bytes": 8301,
+      "sha256": "6f652208ef3bf0ff6d98f664879896a415f7c7602f2ddf1c774723b0278af5de",
+      "privateSourceRelativePath": "Courier room/design/assets/specs/courier-room-assets.md",
+      "privateSourceSha256": "6f652208ef3bf0ff6d98f664879896a415f7c7602f2ddf1c774723b0278af5de",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/audio/audio-courier-room.md",
+      "bytes": 13750,
+      "sha256": "2a9a6050e6029beb3385d63d7f62124b5458e09519c4da8e1049f2e5ec844d9c",
+      "privateSourceRelativePath": "Courier room/design/audio/audio-courier-room.md",
+      "privateSourceSha256": "e83d268ec951b7924714757daf1508ae381b3f98ef4fef9106169723e1622f2b",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/design/game-brief.md",
+      "bytes": 670,
+      "sha256": "864dc07c7743d2bd1c97b7821087e79f8902c56c4016e8d3ba4086cdcd1f30c6",
+      "privateSourceRelativePath": "Courier room/design/game-brief.md",
+      "privateSourceSha256": "864dc07c7743d2bd1c97b7821087e79f8902c56c4016e8d3ba4086cdcd1f30c6",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/gdd/courier-room.md",
+      "bytes": 601,
+      "sha256": "613913f429391e2fdfe812b4e5d05f168bf2c2b0c7998602d86fecf988bf7657",
+      "privateSourceRelativePath": "Courier room/design/gdd/courier-room.md",
+      "privateSourceSha256": "613913f429391e2fdfe812b4e5d05f168bf2c2b0c7998602d86fecf988bf7657",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/gdd/systems-index.md",
+      "bytes": 115,
+      "sha256": "8abbadd290bf3f19d6e44a171568f28e42af94f2d5de2b6d909eeb2e1a095b3e",
+      "privateSourceRelativePath": "Courier room/design/gdd/systems-index.md",
+      "privateSourceSha256": "8abbadd290bf3f19d6e44a171568f28e42af94f2d5de2b6d909eeb2e1a095b3e",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/levels/courier-room.md",
+      "bytes": 28037,
+      "sha256": "07118384d9e6364688825d732e32a16731d69c58f654a6cdb920d8d31a605d0d",
+      "privateSourceRelativePath": "Courier room/design/levels/courier-room.md",
+      "privateSourceSha256": "07118384d9e6364688825d732e32a16731d69c58f654a6cdb920d8d31a605d0d",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/characters/mira.md",
+      "bytes": 158,
+      "sha256": "f90f10cdbf5043658215ceb6d9d3cb3d15d9c551b0b93b33958cec2924e0da45",
+      "privateSourceRelativePath": "Courier room/design/narrative/characters/mira.md",
+      "privateSourceSha256": "f90f10cdbf5043658215ceb6d9d3cb3d15d9c551b0b93b33958cec2924e0da45",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/characters/ren.md",
+      "bytes": 113,
+      "sha256": "c71dfcea64bedae787023df395dad7abf3df5aa7db602d4a584979cb12e81365",
+      "privateSourceRelativePath": "Courier room/design/narrative/characters/ren.md",
+      "privateSourceSha256": "c71dfcea64bedae787023df395dad7abf3df5aa7db602d4a584979cb12e81365",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/courier-room-brief.md",
+      "bytes": 9951,
+      "sha256": "829ae8dd1824c5b1db827ade0e88fa5a62fe10db055d57bdd312714878302b6f",
+      "privateSourceRelativePath": "Courier room/design/narrative/courier-room-brief.md",
+      "privateSourceSha256": "829ae8dd1824c5b1db827ade0e88fa5a62fe10db055d57bdd312714878302b6f",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/courier-room-level-integration.md",
+      "bytes": 9062,
+      "sha256": "90f885ca84b38702d54786f47399f41196d386146a3356277d6fd37d933fbc56",
+      "privateSourceRelativePath": "Courier room/design/narrative/courier-room-level-integration.md",
+      "privateSourceSha256": "90f885ca84b38702d54786f47399f41196d386146a3356277d6fd37d933fbc56",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/courier-room-visual-direction.md",
+      "bytes": 4995,
+      "sha256": "12c5d1117fadaa5ea265af1a16db94c2abc073b7a3b9cbf26d7d6f91841b6c31",
+      "privateSourceRelativePath": "Courier room/design/narrative/courier-room-visual-direction.md",
+      "privateSourceSha256": "12c5d1117fadaa5ea265af1a16db94c2abc073b7a3b9cbf26d7d6f91841b6c31",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/dialogue/courier-room.md",
+      "bytes": 6617,
+      "sha256": "f56103b011fd2e6df52dca42c2ad9c037b23e3425441568d9ed0e6cb48595246",
+      "privateSourceRelativePath": "Courier room/design/narrative/dialogue/courier-room.md",
+      "privateSourceSha256": "f56103b011fd2e6df52dca42c2ad9c037b23e3425441568d9ed0e6cb48595246",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/lore/harbor-notice-custom.md",
+      "bytes": 8158,
+      "sha256": "4679146be210a175613b4a514052a7861d758f8f4b71f710251b7fc314e461c6",
+      "privateSourceRelativePath": "Courier room/design/narrative/lore/harbor-notice-custom.md",
+      "privateSourceSha256": "4679146be210a175613b4a514052a7861d758f8f4b71f710251b7fc314e461c6",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/narrative-bible.md",
+      "bytes": 327,
+      "sha256": "7b6fe87ae20af46b87e2f682243ddd81c9e54e591cdc75ae071d6eefdb937483",
+      "privateSourceRelativePath": "Courier room/design/narrative/narrative-bible.md",
+      "privateSourceSha256": "7b6fe87ae20af46b87e2f682243ddd81c9e54e591cdc75ae071d6eefdb937483",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/narrative/world-rules.md",
+      "bytes": 200,
+      "sha256": "d5e78d60a80bb322880553cc80d5d714c29c78a073dfda4e0cf4d809bbba24f9",
+      "privateSourceRelativePath": "Courier room/design/narrative/world-rules.md",
+      "privateSourceSha256": "d5e78d60a80bb322880553cc80d5d714c29c78a073dfda4e0cf4d809bbba24f9",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/player-journey.md",
+      "bytes": 297,
+      "sha256": "632fa285433e363385c6b7bcc1f2ca2677c81ef19593656b28601b2ac9b9bffd",
+      "privateSourceRelativePath": "Courier room/design/player-journey.md",
+      "privateSourceSha256": "632fa285433e363385c6b7bcc1f2ca2677c81ef19593656b28601b2ac9b9bffd",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/ux/hud.md",
+      "bytes": 58294,
+      "sha256": "a42d109257d145d0360b48cf756d5b67d250a514b020df0f7a6e247c9a685bf5",
+      "privateSourceRelativePath": "Courier room/design/ux/hud.md",
+      "privateSourceSha256": "a42d109257d145d0360b48cf756d5b67d250a514b020df0f7a6e247c9a685bf5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/design/ux/interaction-patterns.md",
+      "bytes": 9946,
+      "sha256": "f58d10bb0edbf821896198296cc33f68e3bb3e41dafa32199abce356ce43a4a5",
+      "privateSourceRelativePath": "Courier room/design/ux/interaction-patterns.md",
+      "privateSourceSha256": "f58d10bb0edbf821896198296cc33f68e3bb3e41dafa32199abce356ce43a4a5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/docs/adr/ADR-J3-001.md",
+      "bytes": 390,
+      "sha256": "508a5f724919476a2b3d351ca583a48e5c9c901ba53ea51759db83e6792fd0d7",
+      "privateSourceRelativePath": "Courier room/docs/adr/ADR-J3-001.md",
+      "privateSourceSha256": "508a5f724919476a2b3d351ca583a48e5c9c901ba53ea51759db83e6792fd0d7",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/docs/localization/courier-room-contract.md",
+      "bytes": 10586,
+      "sha256": "3d1b11d5764f12973518a62e499db695d695f8819bdc50a31d346f145f1e92eb",
+      "privateSourceRelativePath": "Courier room/docs/localization/courier-room-contract.md",
+      "privateSourceSha256": "3d1b11d5764f12973518a62e499db695d695f8819bdc50a31d346f145f1e92eb",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/docs/technical-preferences.md",
+      "bytes": 319,
+      "sha256": "828e7eb4385368e3e9f4e5304e615f394b3d8262c2f790ad2cfb93e6e9b35168",
+      "privateSourceRelativePath": "Courier room/docs/technical-preferences.md",
+      "privateSourceSha256": "828e7eb4385368e3e9f4e5304e615f394b3d8262c2f790ad2cfb93e6e9b35168",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/assets/fixture.png",
+      "bytes": 68,
+      "sha256": "47839320dd68a744e7ff9e91d1c5c5899142dc739320089a668a8df52edc53fe",
+      "privateSourceRelativePath": "Courier room/src/assets/fixture.png",
+      "privateSourceSha256": "47839320dd68a744e7ff9e91d1c5c5899142dc739320089a668a8df52edc53fe",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/assets/provenance.yaml",
+      "bytes": 81,
+      "sha256": "1ed868e9585e88eddddfd094c9f3610a16fbd218d3ef63437cd38792f1813b67",
+      "privateSourceRelativePath": "Courier room/src/assets/provenance.yaml",
+      "privateSourceSha256": "1ed868e9585e88eddddfd094c9f3610a16fbd218d3ef63437cd38792f1813b67",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/config.js",
+      "bytes": 580,
+      "sha256": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+      "privateSourceRelativePath": "Courier room/src/config.js",
+      "privateSourceSha256": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/index.html",
+      "bytes": 10505,
+      "sha256": "47b133c5a52d456ed79c14bee0ab5c445f144692c86f0f4df6e9bd510d6391b0",
+      "privateSourceRelativePath": "Courier room/src/index.html",
+      "privateSourceSha256": "47b133c5a52d456ed79c14bee0ab5c445f144692c86f0f4df6e9bd510d6391b0",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/room-audio.js",
+      "bytes": 1097,
+      "sha256": "19acf11348d1a129260a7ca7c709ff6df45190bab530143dab0ca622eb42529a",
+      "privateSourceRelativePath": "Courier room/src/room-audio.js",
+      "privateSourceSha256": "19acf11348d1a129260a7ca7c709ff6df45190bab530143dab0ca622eb42529a",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/room-dialogue.js",
+      "bytes": 2934,
+      "sha256": "b08079d6028f51745e3e010063411becf603797be6638a78584aca2b12f2953f",
+      "privateSourceRelativePath": "Courier room/src/room-dialogue.js",
+      "privateSourceSha256": "b08079d6028f51745e3e010063411becf603797be6638a78584aca2b12f2953f",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/room-i18n.js",
+      "bytes": 3610,
+      "sha256": "6ea5918e57529eb50e866ab3de650be7874f4db882682a819e52501d8080b774",
+      "privateSourceRelativePath": "Courier room/src/room-i18n.js",
+      "privateSourceSha256": "6ea5918e57529eb50e866ab3de650be7874f4db882682a819e52501d8080b774",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/room-ui.css",
+      "bytes": 2595,
+      "sha256": "ebb34bb583716a55a67dfb640c71a3f8ce3ab7177cc52e0344aee605d9859bcf",
+      "privateSourceRelativePath": "Courier room/src/room-ui.css",
+      "privateSourceSha256": "ebb34bb583716a55a67dfb640c71a3f8ce3ab7177cc52e0344aee605d9859bcf",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/room-ui.js",
+      "bytes": 14659,
+      "sha256": "9401b91f7e89a8b21cfa76d485dfcb4a6ba595e914ba8101fcd9332b4590b337",
+      "privateSourceRelativePath": "Courier room/src/room-ui.js",
+      "privateSourceSha256": "9401b91f7e89a8b21cfa76d485dfcb4a6ba595e914ba8101fcd9332b4590b337",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/rules.js",
+      "bytes": 76,
+      "sha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+      "privateSourceRelativePath": "Courier room/src/rules.js",
+      "privateSourceSha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/src/tune.js",
+      "bytes": 42,
+      "sha256": "37055da7d31dbf517245cefa7135559ea855231a64d3dbcd196d3cb86335de91",
+      "privateSourceRelativePath": "Courier room/src/tune.js",
+      "privateSourceSha256": "37055da7d31dbf517245cefa7135559ea855231a64d3dbcd196d3cb86335de91",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/asset-pipeline.test.mjs",
+      "bytes": 3016,
+      "sha256": "3c1baebef4896e67ed57c3bb70ec4cb651b795756cf299bd32773d34056b7b17",
+      "privateSourceRelativePath": "Courier room/tests/asset-pipeline.test.mjs",
+      "privateSourceSha256": "3c1baebef4896e67ed57c3bb70ec4cb651b795756cf299bd32773d34056b7b17",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/audio-events.test.mjs",
+      "bytes": 10577,
+      "sha256": "7120fb93b6b163f507003f2fe1c1a2ef7b124999979b7efa07c01c120841a884",
+      "privateSourceRelativePath": "Courier room/tests/audio-events.test.mjs",
+      "privateSourceSha256": "7120fb93b6b163f507003f2fe1c1a2ef7b124999979b7efa07c01c120841a884",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/dialogue-model.test.mjs",
+      "bytes": 12866,
+      "sha256": "0096a0f72b245ef1f05e8597c1dcf743ead554bdc5fc7cf2beb1207a0188d95e",
+      "privateSourceRelativePath": "Courier room/tests/dialogue-model.test.mjs",
+      "privateSourceSha256": "0096a0f72b245ef1f05e8597c1dcf743ead554bdc5fc7cf2beb1207a0188d95e",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/i18n.test.mjs",
+      "bytes": 4415,
+      "sha256": "b029fe81fc0bfda850f9729033b9d691ea387c12b292aa519f790a32f300e93e",
+      "privateSourceRelativePath": "Courier room/tests/i18n.test.mjs",
+      "privateSourceSha256": "b029fe81fc0bfda850f9729033b9d691ea387c12b292aa519f790a32f300e93e",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/scoring.test.mjs",
+      "bytes": 732,
+      "sha256": "fb4d30dc04e3f656a151704f29bd357fffe0419874dfc69c308ad83959b1273c",
+      "privateSourceRelativePath": "Courier room/tests/scoring.test.mjs",
+      "privateSourceSha256": "fb4d30dc04e3f656a151704f29bd357fffe0419874dfc69c308ad83959b1273c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/ui-adapter.test.mjs",
+      "bytes": 7483,
+      "sha256": "4c3c2fa6f12ff9bf7031b8112a8e5776645c204335c612318330d561af87ccaa",
+      "privateSourceRelativePath": "Courier room/tests/ui-adapter.test.mjs",
+      "privateSourceSha256": "4c3c2fa6f12ff9bf7031b8112a8e5776645c204335c612318330d561af87ccaa",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/ui-browser.mjs",
+      "bytes": 29558,
+      "sha256": "750b06864ef0a44517085b050352fe998e16fb58675e4cb9e6d9896cf480595b",
+      "privateSourceRelativePath": "Courier room/tests/ui-browser.mjs",
+      "privateSourceSha256": "750b06864ef0a44517085b050352fe998e16fb58675e4cb9e6d9896cf480595b",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/tests/ui-input.test.mjs",
+      "bytes": 1384,
+      "sha256": "bca173a9f516b708b34691089e04087bce2cdf40dd7f79eda83b0a80b0ca672e",
+      "privateSourceRelativePath": "Courier room/tests/ui-input.test.mjs",
+      "privateSourceSha256": "bca173a9f516b708b34691089e04087bce2cdf40dd7f79eda83b0a80b0ca672e",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/scripts/prepare-ui-assets.mjs",
+      "bytes": 3888,
+      "sha256": "daa70edcf4482aa7a806a11b05ec5d0fbaf2511e4addb634bcaa407fda06f951",
+      "privateSourceRelativePath": "Courier room/scripts/prepare-ui-assets.mjs",
+      "privateSourceSha256": "daa70edcf4482aa7a806a11b05ec5d0fbaf2511e4addb634bcaa407fda06f951",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/fixture-decisions.md",
+      "bytes": 6627,
+      "sha256": "3abf33920634ac7333b9436d2d34cfa51796400377cdfcbe37042067654ed221",
+      "privateSourceRelativePath": "Courier room/fixture-decisions.md",
+      "privateSourceSha256": "3abf33920634ac7333b9436d2d34cfa51796400377cdfcbe37042067654ed221",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/project.yaml",
+      "bytes": 461,
+      "sha256": "5bdfef2489a270c0f917257a02616380d2ccf1c1e2ecd7428cabd3f287a4a4ee",
+      "privateSourceRelativePath": "Courier room/project.yaml",
+      "privateSourceSha256": "5bdfef2489a270c0f917257a02616380d2ccf1c1e2ecd7428cabd3f287a4a4ee",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/story-context.md",
+      "bytes": 320,
+      "sha256": "fccad74220e87dc268865f3b02a449971c341c726a1d14e72482266ec429c13a",
+      "privateSourceRelativePath": "Courier room/production/story-context.md",
+      "privateSourceSha256": "fccad74220e87dc268865f3b02a449971c341c726a1d14e72482266ec429c13a",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/prototypes/imported/index.html",
+      "bytes": 8722,
+      "sha256": "a458ec76fc98360ec94b741f06374f824e59572a1bcf3fb54c1a76c7c5289668",
+      "privateSourceRelativePath": "Courier room/prototypes/imported/index.html",
+      "privateSourceSha256": "a458ec76fc98360ec94b741f06374f824e59572a1bcf3fb54c1a76c7c5289668",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/prototypes/imported/rules.js",
+      "bytes": 76,
+      "sha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+      "privateSourceRelativePath": "Courier room/prototypes/imported/rules.js",
+      "privateSourceSha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/prototypes/imported/config.js",
+      "bytes": 580,
+      "sha256": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+      "privateSourceRelativePath": "Courier room/prototypes/imported/config.js",
+      "privateSourceSha256": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/art/pipeline-report.md",
+      "bytes": 8476,
+      "sha256": "1c6cc0f0f59810372378355559d92f720de29eb8e49991d1d69931259b6df080",
+      "privateSourceRelativePath": "Courier room/production/art/pipeline-report.md",
+      "privateSourceSha256": "98a4cb1eeba56ce5978964a773ad65854b6a7aac301598beb22e72c6e35c8e7b",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/brief.md",
+      "bytes": 9071,
+      "sha256": "c80bfec16bce9ba8b3e22afe6fc76b88d0d9acf645c41260c0a31b5ac54fc04c",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/brief.md",
+      "privateSourceSha256": "c80bfec16bce9ba8b3e22afe6fc76b88d0d9acf645c41260c0a31b5ac54fc04c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/consistency-review.md",
+      "bytes": 9371,
+      "sha256": "06eb88cf084dc70a174fb694eced2791203ee527e83066e421f9577a664cb5b5",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/consistency-review.md",
+      "privateSourceSha256": "06eb88cf084dc70a174fb694eced2791203ee527e83066e421f9577a664cb5b5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/dialogue-courier-room.md",
+      "bytes": 5721,
+      "sha256": "bfe09d1be704f90b599bd310659b0b39b61ec4a4a57a99b107d8a04f5495f9cb",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/dialogue-courier-room.md",
+      "privateSourceSha256": "bfe09d1be704f90b599bd310659b0b39b61ec4a4a57a99b107d8a04f5495f9cb",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/i18n-review.md",
+      "bytes": 9002,
+      "sha256": "dee684d7e1e751571b20ce46ca9ef5847b409de77ce75154947fb6f34316909b",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/i18n-review.md",
+      "privateSourceSha256": "0da7637c7f21e72c93ffc94af87d3eaa7c45bbf1a53f92dbce46cbb362775fc0",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/level-integration.md",
+      "bytes": 8170,
+      "sha256": "86f0ee4e2791fe728264ee8121b237491cf05d5ca3b0238dd5c405950171c45b",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/level-integration.md",
+      "privateSourceSha256": "86f0ee4e2791fe728264ee8121b237491cf05d5ca3b0238dd5c405950171c45b",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/lore-harbor-notice-custom.md",
+      "bytes": 7258,
+      "sha256": "b0833e179fad6273ec149859e6f64db95dd64709943682725619bd64dfada02b",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/lore-harbor-notice-custom.md",
+      "privateSourceSha256": "b0833e179fad6273ec149859e6f64db95dd64709943682725619bd64dfada02b",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/polish-canon.md",
+      "bytes": 7291,
+      "sha256": "b46ace09cedb4dd3950a235a932ab92e77b1e3891400f78fb1430604939f710d",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/polish-canon.md",
+      "privateSourceSha256": "17d84362a6d04a79ef8122344e01abf87bb4255da493501764c88e41cae99770",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/polish-writer.md",
+      "bytes": 6548,
+      "sha256": "38ac53134c66e7e46c031fa7907c27c7f790fc00dae1be6babad6db5039b0776",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/polish-writer.md",
+      "privateSourceSha256": "6c1b8905ad9f5ad961ad9246fbb630e1cd5c836c39842b9ba2a705145b678e27",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/narrative/courier-room/visual-direction.md",
+      "bytes": 4104,
+      "sha256": "3d93811dfd0937df8539615aac285ddd7fd87a42d6e8a61c143408b10cc0f77d",
+      "privateSourceRelativePath": "Courier room/production/narrative/courier-room/visual-direction.md",
+      "privateSourceSha256": "3d93811dfd0937df8539615aac285ddd7fd87a42d6e8a61c143408b10cc0f77d",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/qa/test-cases/courier-room-cases.md",
+      "bytes": 31820,
+      "sha256": "ca50f6ac728c0eb1e605bb6a230f3d0fe116dd6d49710c2ae2e6f84c942fb4f2",
+      "privateSourceRelativePath": "Courier room/production/qa/test-cases/courier-room-cases.md",
+      "privateSourceSha256": "7f7fd2ca1225be65b741d3732e137e209d12f54ab665a9b8b1ef6280a1216e75",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/audio/courier-room/accessibility.md",
+      "bytes": 5018,
+      "sha256": "65bc25fda60000e1d4b04ea14d2824131dac3eee71fcd2506b4e2575bf807368",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/accessibility.md",
+      "privateSourceSha256": "65bc25fda60000e1d4b04ea14d2824131dac3eee71fcd2506b4e2575bf807368",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/direction.md",
+      "bytes": 10067,
+      "sha256": "b7d068e13710a39bdc230b645190894665fc91ffb0326c28cb43595663cc1692",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/direction.md",
+      "privateSourceSha256": "b7d068e13710a39bdc230b645190894665fc91ffb0326c28cb43595663cc1692",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/engine-notes.md",
+      "bytes": 6060,
+      "sha256": "f4606bb557554b47ba594ddc4b565a806fdbbe97b3fd181675761b83dde09a32",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/engine-notes.md",
+      "privateSourceSha256": "f4606bb557554b47ba594ddc4b565a806fdbbe97b3fd181675761b83dde09a32",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/implementation-evidence.md",
+      "bytes": 7883,
+      "sha256": "a60dfe64f1273e2fca08152a1620eb83da4eef7c6b27d04d328764042eee5dd8",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/implementation-evidence.md",
+      "privateSourceSha256": "735c6e35cdecccb73875365d8d6407a5bb50466190fddb7138d525f27e301b8e",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/audio/courier-room/integration-plan.md",
+      "bytes": 15208,
+      "sha256": "30dce4ea947388150681af5bec7177e890d596127476fa3ab2423536085485ef",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/integration-plan.md",
+      "privateSourceSha256": "67c619c39469dc401d1b568bbfa300243d4d3b864717b1d468dd0096888b2b4a",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/audio/courier-room/sfx-spec.md",
+      "bytes": 7042,
+      "sha256": "c1eb30d37174087626eb13486e4d03844fe116ea5bd6c6a7017db4eb839fdcb5",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/sfx-spec.md",
+      "privateSourceSha256": "c1eb30d37174087626eb13486e4d03844fe116ea5bd6c6a7017db4eb839fdcb5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/tests-green.exit.json",
+      "bytes": 325,
+      "sha256": "1181507e85ebde172ea8c24e3153b8fb80c40b135a380294f688ae9e1f9a5579",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/tests-green.exit.json",
+      "privateSourceSha256": "492e79243685d05c572fe01c99503004eaf88a55b7d7bee6344ba42e0bb285e6",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/audio/courier-room/tests-green.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/tests-green.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/tests-green.stdout.txt",
+      "bytes": 2468,
+      "sha256": "bb1e018974a7cc9af9c2224e27a1b734c1b86b135d0ca451445e0566690d5e3a",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/tests-green.stdout.txt",
+      "privateSourceSha256": "bb1e018974a7cc9af9c2224e27a1b734c1b86b135d0ca451445e0566690d5e3a",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/tests-red.exit.json",
+      "bytes": 325,
+      "sha256": "fa0a44a6452f8cd279abb3ee62d8e6f9d41dabac01311876d00514c32db8e6ec",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/tests-red.exit.json",
+      "privateSourceSha256": "2b0e916aff9cb8fbd576737c612d6fc18ab073b4c7d2e0806ce73b1aa6b2c12e",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/audio/courier-room/tests-red.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/tests-red.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/audio/courier-room/tests-red.stdout.txt",
+      "bytes": 6058,
+      "sha256": "847419953d6531d1e8ab4971f0236ce82f49c0b488025e082ae00b7b73d1a15e",
+      "privateSourceRelativePath": "Courier room/production/audio/courier-room/tests-red.stdout.txt",
+      "privateSourceSha256": "7d71a8d2fdcfa3216226921ece3ddfdc903ca0fc6b08fc6f89468cb8846a3600",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/after-hashes.json",
+      "bytes": 566,
+      "sha256": "981a63827d79a8d8bbc5be2a35cb7f1b15bef92fa9e7397926c73b895803d60c",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/after-hashes.json",
+      "privateSourceSha256": "981a63827d79a8d8bbc5be2a35cb7f1b15bef92fa9e7397926c73b895803d60c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/before-hashes.json",
+      "bytes": 566,
+      "sha256": "a2cd9be6a74b6002eba51ff0406f40c25d9445e0774f7727443779d432844f7a",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/before-hashes.json",
+      "privateSourceSha256": "a2cd9be6a74b6002eba51ff0406f40c25d9445e0774f7727443779d432844f7a",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/evidence.md",
+      "bytes": 4184,
+      "sha256": "8d95bf45bc90cc0ed3467f98d90f3de81164044e695c19e01748b9f37de87920",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/evidence.md",
+      "privateSourceSha256": "8d73e3d2b5b023e81dba11b56c3b0f3d42566a146817a1e042223d68be8a68b6",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/failing-before/report.json",
+      "bytes": 561,
+      "sha256": "0adc2ca6ebef1b53dba5990ec232c47a1501a5c81e38a1bd4c1de6f141c85a5c",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/failing-before/report.json",
+      "privateSourceSha256": "cee8df02c005725b7d7424c82ed1b354f2f84e0c0f32300fd5911893622cc30a",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/failing-before/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/failing-before/stderr.log",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/failing-before/stdout.log",
+      "bytes": 8657,
+      "sha256": "13b1f0f55793e031f30f0a925ec368bdca1f659dab4d97651475603a7d65cc2a",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/failing-before/stdout.log",
+      "privateSourceSha256": "4b8d3ff6cdc8d2ba3ead6faeba06091d2012c7b032bb347a1d23a2018c866bdc",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/integration-contract.md",
+      "bytes": 8713,
+      "sha256": "704e87e8a71deec3a8429e60812e07040ae9966aca867a3c341a440178414711",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/integration-contract.md",
+      "privateSourceSha256": "704e87e8a71deec3a8429e60812e07040ae9966aca867a3c341a440178414711",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/passing-after/report.json",
+      "bytes": 560,
+      "sha256": "6f5fe701b6be1f9013a1cdcbdc07339c4eae0673a60f1e1d169f2664a3fb4d37",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/passing-after/report.json",
+      "privateSourceSha256": "e73fefbd9538026d3cb695a7ef264a0e36ca6bc98c72b0f7b41922541b2af807",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/passing-after/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/passing-after/stderr.log",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/passing-after/stdout.log",
+      "bytes": 2408,
+      "sha256": "32576d516cd90933937b9abbe67af914583c98bc98d8d382046768e44a363437",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/passing-after/stdout.log",
+      "privateSourceSha256": "e7546437030b263b5e0309f46c995544d171c7930eac04a95b672eed42988792",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/passing-final/report.json",
+      "bytes": 556,
+      "sha256": "9bcd0e8d81239d31cead327e2457a6bfd218ee90c7a2cc514af2c883c65fa32d",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/passing-final/report.json",
+      "privateSourceSha256": "faede81987860de599673f9c069347a48f14e47811cfef3133946dbc98b9494a",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/passing-final/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/passing-final/stderr.log",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/gameplay/j3-dialogue/passing-final/stdout.log",
+      "bytes": 1291,
+      "sha256": "042dee63974be73d925cc938a5548e1055f4119d720f3f9d8b3d6d6318057bf7",
+      "privateSourceRelativePath": "Courier room/production/gameplay/j3-dialogue/passing-final/stdout.log",
+      "privateSourceSha256": "042dee63974be73d925cc938a5548e1055f4119d720f3f9d8b3d6d6318057bf7",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/levels/courier-room/accessibility.md",
+      "bytes": 14249,
+      "sha256": "5c63e96182eedc8f18e9121717565c8d2b2da99d3d184386b5f9aa75da149b0c",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/accessibility.md",
+      "privateSourceSha256": "5c63e96182eedc8f18e9121717565c8d2b2da99d3d184386b5f9aa75da149b0c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/levels/courier-room/layout.md",
+      "bytes": 16097,
+      "sha256": "4b0773ae9d94749019cc35dd65a260da83c74858356f80465a5d38ec8ba4e2d3",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/layout.md",
+      "privateSourceSha256": "4b0773ae9d94749019cc35dd65a260da83c74858356f80465a5d38ec8ba4e2d3",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/levels/courier-room/lore.md",
+      "bytes": 5602,
+      "sha256": "2f4df0a2c4d0cfa03623a5d47df1f6f34e10a1cb24a51da9069d5919e5c0b5f5",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/lore.md",
+      "privateSourceSha256": "2f4df0a2c4d0cfa03623a5d47df1f6f34e10a1cb24a51da9069d5919e5c0b5f5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/levels/courier-room/narrative.md",
+      "bytes": 8286,
+      "sha256": "3528d7e519b49b1ae3030e974eff781fc4db91dcd1aa4dc4e75054918bd16c6c",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/narrative.md",
+      "privateSourceSha256": "3528d7e519b49b1ae3030e974eff781fc4db91dcd1aa4dc4e75054918bd16c6c",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/levels/courier-room/production-concepts.md",
+      "bytes": 13325,
+      "sha256": "01e979523da12758855d71096751f27d2f98fc743c92b05dddd79bf219cd4b26",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/production-concepts.md",
+      "privateSourceSha256": "01e979523da12758855d71096751f27d2f98fc743c92b05dddd79bf219cd4b26",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/levels/courier-room/systems.md",
+      "bytes": 15030,
+      "sha256": "b47ab889fad372a134a9c3d77119dc3bd644f013cc9dc5bdd56c3b2c95182f0b",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/systems.md",
+      "privateSourceSha256": "0d410ef6b9b31bb27543030bfd726d02a845e7d4a7fea28754c5ca3670f81e44",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/levels/courier-room/visual-direction.md",
+      "bytes": 10197,
+      "sha256": "d446c547a07fcef830a7eff620a3cde1c97aa8ce305bbea4f6af39f19090c693",
+      "privateSourceRelativePath": "Courier room/production/levels/courier-room/visual-direction.md",
+      "privateSourceSha256": "d446c547a07fcef830a7eff620a3cde1c97aa8ce305bbea4f6af39f19090c693",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/localization/freeze-status.md",
+      "bytes": 109,
+      "sha256": "74e40acc06a5680871e742a7f9505fbff43edcea6abf0676fba11224699395e4",
+      "privateSourceRelativePath": "Courier room/production/localization/freeze-status.md",
+      "privateSourceSha256": "74e40acc06a5680871e742a7f9505fbff43edcea6abf0676fba11224699395e4",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/localization/j3-lead.md",
+      "bytes": 5920,
+      "sha256": "235bfd5e61beb8b6c35dfa52e9c22ef8ad4693ebaccdf8ee13f4a612af02283a",
+      "privateSourceRelativePath": "Courier room/production/localization/j3-lead.md",
+      "privateSourceSha256": "cbea449fb2986f7ee90b0b161884cfb1f286a073ca8ca386f0bb210ae09e5471",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/S069-observed-results.md",
+      "bytes": 11077,
+      "sha256": "0949e6e3b0a54b66e14a5c26508a5c73d099a0e949c23d31dd637fcff51db837",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/S069-observed-results.md",
+      "privateSourceSha256": "f163b495ece4e7ba17aae2b9fa50cb2a75a99b1f34aed2936f6d792fc72affe3",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/S069-resumed-results.md",
+      "bytes": 14684,
+      "sha256": "0d5f48a3bb2910b51bb2fe8599c03b9a70190fda2a277553db78c7fd9f4a90e3",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/S069-resumed-results.md",
+      "privateSourceSha256": "3c70f701f01c7e0dc79036d10ab0d0c35de227bf189a6f9e183f9aecb2e80707",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/S069-resumption-history-2026-12-07.md",
+      "bytes": 5429,
+      "sha256": "46d713d9f472a8593e6e40d81533602ddfe32505e5a8a61011aadce5c60fc7de",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/S069-resumption-history-2026-12-07.md",
+      "privateSourceSha256": "6d547b68b62499f4ece8c478a1ef97a955e8b297d78a83ad1c47337c22fa2a3a",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/engine-notes.md",
+      "bytes": 13051,
+      "sha256": "52770e7ed51130c969e17c8a97cf8a09fa031455b78081521da660401f2d7aeb",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/engine-notes.md",
+      "privateSourceSha256": "52770e7ed51130c969e17c8a97cf8a09fa031455b78081521da660401f2d7aeb",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-1280-black-contrast.png",
+      "bytes": 31456,
+      "sha256": "883be026f0538ac5d081fdb0fa9e13806012035324e299bc1eab8cf7248ff15d",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-1280-black-contrast.png",
+      "privateSourceSha256": "883be026f0538ac5d081fdb0fa9e13806012035324e299bc1eab8cf7248ff15d",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-1280-choice.png",
+      "bytes": 30817,
+      "sha256": "01a7665dfc870b5693642e113f7ae479422166ddbb952202b1e523735b3a32dd",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-1280-choice.png",
+      "privateSourceSha256": "01a7665dfc870b5693642e113f7ae479422166ddbb952202b1e523735b3a32dd",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-1280-exploration.png",
+      "bytes": 18968,
+      "sha256": "268ce51e914ac55550348379d1821ae334be18ad7bfa45aa8a837f31aebb1454",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-1280-exploration.png",
+      "privateSourceSha256": "268ce51e914ac55550348379d1821ae334be18ad7bfa45aa8a837f31aebb1454",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-1280-paused-choice.png",
+      "bytes": 31456,
+      "sha256": "883be026f0538ac5d081fdb0fa9e13806012035324e299bc1eab8cf7248ff15d",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-1280-paused-choice.png",
+      "privateSourceSha256": "883be026f0538ac5d081fdb0fa9e13806012035324e299bc1eab8cf7248ff15d",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-1280-paused-keyboard-focus.png",
+      "bytes": 19105,
+      "sha256": "2a611feaed25bb085a38e49cbe65e9bf364f271e60ab430ab366f5ca145c294b",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-1280-paused-keyboard-focus.png",
+      "privateSourceSha256": "2a611feaed25bb085a38e49cbe65e9bf364f271e60ab430ab366f5ca145c294b",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-1280-white-contrast.png",
+      "bytes": 31385,
+      "sha256": "047110721b5d07660c9bb541d3b62759efecf08ed80661654444d70db4456754",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-1280-white-contrast.png",
+      "privateSourceSha256": "047110721b5d07660c9bb541d3b62759efecf08ed80661654444d70db4456754",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected-960-exploration.png",
+      "bytes": 13370,
+      "sha256": "500b9c2088324afc2de45bcfe93ca7dccf5ba21650d1cc87a43367d7abdfb81b",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected-960-exploration.png",
+      "privateSourceSha256": "500b9c2088324afc2de45bcfe93ca7dccf5ba21650d1cc87a43367d7abdfb81b",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected.browser.stderr.txt",
+      "bytes": 3270,
+      "sha256": "c1be82bd449085814e346c4d70cff9ac2611cb54e685da086ec8533f5a681564",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected.browser.stderr.txt",
+      "privateSourceSha256": "c1be82bd449085814e346c4d70cff9ac2611cb54e685da086ec8533f5a681564",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected.browser.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected.browser.stdout.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected.invocation.json",
+      "bytes": 647,
+      "sha256": "f90c68ebd30244d56faded2031043ad47cfb818b1bf69faf6394c471846663a8",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected.invocation.json",
+      "privateSourceSha256": "4dafe1c18cadd97e9a73d89ac9ce3a0ca36915d019c8cf53fe7489f672955c8d",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected.json",
+      "bytes": 27857,
+      "sha256": "8cf06efad99efd801f24d7497491781a229255d67ec12ebaaeca46e575180770",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected.json",
+      "privateSourceSha256": "faea9ebafd27e0667c28a16a429e0b32440958219b38c5a706fca2b913c63dee",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected.stderr.txt",
+      "bytes": 165,
+      "sha256": "968939c232d40acd01398b703be81a5dec58ce1a28e1a6ca31ecf3063e98c1e2",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected.stderr.txt",
+      "privateSourceSha256": "c958dbffdac6b7fa1163a7d1fd9300b745aaa368ce1ea36b3a18c9b97753c639",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-corrected.stdout.txt",
+      "bytes": 8514,
+      "sha256": "4042dfb52bf245903e028c44807314e7e9b626791c9fb803f0e8ff46c41efec0",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-corrected.stdout.txt",
+      "privateSourceSha256": "4042dfb52bf245903e028c44807314e7e9b626791c9fb803f0e8ff46c41efec0",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-initial.exit.json",
+      "bytes": 251,
+      "sha256": "2d2a054651472adf692383aca4140e1f4e12cfa0cdd140205d3343df1e39e2dc",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-initial.exit.json",
+      "privateSourceSha256": "4182b76fe287b18d8e9440fba5d90e459c022edaab315cc71de4b66d83a94899",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-initial.stderr.txt",
+      "bytes": 27,
+      "sha256": "0840080e56118a736aaecab861ca14aec0e05f3be5ed20c825b610c6ebd42560",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-initial.stderr.txt",
+      "privateSourceSha256": "0840080e56118a736aaecab861ca14aec0e05f3be5ed20c825b610c6ebd42560",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-initial.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-initial.stdout.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-1280-black-contrast.png",
+      "bytes": 30794,
+      "sha256": "120188cd08637dd4811083f45ed5c52f30095b1c2f9068fc627a0ead908697b0",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-1280-black-contrast.png",
+      "privateSourceSha256": "120188cd08637dd4811083f45ed5c52f30095b1c2f9068fc627a0ead908697b0",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-1280-choice.png",
+      "bytes": 30168,
+      "sha256": "7c79680f5853c93f4dd8aa7c9e79bba6b625aa941694e4dbbcbd2d87783a5728",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-1280-choice.png",
+      "privateSourceSha256": "7c79680f5853c93f4dd8aa7c9e79bba6b625aa941694e4dbbcbd2d87783a5728",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-1280-exploration.png",
+      "bytes": 18489,
+      "sha256": "7f9e711aef74716f446592cc105944936ba95aaf2809d9659002294918195c8e",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-1280-exploration.png",
+      "privateSourceSha256": "7f9e711aef74716f446592cc105944936ba95aaf2809d9659002294918195c8e",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-1280-paused-choice.png",
+      "bytes": 30794,
+      "sha256": "120188cd08637dd4811083f45ed5c52f30095b1c2f9068fc627a0ead908697b0",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-1280-paused-choice.png",
+      "privateSourceSha256": "120188cd08637dd4811083f45ed5c52f30095b1c2f9068fc627a0ead908697b0",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-1280-white-contrast.png",
+      "bytes": 30768,
+      "sha256": "60e9eb6ee6f80944af405b8d9ab44fad33e60903aa8e09429177dc480afa6b51",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-1280-white-contrast.png",
+      "privateSourceSha256": "60e9eb6ee6f80944af405b8d9ab44fad33e60903aa8e09429177dc480afa6b51",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-960-black-contrast.png",
+      "bytes": 20293,
+      "sha256": "2f578e628fcf518237993441dd3f81c546345e75d0d0d2677294ea2364203cde",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-960-black-contrast.png",
+      "privateSourceSha256": "2f578e628fcf518237993441dd3f81c546345e75d0d0d2677294ea2364203cde",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-960-boundary-reading.png",
+      "bytes": 16478,
+      "sha256": "cc401a849369f770072b2dd11402e2d27dd818c14e31fdb121e6767fb7a8fa58",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-960-boundary-reading.png",
+      "privateSourceSha256": "cc401a849369f770072b2dd11402e2d27dd818c14e31fdb121e6767fb7a8fa58",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-960-choice.png",
+      "bytes": 20677,
+      "sha256": "af32afdddd64e8d56d73e6643bd756d02a3e2aba7f1722e6ed52b60bbc664813",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-960-choice.png",
+      "privateSourceSha256": "af32afdddd64e8d56d73e6643bd756d02a3e2aba7f1722e6ed52b60bbc664813",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-960-exploration.png",
+      "bytes": 13009,
+      "sha256": "ab18c621d3457e28243f7979ffb643863e2b2398dda810951f934427f3d244b2",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-960-exploration.png",
+      "privateSourceSha256": "ab18c621d3457e28243f7979ffb643863e2b2398dda810951f934427f3d244b2",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-960-paused-choice.png",
+      "bytes": 20293,
+      "sha256": "2f578e628fcf518237993441dd3f81c546345e75d0d0d2677294ea2364203cde",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-960-paused-choice.png",
+      "privateSourceSha256": "2f578e628fcf518237993441dd3f81c546345e75d0d0d2677294ea2364203cde",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix-960-white-contrast.png",
+      "bytes": 20362,
+      "sha256": "0534efa7f793e62b182cc8dce63ecb3a966028a96bac695efd63888f5e030ed6",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix-960-white-contrast.png",
+      "privateSourceSha256": "0534efa7f793e62b182cc8dce63ecb3a966028a96bac695efd63888f5e030ed6",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix.browser.stderr.txt",
+      "bytes": 1296,
+      "sha256": "8aa65e92cd0d6f0debf3b331207e3cdcb67620e10205228dba578d37f733cb54",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix.browser.stderr.txt",
+      "privateSourceSha256": "8aa65e92cd0d6f0debf3b331207e3cdcb67620e10205228dba578d37f733cb54",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix.browser.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix.browser.stdout.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix.invocation.json",
+      "bytes": 690,
+      "sha256": "331fc3ec7be66b6b9898e8a77e627d5ab7c162da69f3bfe082f2c017c4000cf3",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix.invocation.json",
+      "privateSourceSha256": "e20e455204d6e439453ef17f738afad3714fa52194a25bbdf91661158f41da24",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix.json",
+      "bytes": 44896,
+      "sha256": "2aa15686a99798bcfb57e594ea944b9a4c79435afbfa995e0ba09287a31cc17b",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix.json",
+      "privateSourceSha256": "d7ff91cf89b5f0b1c2e7d1fe349043b31bb3ac88e71e859d5c24e5df09592b29",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-layout-fix.stdout.txt",
+      "bytes": 11911,
+      "sha256": "e84c33e9fea80fc882dffe112943acd3c2be2f886b96c2b311269493d5042bb1",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-layout-fix.stdout.txt",
+      "privateSourceSha256": "e84c33e9fea80fc882dffe112943acd3c2be2f886b96c2b311269493d5042bb1",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-retry.browser.stderr.txt",
+      "bytes": 1296,
+      "sha256": "1084b08271f4533ab1457600298319e54d99088c06dd3e127a70940b6714cb36",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-retry.browser.stderr.txt",
+      "privateSourceSha256": "1084b08271f4533ab1457600298319e54d99088c06dd3e127a70940b6714cb36",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-retry.browser.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-retry.browser.stdout.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-retry.invocation.json",
+      "bytes": 639,
+      "sha256": "73813998ffa5e06d543cd060b634ba0fe95f3eeb6000d8e66059df1424e048cc",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-retry.invocation.json",
+      "privateSourceSha256": "63fe67096959b1376a3e1d3d1e7183ca4d0385df158af64021a08da5e4246a5a",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-retry.json",
+      "bytes": 1860,
+      "sha256": "ae5156e9bb75e40a6d09cb2f4bec636bb87643183e4eb84706177ad334195a12",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-retry.json",
+      "privateSourceSha256": "7419823f98af645023996a7b5e62479ff9c6f4dd432517586315887894aeac6a",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-retry.stderr.txt",
+      "bytes": 171,
+      "sha256": "5e32eb06ec30f99a89f5fdd9338dc2d39c1d8b6feb99b315fd3585e9625137f3",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-retry.stderr.txt",
+      "privateSourceSha256": "89ebb72742c1662f90d555c0aa2070773158611a7a42738fd724795101065fb9",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-retry.stdout.txt",
+      "bytes": 530,
+      "sha256": "484f0e0bcd815cde4d1bbbf348f1e0a2f5d622023ca9d73891d68c46d1d22aeb",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-retry.stdout.txt",
+      "privateSourceSha256": "484f0e0bcd815cde4d1bbbf348f1e0a2f5d622023ca9d73891d68c46d1d22aeb",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes-960-priority-paused-choice.png",
+      "bytes": 20293,
+      "sha256": "2f578e628fcf518237993441dd3f81c546345e75d0d0d2677294ea2364203cde",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes-960-priority-paused-choice.png",
+      "privateSourceSha256": "2f578e628fcf518237993441dd3f81c546345e75d0d0d2677294ea2364203cde",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes-invalid-status-probe.png",
+      "bytes": 13871,
+      "sha256": "2187f15846d83c5136dfc215cfd05b4a94376fffe9dc6e48953e151d7f51a9ba",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes-invalid-status-probe.png",
+      "privateSourceSha256": "2187f15846d83c5136dfc215cfd05b4a94376fffe9dc6e48953e151d7f51a9ba",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes.browser.stderr.txt",
+      "bytes": 1296,
+      "sha256": "0a75ba1320383da46954e444ac434c5dc78276080ed9b1fca2519fdfce130c56",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes.browser.stderr.txt",
+      "privateSourceSha256": "0a75ba1320383da46954e444ac434c5dc78276080ed9b1fca2519fdfce130c56",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes.browser.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes.browser.stdout.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes.invocation.json",
+      "bytes": 717,
+      "sha256": "4817c307c9d7d999bc4c50d50d08dca31e675d9a95188862d2ad6f0009137323",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes.invocation.json",
+      "privateSourceSha256": "568bafe98798879a93cc9dd8611cd743a33e99f37571e76aa9c1e59bf86d4f2f",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes.json",
+      "bytes": 7201,
+      "sha256": "f458b7abd23f0150c1e47a60930bef1722fb711d8fa1881180b991d8742582c9",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes.json",
+      "privateSourceSha256": "9f26f6b83ec2c944bf70745fe4abae2d477056a08125b59d3ef29e9e81e79489",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/browser-review-fixes.stdout.txt",
+      "bytes": 1148,
+      "sha256": "c3dd0e9009d671e8d4fecfc3490163cf4bc2a94a418b4c84ca36a492bc5fa8d8",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/browser-review-fixes.stdout.txt",
+      "privateSourceSha256": "c3dd0e9009d671e8d4fecfc3490163cf4bc2a94a418b4c84ca36a492bc5fa8d8",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/consumer-18.json",
+      "bytes": 28658,
+      "sha256": "73a3083ade792cb484e4b4f6d93d437aef09baf25c4ff1f6368d5d229e4ff0ca",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/consumer-18.json",
+      "privateSourceSha256": "73a3083ade792cb484e4b4f6d93d437aef09baf25c4ff1f6368d5d229e4ff0ca",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/final-preservation.json",
+      "bytes": 1627,
+      "sha256": "b82c9c6b6b4a17ad1ebb9c8590b2d7189b1b784044bc3cba2db17a96c80a0806",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/final-preservation.json",
+      "privateSourceSha256": "b82c9c6b6b4a17ad1ebb9c8590b2d7189b1b784044bc3cba2db17a96c80a0806",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/historical-15.json",
+      "bytes": 23248,
+      "sha256": "1eeb6e4149771a91be98d4ca5f6ff2372208d7477c4570282c9d3e8a83147ef7",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/historical-15.json",
+      "privateSourceSha256": "1eeb6e4149771a91be98d4ca5f6ff2372208d7477c4570282c9d3e8a83147ef7",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/review-fixes-green.exit.json",
+      "bytes": 98,
+      "sha256": "61f93d08867be6cf3d77ff0ba34c372489409d6999102553832d312bb912eee3",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/review-fixes-green.exit.json",
+      "privateSourceSha256": "bab71b6bf28f5a07469313eaef3f43ef29445afda78eb66f5b2f22d63bdef4e2",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/review-fixes-green.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/review-fixes-green.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/review-fixes-green.stdout.txt",
+      "bytes": 749,
+      "sha256": "73b0bf36f8af6f6dc8871fe6cee60f9c51d6bc3ae86552d3be06518467daf669",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/review-fixes-green.stdout.txt",
+      "privateSourceSha256": "73b0bf36f8af6f6dc8871fe6cee60f9c51d6bc3ae86552d3be06518467daf669",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/review-fixes-red.exit.json",
+      "bytes": 98,
+      "sha256": "166098ed07a339b5ebd4ab8d69fd2d20ebf5066e1db694637cda0f17a5207b84",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/review-fixes-red.exit.json",
+      "privateSourceSha256": "ebb2b0c5884c36e5a229e50f98006d89e26d451c18a445cb400f0fcf7663cbfc",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/review-fixes-red.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/review-fixes-red.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/review-fixes-red.stdout.txt",
+      "bytes": 2838,
+      "sha256": "8e56513137d4a79fc0c8675a5286b4e6e23fbec43f2be28ac2e0230b74006b86",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/review-fixes-red.stdout.txt",
+      "privateSourceSha256": "a2d31d8530950310b64976dc93f4efb2a12f5b41171db5bd0e633e52c7122c4f",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-final.exit.json",
+      "bytes": 156,
+      "sha256": "57e220a07e67faba2b94b8f332115ad194a1a8583162ee30af365fd495a01e95",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-final.exit.json",
+      "privateSourceSha256": "3a2192725fbf1ac319d5bf13fe0b2f24ba4512484d14e23d8f13c0799abf7af7",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-final.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-final.stdout.txt",
+      "bytes": 1072,
+      "sha256": "c6794b8aff3e3a777e490cf0a9ba7a6bb2254a5a2ef5bca108cf13ab2a237fc5",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-final.stdout.txt",
+      "privateSourceSha256": "c6794b8aff3e3a777e490cf0a9ba7a6bb2254a5a2ef5bca108cf13ab2a237fc5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-green.exit.json",
+      "bytes": 123,
+      "sha256": "cf7f3350037e073a2805ecde8eb1ccb73b3f8cd50f8de59f79b8c23b3378237a",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-green.exit.json",
+      "privateSourceSha256": "5ffc9ba20ea90534c86b6c4ecaf67c01c777b254be84ce4dfe8cb900d2dfe5e9",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-green.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-green.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-green.stdout.txt",
+      "bytes": 627,
+      "sha256": "ba260ad5db833258edbe45cacfd4a83ed7778ea36c0df677bcd7df1195a79a0f",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-green.stdout.txt",
+      "privateSourceSha256": "ba260ad5db833258edbe45cacfd4a83ed7778ea36c0df677bcd7df1195a79a0f",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-integrated.exit.json",
+      "bytes": 156,
+      "sha256": "57e220a07e67faba2b94b8f332115ad194a1a8583162ee30af365fd495a01e95",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-integrated.exit.json",
+      "privateSourceSha256": "3a2192725fbf1ac319d5bf13fe0b2f24ba4512484d14e23d8f13c0799abf7af7",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-integrated.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-integrated.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-integrated.stdout.txt",
+      "bytes": 944,
+      "sha256": "48e2410a243efe4e12917a92a69ef773e255c11686b925f16a413d54d3bf9c50",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-integrated.stdout.txt",
+      "privateSourceSha256": "48e2410a243efe4e12917a92a69ef773e255c11686b925f16a413d54d3bf9c50",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-red.exit.json",
+      "bytes": 123,
+      "sha256": "28c1abbd6dbefdfbbea559ba57bf62d7aa0e098931f041ef0764888c11572eb0",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-red.exit.json",
+      "privateSourceSha256": "dfd8b90e1880c176ce876b6fb3e46baa3deac4620640807b477faa0426b67a04",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-red.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-red.stderr.txt",
+      "privateSourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/evidence/unit-red.stdout.txt",
+      "bytes": 4268,
+      "sha256": "44d39e61d3de865de10df89d7efa17539953e7dfbc1b3cb8d32b77cf5e212c5b",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/evidence/unit-red.stdout.txt",
+      "privateSourceSha256": "e171b043951cbed28b136d86790d02281e60e1671b7aab2815651fc78aed4c25",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/implementation-evidence.md",
+      "bytes": 13690,
+      "sha256": "84f9df265c25b8d2ea4cf593567516730c14a75ad0ad7d33c0d69e9505376dc6",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/implementation-evidence.md",
+      "privateSourceSha256": "3bb7b50c77373bb773e12f53544b67a00146ba3c15b673c9eed0830d4843dfa8",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/implementation-scope.md",
+      "bytes": 8613,
+      "sha256": "ba728bcd2d988b64b7311efd3d202fa49a21706a1d6e4f2585fbc91e952cb82c",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/implementation-scope.md",
+      "privateSourceSha256": "76f5b32ae3ae1913809e851418ae73800e925e837aaaa8ebe7baf548aeec62cf",
+      "pathSanitized": true
+    },
+    {
+      "path": "fixture/production/ui/hud/polish-evidence.md",
+      "bytes": 5225,
+      "sha256": "ed796a33fdb4ccf50f08e542352001109e157d080c110c7ccff3d9a836382eac",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/polish-evidence.md",
+      "privateSourceSha256": "ed796a33fdb4ccf50f08e542352001109e157d080c110c7ccff3d9a836382eac",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/review-game-studio-accessibility-specialist-runtime.md",
+      "bytes": 15455,
+      "sha256": "9d299f994782d99a70a9a2eaaecf5faf112d06012c14a1f6e8b533d5c8b381fe",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/review-game-studio-accessibility-specialist-runtime.md",
+      "privateSourceSha256": "9d299f994782d99a70a9a2eaaecf5faf112d06012c14a1f6e8b533d5c8b381fe",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/review-game-studio-accessibility-specialist.md",
+      "bytes": 10110,
+      "sha256": "7edbc2d9f499eeb7ea43913505627bc94658adc1173c6e150143b74a14a566d1",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/review-game-studio-accessibility-specialist.md",
+      "privateSourceSha256": "7edbc2d9f499eeb7ea43913505627bc94658adc1173c6e150143b74a14a566d1",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/review-game-studio-art-director-runtime.md",
+      "bytes": 13121,
+      "sha256": "69108691c74b372a524bec3e11ae5a973e85ecf3ddf3663e69ae3c1045ae6882",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/review-game-studio-art-director-runtime.md",
+      "privateSourceSha256": "69108691c74b372a524bec3e11ae5a973e85ecf3ddf3663e69ae3c1045ae6882",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/review-game-studio-art-director.md",
+      "bytes": 7210,
+      "sha256": "a1af018105af5537a9c8525e1a8fea205e74cb91ee8665b24807763d7e860cc5",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/review-game-studio-art-director.md",
+      "privateSourceSha256": "a1af018105af5537a9c8525e1a8fea205e74cb91ee8665b24807763d7e860cc5",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/review-game-studio-ux-designer-runtime.md",
+      "bytes": 22013,
+      "sha256": "dcc4dfe0fd38d23a8ef4d719957d1bec4bddcb0c177d250243fb21ff6ad91863",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/review-game-studio-ux-designer-runtime.md",
+      "privateSourceSha256": "dcc4dfe0fd38d23a8ef4d719957d1bec4bddcb0c177d250243fb21ff6ad91863",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/review-game-studio-ux-designer.md",
+      "bytes": 8885,
+      "sha256": "faa6c7205d87ee06ab00ea224e7d65b68c9ae5005d1c5fd49a39f6d7413e56c0",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/review-game-studio-ux-designer.md",
+      "privateSourceSha256": "faa6c7205d87ee06ab00ea224e7d65b68c9ae5005d1c5fd49a39f6d7413e56c0",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/ux-schema-2026-12-07.md",
+      "bytes": 4051,
+      "sha256": "9ab7daef895a47a0d8ee620839ff87ccc176e41d55d302f4d858ee12930f7b2b",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/ux-schema-2026-12-07.md",
+      "privateSourceSha256": "9ab7daef895a47a0d8ee620839ff87ccc176e41d55d302f4d858ee12930f7b2b",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/ui/hud/visual-design.md",
+      "bytes": 16831,
+      "sha256": "2c8f4cb1b82ddde300ff77550fdd04d7439c9779392e7368c0790871f9f868d6",
+      "privateSourceRelativePath": "Courier room/production/ui/hud/visual-design.md",
+      "privateSourceSha256": "2c8f4cb1b82ddde300ff77550fdd04d7439c9779392e7368c0790871f9f868d6",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/data/strings/locales.json",
+      "bytes": 1311,
+      "sha256": "f7837b79122e0d76af5d069ac8b4e4c67f03481e52f6ab86e662b575eaa65d87",
+      "privateSourceRelativePath": "Courier room/assets/data/strings/locales.json",
+      "privateSourceSha256": "f7837b79122e0d76af5d069ac8b4e4c67f03481e52f6ab86e662b575eaa65d87",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/data/strings/string-context.json",
+      "bytes": 17370,
+      "sha256": "59c328fd8439440491c7b888010bbaf0bde2f70512fe3b9c248533f934a95b87",
+      "privateSourceRelativePath": "Courier room/assets/data/strings/string-context.json",
+      "privateSourceSha256": "59c328fd8439440491c7b888010bbaf0bde2f70512fe3b9c248533f934a95b87",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/data/strings/strings-en.json",
+      "bytes": 7327,
+      "sha256": "af0128111331b4a47600adacf89a172ff6240d951dcfc9e3d5192723d8bdadee",
+      "privateSourceRelativePath": "Courier room/assets/data/strings/strings-en.json",
+      "privateSourceSha256": "af0128111331b4a47600adacf89a172ff6240d951dcfc9e3d5192723d8bdadee",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/data/strings/strings-zh-CN.json",
+      "bytes": 132,
+      "sha256": "5cfb4bb7c44c85a3e00d185dbbe4912ba3e017f3362fab8560288bfd48f6807a",
+      "privateSourceRelativePath": "Courier room/assets/data/strings/strings-zh-CN.json",
+      "privateSourceSha256": "5cfb4bb7c44c85a3e00d185dbbe4912ba3e017f3362fab8560288bfd48f6807a",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/source/courier-badge.svg",
+      "bytes": 185,
+      "sha256": "e9f7ef4b8bbfb3e2904210ee944120370038e760d522703487d892151cceb0b1",
+      "privateSourceRelativePath": "Courier room/assets/source/courier-badge.svg",
+      "privateSourceSha256": "e9f7ef4b8bbfb3e2904210ee944120370038e760d522703487d892151cceb0b1",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/source/health.svg",
+      "bytes": 149,
+      "sha256": "33dbe632680290535a91e6b8d1f33372595f21d1f4a1131aa0d25feb387d8edc",
+      "privateSourceRelativePath": "Courier room/assets/source/health.svg",
+      "privateSourceSha256": "33dbe632680290535a91e6b8d1f33372595f21d1f4a1131aa0d25feb387d8edc",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/art/icons/Bad Icon.PNG",
+      "bytes": 68,
+      "sha256": "47839320dd68a744e7ff9e91d1c5c5899142dc739320089a668a8df52edc53fe",
+      "privateSourceRelativePath": "Courier room/assets/art/icons/Bad Icon.PNG",
+      "privateSourceSha256": "47839320dd68a744e7ff9e91d1c5c5899142dc739320089a668a8df52edc53fe",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/art/icons/ui_courier_badge.svg",
+      "bytes": 185,
+      "sha256": "e9f7ef4b8bbfb3e2904210ee944120370038e760d522703487d892151cceb0b1",
+      "privateSourceRelativePath": "Courier room/assets/art/icons/ui_courier_badge.svg",
+      "privateSourceSha256": "e9f7ef4b8bbfb3e2904210ee944120370038e760d522703487d892151cceb0b1",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/assets/art/icons/ui_health.svg",
+      "bytes": 149,
+      "sha256": "33dbe632680290535a91e6b8d1f33372595f21d1f4a1131aa0d25feb387d8edc",
+      "privateSourceRelativePath": "Courier room/assets/art/icons/ui_health.svg",
+      "privateSourceSha256": "33dbe632680290535a91e6b8d1f33372595f21d1f4a1131aa0d25feb387d8edc",
+      "pathSanitized": false
+    },
+    {
+      "path": "fixture/production/session-state/active.md",
+      "bytes": 2010,
+      "sha256": "bbec935537e723ed4639a6662f51706316b5b7c9094561c2aeb073ce1fe2a9a4",
+      "privateSourceRelativePath": "Courier room/production/session-state/active.md",
+      "privateSourceSha256": "bbec935537e723ed4639a6662f51706316b5b7c9094561c2aeb073ce1fe2a9a4",
+      "pathSanitized": false
+    },
+    {
+      "path": "baseline-originals/README.md",
+      "bytes": 460,
+      "sha256": "fc2150d4cf0ae3e0cb60b6a1e88465fa491cc758aa198158d06b12fdba019a2e",
+      "privateSourceRelativePath": "baseline-originals/README.md",
+      "privateSourceSha256": "fc2150d4cf0ae3e0cb60b6a1e88465fa491cc758aa198158d06b12fdba019a2e",
+      "pathSanitized": false
+    },
+    {
+      "path": "baseline-originals/assets/data/strings/strings-en.json",
+      "bytes": 524,
+      "sha256": "26eb317e756ec4ce561a893c268b3092378e4cb4823714aa2e03b02e6b93534d",
+      "privateSourceRelativePath": "baseline-originals/assets/data/strings/strings-en.json",
+      "privateSourceSha256": "26eb317e756ec4ce561a893c268b3092378e4cb4823714aa2e03b02e6b93534d",
+      "pathSanitized": false
+    },
+    {
+      "path": "baseline-originals/src/index.html",
+      "bytes": 8722,
+      "sha256": "a458ec76fc98360ec94b741f06374f824e59572a1bcf3fb54c1a76c7c5289668",
+      "privateSourceRelativePath": "baseline-originals/src/index.html",
+      "privateSourceSha256": "a458ec76fc98360ec94b741f06374f824e59572a1bcf3fb54c1a76c7c5289668",
+      "pathSanitized": false
+    },
+    {
+      "path": "localization/initial-catalog/string-context.json",
+      "bytes": 14843,
+      "sha256": "d01b282ddf71eb882304d96efc88e5b5aee8d795100a73c05cea8cc5a528ca37",
+      "privateSourceRelativePath": "localization/initial-catalog/string-context.json",
+      "privateSourceSha256": "d01b282ddf71eb882304d96efc88e5b5aee8d795100a73c05cea8cc5a528ca37",
+      "pathSanitized": false
+    },
+    {
+      "path": "localization/initial-catalog/strings-en.json",
+      "bytes": 6178,
+      "sha256": "3530e3b8a8b7f2615bad207550c212723c6b09b4adedd1055b228a3377e0a52c",
+      "privateSourceRelativePath": "localization/initial-catalog/strings-en.json",
+      "privateSourceSha256": "3530e3b8a8b7f2615bad207550c212723c6b09b4adedd1055b228a3377e0a52c",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/blocked-artifacts/S069-observed-results.md",
+      "bytes": 11077,
+      "sha256": "0949e6e3b0a54b66e14a5c26508a5c73d099a0e949c23d31dd637fcff51db837",
+      "privateSourceRelativePath": "ui/blocked-artifacts/S069-observed-results.md",
+      "privateSourceSha256": "f163b495ece4e7ba17aae2b9fa50cb2a75a99b1f34aed2936f6d792fc72affe3",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui/blocked-artifacts/engine-notes.md",
+      "bytes": 12045,
+      "sha256": "9bbb9800ce7e791a408e38f20d2d946807778d5f32f193cfd8bc6c5db1393dc1",
+      "privateSourceRelativePath": "ui/blocked-artifacts/engine-notes.md",
+      "privateSourceSha256": "9bbb9800ce7e791a408e38f20d2d946807778d5f32f193cfd8bc6c5db1393dc1",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/blocked-artifacts/implementation-scope.md",
+      "bytes": 7694,
+      "sha256": "22c9eb9ed81119993520826c8678d451ac998fc085d059e5d505cbed89d11982",
+      "privateSourceRelativePath": "ui/blocked-artifacts/implementation-scope.md",
+      "privateSourceSha256": "2c2c46b9872b4b9f2de3086e5b40c8070d636086558573e37b11c1aa18055024",
+      "pathSanitized": true
+    },
+    {
+      "path": "ui/blocked-artifacts/review-game-studio-accessibility-specialist.md",
+      "bytes": 10110,
+      "sha256": "7edbc2d9f499eeb7ea43913505627bc94658adc1173c6e150143b74a14a566d1",
+      "privateSourceRelativePath": "ui/blocked-artifacts/review-game-studio-accessibility-specialist.md",
+      "privateSourceSha256": "7edbc2d9f499eeb7ea43913505627bc94658adc1173c6e150143b74a14a566d1",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/blocked-artifacts/review-game-studio-art-director.md",
+      "bytes": 7210,
+      "sha256": "a1af018105af5537a9c8525e1a8fea205e74cb91ee8665b24807763d7e860cc5",
+      "privateSourceRelativePath": "ui/blocked-artifacts/review-game-studio-art-director.md",
+      "privateSourceSha256": "a1af018105af5537a9c8525e1a8fea205e74cb91ee8665b24807763d7e860cc5",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/blocked-artifacts/review-game-studio-ux-designer.md",
+      "bytes": 8885,
+      "sha256": "faa6c7205d87ee06ab00ea224e7d65b68c9ae5005d1c5fd49a39f6d7413e56c0",
+      "privateSourceRelativePath": "ui/blocked-artifacts/review-game-studio-ux-designer.md",
+      "privateSourceSha256": "faa6c7205d87ee06ab00ea224e7d65b68c9ae5005d1c5fd49a39f6d7413e56c0",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui/blocked-artifacts/visual-design.md",
+      "bytes": 13593,
+      "sha256": "edeca7786145a81f9370eada883d5502412b05b8211d3e3e97cf81fa85106a9e",
+      "privateSourceRelativePath": "ui/blocked-artifacts/visual-design.md",
+      "privateSourceSha256": "edeca7786145a81f9370eada883d5502412b05b8211d3e3e97cf81fa85106a9e",
+      "pathSanitized": false
+    },
+    {
+      "path": "ui-complete/review-history/ux-runtime-first-review.md",
+      "bytes": 15146,
+      "sha256": "476a6e6d6cbbcd4802ff15267eaa52fb6c6922fd73ce4c6dcd572e06cb489610",
+      "privateSourceRelativePath": "ui-complete/review-history/ux-runtime-first-review.md",
+      "privateSourceSha256": "476a6e6d6cbbcd4802ff15267eaa52fb6c6922fd73ce4c6dcd572e06cb489610",
+      "pathSanitized": false
+    },
+    {
+      "path": "ux/authored-hud.md",
+      "bytes": 57005,
+      "sha256": "963619eb6e3eceab7f8a4a87ef9ed64953de7cd8db304acd211cfbf45b832373",
+      "privateSourceRelativePath": "ux/authored-hud.md",
+      "privateSourceSha256": "963619eb6e3eceab7f8a4a87ef9ed64953de7cd8db304acd211cfbf45b832373",
+      "pathSanitized": false
+    },
+    {
+      "path": "audio/initial-integration-plan.md",
+      "bytes": 11878,
+      "sha256": "97d7e69c3097e358e135f573b28e0215708b730a99720ae5db8532136851c38a",
+      "privateSourceRelativePath": "audio/initial-integration-plan.md",
+      "privateSourceSha256": "0de1d5fdce6f5c25d7c7ce08793f707a70885166f1965b5a65f4d62247e2f76c",
+      "pathSanitized": true
+    },
+    {
+      "path": "final-report.json",
+      "bytes": 7368,
+      "sha256": "566765cbdae78a599e43644fad57311b2bfd5db951371dd1565a10b33cfd7c86",
+      "privateSourceRelativePath": "final-report.json",
+      "privateSourceSha256": "8db1a1866724d90395c7b65683b3ab57387b9fb3e27035c441da282eed6f0a89",
+      "pathSanitized": true
+    },
+    {
+      "path": "item-index.json",
+      "bytes": 3721,
+      "sha256": "60ff6a8e7b0958f895c4367a01d585c900947f2f5284ca88b35e0a507f72cb1e",
+      "privateSourceRelativePath": "item-index.json",
+      "privateSourceSha256": "60ff6a8e7b0958f895c4367a01d585c900947f2f5284ca88b35e0a507f72cb1e",
+      "pathSanitized": false
+    },
+    {
+      "path": "protection.json",
+      "bytes": 806,
+      "sha256": "6035244d64592c2e0289394e480544b097fd4648e2c7822f33cbb26db1031808"
+    },
+    {
+      "path": "cleanup.json",
+      "bytes": 229,
+      "sha256": "ecf6a7b7b24621e44b11e668d7e1092edcd8601663739c86ebfafd92868a0e65"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3780,
+      "sha256": "3ff4ac85c73e7e5946ca42fb7bf65446a89cc94d9d4e1353c115b66dd0c1261c"
+    }
+  ],
+  "privateCompleteBundle": {
+    "published": false,
+    "sha256": "d9199d257a12e696bcaa063d0f819d5987a976c10dc6628ebecbb175f4260638"
+  },
+  "pathNormalization": [
+    "fixture root→fixture",
+    "private evidence root→<PRIVATE_J3_EVIDENCE>",
+    "Node24 binary→node24",
+    "userhome→<USER_HOME>",
+    "hosttemporaryroots→<HOST_TEMP_PATH>"
+  ]
+}

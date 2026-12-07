@@ -1,0 +1,122 @@
+{
+  "headSha": "640de7acec3537c253485f37898f6ed29f055db9",
+  "allRunsTerminal": true,
+  "allJobsPassed": true,
+  "runs": [
+    {
+      "id": 47794451247,
+      "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 146544574159,
+          "name": "godot (windows-latest, Godot_v4.7.2-stable_win64.exe.zip, 731980f9608d61333e5baf54a2ef17210acc7a5...",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574159"
+        },
+        {
+          "id": 146544574693,
+          "name": "godot (ubuntu-latest, Godot_v4.7.2-stable_linux.x86_64.zip, cadd3204e728a35d3f13adb7fd0d7902636b7...",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574693"
+        },
+        {
+          "id": 146544574721,
+          "name": "toolkit (macos-latest, 24)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574721"
+        },
+        {
+          "id": 146544574731,
+          "name": "browser",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574731"
+        },
+        {
+          "id": 146544574833,
+          "name": "toolkit (ubuntu-latest, 24)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574833"
+        },
+        {
+          "id": 146544574894,
+          "name": "toolkit (ubuntu-latest, 26)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574894"
+        },
+        {
+          "id": 146544574949,
+          "name": "toolkit (windows-latest, 24)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247/job/146544574949"
+        }
+      ]
+    },
+    {
+      "id": 47794461743,
+      "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 146544609246,
+          "name": "toolkit (macos-latest, 24)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609246"
+        },
+        {
+          "id": 146544609597,
+          "name": "toolkit (ubuntu-latest, 26)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609597"
+        },
+        {
+          "id": 146544609638,
+          "name": "toolkit (windows-latest, 24)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609638"
+        },
+        {
+          "id": 146544609667,
+          "name": "toolkit (ubuntu-latest, 24)",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609667"
+        },
+        {
+          "id": 146544609707,
+          "name": "godot (ubuntu-latest, Godot_v4.7.2-stable_linux.x86_64.zip, cadd3204e728a35d3f13adb7fd0d7902636b7...",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609707"
+        },
+        {
+          "id": 146544609743,
+          "name": "browser",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609743"
+        },
+        {
+          "id": 146544609857,
+          "name": "godot (windows-latest, Godot_v4.7.2-stable_win64.exe.zip, 731980f9608d61333e5baf54a2ef17210acc7a5...",
+          "conclusion": "success",
+          "url": "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743/job/146544609857"
+        }
+      ]
+    }
+  ],
+  "windowsLog": {
+    "path": "/tmp/game-studio-ci-47794451247-windows24-full.log",
+    "tests": 819,
+    "pass": 740,
+    "fail": 0,
+    "skipped": 79,
+    "repairedAssertionsPassedAtLogLines": [
+      2752,
+      2785,
+      3039
+    ],
+    "packedInstall": "passed",
+    "auditVulnerabilities": 0
+  },
+  "scope": "Observed real jobs for new head. Existing skips are not claimed as executed passes. No CI triggered/cancelled or shared files changed by this monitoring task."
+}

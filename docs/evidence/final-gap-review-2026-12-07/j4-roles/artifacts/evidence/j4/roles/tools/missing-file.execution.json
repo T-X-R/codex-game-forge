@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "tools/j4/check-enemies.mjs",
+    "evidence/j4/roles/tools/does-not-exist.json"
+  ],
+  "stdinFile": null,
+  "exitCode": 1
+}

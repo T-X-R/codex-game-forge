@@ -1,0 +1,93 @@
+✔ child execution uses argument arrays, preserves output and enforces a timeout (78.792292ms)
+✔ console parsing preserves full replay measurements and reports uncaught errors (0.553416ms)
+✔ an explicitly missing browser does not silently fall back to another executable (0.709625ms)
+✔ normalization preserves ordered source rows and compares the very first difference, including empty runs (2.05725ms)
+✔ two reference runs and copy/typescript runs reuse the exact seed/input/stop and preserve source files (518.995708ms)
+✔ reference instability remains NOT ASSESSED while the later game still records its own screen and errors (359.486208ms)
+✔ BOT.end fallback snapshots actual bot bytes and uses them for the built game, never changing build files (370.912458ms)
+✔ explicit acceptance records intentional story mismatch without rewriting it, then story automatically uses accepted pointer (441.653334ms)
+✔ failed or missing capture evidence cannot be accepted, and tampered baselines cannot produce a match (418.059791ms)
+✔ accept dry-run writes nothing and pointer before-image protects a concurrent acceptance (373.502334ms)
+✔ dry-run/no-input/no-built-game and cross-reference pointer do not manufacture play or silently change baseline (464.878958ms)
+✔ static enumeration preserves Keep, words, every checklist group, emoji exceptions and scope conflicts (12.406834ms)
+✖ real subprocess captures drive response comparison and two completed rounds, record closes budget (86.9815ms)
+✔ authored TSV, tampered raw artifacts and changed game bytes cannot establish a pass (111.230125ms)
+✔ crash cannot record boots pass, incomplete browser does not consume played budget or permit screenshot pass (121.002083ms)
+✖ record re-enumerates current brief and refuses omissions, unrequested emoji, missing figures and missing checklist evidence (63.840542ms)
+✖ capture bot source is injected only in temporary copy and source/log boundaries remain explicit (25.802959ms)
+✖ figures pass requires intact current-round page-shot process evidence while visual judgment stays declared (74.020708ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 14
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3031.112291
+
+✖ failing tests:
+
+test at toolkit/test/prototype-self-check.test.mjs:22:1
+✖ real subprocess captures drive response comparison and two completed rounds, record closes budget (86.9815ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/test/prototype-self-check.test.mjs:23:94)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at toolkit/test/prototype-self-check.test.mjs:38:1
+✖ record re-enumerates current brief and refuses omissions, unrequested emoji, missing figures and missing checklist evidence (63.840542ms)
+  Error: boots pass requires a completed, drawn, error-free actual run; shot pass requires the current round actual play PNG
+      at plan (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/dist/prototype-self-check.js:279:19)
+      at async recordPrototypeSelfCheck (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/dist/prototype-self-check.js:294:21)
+      at async TestContext.<anonymous> (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/test/prototype-self-check.test.mjs:41:244)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'CHECK_RECORD_REFUSED',
+    exitCode: 2
+  }
+
+test at toolkit/test/prototype-self-check.test.mjs:43:1
+✖ capture bot source is injected only in temporary copy and source/log boundaries remain explicit (25.802959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/test/prototype-self-check.test.mjs:44:279)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at toolkit/test/prototype-self-check.test.mjs:47:1
+✖ figures pass requires intact current-round page-shot process evidence while visual judgment stays declared (74.020708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'not_assessed'
+  - 'recorded'
+  
+      at TestContext.<anonymous> (file:///Users/tori/Desktop/Project/Claude-Code-Game-Studios/toolkit/test/prototype-self-check.test.mjs:49:154)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'not_assessed',
+    expected: 'recorded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

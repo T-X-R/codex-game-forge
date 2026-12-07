@@ -1,0 +1,18 @@
+{
+  "command": "node --test --test-reporter=tap tests/scoring.test.mjs",
+  "source": "project.yaml:commands.test",
+  "os": "macos",
+  "reason": null,
+  "kind": "test",
+  "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+  "output": "production/evidence/c-j1/code-root-repair-2026-12-07-bbZsqo/test-run",
+  "timeoutMs": 30000,
+  "durationMs": 70,
+  "engine": "Web",
+  "engineErrorDetected": false,
+  "exitCode": 0,
+  "processExitCode": 0,
+  "portZeroDebuggerExpected": false,
+  "status": "ok",
+  "judgment": "Command execution evidence only; inspect test reports for test coverage. Human play acceptance is not assessed."
+}

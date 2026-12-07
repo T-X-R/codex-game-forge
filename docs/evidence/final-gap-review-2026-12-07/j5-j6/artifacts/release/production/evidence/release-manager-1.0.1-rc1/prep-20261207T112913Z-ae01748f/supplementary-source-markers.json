@@ -1,0 +1,22 @@
+[
+  {
+    "path": "src/config.js",
+    "lines": 11,
+    "markers": []
+  },
+  {
+    "path": "src/index.html",
+    "lines": 191,
+    "markers": []
+  },
+  {
+    "path": "src/rules.js",
+    "lines": 1,
+    "markers": []
+  },
+  {
+    "path": "src/tune.js",
+    "lines": 1,
+    "markers": []
+  }
+]

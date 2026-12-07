@@ -1,0 +1,17 @@
+{
+  "case": "j2-impact-estimate",
+  "code": 0,
+  "signal": null,
+  "threadId": "01a2503a-e98b-7900-a7f8-7f52b2bbd690",
+  "changed": [
+    "production/epics/scoring/EPIC.md",
+    "production/epics/room/EPIC.md",
+    "docs/architecture/control-manifest.md",
+    "docs/architecture/requirements-traceability.md"
+  ],
+  "added": [
+    "docs/architecture/change-impact-2026-12-07-scoring.md"
+  ],
+  "status": "not_assessed",
+  "reason": "Actual workflow/role/output assertions require separate evidence review; exit zero is not semantic PASS."
+}

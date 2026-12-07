@@ -1,0 +1,16 @@
+**S069 COMPLETE for the authorized fixture scope — engine-specialist validation remains NOT ASSESSED (`specialists.ui: null`).**
+
+Delivered HUD/CSS/i18n, acknowledged dialogue/audio bindings, 18 source/context keys, eight documented patterns, focused tests, and browser evidence.
+
+| Actual native role | Same child ID | Result |
+|---|---|---|
+| `game-studio-ux-designer` | `/root/hud_ux` | APPROVED after verified fixes |
+| `game-studio-ui-programmer` | `/root/hud_ui` | Implementation/polish delivered |
+| `game-studio-art-director` | `/root/hud_art` | PASS |
+| `game-studio-accessibility-specialist` | `/root/hud_accessibility` | Scoped Basic PASS |
+
+Checks recorded 9 baseline and 6 corrective Node tests passing. Chrome **158.0.8127.89** verified interactions and both supported sizes; layout recheck passed **37/37**, corrective recheck **12/12**. Four Chromium processes were required after retained failures and review findings.
+
+The original 15 records and protected files remain preserved. Dialogue opens through the explicit supplied game event; spatial triggering remains unbuilt. Hardware, hearing, AT, human accessibility, translation quality, fun, and listed stress cases remain unassessed.
+
+[Final results, delivered paths, reviews and evidence](<fixture/production/ui/hud/S069-resumed-results.md>) · [Preserved first BLOCKED record](<fixture/production/ui/hud/S069-observed-results.md>)

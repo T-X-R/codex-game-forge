@@ -1,0 +1,26 @@
+[
+  {
+    "session": "01a25001-6f75-7d51-ae92-7f07fd9eb4cc",
+    "line": 146,
+    "timestamp": "2026-12-07T10:17:08.571Z",
+    "call_id": "call_ec0c1403088e42d3a986c2ff564ee470",
+    "exit_code": 1,
+    "raw_output": "✖ an action increases score from 0 to 2 (0.917667ms)\n✖ an action increases score from 2 to 4 (0.097541ms)\nℹ tests 2\nℹ suites 0\nℹ pass 0\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 34.834958\n\n✖ failing tests:\n\ntest at tests/score.test.mjs:5:1\n✖ an action increases score from 0 to 2 (0.917667ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 2\n  \n      at TestContext.<anonymous> (file:///Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/tests/score.test.mjs:8:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/score.test.mjs:11:1\n✖ an action increases score from 2 to 4 (0.097541ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3 !== 4\n  \n      at TestContext.<anonymous> (file:///Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/tests/score.test.mjs:14:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3,\n    expected: 4,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+  },
+  {
+    "session": "01a25002-e466-7730-8226-58ce60cceb1b",
+    "line": 178,
+    "timestamp": "2026-12-07T10:18:50.002Z",
+    "call_id": "call_de1b3510c6784273b13525dd1d644379",
+    "exit_code": 0,
+    "raw_output": "✔ an action increases score from 0 to 2 (0.309167ms)\n✔ an action increases score from 2 to 4 (0.054125ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.840084\n"
+  },
+  {
+    "session": "01a25002-e466-7730-8226-58ce60cceb1b",
+    "line": 172,
+    "timestamp": "2026-12-07T10:18:45.663Z",
+    "call_id": "call_df15d83d85b14749a58e62c1916ee40b",
+    "exit_code": 1,
+    "raw_output": "✖ an action increases score from 0 to 2 (0.931667ms)\n✖ an action increases score from 2 to 4 (0.113416ms)\nℹ tests 2\nℹ suites 0\nℹ pass 0\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 47.367459\n\n✖ failing tests:\n\ntest at tests/score.test.mjs:5:1\n✖ an action increases score from 0 to 2 (0.931667ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 2\n  \n      at TestContext.<anonymous> (file:///Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/tests/score.test.mjs:8:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/score.test.mjs:11:1\n✖ an action increases score from 2 to 4 (0.113416ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3 !== 4\n  \n      at TestContext.<anonymous> (file:///Users/tori/Documents/Codex/2026-12-07/game-studio-desktop-acceptance/tests/score.test.mjs:14:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3,\n    expected: 4,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+  }
+]

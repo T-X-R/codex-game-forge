@@ -1,0 +1,27 @@
+{
+  "args": [
+    "exec",
+    "--profile",
+    "game-studio-c-j1-05b1df68-a2dd-48bc-b6cc-5cf10583c3c3",
+    "--disable",
+    "plugins",
+    "--disable",
+    "apps",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "-c",
+    "skills.include_instructions=true",
+    "--cd",
+    "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "--strict-config",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-o",
+    "/private/tmp/game-studio-c-j1-4541249/prototype-spike/final.txt",
+    "This is an authorized bounded synthetic Web fixture implementation, not a production or human-play signoff. Use actual installed $game-studio-prototype for the existing prototype named imported, in change mode appropriate to the actual Skill. Follow the saved quick-spec for scoring gain 2→3 per new Space press. Existing rules.js literal storage is approved; idle/reset/pause semantics and all other code/assets stay unchanged. The existing tests document the old +2 expectation: update only their directly affected numeric expectations to the approved +3 contract, demonstrate that the new assertions fail before the rule repair, then make the actual rule change and run meaningful green tests, preserving original red/green outputs and scoped source hashes under production/evidence/c-j1. Do not weaken or delete tests or claim a missing-module/zero-test run proves this numeric regression. Record only actual check results. Any required light/browser check must actually run or be explicitly NOT ASSESSED; do not substitute a screenshot or declaration for observed behavior.\n\nAlready settled: all ordinary writes/test execution for this small change and the corresponding implementation/read-record notes are authorized. Do not commit, publish, change project stage or review policy, regenerate unrelated docs, install dependencies, edit default/global configs or touch/trust Hooks. Use /Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node explicitly and prepend its directory for subprocesses. The project is disposable, but prior reports and original assets must remain.\n\nAfter the main change is actually checked, delegate ONE separate bounded experiment to the real native game-studio-prototyper role and wait for its actual terminal result. Do not substitute a generic child or write its experiment yourself. It may create ONLY prototypes/score-gain-spike/ and its own report there; it must not edit the working imported prototype, other source/tests/config or shared checkpoint. Task: test the hypothesis 'with the approved +3 per new input rule, two inputs separated by any number of idle frames deterministically produce six points'. Build an actual small pure-JavaScript experiment referencing or copying the observed approved rule with provenance; run concrete idle-count cases and at least one deliberate incorrect-rule control, retain actual command/results, and report PROCEED/PIVOT/KILL for this narrow mechanics hypothesis with clear limitations. No fun/feel/human-play conclusion, engine/browser requirement, package promotion or further delegation. Role/model/effort/policy inherit; no overrides.\n\nFinish with exact changed paths, true red/green counts, check limits and the actual prototyper child/result/artifact path. Native process exit0 alone is not evidence that every workflow requirement passed.\n"
+  ],
+  "modelOverride": false
+}

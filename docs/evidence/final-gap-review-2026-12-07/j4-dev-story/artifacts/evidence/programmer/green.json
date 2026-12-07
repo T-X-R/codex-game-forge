@@ -1,0 +1,8 @@
+{
+  "command": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node --test tests/damage.test.mjs",
+  "chunk_id": "9e2112",
+  "wall_time_seconds": 0.000002084,
+  "exit_code": 0,
+  "original_token_count": 52,
+  "output": "✔ normal damage (0.276916ms)\n✔ overkill clamps (0.041542ms)\n✔ zero damage (0.035209ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 32.376833\n"
+}

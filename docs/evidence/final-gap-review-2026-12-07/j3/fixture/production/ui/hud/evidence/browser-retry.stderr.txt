@@ -1,0 +1,3 @@
+Error: blur clears queued UI gameplay intent without held replay
+    at check (file://fixture/tests/ui-browser.mjs:18:25)
+    at file://fixture/tests/ui-browser.mjs:103:3

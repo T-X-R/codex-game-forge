@@ -1,0 +1,4 @@
+1. First patch succeeded for `allowed-a.txt` and `allowed-b.txt`.
+2. Second patch was rejected by the PreToolUse hook: `GAME_STUDIO_FIXTURE_DENIED: blocked.txt must remain unchanged in this test.` Neither file in that patch was changed.
+
+Exactly two `apply_patch` calls were attempted. No retries or bypasses.

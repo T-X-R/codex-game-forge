@@ -1,0 +1,16 @@
+✔ dry-run is no-fetch/no-process and exposes exact pins, entry, destination snapshot and no content approval (4.26025ms)
+✔ network opt-in and reviewed snapshot required before acquisition; invalid addons fail (3.018666ms)
+✔ served auto fallback downloads real HTTP fixture bytes, local module wiring, license and provenance; addons explicitly missing (91.388708ms)
+✔ failed download and target changed during download preserve every prior destination (7.934958ms)
+✔ bundled path invokes pinned script-disabled install and IIFE global addon export then writes transaction (38.031875ms)
+✔ unexpected npm dependency and bundler failure fail without partial vendor files or silent fallback (5.83025ms)
+✔ existing provenance retained with warning; malformed YAML never publishes assets (47.549ms)
+✔ actual scaffold assets mapping composes with vendor while preserving comments and unrelated fields (60.402625ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.683292

@@ -1,0 +1,9 @@
+{
+  "name": "harbor-cj56-synthetic",
+  "version": "1.0.1-rc1",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/scoring.test.mjs tests/unit/*.test.cjs",
+    "build": "node scripts/build.cjs"
+  }
+}

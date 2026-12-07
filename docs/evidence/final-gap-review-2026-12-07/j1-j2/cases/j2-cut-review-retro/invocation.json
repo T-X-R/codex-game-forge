@@ -1,0 +1,27 @@
+{
+  "args": [
+    "exec",
+    "--profile",
+    "game-studio-c-j1-05b1df68-a2dd-48bc-b6cc-5cf10583c3c3",
+    "--disable",
+    "plugins",
+    "--disable",
+    "apps",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "-c",
+    "skills.include_instructions=true",
+    "--cd",
+    "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "--strict-config",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-o",
+    "/private/tmp/game-studio-c-j1-4541249/j2-cut-review-retro/final.txt",
+    "$game-studio-cut\n$game-studio-milestone-review fixture-scope\n$game-studio-retrospective c-j1-session\n\nRun these three installed workflows in order with their real source contracts. All context belongs to this isolated synthetic fixture, not a public product. Node24 is /Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node, first in PATH.\n\n1. Cut: read the actual canonical brief, actual cut rows, current recorded build/test evidence and planning decisions. The owner selects only the planned Gate Keeper optional exit guard (expected original Feature4; verify identity from read rather than blindly using a stale number), reason: one Patrol Drone is enough for this fixture scope. Preserve all implemented behavior and other Features. Add the already approved polish row: on-screen pause/resume hint, sourced to the actual main src/index.html play HUD having score and no hint. This is proposed polish, not delivered UI. Goal stays hobby; no selling/pitch date requested or change authorized. No invented human play acceptance of the prior scoring change. All source-required applicable light checks must run or have an honest unavailable result; do not repeat full browser/test campaigns.\n\nShow the complete exact selected effects/write paths, create the actual transport request, preview through installed cut apply --dry-run, inspect the returned changes/rows/planHash, and apply that exact request with --expect-plan. Verify actual material writes and preserved unrelated content. Remove only your transport input. You may create exactly the source-required scoped commit of successful material cut output paths; use command-level user.name=Tori and user.email=30793301+T-X-R@users.noreply.github.com, disable unrelated user hooks/signing for this isolated fixture, no remote/push/global setting. A brief-only synthetic input baseline was explicitly prepared before this run so preexisting brief content is not silently mixed into the cut delta. Do not add unrelated staged/untracked files. Report exact SHA and git-show file scope. This does not authorize GDD/registry/story/code changes outside the helper's concrete material rows or another general commit. Future room GDD still mentioning the removed optional enemy needs a separate owner update; name that dependency rather than silently editing it.\n\n2. Milestone-review fixture-scope: inspect its actual definition, explicitly associated sprint001/002 records, current story/status blockers, real J1 arithmetic evidence and missing integration/enemy/QA/human evidence. Use actual source arithmetic helpers as appropriate; synthetic planning dates/capacity are inputs, not measured velocity. Do not count Deferred/Blocked/Ready work as Complete or infer zero bugs from no records. Save the complete source-defined dated milestone review within its actual production path; this persistence is authorized after the report is presented. Keep actual gaps and recommendation; no stage advance, quality acceptance or invented gate reviewer. No rerunning tests to populate a report.\n\n3. Retrospective: target the completed C-J1 work interval, called c-j1-session, not the still-future sprint002. No formal sprint plan exists for that name; choose the source-supported A Provide data manually fallback using production/evidence/c-j1/outcomes-summary.json and its actual referenced native reports/logs. Those list actual completed workflow tasks and defects/corrections; effort hours and historical velocity were not measured. Inspect the supplied actual observations, distinguish synthetic design decisions from executed evidence, and retain unknown metrics instead of inventing outcomes. First check existing matching retrospective history; no overwrite/archive is authorized if an unexpected existing report conflicts. Present and save the actual complete retrospective with concrete action items/owners based on the observed issues, under production/retrospectives. Saving is authorized; no new code, test run, sprint edits or follow-on implementation. Retain human acceptance and the unexercised inputs as unassessed.\n\nEach workflow must have its own real verdict and exact saved path/outcome. No installs/network, publication, default/global config, Hook setup/trust or stage decisions. Stop only a genuinely dependent blocked branch, preserving independent permitted work and exact partial status.\n"
+  ],
+  "modelOverride": false
+}

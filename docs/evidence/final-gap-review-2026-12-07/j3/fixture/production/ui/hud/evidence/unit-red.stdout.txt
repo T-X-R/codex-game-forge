@@ -1,0 +1,90 @@
+✖ rejects actual immutable Chinese placeholder mismatch and missing translations to English fallback (1.245042ms)
+✖ missing source and invalid integer parameters never leak raw keys or braces (0.935708ms)
+✖ approved helpers and all original records match catalog; boundary scores are not truncated (0.314625ms)
+✖ standard gamepad emits fresh edges once, prioritizes Start/B and excludes unsupported mapping (1.182167ms)
+✖ disconnect, reconnect and explicit reset do not replay held buttons (1.038417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32.214458
+
+✖ failing tests:
+
+test at tests/i18n.test.mjs:18:1
+✖ rejects actual immutable Chinese placeholder mismatch and missing translations to English fallback (1.245042ms)
+  Error: ENOENT: no such file or directory, open 'fixture/src/room-i18n.js'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async fixture (file://fixture/tests/i18n.test.mjs:9:22)
+      at async TestContext.<anonymous> (file://fixture/tests/i18n.test.mjs:19:33)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'fixture/src/room-i18n.js'
+  }
+
+test at tests/i18n.test.mjs:28:1
+✖ missing source and invalid integer parameters never leak raw keys or braces (0.935708ms)
+  Error: ENOENT: no such file or directory, open 'fixture/src/room-i18n.js'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async fixture (file://fixture/tests/i18n.test.mjs:9:22)
+      at async TestContext.<anonymous> (file://fixture/tests/i18n.test.mjs:29:33)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'fixture/src/room-i18n.js'
+  }
+
+test at tests/i18n.test.mjs:38:1
+✖ approved helpers and all original records match catalog; boundary scores are not truncated (0.314625ms)
+  Error: ENOENT: no such file or directory, open 'fixture/src/room-i18n.js'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async fixture (file://fixture/tests/i18n.test.mjs:9:22)
+      at async TestContext.<anonymous> (file://fixture/tests/i18n.test.mjs:39:33)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'fixture/src/room-i18n.js'
+  }
+
+test at tests/ui-input.test.mjs:13:1
+✖ standard gamepad emits fresh edges once, prioritizes Start/B and excludes unsupported mapping (1.182167ms)
+  Error: ENOENT: no such file or directory, open 'fixture/src/room-ui.js'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async reader (file://fixture/tests/ui-input.test.mjs:8:22)
+      at async TestContext.<anonymous> (file://fixture/tests/ui-input.test.mjs:14:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'fixture/src/room-ui.js'
+  }
+
+test at tests/ui-input.test.mjs:22:1
+✖ disconnect, reconnect and explicit reset do not replay held buttons (1.038417ms)
+  Error: ENOENT: no such file or directory, open 'fixture/src/room-ui.js'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async reader (file://fixture/tests/ui-input.test.mjs:8:22)
+      at async TestContext.<anonymous> (file://fixture/tests/ui-input.test.mjs:23:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'fixture/src/room-ui.js'
+  }

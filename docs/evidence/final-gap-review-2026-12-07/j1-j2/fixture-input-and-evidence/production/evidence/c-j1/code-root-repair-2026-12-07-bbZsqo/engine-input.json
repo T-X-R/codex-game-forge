@@ -1,0 +1,12 @@
+{
+  "engine": {
+    "name": "Web",
+    "language": "JavaScript",
+    "version": null,
+    "code_root": "src",
+    "test_root": "tests"
+  },
+  "commands": {
+    "test": "node --test --test-reporter=tap tests/scoring.test.mjs"
+  }
+}

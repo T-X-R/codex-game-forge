@@ -1,0 +1,33 @@
+{
+  "status": "PASS_SCOPED_AUDIO_PIPELINE",
+  "items": {
+    "S061": "Actual4phase team workflow, completed native director/sound/technical/gameplay artifacts; source integration and8new+3original focusedtests.",
+    "A031": "Actual game-studio-sound-designer authored complete2event cue/variation/mix/spatial/accessibility specifications from actualdirection, then reconciled technicalplan."
+  },
+  "tests": {
+    "red": {
+      "exitCode": 1,
+      "tests": 11,
+      "fail": 7,
+      "pass": 4,
+      "metadata": "production/audio/courier-room/tests-red.exit.json"
+    },
+    "green": {
+      "exitCode": 0,
+      "tests": 11,
+      "fail": 0,
+      "pass": 11,
+      "metadata": "production/audio/courier-room/tests-green.exit.json"
+    }
+  },
+  "originalRulesAndTestsPreserved": true,
+  "scopeCorrection": "Native coordinator final/doc mislabels A031 as Audio Director. Inventory A031 is Sound Designer. This independent mapping uses actual Sound Designer thread01a25020-7a97-7390-828f-e0e0697ec3ab and sfx-spec/accessibility/engine-notes outputs, not the incorrect heading. Original record retained.",
+  "limits": [
+    "Controlled actualsource VM tests, no browser/hearing/loudness/hardware/GPU measured acceptance.",
+    "At this snapshot future UI emitter notdelivered; laterUI group owns integration/browser.",
+    "Smallroster excludedaccessibility/Web specialist routedhonestly; enginevalidation notassessed.",
+    "Fixtureowner decisions synthetic, no humanacceptance."
+  ],
+  "nativeMetadata": "audio/native-metadata.json",
+  "privateTracesPublished": false
+}

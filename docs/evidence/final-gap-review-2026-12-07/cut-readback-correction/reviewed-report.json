@@ -1,0 +1,16 @@
+{
+  "issue": "cut apply used the existing directory-name fallback for an ordinary brief heading, but cut read compared only the empty canonical title and hid the newly saved polish list as other_game.",
+  "nativeDiscovery": "j1-j2/reviewed-summary.json and its S019 failure remain unchanged. The original scoped cut commit and outputs are retained.",
+  "fix": "Use parsed.title || basename(dirname(briefPath)) in read identity comparison, matching the existing writer. No parser/writer/config semantics changed.",
+  "sourceBeforeSha256": "46663722db5ea2ff6be969ad0f543de9aa7b7ff7af20988d5a93de159781b196",
+  "sourceAfterSha256": "e1df8d5b12e15f9fcbf170dc727e40e29b6dedd845348dc0cdb7add677be537d",
+  "testSha256": "2fd4fc93b3372e117fa08c4661f84eff9eab78cf6603fb5a903d52188f4861f7",
+  "checks": {
+    "red": "1 actual assertion failure: newly written polish_row missing",
+    "green": "16 affected cut unit/IO checks passed, 0 failed/skipped; includes real apply-read and different-game rejection",
+    "build": "PASS",
+    "typecheck": "PASS",
+    "actualCliReadback": "docs/evidence/final-gap-review-2026-12-07/cut-readback-correction/cut-native-artifact-assessment.json"
+  },
+  "limits": "No native model workflow rerun or complete local regression; previous unrelated core/lifecycle assertions are reused. Final archive byte/installed-command verification is a separate release step."
+}

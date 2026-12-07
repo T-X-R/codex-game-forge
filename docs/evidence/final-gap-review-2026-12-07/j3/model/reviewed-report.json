@@ -1,0 +1,66 @@
+{
+  "status": "PREREQUISITE_IMPLEMENTED_FOCUSED_PASS",
+  "reason": "Actual firstS069 missing game-owned dialogue snapshot/actions, separateauthorized fixture dependency",
+  "contract": "production/gameplay/j3-dialogue/integration-contract.md",
+  "tests": {
+    "failing-before": {
+      "processExit": 1,
+      "runnerExit": 5,
+      "tail": [
+        "      at async Test.run (node:internal/test_runner/test:1409:7)",
+        "      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {",
+        "    generatedMessage: false,",
+        "    code: 'ERR_ASSERTION',",
+        "    actual: undefined,",
+        "    expected: true,",
+        "    operator: '==',",
+        "    diff: 'simple'",
+        "  }"
+      ]
+    },
+    "passing-after": {
+      "processExit": 1,
+      "runnerExit": 5,
+      "tail": [
+        "      at async Test.run (node:internal/test_runner/test:1409:7)",
+        "      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {",
+        "    generatedMessage: true,",
+        "    code: 'ERR_ASSERTION',",
+        "    actual: 4,",
+        "    expected: 5,",
+        "    operator: 'strictEqual',",
+        "    diff: 'simple'",
+        "  }"
+      ]
+    },
+    "passing-final": {
+      "processExit": 0,
+      "runnerExit": 0,
+      "tail": [
+        "✔ only exact active HUD marker suppresses legacy numeric score and center Paused draws (1.126416ms)",
+        "ℹ tests 12",
+        "ℹ suites 0",
+        "ℹ pass 12",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 47.128167"
+      ]
+    }
+  },
+  "intermediateCorrection": "Both branch tests initially expected5stateevents for4actualtransitions; actualtestexpectedcount corrected, failedrun retained; finalcaseadded queuedSpaceassertion.",
+  "preserved": [
+    "src/rules.js",
+    "tests/scoring.test.mjs",
+    "src/room-audio.js",
+    "design/narrative/dialogue/courier-room.md"
+  ],
+  "limits": [
+    "Controlled Node VM actualsource/module tests; notbrowser/physical/human acceptance.",
+    "No spatial encounter activation or movement built; laterbrowser explicitlydispatches realgameplayopen event.",
+    "No UI deliveryclaim from this prerequisite."
+  ],
+  "nativeMetadata": "model/native-metadata.json",
+  "privateTracesPublished": false
+}

@@ -1,0 +1,290 @@
+{
+  "status": "observed",
+  "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+  "qualityAssessed": false,
+  "exitCode": 0,
+  "observations": [
+    {
+      "check": "reference-installed-record",
+      "state": "NOT_CHECKED",
+      "declared": null,
+      "observed": "PER PROJECT — the project's lockfile decides; see the Installed-Version Gap Warning",
+      "sources": [
+        "docs/engine-reference/web/VERSION.md"
+      ],
+      "reason": "Recorded probe is unresolved or per project"
+    },
+    {
+      "check": "reference-series",
+      "state": "NOT_CHECKED",
+      "declared": null,
+      "observed": "8.3.4",
+      "sources": [
+        "project.yaml:engine.version",
+        "docs/engine-reference/web/VERSION.md"
+      ],
+      "reason": "The Web reference template pin is not the detected project bundler (or no bundler was detected)"
+    },
+    {
+      "check": "installed-series",
+      "state": "NOT_CHECKED",
+      "declared": null,
+      "observed": null,
+      "sources": [
+        "project.yaml:engine.version"
+      ],
+      "reason": "No exact installed bundler version was observed; declarations/ranges are not installed evidence"
+    },
+    {
+      "check": "project-file",
+      "state": "NOT_CHECKED",
+      "declared": "web",
+      "observed": null,
+      "sources": [],
+      "reason": "Rendering/physics project-file comparison is implemented for Godot only"
+    },
+    {
+      "check": "export-preset",
+      "state": "NOT_CHECKED",
+      "declared": null,
+      "observed": null,
+      "sources": [
+        "project.yaml:commands.build"
+      ],
+      "reason": "No declared command; engine-table examples are not configured commands"
+    },
+    {
+      "check": "test-runner",
+      "state": "NOT_CHECKED",
+      "declared": "node --test --test-reporter=tap tests/scoring.test.mjs",
+      "observed": null,
+      "sources": [
+        "project.yaml:commands.test"
+      ],
+      "reason": "No literal supported script runner reference; no command or wrapper was evaluated"
+    }
+  ],
+  "probes": [],
+  "candidates": [],
+  "shape": null,
+  "web": {
+    "qualityAssessed": false,
+    "packageJson": {
+      "path": "package.json",
+      "state": "present"
+    },
+    "workspaces": {
+      "present": false,
+      "evidence": null
+    },
+    "lockfiles": [],
+    "packageManager": {
+      "name": "npm",
+      "source": "no lockfile (npm, the default)",
+      "declared": null,
+      "conflict": false
+    },
+    "scripts": {
+      "test": "node --test --test-reporter=tap tests/scoring.test.mjs"
+    },
+    "commands": {
+      "run": {
+        "command": null,
+        "source": "no dev, start or serve script"
+      },
+      "build": {
+        "command": null,
+        "source": "no build script"
+      },
+      "test": {
+        "command": "npm test",
+        "source": "scripts.test"
+      },
+      "smoke": {
+        "command": null,
+        "source": "no smoke or build script"
+      },
+      "install": {
+        "command": null,
+        "source": "no npm lockfile: an install would write one"
+      }
+    },
+    "files": {
+      "codeRoot": "src",
+      "codeRootCandidates": [],
+      "testRoot": {
+        "path": "tests",
+        "mode": "table",
+        "reason": "tests/ exists"
+      },
+      "testCount": 1,
+      "testFolders": [
+        "tests"
+      ],
+      "sourceFiles": [
+        "prototypes/imported/config.js",
+        "prototypes/imported/rules.js",
+        "prototypes/imported/tune.js",
+        "src/config.js",
+        "src/rules.js",
+        "src/tune.js",
+        "tests/scoring.test.mjs"
+      ]
+    },
+    "scan": {
+      "complete": true,
+      "entries": 30,
+      "sourceBytes": 1396,
+      "limits": {
+        "entries": 20000,
+        "depth": 32,
+        "fileBytes": 1048576,
+        "sourceBytes": 16777216
+      },
+      "excludedDirectories": [
+        "node_modules",
+        ".git",
+        "dist",
+        "dist-single",
+        "build",
+        ".claude",
+        "coverage",
+        ".cache",
+        "production",
+        "docs",
+        "design",
+        ".agents",
+        ".codex",
+        ".game-studio",
+        "toolkit",
+        "studio",
+        "studio-tests",
+        ".next",
+        ".nuxt",
+        "out"
+      ]
+    },
+    "hook": {
+      "state": "absent",
+      "path": null,
+      "evidence": "lexical assignment; not runtime verification"
+    },
+    "language": {
+      "name": "JavaScript",
+      "source": "no tsconfig.json, no typescript dependency"
+    },
+    "bundlers": [],
+    "engineVersion": {
+      "value": null,
+      "declared": null,
+      "declaredSource": null,
+      "resolved": null,
+      "resolvedSource": null,
+      "kind": "unknown",
+      "source": null
+    },
+    "testRunners": [
+      {
+        "name": "other",
+        "source": "the test script: node --test --test-reporter=tap tests/scoring.test.mjs"
+      }
+    ],
+    "libraries": [],
+    "rows": [
+      [
+        "package_json",
+        "present"
+      ],
+      [
+        "workspaces",
+        "no"
+      ],
+      [
+        "package_manager",
+        "npm",
+        "no lockfile (npm, the default)"
+      ],
+      [
+        "script",
+        "test",
+        "node --test --test-reporter=tap tests/scoring.test.mjs"
+      ],
+      [
+        "command",
+        "run",
+        "-",
+        "no dev, start or serve script"
+      ],
+      [
+        "command",
+        "build",
+        "-",
+        "no build script"
+      ],
+      [
+        "command",
+        "test",
+        "npm test",
+        "scripts.test"
+      ],
+      [
+        "command",
+        "smoke",
+        "-",
+        "no smoke or build script"
+      ],
+      [
+        "command",
+        "install",
+        "-",
+        "no npm lockfile: an install would write one"
+      ],
+      [
+        "code_root",
+        "src",
+        "src/ exists (the engine table's)"
+      ],
+      [
+        "test_root",
+        "tests",
+        "table",
+        "tests/ exists"
+      ],
+      [
+        "test_files",
+        "1",
+        "tests"
+      ],
+      [
+        "language",
+        "JavaScript",
+        "no tsconfig.json, no typescript dependency"
+      ],
+      [
+        "bundler",
+        "-",
+        "-",
+        "-",
+        "none of Vite, webpack, Parcel, esbuild, Rspack or Bun"
+      ],
+      [
+        "engine_version",
+        "-",
+        "no bundler"
+      ],
+      [
+        "test_runner",
+        "other",
+        "the test script: node --test --test-reporter=tap tests/scoring.test.mjs"
+      ],
+      [
+        "hook",
+        "absent",
+        "-"
+      ]
+    ],
+    "diagnostics": []
+  },
+  "comparison": "major.minor series; Unity 6000.N is marketed as 6.N. This is not exact Godot import verification.",
+  "effects": "Static reads only; no process is launched."
+}

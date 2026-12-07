@@ -1,0 +1,23 @@
+{
+  "case": "prototype-evidence-close",
+  "code": 0,
+  "signal": null,
+  "threadId": "01a2501f-e3cc-7182-a0ed-4ccffde76fb8",
+  "changed": [
+    "tests/scoring.test.mjs",
+    "prototypes/imported/evidence/changes.tsv",
+    "production/evidence/c-j1/score-gain-implementation/implementation-record.md",
+    "production/evidence/c-j1/score-gain-implementation/read-record.json"
+  ],
+  "added": [
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/command-result.json",
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/inventory-before.json",
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/scoring.test.before.txt",
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/source-hashes.json",
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/stderr.log",
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/stdout.log",
+    "production/evidence/c-j1/score-gain-implementation/final-label-check/verification.json"
+  ],
+  "status": "not_assessed",
+  "reason": "Actual workflow/role/output assertions require separate evidence review; exit zero is not semantic PASS."
+}

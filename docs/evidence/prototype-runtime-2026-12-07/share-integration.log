@@ -1,0 +1,15 @@
+✔ package excludes only root working files and preserves all nested regular content byte-for-byte (30.520583ms)
+✔ default collect keeps previous recursive exclusions; package retains residual tune reference rejection and existing destination protection (22.602833ms)
+✔ scaffold previews and creates real empty vendor/evidence directories without marker files or overwrite (33.187833ms)
+✔ scaffold previews without writes, escapes user prose and refuses overwrite (18.408875ms)
+✔ import and package preserve binary assets and source files while excluding development evidence (73.398541ms)
+✔ imports refuse symbolic links instead of copying files outside the source (1.749458ms)
+✔ template values are replaced once and cannot inject script through another placeholder (2.421125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.177709

@@ -1,0 +1,38 @@
+[
+  {
+    "session": "01a24fe1-9146-70d3-9ee4-87913c6a4295",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T17-41-53-01a24fe1-9146-70d3-9ee4-87913c6a4295.jsonl",
+    "line": 5,
+    "fixture": "/private/tmp/game-studio-bhost-guided-4541249/Guided game \u6d4b\u8bd5",
+    "aliases": [
+      "r2"
+    ],
+    "installed_count": 75,
+    "host_listed_fixture_count": 71,
+    "missing": [
+      "game-studio-day-one-patch",
+      "game-studio-dev-story",
+      "game-studio-hotfix",
+      "game-studio-launch-checklist"
+    ],
+    "unexpected": []
+  },
+  {
+    "session": "01a24fe4-f39b-79c1-b172-7ade4939ce13",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T17-45-34-01a24fe4-f39b-79c1-b172-7ade4939ce13.jsonl",
+    "line": 5,
+    "fixture": "/private/tmp/game-studio-bhost-guided-4541249/Guided game \u6d4b\u8bd5",
+    "aliases": [
+      "r2"
+    ],
+    "installed_count": 75,
+    "host_listed_fixture_count": 71,
+    "missing": [
+      "game-studio-day-one-patch",
+      "game-studio-dev-story",
+      "game-studio-hotfix",
+      "game-studio-launch-checklist"
+    ],
+    "unexpected": []
+  }
+]

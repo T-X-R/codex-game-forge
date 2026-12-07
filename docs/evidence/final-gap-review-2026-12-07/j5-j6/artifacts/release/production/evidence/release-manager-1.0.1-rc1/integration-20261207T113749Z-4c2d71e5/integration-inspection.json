@@ -1,0 +1,54 @@
+{
+  "author": "native game-studio-release-manager",
+  "kind": "read-only integration inspection, no new test/build execution",
+  "reports": [
+    {
+      "path": "production/releases/qa-gate-1.0.1-rc1.md",
+      "sha256": "6cf729783dc65445f8289b432e592091b699a65b0310186e99b8e1affe102aa7"
+    },
+    {
+      "path": "production/releases/localization-signoff-1.0.1-rc1.md",
+      "sha256": "2a393eec2f1a014995c56585360a7fa4a14a89006b885dc49694186bffa3530a"
+    },
+    {
+      "path": "production/releases/build-1.0.1-rc1.md",
+      "sha256": "92f23c866415b1e1e606fefcb11394070990b74a787e4b2d6cb8eaea354049f1"
+    },
+    {
+      "path": "production/releases/performance-signoff-1.0.1-rc1.md",
+      "sha256": "c86859dc532419b53c6c2ced674a2cb139e538d8d43658991e66adb461bbe429"
+    },
+    {
+      "path": "production/releases/analytics-signoff-1.0.1-rc1.md",
+      "sha256": "0459705ed4d26eafb0bbcdee564888524fc2a8ef1ee7709ec073e77e7f49e874"
+    },
+    {
+      "path": "production/releases/community-scope-1.0.1-rc1.md",
+      "sha256": "975b65246c40fc896432e8b86092971192a77827367c2988ed7b8c0b3de109f3"
+    },
+    {
+      "path": "production/qa/smoke-2026-12-07-release-1.0.1-rc1.md",
+      "sha256": "b2f2ecdaf8fc7b8d30385fe2430c2ff5b199155fab48a3efe3c82de5095abfc9"
+    }
+  ],
+  "candidateInputsUnchanged": [
+    "docs/technical-preferences.md",
+    "fixture-identity.json",
+    "package-lock.json",
+    "package.json",
+    "project.yaml",
+    "scripts/build.cjs",
+    "src/assets/fixture.png",
+    "src/assets/provenance.yaml",
+    "src/config.js",
+    "src/index.html",
+    "src/rules.js",
+    "src/tune.js",
+    "tests/README.md",
+    "tests/helpers/owner-custom.cjs",
+    "tests/regression-suite.md",
+    "tests/scoring.test.mjs",
+    "tests/unit/score.test.cjs"
+  ],
+  "coordinatorAuditCopy": "Original coordinator-authored audit copied byte-for-byte; not a new QA or release approval."
+}

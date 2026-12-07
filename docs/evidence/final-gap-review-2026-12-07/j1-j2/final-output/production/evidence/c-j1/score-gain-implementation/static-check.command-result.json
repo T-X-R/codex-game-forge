@@ -1,0 +1,12 @@
+{
+  "executable": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "args": [
+    ".game-studio/run.cjs",
+    "check",
+    "prototypes/imported",
+    "--json"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "error": null
+}

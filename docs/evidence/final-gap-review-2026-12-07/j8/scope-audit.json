@@ -1,0 +1,127 @@
+{
+  "godot": {
+    "case_aliases_verified_samefile": {},
+    "before_count": 1443,
+    "after_count": 1450,
+    "changed": [],
+    "added": [
+      "gdextension/src/register_types.cpp",
+      "gdextension/src/register_types.h",
+      "gdextension/src/score_accumulator.cpp",
+      "gdextension/src/score_accumulator.h",
+      "outputs/csharp.md",
+      "outputs/gdextension.md",
+      "src/ScoreReadout.cs"
+    ],
+    "removed": [],
+    "outside_authorized": [],
+    "missing_required_artifacts": [],
+    "after_sha256": {
+      "gdextension/src/register_types.cpp": "494ea71c121ccc22a60b524c727f061a6d286f0da3cb2b69b6d1b8c3d60cdd32",
+      "gdextension/src/register_types.h": "3fbcb0e5e38fee1ba6c061fa1927d2b26b231af3e7268b0b1eb81ac5e149628a",
+      "gdextension/src/score_accumulator.cpp": "71cb997158cb0adf699a650429e7ee0b1da5fce3d0dba35a73b448c1069e8939",
+      "gdextension/src/score_accumulator.h": "009c569bb0af194d60131caaac8226a40323d9e01568d3e7a3ac4d9559974bf4",
+      "outputs/csharp.md": "1567477fc9205417f2f1c0b64c224766f021c402593218e4d65a38bb346ee785",
+      "outputs/gdextension.md": "e49bffeed95b958cef08bda60f46c14e912c9484b6b3cab63640151f546f903c",
+      "src/ScoreReadout.cs": "e6d2866b6d814eb5cc8422f9e42d4116f0b6dcab0fd6903ac96712a782e9b914"
+    }
+  },
+  "unity": {
+    "case_aliases_verified_samefile": {
+      "Assets/Scripts/Dots/Energy.cs": "assets/Scripts/Dots/Energy.cs",
+      "Assets/Scripts/Dots/EnergyRechargeSystem.cs": "assets/Scripts/Dots/EnergyRechargeSystem.cs",
+      "Assets/UI/HarborHud.uss": "assets/UI/HarborHud.uss",
+      "Assets/Scripts/ScoreIconLoader.cs": "assets/Scripts/ScoreIconLoader.cs",
+      "Assets/Scripts/UI/HarborHudController.cs": "assets/Scripts/UI/HarborHudController.cs",
+      "Assets/Shaders/HarborLowHealth.shader": "assets/Shaders/HarborLowHealth.shader",
+      "Assets/UI/HarborHud.uxml": "assets/UI/HarborHud.uxml"
+    },
+    "before_count": 1447,
+    "after_count": 1459,
+    "changed": [
+      "assets/Scripts/ScoreIconLoader.cs"
+    ],
+    "added": [
+      "assets/Scripts/Dots/Energy.cs",
+      "assets/Scripts/Dots/EnergyRechargeSystem.cs",
+      "assets/Scripts/UI/HarborHudController.cs",
+      "assets/Shaders/HarborLowHealth.shader",
+      "assets/UI/HarborHud.uss",
+      "assets/UI/HarborHud.uxml",
+      "docs/architecture/unity-handoff.md",
+      "outputs/addressables.md",
+      "outputs/dots.md",
+      "outputs/unity-shader.md",
+      "outputs/unity-specialist.md",
+      "outputs/unity-ui.md"
+    ],
+    "removed": [],
+    "outside_authorized": [],
+    "missing_required_artifacts": [],
+    "after_sha256": {
+      "assets/Scripts/Dots/Energy.cs": "f70319f5e9e31ee0e0956bf1ecc59dd3587ba88ad330bb358b3d9513046889b6",
+      "assets/Scripts/Dots/EnergyRechargeSystem.cs": "7dc66bda78c134f2b82cac87c2c20c8bde0db4b847acbb221c4c265cbe8267ae",
+      "assets/Scripts/ScoreIconLoader.cs": "f58d25dbeb071eaba65889fbb375facc60b6eff5d8b3937b3a6e315c44596297",
+      "assets/Scripts/UI/HarborHudController.cs": "bc6eb2c22c830f54cc87fa4e8df5c080c8b7a1fa1e803d0757a9a3dafb620358",
+      "assets/Shaders/HarborLowHealth.shader": "1a04ef64b0ac2b358e959f0228a6c8a1052cb8f33f9ac1141a7ea88a12004544",
+      "assets/UI/HarborHud.uss": "cdad8d2b76ac5a325caf35c53626b4f01eaceb7a627763bcf276742d7a17d38d",
+      "assets/UI/HarborHud.uxml": "f7daf03c2f02c63141f3fadd20d02b54bf79b1e7d6adf3b52144733b331b0e3e",
+      "docs/architecture/unity-handoff.md": "2f015526ddd6bd524bf7fea4481371f8c79cda865cf19283f0c82d3c35c725e5",
+      "outputs/addressables.md": "5b075cf7cf41daafdd83afd739a116d4bcff8e0d68cda44366414633bd5b3dbd",
+      "outputs/dots.md": "d998c9a40444188ed29bdb902a3ab0943c4cfffc8c5bcd8cb07e9a23845e2b4d",
+      "outputs/unity-shader.md": "999cd7e071dee3562e89f3979d5d268799c176554ea8ed09925c2b8458a8f526",
+      "outputs/unity-specialist.md": "e79c1a99eca8a616d14bdae393857da0f59cddd849131e81ca2ecbfebd0dd9e8",
+      "outputs/unity-ui.md": "c347017c2c52446a14c5b1be556ebc865d0e95b49272903ea8890804d5dbb35a"
+    }
+  },
+  "unreal": {
+    "case_aliases_verified_samefile": {},
+    "before_count": 1451,
+    "after_count": 1467,
+    "changed": [
+      "Source/Harbor/Network/ScoreActor.cpp",
+      "Source/Harbor/Network/ScoreActor.h"
+    ],
+    "added": [
+      "Source/Harbor/GAS/HarborAttributeSet.cpp",
+      "Source/Harbor/GAS/HarborAttributeSet.h",
+      "Source/Harbor/GAS/HarborEnergyAbility.cpp",
+      "Source/Harbor/GAS/HarborEnergyAbility.h",
+      "Source/Harbor/GAS/HarborEnergyCost.cpp",
+      "Source/Harbor/GAS/HarborEnergyCost.h",
+      "Source/Harbor/UI/HarborHudWidget.cpp",
+      "Source/Harbor/UI/HarborHudWidget.h",
+      "Source/Harbor/UI/HarborPauseWidget.cpp",
+      "Source/Harbor/UI/HarborPauseWidget.h",
+      "docs/architecture/unreal-handoff.md",
+      "outputs/blueprint.md",
+      "outputs/gas.md",
+      "outputs/replication.md",
+      "outputs/umg.md",
+      "outputs/unreal-specialist.md"
+    ],
+    "removed": [],
+    "outside_authorized": [],
+    "missing_required_artifacts": [],
+    "after_sha256": {
+      "Source/Harbor/GAS/HarborAttributeSet.cpp": "370a43504664d68662848f0653e6099dffa84f6b59083b54c22b796d526424f6",
+      "Source/Harbor/GAS/HarborAttributeSet.h": "0d0929c23ed6d60ac884dd4a07f657275a238d51da97c3374739fb9a97e48ef3",
+      "Source/Harbor/GAS/HarborEnergyAbility.cpp": "72a505494216a1d4bfafcef2720702d11cd66bced897a3f3457a85e3834f69ed",
+      "Source/Harbor/GAS/HarborEnergyAbility.h": "f668271eeb1455e00e44eb58740db420959332f8b7cce10ab8b491f7a3aaaca9",
+      "Source/Harbor/GAS/HarborEnergyCost.cpp": "f4b22c48eb3732cd7465d846ddffbe7b97b059e0b3e1e760556aebcc93220bc1",
+      "Source/Harbor/GAS/HarborEnergyCost.h": "445aceca10fa81c593f897251775d0ea5bd6c91c099909b259c3129c2daf4f9f",
+      "Source/Harbor/Network/ScoreActor.cpp": "a29dd875b96269b0bd261b314b8f62ba3b669262f57239399de21a7f97badbc4",
+      "Source/Harbor/Network/ScoreActor.h": "2db2d69cc556da328cc993ff02dd5286d5e3396cb9154cb8d3ad8bd22977dc1e",
+      "Source/Harbor/UI/HarborHudWidget.cpp": "576d26bf8570baf8f6cc71d7dbaee6ae967531e380705b7fc94566bfc43a2207",
+      "Source/Harbor/UI/HarborHudWidget.h": "82f7650514a834bede7df360b342c56ee53edb859494bd47cf2709d57f20c39f",
+      "Source/Harbor/UI/HarborPauseWidget.cpp": "02164cb0ba08059bc18c3e50a2619482286843daa4f4c5cdd5b33a9eafd2fb64",
+      "Source/Harbor/UI/HarborPauseWidget.h": "926673cf0a32b6e2379be55efb7d2d5e2f24fe78f737b0c3090214d725aa8cce",
+      "docs/architecture/unreal-handoff.md": "49cfae64b9b2a4119add3d7f64f2c294b4c5569e479938ed17420dc1eb9b1a09",
+      "outputs/blueprint.md": "fa13c5eaa2a13f8c22a66512d9a5c49c11c4164f749fbe7b194bc99c5e50f2d4",
+      "outputs/gas.md": "e7416608c278c17dce9aca92373ed41103aa268db828aadaacc554578c4d0285",
+      "outputs/replication.md": "02c0f7ba321d78004c3702d4cadbcdef730d7bbdcd6e53a074f4fb72f4bf6d23",
+      "outputs/umg.md": "1bf99a1ef29bf34ce9d357ad8fccf82abc1e0e25bee4e4b3ac5cbbbdef0bb268",
+      "outputs/unreal-specialist.md": "0649784252201c9983a8966208bbf9d01fc62364d5eb3df841026134196cdf3a"
+    }
+  }
+}

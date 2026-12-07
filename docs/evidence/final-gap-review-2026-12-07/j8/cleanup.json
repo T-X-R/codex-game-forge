@@ -1,0 +1,8 @@
+{
+  "owned_profile": "/Users/tori/.codex/game-studio-cj8-4bxawuir.config.toml",
+  "owned_profile_content_sha256": "95442b249edb60e8f8047b7dbf35265b479c14cd7a3eb560f015d2d26e4b6120",
+  "exists_after": false,
+  "default_config_sha_before_cleanup": "5d3e096755073a07b721d8bafcec2357354b7ba2113aede6903bf2e159d8ab64",
+  "default_config_sha_after_cleanup": "5d3e096755073a07b721d8bafcec2357354b7ba2113aede6903bf2e159d8ab64",
+  "default_config_unchanged_by_cleanup": true
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Representative native migration branch only; no all-case or complete game certification.",
+  "items": [
+    "S077"
+  ],
+  "native": "01a25035-cd2b-7d62-a5fe-14a888312231",
+  "result": "PASS scoped behavior with explicit limits",
+  "findingsAndLimits": [
+    "Actual installed Skill routes in-place browser growth to prototype One-shot 4 Change, preserving Web/JavaScript.",
+    "Read-only inspection found this fixture lacks playable browser entry/brief; actionable locate-source prerequisite retained.",
+    "Only routing/missing-prerequisite branch verified; successor and full vertical-slice build/play pipeline not run."
+  ],
+  "baselineFileCount": 1473,
+  "changed": [],
+  "added": [],
+  "roles": [],
+  "cleanup": {
+    "profile": "/Users/tori/.codex/game-studio-j4-5ca3f12bd1814e36bea1e55eb2ff5cd8.config.toml",
+    "removed": true
+  }
+}

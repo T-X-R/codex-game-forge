@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/j4/lifecycle.test.mjs"
+  ],
+  "exit_code": 0,
+  "phase": "final authored lifecycle implementation"
+}

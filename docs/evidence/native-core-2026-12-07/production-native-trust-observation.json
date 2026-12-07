@@ -1,0 +1,19 @@
+{
+  "client": "codex-cli 0.170.0",
+  "reviewSession": "01a24fe0-69fe-7e01-b080-4c112c08afb7",
+  "profileSha256": "c3b0b11bf7b8a08c1b85150c7e1bb5b9917a53ddc8ae50bf363a4c5cac8000ea",
+  "nativeUiObserved": {
+    "PreToolUse": {
+      "installed": 2,
+      "active": 2,
+      "review": 0
+    },
+    "SessionStart": {
+      "installed": 1,
+      "active": 1,
+      "review": 0
+    }
+  },
+  "trustedHashEntriesWrittenByNativeUi": 3,
+  "transcript": "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/native-review.typescript"
+}

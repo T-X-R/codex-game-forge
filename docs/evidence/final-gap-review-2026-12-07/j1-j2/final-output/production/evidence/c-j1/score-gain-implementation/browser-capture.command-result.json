@@ -1,0 +1,24 @@
+{
+  "executable": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "args": [
+    ".game-studio/run.cjs",
+    "capture",
+    "prototypes/imported",
+    "--log",
+    "Enter Space wait:1 Space wait:1",
+    "--seed",
+    "7",
+    "--stop-steps",
+    "181",
+    "--cap-seconds",
+    "10",
+    "--timeout",
+    "20000",
+    "--output",
+    "production/evidence/c-j1/score-gain-implementation/browser",
+    "--json"
+  ],
+  "exitCode": 3,
+  "signal": null,
+  "error": null
+}

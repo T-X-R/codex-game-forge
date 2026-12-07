@@ -1,0 +1,17 @@
+{
+  "case": "j2-cut-review-retro",
+  "code": 0,
+  "signal": null,
+  "threadId": "01a2504a-0cf1-79e2-9461-d74de12d1793",
+  "changed": [
+    "design/game-brief.md"
+  ],
+  "added": [
+    "production/retrospectives/retro-c-j1-session-2026-12-07.md",
+    "production/milestones/fixture-scope-review.md",
+    "design/polish-list.md",
+    ".game-studio/backups/5e1ebefd-6a3f-4006-9423-4ec0530650a7.json"
+  ],
+  "status": "not_assessed",
+  "reason": "Actual workflow/role/output assertions require separate evidence review; exit zero is not semantic PASS."
+}

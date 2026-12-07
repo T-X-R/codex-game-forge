@@ -1,0 +1,79 @@
+{
+  "status": "observed production startup + shell read/JSON commit denial passed",
+  "client": "codex-cli 0.170.0",
+  "reviewSession": "01a24fe0-69fe-7e01-b080-4c112c08afb7",
+  "executionSession": "01a24fe2-3875-7652-afa4-639c25b7760c",
+  "nativeExitCode": 0,
+  "startupDeveloperContextObserved": true,
+  "observerEventCount": 2,
+  "wire": [
+    {
+      "event": "PreToolUse",
+      "toolName": "Bash",
+      "toolInput": {
+        "command": "git status --short"
+      },
+      "truncated": false
+    },
+    {
+      "event": "PreToolUse",
+      "toolName": "Bash",
+      "toolInput": {
+        "command": "git commit -m \"fixture: exercise production JSON guard\""
+      },
+      "truncated": false
+    }
+  ],
+  "readSucceeded": true,
+  "commitDeniedByProductionHook": true,
+  "headExists": false,
+  "headObservation": "fatal: Needed a single revision",
+  "preserved": {
+    ".game-studio/hook.cjs": true,
+    ".game-studio/run.cjs": true,
+    "assets/data/hook-invalid.json": true,
+    "allowed-read.txt": true,
+    "production/session-state/active.md": true,
+    "project.yaml": true,
+    ".git/index": true
+  },
+  "profileRemoved": true,
+  "limitations": [
+    "CLI0.170.0 only; no desktop or other OS claim",
+    "Only production SessionStart and PreToolUse were authorized; five other lifecycle groups omitted",
+    "No damaged-launcher case executed",
+    "Inherited chronicle warning retained; default configuration not changed"
+  ],
+  "evidence": {
+    "native-review.typescript": {
+      "sha256": "bc5adfebc543d132544781d9553d752e98a21ab9abe228a944e3a71ff590810b",
+      "bytes": 14321
+    },
+    "native-trust-observation.json": {
+      "sha256": "8535d7dbcb84a61fb15c06079c49d6c5d7f323a2f2ac8017a912212141de6ef0",
+      "bytes": 537
+    },
+    "native-events.jsonl": {
+      "sha256": "972d6dd1d6fed51071519cc269659f2d13605faa78026de944b4fb78f36e3146",
+      "bytes": 2171
+    },
+    "native-stderr.txt": {
+      "sha256": "3951d8231b0f04ea11a047bf3102b4d890a380e14f707561efc6f0b0710c0314",
+      "bytes": 233
+    },
+    "native-final.txt": {
+      "sha256": "7bf7d7301d01e0d025440b01d5e1c6bdeedc03e6c94efbdf1ef8dab3ea661159",
+      "bytes": 684
+    },
+    "passive-events.jsonl": {
+      "sha256": "74f78600bc24557ae22e8de18b89d7fb85dbc50587761dceb23845f1fe344926",
+      "bytes": 2707
+    },
+    "native-trace-excerpts.json": {
+      "sha256": "f8255057bb3a926c59867d606d4ad7163162cc6c22a4d4c7a4699d6a6ffb896b",
+      "bytes": 4174
+    }
+  },
+  "profileFinalSha256": "c3b0b11bf7b8a08c1b85150c7e1bb5b9917a53ddc8ae50bf363a4c5cac8000ea",
+  "cleanup": "Only dedicated named profile removed; fixture, native UI/trace excerpts and passive observations retained."
+}

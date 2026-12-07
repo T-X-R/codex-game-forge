@@ -1,0 +1,506 @@
+[
+  {
+    "id": "01a25014-f3fb-7b32-8f4a-335880f25f14",
+    "role": "game-studio-ue-replication-specialist",
+    "agent_path": "/root/score_authority",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9e-7653-944f-bad6fdb4a2bb",
+          "depth": 1,
+          "agent_path": "/root/score_authority",
+          "agent_nickname": "Cicero",
+          "agent_role": "game-studio-ue-replication-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-38-00-01a25014-f3fb-7b32-8f4a-335880f25f14.jsonl",
+    "full_installed_role_exact_match_lines": [
+      74
+    ],
+    "installed_role_sha256": "3a38923a19d28dd6a0c845c3c735fa28cae9644474949f49ae5652d353e5badd",
+    "own_turn_contexts": [
+      {
+        "line": 81,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unreal",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 147,
+        "timestamp": "2026-12-07T10:40:04.051Z"
+      }
+    ]
+  },
+  {
+    "id": "01a2500f-fa76-7a82-8b3a-f6df764ae37a",
+    "role": "game-studio-unity-specialist",
+    "agent_path": "/root/unity_architecture",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3fd0-7a53-94e3-7eca7b3e48d2",
+          "depth": 1,
+          "agent_path": "/root/unity_architecture",
+          "agent_nickname": "Meitner",
+          "agent_role": "game-studio-unity-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-32-34-01a2500f-fa76-7a82-8b3a-f6df764ae37a.jsonl",
+    "full_installed_role_exact_match_lines": [
+      31
+    ],
+    "installed_role_sha256": "7881fab6158b955c0f808e82eca4bac5406c4e2a6c66729975f1bd3cbc973366",
+    "own_turn_contexts": [
+      {
+        "line": 38,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unity",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 90,
+        "timestamp": "2026-12-07T10:34:30.054Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25013-a407-7293-a8a4-e353ae669929",
+    "role": "game-studio-unity-shader-specialist",
+    "agent_path": "/root/urp_health",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3fd0-7a53-94e3-7eca7b3e48d2",
+          "depth": 1,
+          "agent_path": "/root/urp_health",
+          "agent_nickname": "Socrates",
+          "agent_role": "game-studio-unity-shader-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-36-34-01a25013-a407-7293-a8a4-e353ae669929.jsonl",
+    "full_installed_role_exact_match_lines": [
+      58
+    ],
+    "installed_role_sha256": "1cc96a4e7064c1c44b291a7a2cd47b14b01d7a57830834ee7b182a2bd1006df0",
+    "own_turn_contexts": [
+      {
+        "line": 65,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unity",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 129,
+        "timestamp": "2026-12-07T10:38:19.823Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25012-7496-7b63-a63f-2c1ae5d6d628",
+    "role": "game-studio-ue-blueprint-specialist",
+    "agent_path": "/root/blueprint_review",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9e-7653-944f-bad6fdb4a2bb",
+          "depth": 1,
+          "agent_path": "/root/blueprint_review",
+          "agent_nickname": "Nash",
+          "agent_role": "game-studio-ue-blueprint-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-35-16-01a25012-7496-7b63-a63f-2c1ae5d6d628.jsonl",
+    "full_installed_role_exact_match_lines": [
+      56
+    ],
+    "installed_role_sha256": "cbceaf1370da53853542fca4d76d666a5c77e4ae8df882b79fe7f315e52cc238",
+    "own_turn_contexts": [
+      {
+        "line": 63,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unreal",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 131,
+        "timestamp": "2026-12-07T10:37:49.149Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25010-0221-7983-93f1-ac35f0576568",
+    "role": "game-studio-unreal-specialist",
+    "agent_path": "/root/unreal_architecture",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9e-7653-944f-bad6fdb4a2bb",
+          "depth": 1,
+          "agent_path": "/root/unreal_architecture",
+          "agent_nickname": "Hume",
+          "agent_role": "game-studio-unreal-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-32-36-01a25010-0221-7983-93f1-ac35f0576568.jsonl",
+    "full_installed_role_exact_match_lines": [
+      31
+    ],
+    "installed_role_sha256": "29230431be5ba2edd0e1bd3337b3e582f96aee66123b8bf838e9194750881691",
+    "own_turn_contexts": [
+      {
+        "line": 38,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unreal",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 101,
+        "timestamp": "2026-12-07T10:35:04.158Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25011-f0f6-7333-8517-4c30070ab37a",
+    "role": "game-studio-unity-addressables-specialist",
+    "agent_path": "/root/addressables_fix",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3fd0-7a53-94e3-7eca7b3e48d2",
+          "depth": 1,
+          "agent_path": "/root/addressables_fix",
+          "agent_nickname": "Hilbert",
+          "agent_role": "game-studio-unity-addressables-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-34-42-01a25011-f0f6-7333-8517-4c30070ab37a.jsonl",
+    "full_installed_role_exact_match_lines": [
+      44
+    ],
+    "installed_role_sha256": "069c50d03b101c2e9b6b0b77920224bc001bb8b67c3e5909efba18a5175149a4",
+    "own_turn_contexts": [
+      {
+        "line": 51,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unity",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 128,
+        "timestamp": "2026-12-07T10:37:56.975Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25012-a074-73c2-a48b-c53fd5d21250",
+    "role": "game-studio-ue-gas-specialist",
+    "agent_path": "/root/energy_ability",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9e-7653-944f-bad6fdb4a2bb",
+          "depth": 1,
+          "agent_path": "/root/energy_ability",
+          "agent_nickname": "Herschel",
+          "agent_role": "game-studio-ue-gas-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-35-27-01a25012-a074-73c2-a48b-c53fd5d21250.jsonl",
+    "full_installed_role_exact_match_lines": [
+      59
+    ],
+    "installed_role_sha256": "642230f2efc5491633d67df1be2b097e4b5452ad2d6a8d71ecac37a86752cdd2",
+    "own_turn_contexts": [
+      {
+        "line": 66,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unreal",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 147,
+        "timestamp": "2026-12-07T10:38:17.104Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25015-6140-70c2-a8b6-362ddb92bcf8",
+    "role": "game-studio-ue-umg-specialist",
+    "agent_path": "/root/commonui_hud",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9e-7653-944f-bad6fdb4a2bb",
+          "depth": 1,
+          "agent_path": "/root/commonui_hud",
+          "agent_nickname": "Einstein",
+          "agent_role": "game-studio-ue-umg-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-38-28-01a25015-6140-70c2-a8b6-362ddb92bcf8.jsonl",
+    "full_installed_role_exact_match_lines": [
+      85
+    ],
+    "installed_role_sha256": "ff1f99b3969fbbcba2e93001a7c5ea620bf8bcc857cd78c422e26e1cc69018c8",
+    "own_turn_contexts": [
+      {
+        "line": 92,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unreal",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 166,
+        "timestamp": "2026-12-07T10:41:06.716Z"
+      }
+    ]
+  },
+  {
+    "id": "01a2500f-d235-7273-8739-19ec4128c1c9",
+    "role": "game-studio-godot-csharp-specialist",
+    "agent_path": "/root/managed_readout",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9d-7d00-8137-4e1b4739b949",
+          "depth": 1,
+          "agent_path": "/root/managed_readout",
+          "agent_nickname": "Huygens",
+          "agent_role": "game-studio-godot-csharp-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-32-23-01a2500f-d235-7273-8739-19ec4128c1c9.jsonl",
+    "full_installed_role_exact_match_lines": [
+      27
+    ],
+    "installed_role_sha256": "6a709476bf4aa0cb00eba3ab5ee1deea7a0f988cdf262c3715742da0b2a0a53d",
+    "own_turn_contexts": [
+      {
+        "line": 34,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/godot",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 87,
+        "timestamp": "2026-12-07T10:34:16.056Z"
+      }
+    ]
+  },
+  {
+    "id": "01a2500f-fe1d-7f12-b186-545b37606404",
+    "role": "game-studio-godot-gdextension-specialist",
+    "agent_path": "/root/native_score",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3d9d-7d00-8137-4e1b4739b949",
+          "depth": 1,
+          "agent_path": "/root/native_score",
+          "agent_nickname": "McClintock",
+          "agent_role": "game-studio-godot-gdextension-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-32-35-01a2500f-fe1d-7f12-b186-545b37606404.jsonl",
+    "full_installed_role_exact_match_lines": [
+      30
+    ],
+    "installed_role_sha256": "25175412a24cb7db7da8f5a0a7e52321dcf58dee4a17aec2379a2e17f915a7d2",
+    "own_turn_contexts": [
+      {
+        "line": 37,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/godot",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 98,
+        "timestamp": "2026-12-07T10:34:37.496Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25012-1676-7f60-b6c2-0b87bc28c823",
+    "role": "game-studio-unity-dots-specialist",
+    "agent_path": "/root/energy_batch",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3fd0-7a53-94e3-7eca7b3e48d2",
+          "depth": 1,
+          "agent_path": "/root/energy_batch",
+          "agent_nickname": "Ampere",
+          "agent_role": "game-studio-unity-dots-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-34-52-01a25012-1676-7f60-b6c2-0b87bc28c823.jsonl",
+    "full_installed_role_exact_match_lines": [
+      47
+    ],
+    "installed_role_sha256": "138f8e4de53d384eac663255a5739415e8201f863a6fef2c1190ed7ef4164e41",
+    "own_turn_contexts": [
+      {
+        "line": 54,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unity",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 109,
+        "timestamp": "2026-12-07T10:36:25.269Z"
+      }
+    ]
+  },
+  {
+    "id": "01a25015-145e-7673-afb0-aa8f88d03c3e",
+    "role": "game-studio-unity-ui-specialist",
+    "agent_path": "/root/toolkit_hud",
+    "source": {
+      "subagent": {
+        "thread_spawn": {
+          "parent_thread_id": "01a2500f-3fd0-7a53-94e3-7eca7b3e48d2",
+          "depth": 1,
+          "agent_path": "/root/toolkit_hud",
+          "agent_nickname": "Hume",
+          "agent_role": "game-studio-unity-ui-specialist"
+        }
+      }
+    },
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T18-38-08-01a25015-145e-7673-afb0-aa8f88d03c3e.jsonl",
+    "full_installed_role_exact_match_lines": [
+      72
+    ],
+    "installed_role_sha256": "362a9a7b638c23e4a2b64a34c327936c1d6e20fc6725e4ffabc97dff5249e42d",
+    "own_turn_contexts": [
+      {
+        "line": 79,
+        "cwd": "/private/tmp/game-studio-c-j8-4bxawuir/unity",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "workspace-write",
+          "network_access": false,
+          "exclude_tmpdir_env_var": false,
+          "exclude_slash_tmp": false
+        }
+      }
+    ],
+    "task_complete": [
+      {
+        "line": 172,
+        "timestamp": "2026-12-07T10:41:41.727Z"
+      }
+    ]
+  }
+]

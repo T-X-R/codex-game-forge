@@ -1,0 +1,38 @@
+{
+  "kind": "synthetic fixture preparation, not Skill execution",
+  "reason": "engine code-root excludes prototypes by contract; prepare src game copy without changing imported prototype or tests; native adoption repair will correct settings",
+  "files": [
+    {
+      "from": "prototypes/imported/assets/fixture.png",
+      "to": "src/assets/fixture.png",
+      "sha256": "47839320dd68a744e7ff9e91d1c5c5899142dc739320089a668a8df52edc53fe"
+    },
+    {
+      "from": "prototypes/imported/assets/provenance.yaml",
+      "to": "src/assets/provenance.yaml",
+      "sha256": "1ed868e9585e88eddddfd094c9f3610a16fbd218d3ef63437cd38792f1813b67"
+    },
+    {
+      "from": "prototypes/imported/config.js",
+      "to": "src/config.js",
+      "sha256": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114"
+    },
+    {
+      "from": "prototypes/imported/index.html",
+      "to": "src/index.html",
+      "sha256": "633d2ee8358cc5088bbef6f79645f0d66065bc97146f26e365420f7221afaf55"
+    },
+    {
+      "from": "prototypes/imported/rules.js",
+      "to": "src/rules.js",
+      "sha256": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c"
+    },
+    {
+      "from": "prototypes/imported/tune.js",
+      "to": "src/tune.js",
+      "sha256": "37055da7d31dbf517245cefa7135559ea855231a64d3dbcd196d3cb86335de91"
+    }
+  ],
+  "goalChoice": "hobby",
+  "tests": "existing tests still explicitly test the imported prototype, for the next approved prototype change"
+}

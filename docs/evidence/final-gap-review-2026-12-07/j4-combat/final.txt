@@ -1,0 +1,13 @@
+**COMPLETE for the bounded synthetic workflow — engine validation NOT ASSESSED** because the Web specialist is size-excluded and project version references are absent.
+
+The native gameplay programmer completed design → architecture → implementation reconciliation → integration → verification. Existing implementation was correct; source and tests remain byte-for-byte unchanged.
+
+Fresh results: **3 tests passed, 0 failed/skipped**, confirming `20−6=14`, `3−6=0`, `20−0=20`. A separate four-hit assertion passed: `[14,8,2,0]`.
+
+Artifacts: [final GDD](/private/tmp/game-studio-c-j4-5pv7izvt/Game/design/gdd/combat.md), [architecture and phase evidence](/private/tmp/game-studio-c-j4-5pv7izvt/Game/docs/architecture/combat-sketch.md), [verification and raw-output references](/private/tmp/game-studio-c-j4-5pv7izvt/Game/production/qa/test-cases/combat-cases.md).
+
+Design, technical art, sound, Web specialist and independent QA roles were size-excluded; AI was feature-excluded. No active role was unavailable. Human play, performance, signatures and independent gates remain unassessed.
+
+Story, checkpoint and historical evidence remain unchanged. No gameplay was added.
+
+Available follow-ups: installed code review before separately authorized story closure; balance check or team polish if future tuning or presentation work warrants them.

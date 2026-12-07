@@ -1,0 +1,20 @@
+{
+  "kind": "synthetic fixture shape correction, not a runtime parser defect or new design decision",
+  "rows": [
+    {
+      "path": "docs/architecture/adr-0001-scoring.md",
+      "existingIntendedLayer": "Foundation",
+      "beforeSha256": "54c5f7c0eca9a181abd9ca5eddd6762b728058998b461da7d3ac8e5330495285",
+      "afterSha256": "9ae6f2af42a7e26c4a60eec5422dfe23de9b442dec8e2707844bfed5f5475f14",
+      "change": "Only a canonical observer table for the preexisting Layer section; Status/Decision unchanged"
+    },
+    {
+      "path": "docs/architecture/adr-0002-enemies.md",
+      "existingIntendedLayer": "Feature",
+      "beforeSha256": "bfee8f5349cc3f692202d96628d03fadce57de4ee8cd683f75014137ff134dd1",
+      "afterSha256": "07f4efd2ba3c035801ed3dc14898a0be23c7cac1b05292215a23fecdf263c43a",
+      "change": "Only a canonical observer table for the preexisting Layer section; Status/Decision unchanged"
+    }
+  ],
+  "followup": "Only stale absence statements in authored metadata may be reconciled; no criterion/status/ID/rule or acceptance change"
+}

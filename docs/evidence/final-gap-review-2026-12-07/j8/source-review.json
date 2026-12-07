@@ -1,0 +1,180 @@
+{
+  "scope": "Independent source and actual artifact review of each requested representative branch; no engine/compiler/GPU/input/network execution",
+  "reviewed": [
+    {
+      "role": "game-studio-godot-csharp-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "typed exported Source and stored exact event delegate",
+        "initial current-score display, missing-source diagnostic",
+        "delay setter clamps every assignment",
+        "SceneTree ToSignal wait, validity/tree/generation guard before Show",
+        "_ExitTree invalidates reveal and unbinds original valid sender"
+      ],
+      "limits": [
+        "No managed project/SDK/compile",
+        "Timer shutdown completion explicitly unassessed"
+      ]
+    },
+    {
+      "role": "game-studio-godot-gdextension-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "RefCounted GDCLASS score state",
+        "ClassDB method bindings",
+        "award guard before +2, cap1000000 and reset",
+        "scene-level registration and exported harbor_library_init",
+        "no manual deletion of RefCounted"
+      ],
+      "limits": [
+        "No pinned godot-cpp checkout/generated headers/build/descriptor/load",
+        "API source fallback to moving master explicitly identified"
+      ]
+    },
+    {
+      "role": "game-studio-unity-specialist",
+      "status": "review_branch_observed",
+      "checks": [
+        "actual inventory and missing Packages/toolchain assessed",
+        "existing MonoBehaviour model/loading boundaries retained",
+        "four exact owner/interface/write-set handoffs",
+        "no specialist implementations substituted by generalist"
+      ],
+      "limits": [
+        "No package resolution/editor/runtime acceptance"
+      ]
+    },
+    {
+      "role": "game-studio-unity-addressables-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "LoadAssetAsync and assetKey preserved",
+        "per-request handle/callback/instance identity",
+        "failed and stale completions cannot affect new request",
+        "idempotent teardown and Instantiate reentrancy handled",
+        "instance destruction precedes deferred owned handle release"
+      ],
+      "limits": [
+        "No Addressables execution",
+        "Unity synchronization-context/Play-exit and pending-handle semantics require runtime evidence"
+      ]
+    },
+    {
+      "role": "game-studio-unity-dots-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "unmanaged Energy and ISystem/IJobEntity",
+        "incoming and returned dependency propagation",
+        "maximum/current normalization and overflow-safe remaining-capacity add",
+        "0/99/100 source outcomes2/100/100"
+      ],
+      "limits": [
+        "No Burst/source-generator/job execution or measured speedup"
+      ]
+    },
+    {
+      "role": "game-studio-unity-shader-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "actual ShaderLab/HLSL URP unlit opaque pass",
+        "SRP material constant buffer and object-to-clip transform",
+        "health saturate then step0.25 selects normal at equality",
+        "ZWrite On and Blend Off, fixed alpha1"
+      ],
+      "limits": [
+        "No shader compile/material import/render/GPU budget evidence"
+      ]
+    },
+    {
+      "role": "game-studio-unreal-specialist",
+      "status": "review_branch_observed",
+      "checks": [
+        "actual stub module/plugin inventory and absent targets/ASC/widget hosts",
+        "GAS versus score versus model ownership separated",
+        "four exact concrete implementer handoffs",
+        "legacy conditional property replication retained despite questionable snapshot claim"
+      ],
+      "limits": [
+        "Stub project not claimed runnable/compiled"
+      ]
+    },
+    {
+      "role": "game-studio-ue-blueprint-specialist",
+      "status": "review_branch_observed",
+      "checks": [
+        "N1-N5 startup-only association and N3 failure path traced",
+        "N6-N8 stale pawn and null target paths traced",
+        "exact old subscription cleanup, initial snapshot and rebind lifecycle",
+        "native model multicast is not falsely presented as exposed Blueprint event",
+        "synthetic graph provenance and UNAPPLIED corrected edits explicit"
+      ],
+      "limits": [
+        "No real graph asset/editor tool/edit/compile"
+      ]
+    },
+    {
+      "role": "game-studio-ue-gas-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "initialized Health/Energy and replicated GAS RepNotify/lifetime",
+        "current/base/PostGameplayEffect clamp hooks",
+        "LocalPredicted instance and concrete instant-10Energy cost class",
+        "inherited CheckCost plus CommitAbility and success/failure EndAbility",
+        "no duplicate manual subtraction or invented cooldown"
+      ],
+      "limits": [
+        "No UHT/build/ASC grant/prediction/replication execution"
+      ]
+    },
+    {
+      "role": "game-studio-ue-replication-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "removed client amount argument",
+        "server authority/direct PlayerController owner/eligibility/cap guards",
+        "server-time interval0.2 and first award initialized",
+        "reject paths do not mutate score/time",
+        "owner-only lifetime registration and local/server score notification"
+      ],
+      "limits": [
+        "No real session, owner routing, late join, transfer or bandwidth evidence"
+      ]
+    },
+    {
+      "role": "game-studio-ue-umg-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "CommonActivatableWidget Resume delegate lifecycle and desired focus",
+        "Resume broadcasts then deactivates without gameplay mutation",
+        "event-driven HUD with retained model and exact delegate handle cleanup",
+        "safe model rebind/construct/destruct and localized FText",
+        "editor widget bindings/stack/input left explicitly unapplied"
+      ],
+      "limits": [
+        "No actual widget assets, focus/device runtime or editor compile"
+      ]
+    },
+    {
+      "role": "game-studio-unity-ui-specialist",
+      "status": "source_branch_observed",
+      "checks": [
+        "actual UXML/USS/C# controls match typed queries",
+        "validates document/model/all controls before subscriptions",
+        "initial/event-driven score/health refresh; no Update polling",
+        "menu display/focusability/tab order and Pause/Resume command transitions",
+        "exact delegate cleanup and pending scheduled focus cancellation",
+        "outstanding pause request relinquished after teardown without model mutation"
+      ],
+      "limits": [
+        "No Unity import/compile/input/render/layout evidence",
+        "English labels and input/panel configuration left as integration gaps"
+      ]
+    }
+  ],
+  "pending": [],
+  "environment_failures_retained": [
+    "Some native login shells reset PATH to Node22.22.3; toolkit helpers rejected UNSUPPORTED_NODE. Installed resources were read directly. These invocations are not counted as successful toolkit checks.",
+    "Unity coordinator attempted an alternate Homebrew Node that failed dylib loading; this is retained as a fixture environment failure, no system installation was changed."
+  ],
+  "result": "All12 requested native author/review branches observed and independently source-reviewed; engine/runtime acceptance remains not_assessed"
+}

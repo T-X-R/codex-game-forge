@@ -1,0 +1,75 @@
+✔ pending data/catalog and invalid audio state use keyed same-slot feedback and disabled controls (36.431ms)
+✔ held keyboard edges, same-frame pause priority and blur cannot queue a game action (2.270625ms)
+✔ mute uses shared acknowledgement and emits one exact metadata event per accepted edge (1.411917ms)
+✖ same-frame Enter then Escape dismisses real choice without committing a selection (1.87025ms)
+✖ same-frame Enter then simulated standard Start preserves unanswered choice and no select cue (1.978084ms)
+✖ unavailable Pause is labelled and invalid snapshots emit deduplicated developer diagnostics (1.044208ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.063375
+
+✖ failing tests:
+
+test at tests/ui-adapter.test.mjs:81:1
+✖ same-frame Enter then Escape dismisses real choice without committing a selection (1.87025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'dialogue-select',
+      'dialogue-dismiss'
+    ]
+  
+      at TestContext.<anonymous> (file://fixture/tests/ui-adapter.test.mjs:86:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'dialogue-select', 'dialogue-dismiss' ],
+    expected: [ 'dialogue-dismiss' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ui-adapter.test.mjs:89:1
+✖ same-frame Enter then simulated standard Start preserves unanswered choice and no select cue (1.978084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'response'
+  - 'choice'
+  
+      at TestContext.<anonymous> (file://fixture/tests/ui-adapter.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'response',
+    expected: 'choice',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ui-adapter.test.mjs:97:1
+✖ unavailable Pause is labelled and invalid snapshots emit deduplicated developer diagnostics (1.044208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Pause'
+  - '! Unavailable'
+  
+      at TestContext.<anonymous> (file://fixture/tests/ui-adapter.test.mjs:100:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Pause',
+    expected: '! Unavailable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

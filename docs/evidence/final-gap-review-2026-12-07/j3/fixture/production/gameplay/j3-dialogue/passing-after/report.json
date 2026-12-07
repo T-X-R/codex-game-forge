@@ -1,0 +1,18 @@
+{
+  "command": "node24 --test tests/dialogue-model.test.mjs",
+  "source": "invocation:--command",
+  "os": "macos",
+  "reason": null,
+  "kind": "test",
+  "project": "fixture",
+  "output": "production/gameplay/j3-dialogue/passing-after",
+  "timeoutMs": 120000,
+  "durationMs": 84,
+  "engine": "Web",
+  "engineErrorDetected": false,
+  "exitCode": 5,
+  "processExitCode": 1,
+  "portZeroDebuggerExpected": false,
+  "status": "failed",
+  "judgment": "Command execution evidence only; inspect test reports for test coverage. Human play acceptance is not assessed."
+}

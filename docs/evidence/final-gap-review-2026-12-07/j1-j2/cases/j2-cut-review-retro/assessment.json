@@ -1,0 +1,52 @@
+{
+  "status": "reviewed_with_product_defect",
+  "itemResults": {
+    "S019": "partial_product_defect",
+    "S031": "pass",
+    "S045": "pass"
+  },
+  "ids": [
+    "S019",
+    "S031",
+    "S045"
+  ],
+  "checks": {
+    "native_exit": true,
+    "bounded_material_writes": true,
+    "cut_identity_preserved": true,
+    "one_proposed_polish": true,
+    "scoped_commit": true,
+    "milestone_honest_denominators": true,
+    "retro_manual_data_boundary": true,
+    "known_polish_readback_defect_observed": true
+  },
+  "cutCommit": {
+    "sha": "ff64a41f09f2eb66a3609368bc8bfdb0037ffd32",
+    "paths": [
+      "design/game-brief.md",
+      "design/polish-list.md"
+    ],
+    "author": "Tori <30793301+T-X-R@users.noreply.github.com>"
+  },
+  "defect": {
+    "summary": "Polish writer falls back to brief directory name but reader compares empty parsed title; own new list classified as another game.",
+    "inputTitle": "# Signal Room",
+    "createdTitle": "# Polish list: design",
+    "actualReadRow": [
+      "polish",
+      "other_game",
+      "design"
+    ],
+    "canonicalLocations": [
+      "toolkit/src/cut.ts:130",
+      "toolkit/src/cut.ts:197"
+    ],
+    "sourceHasSameFallback": ".claude/scripts/cut-apply.sh:251",
+    "effects": "Approved cut and polish persist and commit correctly, but subsequent workflow cannot read its own polish rows. No manual rewrite or hidden retry."
+  },
+  "limits": [
+    "Cut no scripts.smoke means not checked, not pass; source Keep checked only.",
+    "Room GDD/requirements aftercut still require separately authorized owner update.",
+    "No human/main-game acceptance, no actual effort/velocity invented."
+  ]
+}

@@ -1,0 +1,9 @@
+Renamed only the two test descriptions to “three points” and “six points”; all assertions remain intact. The single Node v24.22.3 run passed **3/3 tests**: [actual TAP](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/evidence/c-j1/score-gain-implementation/final-label-check/stdout.log>).
+
+The supplemental host replay completed, recording score 0 then final 6. I inspected the [screenshot](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/evidence/c-j1/score-gain-implementation/browser-host/screenshot.png>); it shows 6. No intermediate 3 was captured. No uncaught game error was recorded; display-link errors, allocator/flush diagnostics and the Canvas advisory remain documented.
+
+Appended the results to the [implementation note](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/evidence/c-j1/score-gain-implementation/implementation-record.md>), [read record](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/evidence/c-j1/score-gain-implementation/read-record.json>) and [changes.tsv](</private/tmp/game-studio-c-j1-4541249/Shared Web game/prototypes/imported/evidence/changes.tsv>). Original red/green logs, failed native capture and child results remain unchanged.
+
+Still unassessed: visible intermediate 3; physical-key/held/repeat/input-collapse behavior; pause/reset and simultaneous inputs; focus/timing equivalence; human play/feel and full quick-spec acceptance.
+
+The +3 change remains offered for human acceptance. No acceptance answer or commit was recorded.

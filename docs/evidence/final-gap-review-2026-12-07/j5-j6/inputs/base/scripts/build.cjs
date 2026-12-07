@@ -1,0 +1,1 @@
+const fs=require('node:fs');const path=require('node:path');const out=path.resolve('dist');if(fs.existsSync(out))fs.rmSync(out,{recursive:true});fs.cpSync(path.resolve('src'),out,{recursive:true});console.log('Built static src tree into dist; no browser acceptance implied.');

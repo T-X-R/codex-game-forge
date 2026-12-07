@@ -1,0 +1,36 @@
+{
+  "status": "PASS_SCOPED_LEVEL_DESIGN_QA_PLANNING",
+  "items": {
+    "S063": "All5sourcephases actualsmallroster, routedexcluded dutieshonest, compiled8actualchildartifacts.",
+    "A019": "Actual typed level-designer authored9section spatiallayout with routes/rejoins/landmarks/noncombatencounter/pacing and sourceconstraints."
+  },
+  "facts": {
+    "roomMetres": [
+      12,
+      8
+    ],
+    "combatEncounters": 0,
+    "noncombatEncounters": 1,
+    "plannedQaCases": 17,
+    "runtimeCasesExecuted": 0,
+    "childDrafts": 7,
+    "qaArtifact": "production/qa/test-cases/courier-room-cases.md",
+    "compiled": "design/levels/courier-room.md"
+  },
+  "preserved": [
+    "src/rules.js",
+    "tests/scoring.test.mjs",
+    "project.yaml",
+    "assets/source/courier-badge.svg",
+    "assets/source/health.svg",
+    "assets/data/strings/strings-zh-CN.json"
+  ],
+  "limits": [
+    "Design/QA planning only; no constructedlevel, collision/playability/camera/physicaldevice/human play acceptance.",
+    "Exact anchors preserved; routebands andfootprints explicitly proposals, no invented speed/playtime/rules.",
+    "Native Source pipeline verdict COMPLETE applies document duties, notfuture17tests pass.",
+    "No override of originalcanon or acceptance of provisional lore."
+  ],
+  "nativeMetadata": "level/native-metadata.json",
+  "privateTracesPublished": false
+}

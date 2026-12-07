@@ -1,0 +1,42 @@
+[
+  {
+    "path": "docs/engine-reference/web/breaking-changes.md",
+    "templateSha256": "d485d6223a0a7abea3261b0dbb6af55d997bc0c4aab6e4b47537355fc890195e",
+    "actualSha256": "d485d6223a0a7abea3261b0dbb6af55d997bc0c4aab6e4b47537355fc890195e"
+  },
+  {
+    "path": "docs/engine-reference/web/current-best-practices.md",
+    "templateSha256": "f80a9992e68814a664927b7cf7942f80f8eb8f54fb355532ca1a8b33d92d3178",
+    "actualSha256": "f80a9992e68814a664927b7cf7942f80f8eb8f54fb355532ca1a8b33d92d3178"
+  },
+  {
+    "path": "docs/engine-reference/web/deprecated-apis.md",
+    "templateSha256": "c3c026b7635bf762a027124a36677395c13f90da64f49d6dd5fd15ea7e0f1166",
+    "actualSha256": "c3c026b7635bf762a027124a36677395c13f90da64f49d6dd5fd15ea7e0f1166"
+  },
+  {
+    "path": "docs/engine-reference/web/phaser.md",
+    "templateSha256": "85c1391bef9947ad7033f3cf7c387fc3818c0d4f08d7434487456a06b5c94160",
+    "actualSha256": "85c1391bef9947ad7033f3cf7c387fc3818c0d4f08d7434487456a06b5c94160"
+  },
+  {
+    "path": "docs/engine-reference/web/pixijs.md",
+    "templateSha256": "601fb410510e81966d89b35f7d7e5e8e3a783783b6b2b45e541ac80ddcb7ccc2",
+    "actualSha256": "601fb410510e81966d89b35f7d7e5e8e3a783783b6b2b45e541ac80ddcb7ccc2"
+  },
+  {
+    "path": "docs/engine-reference/web/threejs.md",
+    "templateSha256": "c8daf37d4cb9e5b59d423462bde224c57a48b6fadec6a5822d045c2a38d971b2",
+    "actualSha256": "c8daf37d4cb9e5b59d423462bde224c57a48b6fadec6a5822d045c2a38d971b2"
+  },
+  {
+    "path": "docs/engine-reference/web/VERSION.md",
+    "templateSha256": "bdbacc20c6f5208f6c50df7f7f8fa2a7d3093aa2eafc6cf170ec14ff325e4cd6",
+    "actualSha256": "bdbacc20c6f5208f6c50df7f7f8fa2a7d3093aa2eafc6cf170ec14ff325e4cd6"
+  },
+  {
+    "path": "docs/engine-reference/README.md",
+    "templateSha256": "493460767f77c4fe5a48e5946942727f36ee3e3cf0c0bf3e88987aa355cedbf0",
+    "actualSha256": "493460767f77c4fe5a48e5946942727f36ee3e3cf0c0bf3e88987aa355cedbf0"
+  }
+]

@@ -1,0 +1,2192 @@
+{
+  "reviewedRevision": "45623be",
+  "scope": "Implementation content and reference readiness only; no new runtime, native-host, engine or human-play testing.",
+  "counts": {
+    "skills": 75,
+    "roles": 49,
+    "aliases": 3
+  },
+  "batchCount": 51,
+  "issues": [],
+  "rows": [
+    {
+      "id": "S025",
+      "name": "gate-check",
+      "kind": "skill",
+      "source": ".claude/skills/gate-check/SKILL.md",
+      "sourceSpec": "studio-tests/skills/gate/gate-check.md",
+      "target": ".agents/skills/game-studio-gate-check/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/gate/gate-check-codex.md",
+      "evidence": [
+        "docs/evidence/gate-check-skill-2026-11-12.json"
+      ],
+      "sha256": "c44235895fa2e7ca9d74b81e7ddc1a85b47dcf3d8d29f2386851b91aa9f6afa2",
+      "bytes": 5296
+    },
+    {
+      "id": "S021",
+      "name": "design-review",
+      "kind": "skill",
+      "source": ".claude/skills/design-review/SKILL.md",
+      "sourceSpec": "studio-tests/skills/review/design-review.md",
+      "target": ".agents/skills/game-studio-design-review/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/review/design-review-codex.md",
+      "evidence": [
+        "docs/evidence/authoring-integration-2026-11-12.json"
+      ],
+      "sha256": "346f82f3b8d2e1e704b01c2295513b776ff9dd2ff4ae96558794595f54d81c84",
+      "bytes": 4251
+    },
+    {
+      "id": "S060",
+      "name": "story-readiness",
+      "kind": "skill",
+      "source": ".claude/skills/story-readiness/SKILL.md",
+      "sourceSpec": "studio-tests/skills/readiness/story-readiness.md",
+      "target": ".agents/skills/game-studio-story-readiness/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/readiness/story-readiness-codex.md",
+      "evidence": [
+        "docs/evidence/story-readiness-skill-2026-11-13.json"
+      ],
+      "sha256": "a92a8119f0f9033bb7b0f321d41a25e655d85d79c2e23fd75e678f6b9f530f7b",
+      "bytes": 8408
+    },
+    {
+      "id": "S059",
+      "name": "story-done",
+      "kind": "skill",
+      "source": ".claude/skills/story-done/SKILL.md",
+      "sourceSpec": "studio-tests/skills/readiness/story-done.md",
+      "target": ".agents/skills/game-studio-story-done/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/readiness/story-done-codex.md",
+      "evidence": [
+        "docs/evidence/story-done-skill-2026-11-13.json"
+      ],
+      "sha256": "7d384a954f44246b27c3665dbbff8522e011674dc973af864c9c548530ab70bf",
+      "bytes": 24549
+    },
+    {
+      "id": "S047",
+      "name": "review-all-gdds",
+      "kind": "skill",
+      "source": ".claude/skills/review-all-gdds/SKILL.md",
+      "sourceSpec": "studio-tests/skills/review/review-all-gdds.md",
+      "target": ".agents/skills/game-studio-review-all-gdds/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/review/review-all-gdds-codex.md",
+      "evidence": [
+        "docs/evidence/cross-review-qa-content-2026-12-03.json"
+      ],
+      "sha256": "d30a1138d17a71a79f45273228806d4ab41f376b45c52f5666bae086ae06fa4d",
+      "bytes": 5668
+    },
+    {
+      "id": "S003",
+      "name": "architecture-review",
+      "kind": "skill",
+      "source": ".claude/skills/architecture-review/SKILL.md",
+      "sourceSpec": "studio-tests/skills/review/architecture-review.md",
+      "target": ".agents/skills/game-studio-architecture-review/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/review/architecture-review-codex.md",
+      "evidence": [
+        "docs/evidence/architecture-review-integration-2026-11-12.json"
+      ],
+      "sha256": "4e4b28631e7db4c5131bf4bc5b00e39108a94f95e7ef7ce72078277db6d90408",
+      "bytes": 5125
+    },
+    {
+      "id": "S017",
+      "name": "create-epics",
+      "kind": "skill",
+      "source": ".claude/skills/create-epics/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/create-epics.md",
+      "target": ".agents/skills/game-studio-create-epics/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/create-epics-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "00fda06cd5448f342d961c652af6686c525b23b06e9064f9b7677ba86935a41a",
+      "bytes": 11789
+    },
+    {
+      "id": "S018",
+      "name": "create-stories",
+      "kind": "skill",
+      "source": ".claude/skills/create-stories/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/create-stories.md",
+      "target": ".agents/skills/game-studio-create-stories/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/create-stories-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "2e10c4f18fd463da8e3efe22954623ddb96a13d0b410044a9e17727931771293",
+      "bytes": 20610
+    },
+    {
+      "id": "S023",
+      "name": "dev-story",
+      "kind": "skill",
+      "source": ".claude/skills/dev-story/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/dev-story.md",
+      "target": ".agents/skills/game-studio-dev-story/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/dev-story-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "312d4ae0aadfa223ce7630bf66f7cd0a6553863e8f414d9ed907b768210ed8cf",
+      "bytes": 21866
+    },
+    {
+      "id": "S016",
+      "name": "create-control-manifest",
+      "kind": "skill",
+      "source": ".claude/skills/create-control-manifest/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/create-control-manifest.md",
+      "target": ".agents/skills/game-studio-create-control-manifest/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/create-control-manifest-codex.md",
+      "evidence": [
+        "docs/evidence/trace-liveops-content-2026-12-03.json"
+      ],
+      "sha256": "ef40b5473b3c020fe880f4fb8fe5be2dbdc80d54f426410a552128c28cdb44f0",
+      "bytes": 12704
+    },
+    {
+      "id": "S039",
+      "name": "propagate-design-change",
+      "kind": "skill",
+      "source": ".claude/skills/propagate-design-change/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/propagate-design-change.md",
+      "target": ".agents/skills/game-studio-propagate-design-change/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/propagate-design-change-codex.md",
+      "evidence": [
+        "docs/evidence/trace-liveops-content-2026-12-03.json"
+      ],
+      "sha256": "9dc93559d4152b744d24315c6a47a8c5c6be09803980e2056066f66378af9183",
+      "bytes": 16338
+    },
+    {
+      "id": "S002",
+      "name": "architecture-decision",
+      "kind": "skill",
+      "source": ".claude/skills/architecture-decision/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/architecture-decision.md",
+      "target": ".agents/skills/game-studio-architecture-decision/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/architecture-decision-codex.md",
+      "evidence": [
+        "docs/evidence/authoring-integration-2026-11-12.json"
+      ],
+      "sha256": "28c85bf637d98d33ce863259d9e7026efa8887520c81df5548b90dc6ac1942c1",
+      "bytes": 3709
+    },
+    {
+      "id": "S030",
+      "name": "map-systems",
+      "kind": "skill",
+      "source": ".claude/skills/map-systems/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/map-systems.md",
+      "target": ".agents/skills/game-studio-map-systems/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/map-systems-codex.md",
+      "evidence": [
+        "docs/evidence/map-systems-skill-2026-11-12.json"
+      ],
+      "sha256": "109323235a6cbfb51d5b440ef3f34cd07090106499330ab606dc52478e98c67b",
+      "bytes": 5826
+    },
+    {
+      "id": "S077",
+      "name": "vertical-slice",
+      "kind": "skill",
+      "source": ".claude/skills/vertical-slice/SKILL.md",
+      "sourceSpec": "studio-tests/skills/pipeline/vertical-slice.md",
+      "target": ".agents/skills/game-studio-vertical-slice/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/pipeline/vertical-slice-codex.md",
+      "evidence": [
+        "docs/evidence/game-read-design-content-2026-12-03.json"
+      ],
+      "sha256": "4fb49756b4790d8fb354299fc9b3eefe345a4a8c0790e70f907351e9d1e1fb57",
+      "bytes": 12380
+    },
+    {
+      "id": "S022",
+      "name": "design-system",
+      "kind": "skill",
+      "source": ".claude/skills/design-system/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/design-system.md",
+      "target": ".agents/skills/game-studio-design-system/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/design-system-codex.md",
+      "evidence": [
+        "docs/evidence/authoring-integration-2026-11-12.json"
+      ],
+      "sha256": "5ebe0eb23a239c17e75cdc7e3201bcd0c59e12196fcac82cde9fe4c4c53b994c",
+      "bytes": 3756
+    },
+    {
+      "id": "S013",
+      "name": "consistency-check",
+      "kind": "skill",
+      "source": ".claude/skills/consistency-check/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/consistency-check.md",
+      "target": ".agents/skills/game-studio-consistency-check/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/consistency-check-codex.md",
+      "evidence": [
+        "docs/evidence/cross-review-qa-content-2026-12-03.json"
+      ],
+      "sha256": "4aa505ef7a576bcd0ae9389e9a23cd32e8d7dfb2c03b84220fbafdc80350d913",
+      "bytes": 4612
+    },
+    {
+      "id": "S056",
+      "name": "sprint-plan",
+      "kind": "skill",
+      "source": ".claude/skills/sprint-plan/SKILL.md",
+      "sourceSpec": "studio-tests/skills/sprint/sprint-plan.md",
+      "target": ".agents/skills/game-studio-sprint-plan/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/sprint/sprint-plan-codex.md",
+      "evidence": [
+        "docs/evidence/planning-review-content-2026-12-03.json"
+      ],
+      "sha256": "4a5c483f464e5374765aea572ba11fa3018c13791a204005f6065a45f18932e9",
+      "bytes": 3709
+    },
+    {
+      "id": "S057",
+      "name": "sprint-status",
+      "kind": "skill",
+      "source": ".claude/skills/sprint-status/SKILL.md",
+      "sourceSpec": "studio-tests/skills/sprint/sprint-status.md",
+      "target": ".agents/skills/game-studio-sprint-status/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/sprint/sprint-status-codex.md",
+      "evidence": [
+        "docs/evidence/sprint-status-skill-2026-11-12.json"
+      ],
+      "sha256": "9dde2bf3cc815a5780422fbfb23b551394a268713b9aaa48c16d64b97a57bd74",
+      "bytes": 3027
+    },
+    {
+      "id": "S069",
+      "name": "team-ui",
+      "kind": "skill",
+      "source": ".claude/skills/team-ui/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-ui.md",
+      "target": ".agents/skills/game-studio-team-ui/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-ui-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "cf78d34d1431ef5517f17e0ea48d775f0e14be7acb37e452ca8f6679be3618d5",
+      "bytes": 14285
+    },
+    {
+      "id": "S062",
+      "name": "team-combat",
+      "kind": "skill",
+      "source": ".claude/skills/team-combat/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-combat.md",
+      "target": ".agents/skills/game-studio-team-combat/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-combat-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "7d9255ac4114cae23456b75037d1eca173c7b1a105fab5490407afd963756aa4",
+      "bytes": 12847
+    },
+    {
+      "id": "S065",
+      "name": "team-narrative",
+      "kind": "skill",
+      "source": ".claude/skills/team-narrative/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-narrative.md",
+      "target": ".agents/skills/game-studio-team-narrative/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-narrative-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "f1ecb4b643b6dfdf4ee9c3f8c554a1b32235fdfb7d5fb5068e9f59c66e26a4b0",
+      "bytes": 11711
+    },
+    {
+      "id": "S061",
+      "name": "team-audio",
+      "kind": "skill",
+      "source": ".claude/skills/team-audio/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-audio.md",
+      "target": ".agents/skills/game-studio-team-audio/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-audio-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "91821a4ff2487c66a30d77b0f0148c7fb9b59cfc4e3a9976ef45d8f37ffa3067",
+      "bytes": 11502
+    },
+    {
+      "id": "S063",
+      "name": "team-level",
+      "kind": "skill",
+      "source": ".claude/skills/team-level/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-level.md",
+      "target": ".agents/skills/game-studio-team-level/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-level-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "00fb0006b3fabeede4a887e1e82588ac017b8cad82052fe5ad4ff9148138ac2f",
+      "bytes": 11996
+    },
+    {
+      "id": "S066",
+      "name": "team-polish",
+      "kind": "skill",
+      "source": ".claude/skills/team-polish/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-polish.md",
+      "target": ".agents/skills/game-studio-team-polish/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-polish-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "ea785ff12854ab2df2b002a77dac781311b738beae5ba6a00d3ce89c2639bde3",
+      "bytes": 14179
+    },
+    {
+      "id": "S068",
+      "name": "team-release",
+      "kind": "skill",
+      "source": ".claude/skills/team-release/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-release.md",
+      "target": ".agents/skills/game-studio-team-release/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-release-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "3acdf6662166c61bf72c34689f6064d7020233c674fc106cca341c7d4badbdb3",
+      "bytes": 12151
+    },
+    {
+      "id": "S064",
+      "name": "team-live-ops",
+      "kind": "skill",
+      "source": ".claude/skills/team-live-ops/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-live-ops.md",
+      "target": ".agents/skills/game-studio-team-live-ops/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-live-ops-codex.md",
+      "evidence": [
+        "docs/evidence/trace-liveops-content-2026-12-03.json"
+      ],
+      "sha256": "df88fb8be83d5dbd877627e5eab856cf677a8cd7af9f19bb902136f4992307d7",
+      "bytes": 10060
+    },
+    {
+      "id": "S067",
+      "name": "team-qa",
+      "kind": "skill",
+      "source": ".claude/skills/team-qa/SKILL.md",
+      "sourceSpec": "studio-tests/skills/team/team-qa.md",
+      "target": ".agents/skills/game-studio-team-qa/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/team/team-qa-codex.md",
+      "evidence": [
+        "docs/evidence/cross-review-qa-content-2026-12-03.json"
+      ],
+      "sha256": "98d2f50905274d3283a11bc557f7b899534caf9882e49fd86b76f93882879913",
+      "bytes": 14009
+    },
+    {
+      "id": "S053",
+      "name": "skill-test",
+      "kind": "skill",
+      "source": ".claude/skills/skill-test/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/skill-test.md",
+      "target": ".agents/skills/game-studio-skill-test/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/skill-test-codex.md",
+      "evidence": [
+        "docs/evidence/final-workflows-rules-migration-2026-12-03.json"
+      ],
+      "sha256": "43a71bc39e47c4f42c08745377e7c6613f8a83602580fc74538ab8fc849427d4",
+      "bytes": 4207
+    },
+    {
+      "id": "S052",
+      "name": "skill-improve",
+      "kind": "skill",
+      "source": ".claude/skills/skill-improve/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/skill-improve.md",
+      "target": ".agents/skills/game-studio-skill-improve/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/skill-improve-codex.md",
+      "evidence": [
+        "docs/evidence/final-workflows-rules-migration-2026-12-03.json"
+      ],
+      "sha256": "b468091f1d8523506bb269689a7de47e8cd7e00d57f19c1f172709cf665b141e",
+      "bytes": 6765
+    },
+    {
+      "id": "S058",
+      "name": "start",
+      "kind": "skill",
+      "source": ".claude/skills/start/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/start.md",
+      "target": ".agents/skills/game-studio-start/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/start-codex.md",
+      "evidence": [
+        "docs/evidence/workflow-runtime-integration-2026-12-07.json"
+      ],
+      "sha256": "81847934b993a896d417868ce9281482e90d09c28195362cfacb06596667542c",
+      "bytes": 4737
+    },
+    {
+      "id": "S032",
+      "name": "next-step",
+      "kind": "skill",
+      "source": ".claude/skills/next-step/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/next-step.md",
+      "target": ".agents/skills/game-studio-next-step/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/next-step-codex.md",
+      "evidence": [
+        "docs/evidence/navigation-revision-integration-2026-11-12.json"
+      ],
+      "sha256": "f221ae181e5a03f815ebdec4f046a74ddffef02f11edba58761d2cb54c90a7bc",
+      "bytes": 3954
+    },
+    {
+      "id": "S008",
+      "name": "brainstorm",
+      "kind": "skill",
+      "source": ".claude/skills/brainstorm/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/brainstorm.md",
+      "target": ".agents/skills/game-studio-brainstorm/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/brainstorm-codex.md",
+      "evidence": [
+        "docs/evidence/brainstorm-directors-2026-11-12.json"
+      ],
+      "sha256": "63b16d5c7224d714d88cc07f5e9482a356c2d1593b70823e3d370d7bb82dab8d",
+      "bytes": 3450
+    },
+    {
+      "id": "S038",
+      "name": "project-stage-detect",
+      "kind": "skill",
+      "source": ".claude/skills/project-stage-detect/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/project-stage-detect.md",
+      "target": ".agents/skills/game-studio-project-stage-detect/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/project-stage-detect-codex.md",
+      "evidence": [
+        "docs/evidence/final-workflows-rules-migration-2026-12-03.json"
+      ],
+      "sha256": "05c55099d11ca32943b9708f6d358c0dd2e88e46d5581e884f742355da73c7c0",
+      "bytes": 3045
+    },
+    {
+      "id": "S051",
+      "name": "setup-engine",
+      "kind": "skill",
+      "source": ".claude/skills/setup-engine/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/setup-engine.md",
+      "target": ".agents/skills/game-studio-setup-engine/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/setup-engine-codex.md",
+      "evidence": [
+        "docs/evidence/setup-engine-content-2026-11-13.json"
+      ],
+      "sha256": "f8659d03aec03f29b53abd23be5c55c5fd3f7d98e4d2a8a55b88d38c6f9e990c",
+      "bytes": 5049
+    },
+    {
+      "id": "S042",
+      "name": "quick-design",
+      "kind": "skill",
+      "source": ".claude/skills/quick-design/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/quick-design.md",
+      "target": ".agents/skills/game-studio-quick-design/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/quick-design-codex.md",
+      "evidence": [
+        "docs/evidence/game-read-design-content-2026-12-03.json"
+      ],
+      "sha256": "bd19ed493e6f4d21612bdb3b7ea7ed281e280714c1029571106f3d8b4aac05e7",
+      "bytes": 9520
+    },
+    {
+      "id": "S075",
+      "name": "ux-design",
+      "kind": "skill",
+      "source": ".claude/skills/ux-design/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/ux-design.md",
+      "target": ".agents/skills/game-studio-ux-design/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/ux-design-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "ec7825163d4a37609eab260dce56719da22f7539505787b566575428e274fa93",
+      "bytes": 6883
+    },
+    {
+      "id": "S076",
+      "name": "ux-review",
+      "kind": "skill",
+      "source": ".claude/skills/ux-review/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/ux-review.md",
+      "target": ".agents/skills/game-studio-ux-review/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/ux-review-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "a476bbef23807a47f46fe16552101137ac1232c81cf4649be9355a6ca0d04199",
+      "bytes": 9636
+    },
+    {
+      "id": "S004",
+      "name": "art-bible",
+      "kind": "skill",
+      "source": ".claude/skills/art-bible/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/art-bible.md",
+      "target": ".agents/skills/game-studio-art-bible/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/art-bible-codex.md",
+      "evidence": [
+        "docs/evidence/art-foundation-content-2026-12-03.json"
+      ],
+      "sha256": "1f822b299c39a6308f86702eb8e034661cdf47fcfda0b9ffb513a86e8ed43971",
+      "bytes": 11078
+    },
+    {
+      "id": "S015",
+      "name": "create-architecture",
+      "kind": "skill",
+      "source": ".claude/skills/create-architecture/SKILL.md",
+      "sourceSpec": "studio-tests/skills/authoring/create-architecture.md",
+      "target": ".agents/skills/game-studio-create-architecture/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/authoring/create-architecture-codex.md",
+      "evidence": [
+        "docs/evidence/create-architecture-skill-2026-11-12.json"
+      ],
+      "sha256": "d8127ed006fc1c75f54b3e298b5ae16d8b12926b1b7374d95821df8b439542ea",
+      "bytes": 4932
+    },
+    {
+      "id": "S012",
+      "name": "code-review",
+      "kind": "skill",
+      "source": ".claude/skills/code-review/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/code-review.md",
+      "target": ".agents/skills/game-studio-code-review/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/code-review-codex.md",
+      "evidence": [
+        "docs/evidence/code-evidence-review-content-2026-12-03.json"
+      ],
+      "sha256": "7cbd252775a44e214ec84f3b32d8851a2093e478679c1f20dd3eea66d98e8956",
+      "bytes": 16648
+    },
+    {
+      "id": "S007",
+      "name": "balance-check",
+      "kind": "skill",
+      "source": ".claude/skills/balance-check/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/balance-check.md",
+      "target": ".agents/skills/game-studio-balance-check/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/balance-check-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "360768cafc3d7b05568f306d1349e8369c487e71ba8dd417d24dcdea3438b37f",
+      "bytes": 6375
+    },
+    {
+      "id": "S005",
+      "name": "asset-audit",
+      "kind": "skill",
+      "source": ".claude/skills/asset-audit/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/asset-audit.md",
+      "target": ".agents/skills/game-studio-asset-audit/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/asset-audit-codex.md",
+      "evidence": [
+        "docs/evidence/art-foundation-content-2026-12-03.json"
+      ],
+      "sha256": "8224371139c8ef18efba51e888ae4c3c989afb55427c64ad04c4b5ef403b1238",
+      "bytes": 9237
+    },
+    {
+      "id": "S014",
+      "name": "content-audit",
+      "kind": "skill",
+      "source": ".claude/skills/content-audit/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/content-audit.md",
+      "target": ".agents/skills/game-studio-content-audit/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/content-audit-codex.md",
+      "evidence": [
+        "docs/evidence/game-read-design-content-2026-12-03.json"
+      ],
+      "sha256": "e62c64059b4b04ef25883ab30b84bf0efa3475b5f121c4c22b3278e61ef35118",
+      "bytes": 3423
+    },
+    {
+      "id": "S070",
+      "name": "tech-debt",
+      "kind": "skill",
+      "source": ".claude/skills/tech-debt/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/tech-debt.md",
+      "target": ".agents/skills/game-studio-tech-debt/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/tech-debt-codex.md",
+      "evidence": [
+        "docs/evidence/debt-flakiness-2026-12-03.json"
+      ],
+      "sha256": "d51e07a0923ae8a84c67526f31612d829fc9a155bd4717c4f671ce89bc843057",
+      "bytes": 7730
+    },
+    {
+      "id": "S048",
+      "name": "scope-check",
+      "kind": "skill",
+      "source": ".claude/skills/scope-check/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/scope-check.md",
+      "target": ".agents/skills/game-studio-scope-check/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/scope-check-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "41ca918b4f3747c22734bfd525ddf3e0fb23f3410e5687c1fda366462422f7e7",
+      "bytes": 6768
+    },
+    {
+      "id": "S024",
+      "name": "estimate",
+      "kind": "skill",
+      "source": ".claude/skills/estimate/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/estimate.md",
+      "target": ".agents/skills/game-studio-estimate/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/estimate-codex.md",
+      "evidence": [
+        "docs/evidence/planning-review-content-2026-12-03.json"
+      ],
+      "sha256": "ae41550401f92105c8dcd6731d5065cc79f085dda835a95e6366ac3af46550d5",
+      "bytes": 5331
+    },
+    {
+      "id": "S035",
+      "name": "perf-profile",
+      "kind": "skill",
+      "source": ".claude/skills/perf-profile/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/perf-profile.md",
+      "target": ".agents/skills/game-studio-perf-profile/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/perf-profile-codex.md",
+      "evidence": [
+        "docs/evidence/planning-teams-content-2026-12-03.json"
+      ],
+      "sha256": "956fbbe0e85cf707018006a6e0f7e933bad7f50ba3cc8e83e6e9dda0921af4be",
+      "bytes": 7683
+    },
+    {
+      "id": "S049",
+      "name": "security-audit",
+      "kind": "skill",
+      "source": ".claude/skills/security-audit/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/security-audit.md",
+      "target": ".agents/skills/game-studio-security-audit/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/security-audit-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "5417e0299095514a4694addc1a997216eb3e3e8f298e2edecda4b286b0e41112",
+      "bytes": 5851
+    },
+    {
+      "id": "S071",
+      "name": "test-evidence-review",
+      "kind": "skill",
+      "source": ".claude/skills/test-evidence-review/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/test-evidence-review.md",
+      "target": ".agents/skills/game-studio-test-evidence-review/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/test-evidence-review-codex.md",
+      "evidence": [
+        "docs/evidence/code-evidence-review-content-2026-12-03.json"
+      ],
+      "sha256": "e405070cf75e5f457540e9eb26015fb1008cf72750bda0fde4234a041a7e7288",
+      "bytes": 21480
+    },
+    {
+      "id": "S072",
+      "name": "test-flakiness",
+      "kind": "skill",
+      "source": ".claude/skills/test-flakiness/SKILL.md",
+      "sourceSpec": "studio-tests/skills/analysis/test-flakiness.md",
+      "target": ".agents/skills/game-studio-test-flakiness/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/analysis/test-flakiness-codex.md",
+      "evidence": [
+        "docs/evidence/debt-flakiness-2026-12-03.json"
+      ],
+      "sha256": "a7a7fc0389f8d86915f1ec8ef39e3dfd9f66916808921dca818d38d216ec42c3",
+      "bytes": 8223
+    },
+    {
+      "id": "S046",
+      "name": "reverse-document",
+      "kind": "skill",
+      "source": ".claude/skills/reverse-document/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/reverse-document.md",
+      "target": ".agents/skills/game-studio-reverse-document/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/reverse-document-codex.md",
+      "evidence": [
+        "docs/evidence/game-read-design-content-2026-12-03.json"
+      ],
+      "sha256": "ebf5be06b6ad9d578f366d5986e6d1b8c36640eabd93b88471f3d8ee51a890f9",
+      "bytes": 3769
+    },
+    {
+      "id": "S009",
+      "name": "bug-report",
+      "kind": "skill",
+      "source": ".claude/skills/bug-report/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/bug-report.md",
+      "target": ".agents/skills/game-studio-bug-report/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/bug-report-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "cec9548f68a06ed71ed98941e5dd2c4f2afadf907ab5eed20cf99778d8c98700",
+      "bytes": 4999
+    },
+    {
+      "id": "S027",
+      "name": "hotfix",
+      "kind": "skill",
+      "source": ".claude/skills/hotfix/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/hotfix.md",
+      "target": ".agents/skills/game-studio-hotfix/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/hotfix-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "2353c6a67d7313f358b2765a10b55a5462863a48405727824b370e4c849161e8",
+      "bytes": 11032
+    },
+    {
+      "id": "S040",
+      "name": "prototype",
+      "kind": "skill",
+      "source": ".claude/skills/prototype/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/prototype.md",
+      "target": ".agents/skills/game-studio-prototype/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/prototype-codex.md",
+      "evidence": [
+        "docs/evidence/workflow-runtime-integration-2026-12-07.json"
+      ],
+      "sha256": "95ae7fe232be577c7278a7d75e4ad739a5e45aa17a3531f7feea699dcd037bd5",
+      "bytes": 5308
+    },
+    {
+      "id": "S019",
+      "name": "cut",
+      "kind": "skill",
+      "source": ".claude/skills/cut/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/cut.md",
+      "target": ".agents/skills/game-studio-cut/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/cut-codex.md",
+      "evidence": [
+        "docs/evidence/scope-cuts-2026-12-03.json"
+      ],
+      "sha256": "2e9b4d1f1ef6c4301fee4272f5125231e98bcfab2829b460c91ccc0ea754cf2f",
+      "bytes": 12422
+    },
+    {
+      "id": "S036",
+      "name": "playtest-report",
+      "kind": "skill",
+      "source": ".claude/skills/playtest-report/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/playtest-report.md",
+      "target": ".agents/skills/game-studio-playtest-report/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/playtest-report-codex.md",
+      "evidence": [
+        "docs/evidence/trace-liveops-content-2026-12-03.json"
+      ],
+      "sha256": "f36af4441c2a530628174f68fdbea59acfa9fae599b9f66b2cf107efd493bb64",
+      "bytes": 6250
+    },
+    {
+      "id": "S031",
+      "name": "milestone-review",
+      "kind": "skill",
+      "source": ".claude/skills/milestone-review/SKILL.md",
+      "sourceSpec": "studio-tests/skills/sprint/milestone-review.md",
+      "target": ".agents/skills/game-studio-milestone-review/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/sprint/milestone-review-codex.md",
+      "evidence": [
+        "docs/evidence/planning-review-content-2026-12-03.json"
+      ],
+      "sha256": "1523f5c70efbffcdba51317384543e6ccc9a1440ba2ada2b3af629d71faaeccc",
+      "bytes": 3486
+    },
+    {
+      "id": "S045",
+      "name": "retrospective",
+      "kind": "skill",
+      "source": ".claude/skills/retrospective/SKILL.md",
+      "sourceSpec": "studio-tests/skills/sprint/retrospective.md",
+      "target": ".agents/skills/game-studio-retrospective/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/sprint/retrospective-codex.md",
+      "evidence": [
+        "docs/evidence/planning-review-content-2026-12-03.json"
+      ],
+      "sha256": "7ea4db2670dba6b27ff495a652cd58cabd6f25614baf345f611bf5b9f778867f",
+      "bytes": 2662
+    },
+    {
+      "id": "S078",
+      "name": "write-changelog",
+      "kind": "skill",
+      "source": ".claude/skills/write-changelog/SKILL.md",
+      "sourceSpec": "studio-tests/skills/sprint/write-changelog.md",
+      "target": ".agents/skills/game-studio-write-changelog/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/sprint/write-changelog-codex.md",
+      "evidence": [
+        "docs/evidence/release-workflows-content-2026-12-03.json"
+      ],
+      "sha256": "18f5fe46f66920b6efa12d5f7a0675016425e34686947422b71bddba85a84e3e",
+      "bytes": 3712
+    },
+    {
+      "id": "S034",
+      "name": "patch-notes",
+      "kind": "skill",
+      "source": ".claude/skills/patch-notes/SKILL.md",
+      "sourceSpec": "studio-tests/skills/sprint/patch-notes.md",
+      "target": ".agents/skills/game-studio-patch-notes/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/sprint/patch-notes-codex.md",
+      "evidence": [
+        "docs/evidence/release-workflows-content-2026-12-03.json"
+      ],
+      "sha256": "b03f161c2821102975dcc6322d85d34cd4251a158b443abd578f48c0c2c9e53b",
+      "bytes": 4795
+    },
+    {
+      "id": "S033",
+      "name": "onboard",
+      "kind": "skill",
+      "source": ".claude/skills/onboard/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/onboard.md",
+      "target": ".agents/skills/game-studio-onboard/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/onboard-codex.md",
+      "evidence": [
+        "docs/evidence/final-workflows-rules-migration-2026-12-03.json"
+      ],
+      "sha256": "6d93ffb7b3ee6655daa4899617f977171a39a37d9df9fdb5f2fe3bf420835bd0",
+      "bytes": 5252
+    },
+    {
+      "id": "S029",
+      "name": "localize",
+      "kind": "skill",
+      "source": ".claude/skills/localize/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/localize.md",
+      "target": ".agents/skills/game-studio-localize/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/localize-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "a3ad85e50cad0c14f9932482cd818e853092f5201a2a1c0de8ebde30640752bc",
+      "bytes": 5299
+    },
+    {
+      "id": "S028",
+      "name": "launch-checklist",
+      "kind": "skill",
+      "source": ".claude/skills/launch-checklist/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/launch-checklist.md",
+      "target": ".agents/skills/game-studio-launch-checklist/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/launch-checklist-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "ff452ebd7484b3c6485d6ac3e0f904c6f34ada36ccbddd52a15ef88eff098757",
+      "bytes": 6366
+    },
+    {
+      "id": "S044",
+      "name": "release-checklist",
+      "kind": "skill",
+      "source": ".claude/skills/release-checklist/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/release-checklist.md",
+      "target": ".agents/skills/game-studio-release-checklist/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/release-checklist-codex.md",
+      "evidence": [
+        "docs/evidence/release-workflows-content-2026-12-03.json"
+      ],
+      "sha256": "14ba9bf904c5aa831106b8800e29c0c0b7b45e74b50163e6554871064997142a",
+      "bytes": 4734
+    },
+    {
+      "id": "S001",
+      "name": "adopt",
+      "kind": "skill",
+      "source": ".claude/skills/adopt/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/adopt.md",
+      "target": ".agents/skills/game-studio-adopt/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/adopt-codex.md",
+      "evidence": [
+        "docs/evidence/final-workflows-rules-migration-2026-12-03.json"
+      ],
+      "sha256": "0e886aa8a552942d3a0e6ce59e3664c9bf4fada9a94bc0f070bfd1b6550576c1",
+      "bytes": 3417
+    },
+    {
+      "id": "S054",
+      "name": "smoke-check",
+      "kind": "skill",
+      "source": ".claude/skills/smoke-check/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/smoke-check.md",
+      "target": ".agents/skills/game-studio-smoke-check/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/smoke-check-codex.md",
+      "evidence": [
+        "docs/evidence/smoke-skill-2026-11-12.json"
+      ],
+      "sha256": "d0796f5ecec180413e22f53a389641eba1703d06ee26485ce2426e4c76c1dc16",
+      "bytes": 4450
+    },
+    {
+      "id": "S055",
+      "name": "soak-test",
+      "kind": "skill",
+      "source": ".claude/skills/soak-test/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/soak-test.md",
+      "target": ".agents/skills/game-studio-soak-test/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/soak-test-codex.md",
+      "evidence": [
+        "docs/evidence/soak-helpers-content-2026-12-03.json"
+      ],
+      "sha256": "76f8df6bf4e1b9c4fd81643804944cdb321b1902ce6dbd755cfbc424d558139c",
+      "bytes": 6255
+    },
+    {
+      "id": "S074",
+      "name": "test-setup",
+      "kind": "skill",
+      "source": ".claude/skills/test-setup/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/test-setup.md",
+      "target": ".agents/skills/game-studio-test-setup/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/test-setup-codex.md",
+      "evidence": [
+        "docs/evidence/test-setup-content-2026-11-13.json"
+      ],
+      "sha256": "bd07bf7b375b33c5eca3ad794bf8f2637528ce40845f2cd671d96140f9cc2499",
+      "bytes": 4710
+    },
+    {
+      "id": "S073",
+      "name": "test-helpers",
+      "kind": "skill",
+      "source": ".claude/skills/test-helpers/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/test-helpers.md",
+      "target": ".agents/skills/game-studio-test-helpers/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/test-helpers-codex.md",
+      "evidence": [
+        "docs/evidence/soak-helpers-content-2026-12-03.json"
+      ],
+      "sha256": "91fc9b7afc8975c0cec9b9cb0a4bc828408c9c1142b6f7699974c2ac1a603e4b",
+      "bytes": 8739
+    },
+    {
+      "id": "S043",
+      "name": "regression-suite",
+      "kind": "skill",
+      "source": ".claude/skills/regression-suite/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/regression-suite.md",
+      "target": ".agents/skills/game-studio-regression-suite/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/regression-suite-codex.md",
+      "evidence": [
+        "docs/evidence/cross-review-qa-content-2026-12-03.json"
+      ],
+      "sha256": "4a50134c705a5d387d22a03370003025beb59c67e7e6d038cddd4674e1c07b1e",
+      "bytes": 9188
+    },
+    {
+      "id": "S041",
+      "name": "qa-plan",
+      "kind": "skill",
+      "source": ".claude/skills/qa-plan/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/qa-plan.md",
+      "target": ".agents/skills/game-studio-qa-plan/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/qa-plan-codex.md",
+      "evidence": [
+        "docs/evidence/cross-review-qa-content-2026-12-03.json"
+      ],
+      "sha256": "6e59f0235537e4f3b441f3e497f4ebe8e9b1b15d219822e4aa65d413843c57b3",
+      "bytes": 7971
+    },
+    {
+      "id": "S010",
+      "name": "bug-triage",
+      "kind": "skill",
+      "source": ".claude/skills/bug-triage/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/bug-triage.md",
+      "target": ".agents/skills/game-studio-bug-triage/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/bug-triage-codex.md",
+      "evidence": [
+        "docs/evidence/analysis-bugs-production-content-2026-12-03.json"
+      ],
+      "sha256": "59173e8cfafbefbf75642abd1d02b1f3b0b2e5973bbb470f24b44fb3c8f06ddc",
+      "bytes": 6513
+    },
+    {
+      "id": "S006",
+      "name": "asset-spec",
+      "kind": "skill",
+      "source": ".claude/skills/asset-spec/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/asset-spec.md",
+      "target": ".agents/skills/game-studio-asset-spec/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/asset-spec-codex.md",
+      "evidence": [
+        "docs/evidence/design-narrative-assets-content-2026-12-03.json"
+      ],
+      "sha256": "824451209bc8dcfff0aab3376fff46f0c7c7961d2fe2693510cbf3761feaea20",
+      "bytes": 9363
+    },
+    {
+      "id": "S020",
+      "name": "day-one-patch",
+      "kind": "skill",
+      "source": ".claude/skills/day-one-patch/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/day-one-patch.md",
+      "target": ".agents/skills/game-studio-day-one-patch/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/day-one-patch-codex.md",
+      "evidence": [
+        "docs/evidence/trace-liveops-content-2026-12-03.json"
+      ],
+      "sha256": "70436249cf0a7d5f2c0c6c174caed3bb98081dad534b8e46e3ca5948166f4d82",
+      "bytes": 14249
+    },
+    {
+      "id": "S037",
+      "name": "project-settings",
+      "kind": "skill",
+      "source": ".claude/skills/project-settings/SKILL.md",
+      "sourceSpec": "studio-tests/skills/utility/project-settings.md",
+      "target": ".agents/skills/game-studio-project-settings/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/utility/project-settings-codex.md",
+      "evidence": [
+        "docs/evidence/project-settings-skill-2026-11-12.json"
+      ],
+      "sha256": "ee3fee708be22bfd34f2a10e030cc32b72f64dfef9b2b9f0e209473412780e7d",
+      "bytes": 4667
+    },
+    {
+      "id": "A007",
+      "name": "creative-director",
+      "kind": "role",
+      "source": ".claude/agents/creative-director.md",
+      "sourceSpec": "studio-tests/agents/directors/creative-director.md",
+      "target": ".codex/agents/game-studio-creative-director.toml",
+      "adaptedSpec": "studio-tests/roles/directors-codex.md",
+      "evidence": [
+        "docs/evidence/director-roles-2026-11-12.json"
+      ],
+      "sha256": "6c8f2bbc9c3214223c3a76973e64341752cbf1e2dec9cb595271d3a2b91aeb40",
+      "bytes": 6070
+    },
+    {
+      "id": "A034",
+      "name": "technical-director",
+      "kind": "role",
+      "source": ".claude/agents/technical-director.md",
+      "sourceSpec": "studio-tests/agents/directors/technical-director.md",
+      "target": ".codex/agents/game-studio-technical-director.toml",
+      "adaptedSpec": "studio-tests/roles/directors-codex.md",
+      "evidence": [
+        "docs/evidence/director-roles-2026-11-12.json"
+      ],
+      "sha256": "0355ec5539b8fa9ba463be612c94e1dcd985874b98cc5bb8c1f0316c3fd6e6bd",
+      "bytes": 6380
+    },
+    {
+      "id": "A025",
+      "name": "producer",
+      "kind": "role",
+      "source": ".claude/agents/producer.md",
+      "sourceSpec": "studio-tests/agents/directors/producer.md",
+      "target": ".codex/agents/game-studio-producer.toml",
+      "adaptedSpec": "studio-tests/roles/directors-codex.md",
+      "evidence": [
+        "docs/evidence/director-roles-2026-11-12.json"
+      ],
+      "sha256": "bd05d4e2a1489c7a50898252d559e4c21bd66d476fe5ec82d3d9e761eb669ff6",
+      "bytes": 5947
+    },
+    {
+      "id": "A004",
+      "name": "art-director",
+      "kind": "role",
+      "source": ".claude/agents/art-director.md",
+      "sourceSpec": "studio-tests/agents/directors/art-director.md",
+      "target": ".codex/agents/game-studio-art-director.toml",
+      "adaptedSpec": "studio-tests/roles/directors-codex.md",
+      "evidence": [
+        "docs/evidence/director-roles-2026-11-12.json"
+      ],
+      "sha256": "0ec48b5b04954bf89ecc71a70f0b943233988c86decbb4fefe0b3a1b8ed34a9f",
+      "bytes": 5412
+    },
+    {
+      "id": "A018",
+      "name": "lead-programmer",
+      "kind": "role",
+      "source": ".claude/agents/lead-programmer.md",
+      "sourceSpec": "studio-tests/agents/leads/lead-programmer.md",
+      "target": ".codex/agents/game-studio-lead-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/lead-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/lead-programmer-2026-11-12.json"
+      ],
+      "sha256": "5655c3a15a2646ffdfe452db29b78f2d326815b1b45b00d7c3ccc3c6cf14e97c",
+      "bytes": 7431
+    },
+    {
+      "id": "A027",
+      "name": "qa-lead",
+      "kind": "role",
+      "source": ".claude/agents/qa-lead.md",
+      "sourceSpec": "studio-tests/agents/leads/qa-lead.md",
+      "target": ".codex/agents/game-studio-qa-lead.toml",
+      "adaptedSpec": "studio-tests/roles/qa-lead-codex.md",
+      "evidence": [
+        "docs/evidence/qa-lead-2026-11-12.json"
+      ],
+      "sha256": "1a939c1aa8c1c46779f85ad387aedb13306def4fff7442e4db5ddcc9b1031194",
+      "bytes": 7907
+    },
+    {
+      "id": "A022",
+      "name": "narrative-director",
+      "kind": "role",
+      "source": ".claude/agents/narrative-director.md",
+      "sourceSpec": "studio-tests/agents/leads/narrative-director.md",
+      "target": ".codex/agents/game-studio-narrative-director.toml",
+      "adaptedSpec": "studio-tests/roles/narrative-director-codex.md",
+      "evidence": [
+        "docs/evidence/ai-narrative-content-2026-12-03.json"
+      ],
+      "sha256": "cce4e3e1374d57db2ffc9a4fc728937ac3626b7c0801e46611b949554ef7349c",
+      "bytes": 7018
+    },
+    {
+      "id": "A005",
+      "name": "audio-director",
+      "kind": "role",
+      "source": ".claude/agents/audio-director.md",
+      "sourceSpec": "studio-tests/agents/leads/audio-director.md",
+      "target": ".codex/agents/game-studio-audio-director.toml",
+      "adaptedSpec": "studio-tests/roles/audio-director-codex.md",
+      "evidence": [
+        "docs/evidence/audio-economy-content-2026-11-13.json"
+      ],
+      "sha256": "a2ffb1c6fb8ac16f1696b6338b5f1d91465a8b10c56ae0b0c99f93d50afe22ae",
+      "bytes": 9315
+    },
+    {
+      "id": "A011",
+      "name": "game-designer",
+      "kind": "role",
+      "source": ".claude/agents/game-designer.md",
+      "sourceSpec": "studio-tests/agents/leads/game-designer.md",
+      "target": ".codex/agents/game-studio-game-designer.toml",
+      "adaptedSpec": "studio-tests/roles/game-designer-codex.md",
+      "evidence": [
+        "docs/evidence/game-designer-2026-11-12.json"
+      ],
+      "sha256": "5359dba2c5742502a9003180bd06f9ab29ad189d60f8c6df7823dbd9d523b7b5",
+      "bytes": 6977
+    },
+    {
+      "id": "A032",
+      "name": "systems-designer",
+      "kind": "role",
+      "source": ".claude/agents/systems-designer.md",
+      "sourceSpec": "studio-tests/agents/leads/systems-designer.md",
+      "target": ".codex/agents/game-studio-systems-designer.toml",
+      "adaptedSpec": "studio-tests/roles/systems-designer-codex.md",
+      "evidence": [
+        "docs/evidence/systems-designer-integration-2026-11-12.json"
+      ],
+      "sha256": "1626cce6a36a39d7241d8020f01dabf61cda200fd8a85dfded6c10f03fad86d7",
+      "bytes": 6872
+    },
+    {
+      "id": "A019",
+      "name": "level-designer",
+      "kind": "role",
+      "source": ".claude/agents/level-designer.md",
+      "sourceSpec": "studio-tests/agents/leads/level-designer.md",
+      "target": ".codex/agents/game-studio-level-designer.toml",
+      "adaptedSpec": "studio-tests/roles/level-designer-codex.md",
+      "evidence": [
+        "docs/evidence/design-narrative-assets-content-2026-12-03.json"
+      ],
+      "sha256": "2a65e01e6119a645518cea8fbff700e8d708e335cb3e2bed57a4a6baca275e72",
+      "bytes": 7302
+    },
+    {
+      "id": "A012",
+      "name": "gameplay-programmer",
+      "kind": "role",
+      "source": ".claude/agents/gameplay-programmer.md",
+      "sourceSpec": "studio-tests/agents/specialists/gameplay-programmer.md",
+      "target": ".codex/agents/game-studio-gameplay-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/gameplay-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/gameplay-programmer-2026-11-12.json"
+      ],
+      "sha256": "881740250e036ff948e7fd2a811c8cb4c7ca39b3a6422bc0bc54d6b7d095315f",
+      "bytes": 7590
+    },
+    {
+      "id": "A002",
+      "name": "ai-programmer",
+      "kind": "role",
+      "source": ".claude/agents/ai-programmer.md",
+      "sourceSpec": "studio-tests/agents/specialists/ai-programmer.md",
+      "target": ".codex/agents/game-studio-ai-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/ai-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/ai-narrative-content-2026-12-03.json"
+      ],
+      "sha256": "23f6ab50f84343423090e3c74ccbcebc7581fd7d1726a396683fadb3430c0b61",
+      "bytes": 7290
+    },
+    {
+      "id": "A033",
+      "name": "technical-artist",
+      "kind": "role",
+      "source": ".claude/agents/technical-artist.md",
+      "sourceSpec": "studio-tests/agents/specialists/technical-artist.md",
+      "target": ".codex/agents/game-studio-technical-artist.toml",
+      "adaptedSpec": "studio-tests/roles/technical-artist-codex.md",
+      "evidence": [
+        "docs/evidence/art-foundation-content-2026-12-03.json"
+      ],
+      "sha256": "ea2c0530349cacce4172e7700deecaee003a26fd8c0052ff9719e548fc612c38",
+      "bytes": 7903
+    },
+    {
+      "id": "A031",
+      "name": "sound-designer",
+      "kind": "role",
+      "source": ".claude/agents/sound-designer.md",
+      "sourceSpec": "studio-tests/agents/specialists/sound-designer.md",
+      "target": ".codex/agents/game-studio-sound-designer.toml",
+      "adaptedSpec": "studio-tests/roles/sound-designer-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "3bd88b17a53d2110b467f2aac24736f140b059361b4710b63f40f02b1aa2ff64",
+      "bytes": 4522
+    },
+    {
+      "id": "A010",
+      "name": "engine-programmer",
+      "kind": "role",
+      "source": ".claude/agents/engine-programmer.md",
+      "sourceSpec": "studio-tests/agents/specialists/engine-programmer.md",
+      "target": ".codex/agents/game-studio-engine-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/engine-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/art-foundation-content-2026-12-03.json"
+      ],
+      "sha256": "8a9c78f48345157ccf5cd671bddd0d9421518188503596e83fe5c7e0af0b3332",
+      "bytes": 6806
+    },
+    {
+      "id": "A035",
+      "name": "tools-programmer",
+      "kind": "role",
+      "source": ".claude/agents/tools-programmer.md",
+      "sourceSpec": "studio-tests/agents/specialists/tools-programmer.md",
+      "target": ".codex/agents/game-studio-tools-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/tools-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/art-foundation-content-2026-12-03.json"
+      ],
+      "sha256": "26d4b9e896f9905216ef2c15c76ac13f4112808089407ae7601479a90716d31d",
+      "bytes": 6503
+    },
+    {
+      "id": "A023",
+      "name": "network-programmer",
+      "kind": "role",
+      "source": ".claude/agents/network-programmer.md",
+      "sourceSpec": "studio-tests/agents/specialists/network-programmer.md",
+      "target": ".codex/agents/game-studio-network-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/network-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "7c1b67927747625014c20fe7df57ad635ed2cde9f014f54c76ec73e7466d7aba",
+      "bytes": 7185
+    },
+    {
+      "id": "A030",
+      "name": "security-engineer",
+      "kind": "role",
+      "source": ".claude/agents/security-engineer.md",
+      "sourceSpec": "studio-tests/agents/qa/security-engineer.md",
+      "target": ".codex/agents/game-studio-security-engineer.toml",
+      "adaptedSpec": "studio-tests/roles/security-engineer-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "726e9cdee0b6663d2636f09ce976cb1ac995a55b207f4153e284e5827695b6fd",
+      "bytes": 9055
+    },
+    {
+      "id": "A001",
+      "name": "accessibility-specialist",
+      "kind": "role",
+      "source": ".claude/agents/accessibility-specialist.md",
+      "sourceSpec": "studio-tests/agents/qa/accessibility-specialist.md",
+      "target": ".codex/agents/game-studio-accessibility-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/accessibility-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/accessibility-specialist-content-2026-11-13.json"
+      ],
+      "sha256": "a3a8943d96e40f84c1fb4d5f696dc778089fdfd01ed0db37171afa7db6f6b46c",
+      "bytes": 10353
+    },
+    {
+      "id": "A047",
+      "name": "ux-designer",
+      "kind": "role",
+      "source": ".claude/agents/ux-designer.md",
+      "sourceSpec": "studio-tests/agents/specialists/ux-designer.md",
+      "target": ".codex/agents/game-studio-ux-designer.toml",
+      "adaptedSpec": "studio-tests/roles/ux-designer-codex.md",
+      "evidence": [
+        "docs/evidence/ux-designer-content-2026-11-13.json"
+      ],
+      "sha256": "6b44d55adbb704d55fc3ffa9e6be73ad8e2feb72699cb3a6b18647c80740a0e8",
+      "bytes": 7313
+    },
+    {
+      "id": "A040",
+      "name": "ui-programmer",
+      "kind": "role",
+      "source": ".claude/agents/ui-programmer.md",
+      "sourceSpec": "studio-tests/agents/specialists/ui-programmer.md",
+      "target": ".codex/agents/game-studio-ui-programmer.toml",
+      "adaptedSpec": "studio-tests/roles/ui-programmer-codex.md",
+      "evidence": [
+        "docs/evidence/ui-programmer-role-2026-11-13.json"
+      ],
+      "sha256": "1d86df9295f099f49b18f3094f196c1841ff251ba4f766cc424d3f652669e8f3",
+      "bytes": 7923
+    },
+    {
+      "id": "A024",
+      "name": "performance-analyst",
+      "kind": "role",
+      "source": ".claude/agents/performance-analyst.md",
+      "sourceSpec": "studio-tests/agents/specialists/performance-analyst.md",
+      "target": ".codex/agents/game-studio-performance-analyst.toml",
+      "adaptedSpec": "studio-tests/roles/performance-analyst-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "14eeb16a0286e5f2762533d4675cbc5480fff9a10b43b20d26727e964b3e71bc",
+      "bytes": 6984
+    },
+    {
+      "id": "A017",
+      "name": "godot-specialist",
+      "kind": "role",
+      "source": ".claude/agents/godot-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/godot/godot-specialist.md",
+      "target": ".codex/agents/game-studio-godot-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/godot-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/godot-specialist-content-2026-11-13.json"
+      ],
+      "sha256": "cf01cf13ecc8640fc9aacc326d8781c63517954040d7f0da7c3d1bb32236120d",
+      "bytes": 13254
+    },
+    {
+      "id": "A015",
+      "name": "godot-gdscript-specialist",
+      "kind": "role",
+      "source": ".claude/agents/godot-gdscript-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/godot/godot-gdscript-specialist.md",
+      "target": ".codex/agents/game-studio-godot-gdscript-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/godot-gdscript-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/godot-gdscript-specialist-content-2026-11-13.json"
+      ],
+      "sha256": "f3a1b3511f5549a0b315d29c77d0282d4b758ec2bda81113e89c6ebdd101b3e2",
+      "bytes": 15949
+    },
+    {
+      "id": "A013",
+      "name": "godot-csharp-specialist",
+      "kind": "role",
+      "source": ".claude/agents/godot-csharp-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/godot/godot-csharp-specialist.md",
+      "target": ".codex/agents/game-studio-godot-csharp-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/godot-csharp-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/godot-csharp-specialist-content-2026-11-13.json"
+      ],
+      "sha256": "e592d5d6a3d8504bbfb4b1ef359c09ac31c2707e43ce96452fc89d8a078bdfa7",
+      "bytes": 16260
+    },
+    {
+      "id": "A016",
+      "name": "godot-shader-specialist",
+      "kind": "role",
+      "source": ".claude/agents/godot-shader-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/godot/godot-shader-specialist.md",
+      "target": ".codex/agents/game-studio-godot-shader-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/godot-shader-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/godot-shader-specialist-content-2026-11-13.json"
+      ],
+      "sha256": "465053a7ffb0b4ecd53ef164e0837d5fefddec74d1a1c5c8e9ed3d1aee9f5085",
+      "bytes": 15569
+    },
+    {
+      "id": "A014",
+      "name": "godot-gdextension-specialist",
+      "kind": "role",
+      "source": ".claude/agents/godot-gdextension-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/godot/godot-gdextension-specialist.md",
+      "target": ".codex/agents/game-studio-godot-gdextension-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/godot-gdextension-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/godot-gdextension-specialist-content-2026-11-13.json"
+      ],
+      "sha256": "55e7585463cd0bf56a399f9c1f8395633cf0a429dc4888478618ffbce4d709f5",
+      "bytes": 17110
+    },
+    {
+      "id": "A044",
+      "name": "unity-specialist",
+      "kind": "role",
+      "source": ".claude/agents/unity-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unity/unity-specialist.md",
+      "target": ".codex/agents/game-studio-unity-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/unity-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "440bc10116048a4502b9eae1bb6ebef7d584f558b80f2f0753b75c85141e3190",
+      "bytes": 11299
+    },
+    {
+      "id": "A045",
+      "name": "unity-ui-specialist",
+      "kind": "role",
+      "source": ".claude/agents/unity-ui-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unity/unity-ui-specialist.md",
+      "target": ".codex/agents/game-studio-unity-ui-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/unity-ui-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "d6163fac8b07397e9bad03817f299be368902fbd7f904a41e2e2b6aa16398807",
+      "bytes": 11634
+    },
+    {
+      "id": "A043",
+      "name": "unity-shader-specialist",
+      "kind": "role",
+      "source": ".claude/agents/unity-shader-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unity/unity-shader-specialist.md",
+      "target": ".codex/agents/game-studio-unity-shader-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/unity-shader-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "dcdd55604f4f41bbb36aea4911a7d5c3a021f757c5ec3e068cd0efd3e9de4eac",
+      "bytes": 10322
+    },
+    {
+      "id": "A042",
+      "name": "unity-dots-specialist",
+      "kind": "role",
+      "source": ".claude/agents/unity-dots-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unity/unity-dots-specialist.md",
+      "target": ".codex/agents/game-studio-unity-dots-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/unity-dots-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "f6863bac02ef35181e35523e06eae2d288306e39a2156e59ca762235028a5d92",
+      "bytes": 9406
+    },
+    {
+      "id": "A041",
+      "name": "unity-addressables-specialist",
+      "kind": "role",
+      "source": ".claude/agents/unity-addressables-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unity/unity-addressables-specialist.md",
+      "target": ".codex/agents/game-studio-unity-addressables-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/unity-addressables-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "76308ef50a4999ffafc5ede08897110875c784d11e1b061e0f26a87f801cc794",
+      "bytes": 9811
+    },
+    {
+      "id": "A046",
+      "name": "unreal-specialist",
+      "kind": "role",
+      "source": ".claude/agents/unreal-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unreal/unreal-specialist.md",
+      "target": ".codex/agents/game-studio-unreal-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/unreal-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "da39ff44edbb716c6eac2204e47f0f5cdc7bde822d11131c59e02b97458fa282",
+      "bytes": 10163
+    },
+    {
+      "id": "A036",
+      "name": "ue-blueprint-specialist",
+      "kind": "role",
+      "source": ".claude/agents/ue-blueprint-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unreal/ue-blueprint-specialist.md",
+      "target": ".codex/agents/game-studio-ue-blueprint-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/ue-blueprint-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "2cf382ee5bf97ad3c9a14d746cd285e9aa811d51f54517eda1063cb9e1228dc2",
+      "bytes": 8637
+    },
+    {
+      "id": "A037",
+      "name": "ue-gas-specialist",
+      "kind": "role",
+      "source": ".claude/agents/ue-gas-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unreal/ue-gas-specialist.md",
+      "target": ".codex/agents/game-studio-ue-gas-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/ue-gas-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "47545af88d8b9e5af9fea1b0d7159ffaf62c8d2bd96cf0a48219a609166fff6e",
+      "bytes": 9785
+    },
+    {
+      "id": "A039",
+      "name": "ue-umg-specialist",
+      "kind": "role",
+      "source": ".claude/agents/ue-umg-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unreal/ue-umg-specialist.md",
+      "target": ".codex/agents/game-studio-ue-umg-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/ue-umg-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "c9d95343c330290aa0133e365cda2c56c767ec80eeda63f3e3abf66200e63037",
+      "bytes": 10766
+    },
+    {
+      "id": "A038",
+      "name": "ue-replication-specialist",
+      "kind": "role",
+      "source": ".claude/agents/ue-replication-specialist.md",
+      "sourceSpec": "studio-tests/agents/engine/unreal/ue-replication-specialist.md",
+      "target": ".codex/agents/game-studio-ue-replication-specialist.toml",
+      "adaptedSpec": "studio-tests/roles/ue-replication-specialist-codex.md",
+      "evidence": [
+        "docs/evidence/asset-release-unreal-content-2026-12-03.json"
+      ],
+      "sha256": "74e9e80fcc6f38394a489d22911265b949526ca75d2bd2667b562a32c53a1f58",
+      "bytes": 11465
+    },
+    {
+      "id": "A008",
+      "name": "devops-engineer",
+      "kind": "role",
+      "source": ".claude/agents/devops-engineer.md",
+      "sourceSpec": "studio-tests/agents/operations/devops-engineer.md",
+      "target": ".codex/agents/game-studio-devops-engineer.toml",
+      "adaptedSpec": "studio-tests/roles/devops-engineer-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "6e74ad527fb2593340b761584726502f1ebb2cfc9a985d4c83260757a8c49c74",
+      "bytes": 6974
+    },
+    {
+      "id": "A029",
+      "name": "release-manager",
+      "kind": "role",
+      "source": ".claude/agents/release-manager.md",
+      "sourceSpec": "studio-tests/agents/operations/release-manager.md",
+      "target": ".codex/agents/game-studio-release-manager.toml",
+      "adaptedSpec": "studio-tests/roles/release-manager-codex.md",
+      "evidence": [
+        "docs/evidence/ux-operations-content-2026-12-03.json"
+      ],
+      "sha256": "f6fee21e2c14a149ec5796f3c5fe631696f5388315cddb706a02ac0776adb2d8",
+      "bytes": 9128
+    },
+    {
+      "id": "A020",
+      "name": "live-ops-designer",
+      "kind": "role",
+      "source": ".claude/agents/live-ops-designer.md",
+      "sourceSpec": "studio-tests/agents/operations/live-ops-designer.md",
+      "target": ".codex/agents/game-studio-live-ops-designer.toml",
+      "adaptedSpec": "studio-tests/roles/live-ops-designer-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "6d47ad78938006f30ec0227f6c287319b0a659597bef02d20e8dbac9ee130cc0",
+      "bytes": 7895
+    },
+    {
+      "id": "A006",
+      "name": "community-manager",
+      "kind": "role",
+      "source": ".claude/agents/community-manager.md",
+      "sourceSpec": "studio-tests/agents/operations/community-manager.md",
+      "target": ".codex/agents/game-studio-community-manager.toml",
+      "adaptedSpec": "studio-tests/roles/community-manager-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "d7262fa1d38fdf1bee28eca9a88bdf5c8a12ebd8ba7ade8362644df5e5ae80eb",
+      "bytes": 8422
+    },
+    {
+      "id": "A003",
+      "name": "analytics-engineer",
+      "kind": "role",
+      "source": ".claude/agents/analytics-engineer.md",
+      "sourceSpec": "studio-tests/agents/operations/analytics-engineer.md",
+      "target": ".codex/agents/game-studio-analytics-engineer.toml",
+      "adaptedSpec": "studio-tests/roles/analytics-engineer-codex.md",
+      "evidence": [
+        "docs/evidence/analytics-engineer-content-2026-11-13.json"
+      ],
+      "sha256": "69a1406997c7fd07f650cbed1415fa11bc311a1ab274504e38dff13e7533b543",
+      "bytes": 7835
+    },
+    {
+      "id": "A009",
+      "name": "economy-designer",
+      "kind": "role",
+      "source": ".claude/agents/economy-designer.md",
+      "sourceSpec": "studio-tests/agents/operations/economy-designer.md",
+      "target": ".codex/agents/game-studio-economy-designer.toml",
+      "adaptedSpec": "studio-tests/roles/economy-designer-codex.md",
+      "evidence": [
+        "docs/evidence/audio-economy-content-2026-11-13.json"
+      ],
+      "sha256": "b2f295e5bc8ebba71691f850a42515d5c6a726d9cf653f4b8454ba4c15f8a46f",
+      "bytes": 11064
+    },
+    {
+      "id": "A021",
+      "name": "localization-lead",
+      "kind": "role",
+      "source": ".claude/agents/localization-lead.md",
+      "sourceSpec": "studio-tests/agents/operations/localization-lead.md",
+      "target": ".codex/agents/game-studio-localization-lead.toml",
+      "adaptedSpec": "studio-tests/roles/localization-lead-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "0e2a0ef2b9592f1fe1ae467efb854b3061a518bd300afb25b7354ff65f0aa1c4",
+      "bytes": 7965
+    },
+    {
+      "id": "A028",
+      "name": "qa-tester",
+      "kind": "role",
+      "source": ".claude/agents/qa-tester.md",
+      "sourceSpec": "studio-tests/agents/qa/qa-tester.md",
+      "target": ".codex/agents/game-studio-qa-tester.toml",
+      "adaptedSpec": "studio-tests/roles/qa-tester-codex.md",
+      "evidence": [
+        "docs/evidence/qa-role-workflows-2026-11-12.json"
+      ],
+      "sha256": "96d33762c19d3780f2b5666f42589d854a14c3f9e4e84c24f772ca4a6488c3c0",
+      "bytes": 8873
+    },
+    {
+      "id": "A026",
+      "name": "prototyper",
+      "kind": "role",
+      "source": ".claude/agents/prototyper.md",
+      "sourceSpec": "studio-tests/agents/specialists/prototyper.md",
+      "target": ".codex/agents/game-studio-prototyper.toml",
+      "adaptedSpec": "studio-tests/roles/prototyper-codex.md",
+      "evidence": [
+        "docs/evidence/unity-operations-content-2026-12-03.json"
+      ],
+      "sha256": "88f0b181713ed52ece042f1f1a34ae81472fd8e7be612e97067a86e913f7d23e",
+      "bytes": 11050
+    },
+    {
+      "id": "A049",
+      "name": "writer",
+      "kind": "role",
+      "source": ".claude/agents/writer.md",
+      "sourceSpec": "studio-tests/agents/specialists/writer.md",
+      "target": ".codex/agents/game-studio-writer.toml",
+      "adaptedSpec": "studio-tests/roles/writer-codex.md",
+      "evidence": [
+        "docs/evidence/design-narrative-assets-content-2026-12-03.json"
+      ],
+      "sha256": "cf293a1101e9ec2f22c7e8c8a736ee64cec0c8ca0c5cac6573f71369daa7fd87",
+      "bytes": 6112
+    },
+    {
+      "id": "A048",
+      "name": "world-builder",
+      "kind": "role",
+      "source": ".claude/agents/world-builder.md",
+      "sourceSpec": "studio-tests/agents/specialists/world-builder.md",
+      "target": ".codex/agents/game-studio-world-builder.toml",
+      "adaptedSpec": "studio-tests/roles/world-builder-codex.md",
+      "evidence": [
+        "docs/evidence/design-narrative-assets-content-2026-12-03.json"
+      ],
+      "sha256": "05e2019f4ca98205368c5c94b22f1429fb8cf17367a9e81c1e36832a84da22a3",
+      "bytes": 6210
+    },
+    {
+      "id": "S011",
+      "name": "changelog",
+      "kind": "alias",
+      "source": ".claude/skills/changelog/SKILL.md",
+      "sourceSpec": null,
+      "target": ".agents/skills/game-studio-write-changelog/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/legacy-aliases-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "18f5fe46f66920b6efa12d5f7a0675016425e34686947422b71bddba85a84e3e",
+      "bytes": 3712
+    },
+    {
+      "id": "S026",
+      "name": "help",
+      "kind": "alias",
+      "source": ".claude/skills/help/SKILL.md",
+      "sourceSpec": null,
+      "target": ".agents/skills/game-studio-next-step/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/legacy-aliases-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "f221ae181e5a03f815ebdec4f046a74ddffef02f11edba58761d2cb54c90a7bc",
+      "bytes": 3954
+    },
+    {
+      "id": "S050",
+      "name": "settings",
+      "kind": "alias",
+      "source": ".claude/skills/settings/SKILL.md",
+      "sourceSpec": null,
+      "target": ".agents/skills/game-studio-project-settings/SKILL.md",
+      "adaptedSpec": "studio-tests/skills/legacy-aliases-codex.md",
+      "evidence": [
+        "docs/evidence/ui-roles-aliases-content-2026-12-03.json"
+      ],
+      "sha256": "ee3fee708be22bfd34f2a10e030cc32b72f64dfef9b2b9f0e209473412780e7d",
+      "bytes": 4667
+    }
+  ],
+  "batches": [
+    {
+      "evidence": "docs/evidence/ai-narrative-content-2026-12-03.json",
+      "ids": [
+        "A002",
+        "A022"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/analysis-bugs-production-content-2026-12-03.json",
+      "ids": [
+        "S007",
+        "S009",
+        "S010",
+        "S027",
+        "S029",
+        "S049",
+        "S061",
+        "S065"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/art-foundation-content-2026-12-03.json",
+      "ids": [
+        "S004",
+        "S005",
+        "A010",
+        "A033",
+        "A035"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/asset-release-unreal-content-2026-12-03.json",
+      "ids": [
+        "S028",
+        "S068",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A046"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/code-evidence-review-content-2026-12-03.json",
+      "ids": [
+        "S012",
+        "S071"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/cross-review-qa-content-2026-12-03.json",
+      "ids": [
+        "S013",
+        "S041",
+        "S043",
+        "S047",
+        "S067"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/debt-flakiness-2026-12-03.json",
+      "ids": [
+        "S070",
+        "S072"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/design-narrative-assets-content-2026-12-03.json",
+      "ids": [
+        "S006",
+        "A019",
+        "A048",
+        "A049"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/final-workflows-rules-migration-2026-12-03.json",
+      "ids": [
+        "S001",
+        "S033",
+        "S038",
+        "S052",
+        "S053"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/game-read-design-content-2026-12-03.json",
+      "ids": [
+        "S046",
+        "S014",
+        "S042",
+        "S077"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/planning-review-content-2026-12-03.json",
+      "ids": [
+        "S024",
+        "S056",
+        "S031",
+        "S045"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/planning-teams-content-2026-12-03.json",
+      "ids": [
+        "S017",
+        "S018",
+        "S023",
+        "S035",
+        "S062",
+        "S063",
+        "S066"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/release-workflows-content-2026-12-03.json",
+      "ids": [
+        "S034",
+        "S044",
+        "S078"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/scope-cuts-2026-12-03.json",
+      "ids": [
+        "S019"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/soak-helpers-content-2026-12-03.json",
+      "ids": [
+        "S055",
+        "S073"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/trace-liveops-content-2026-12-03.json",
+      "ids": [
+        "S016",
+        "S039",
+        "S064",
+        "S020",
+        "S036"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/ui-roles-aliases-content-2026-12-03.json",
+      "ids": [
+        "S069",
+        "A030",
+        "A031",
+        "A044",
+        "A045",
+        "S011",
+        "S026",
+        "S050"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/unity-operations-content-2026-12-03.json",
+      "ids": [
+        "A006",
+        "A020",
+        "A021",
+        "A026",
+        "A041",
+        "A042",
+        "A043"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/ux-operations-content-2026-12-03.json",
+      "ids": [
+        "S048",
+        "S075",
+        "S076",
+        "A008",
+        "A023",
+        "A024",
+        "A029"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/workflow-runtime-integration-2026-12-07.json",
+      "ids": [
+        "S058",
+        "S040"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/authoring-integration-2026-11-12.json",
+      "ids": [
+        "S002",
+        "S021",
+        "S022"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/architecture-review-integration-2026-11-12.json",
+      "ids": [
+        "S003"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/brainstorm-directors-2026-11-12.json",
+      "ids": [
+        "S008"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/map-systems-skill-2026-11-12.json",
+      "ids": [
+        "S030"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/gate-check-skill-2026-11-12.json",
+      "ids": [
+        "S025"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/navigation-revision-integration-2026-11-12.json",
+      "ids": [
+        "S032"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/smoke-skill-2026-11-12.json",
+      "ids": [
+        "S054"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/sprint-status-skill-2026-11-12.json",
+      "ids": [
+        "S057"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/setup-engine-content-2026-11-13.json",
+      "ids": [
+        "S051"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/story-done-skill-2026-11-13.json",
+      "ids": [
+        "S059"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/story-readiness-skill-2026-11-13.json",
+      "ids": [
+        "S060"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/test-setup-content-2026-11-13.json",
+      "ids": [
+        "S074"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/director-roles-2026-11-12.json",
+      "ids": [
+        "A007",
+        "A034",
+        "A025",
+        "A004"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/lead-programmer-2026-11-12.json",
+      "ids": [
+        "A018"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/qa-lead-2026-11-12.json",
+      "ids": [
+        "A027"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/game-designer-2026-11-12.json",
+      "ids": [
+        "A011"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/gameplay-programmer-2026-11-12.json",
+      "ids": [
+        "A012"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/qa-role-workflows-2026-11-12.json",
+      "ids": [
+        "A028"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/systems-designer-integration-2026-11-12.json",
+      "ids": [
+        "A032"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/audio-economy-content-2026-11-13.json",
+      "ids": [
+        "A005",
+        "A009"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/godot-specialist-content-2026-11-13.json",
+      "ids": [
+        "A017"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/godot-gdscript-specialist-content-2026-11-13.json",
+      "ids": [
+        "A015"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/godot-csharp-specialist-content-2026-11-13.json",
+      "ids": [
+        "A013"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/godot-gdextension-specialist-content-2026-11-13.json",
+      "ids": [
+        "A014"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/godot-shader-specialist-content-2026-11-13.json",
+      "ids": [
+        "A016"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/ux-designer-content-2026-11-13.json",
+      "ids": [
+        "A047"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/ui-programmer-role-2026-11-13.json",
+      "ids": [
+        "A040"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/analytics-engineer-content-2026-11-13.json",
+      "ids": [
+        "A003"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/accessibility-specialist-content-2026-11-13.json",
+      "ids": [
+        "A001"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/project-settings-skill-2026-11-12.json",
+      "ids": [
+        "S037"
+      ]
+    },
+    {
+      "evidence": "docs/evidence/create-architecture-skill-2026-11-12.json",
+      "ids": [
+        "S015"
+      ]
+    }
+  ],
+  "status": "Current source/target/spec and existing batch evidence inventory reconciled; not a fresh semantic acceptance run.",
+  "exceptions": [
+    {
+      "path": ".agents/skills/game-studio-story-done/SKILL.md",
+      "oldLines": [
+        102,
+        300
+      ],
+      "finding": "Outdated assertion that md-section writes do not exist",
+      "resolution": "Two scoped text changes landed after parent authorization; native closure flow/authorization preserved. No build or runtime test run; root owns later packaging/content synchronization."
+    }
+  ],
+  "limitations": [
+    "Reuses prior source-duty reviews and source case mappings; does not re-review every scenario or certify model behavior.",
+    "Catalog partial and historical FAIL/native/engine gaps remain acceptance evidence, not automatically implementation gaps.",
+    "Latest user requested planning only; further implementation and validation stopped."
+  ]
+}

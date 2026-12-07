@@ -1,0 +1,14 @@
+✔ leaf JSON help returns one result for single-word and grouped read/write commands (792.548875ms)
+✔ JSON help retains invalid-option rejection instead of bypassing command validation (61.335334ms)
+✔ runtime launcher returns blocked/4 for install.lock without changing files (36.924667ms)
+✔ runtime launcher returns blocked/4 for transaction.json without changing files (36.26375ms)
+✔ runtime launcher returns blocked/4 for recovery.lock without changing files (28.184209ms)
+✔ runtime launcher keeps unavailable runtime distinct as not_assessed/3 (24.741458ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 903.387667

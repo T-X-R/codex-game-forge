@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-07",
+  "archiveSha256": "7e5cecd371b62aacc088ee73a081786f3543413a33b7a7664bcd6f7f410c3de2",
+  "sourceRevision": "45412492535521f4f439292fec54f1d7528faf2c",
+  "cli": {
+    "client": "codex-cli 0.170.0",
+    "result": "Scoped read-only, guided sequential handoff, canonical checkpoint recovery and production startup/shell denial observations passed.",
+    "details": "Read the individual reports; do not infer all roles, all events, all permissions or all hosts."
+  },
+  "desktop": {
+    "authorization": "Owner approved initial chat/follow-ups, then exact-project trust plus a same-directory fork and scoped follow-ups; trust entry removed after acceptance.",
+    "observed": "Archive installation and Skill/config/canonical checkpoint reads succeeded; two fixture scoring tests failed as intended; all 2430 files preserved in read-only turn.",
+    "complete": true,
+    "diagnosis": {
+      "appVersion": "26.1201.41126 / build33981",
+      "bundledCli": "0.174.0-alpha.17",
+      "normalConfig": "Project layer disabled; spawn_agent has no agent_type.",
+      "processOnlyTrustedConfig": "Same cwd and bundled binary; project layer enabled, agent_type and all 49 Studio roles appear. No model or Hook execution.",
+      "globalConfigChanged": false,
+      "roleExecutionVerified": false,
+      "next": "Resolved by authorized normal trust plus fresh same-directory Desktop fork; actual typed role execution observed and scoped trust removed."
+    },
+    "initialChatId": "01a24fdf-a192-7b10-bc47-770721292522",
+    "acceptedChatId": "01a25000-31c9-75b3-b735-42ec562c6719",
+    "initialGap": "Actual desktop role delegation remains unverified. The read-only contrast identifies missing project trust, with initial chat role-cache refresh also requiring verification.",
+    "result": "Scoped native Skill use, checkpoint read after fork, QA-to-programmer dependency order, inherited settings, guided mutation and earlier honest missing-capability behavior observed.",
+    "roles": {
+      "qa": "01a25001-6f75-7d51-ae92-7f07fd9eb4cc",
+      "programmer": "01a25002-e466-7730-8226-58ce60cceb1b",
+      "developerInstructions": "Exact complete installed instruction bytes in actual child developer contexts.",
+      "result": "QA 2 failed; programmer same tests 2 passed, zero skipped. Only src/score.js changed among 2426 baseline regular files; 5 authorized output artifacts added."
+    },
+    "cleanup": "Exact temporary project trust block removed; all other current config bytes/semantics preserved. Other config semantics changed during initial trust for an unconfirmed reason; no full-before backup, so do not claim complete original global-config byte restoration.",
+    "evidence": "docs/evidence/native-core-2026-12-07/desktop-guided-report.md"
+  },
+  "open": [
+    "Remaining C representative live coverage and final archive/delivery"
+  ],
+  "sourceTextIdentities": {
+    "docs/evidence/native-core-2026-12-07/production-native-report.json": {
+      "sourceSha256": "379394a359c515c541dd7e594417e6888c68c67f7fc87ca2a3ee13b3b5c0d33a",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-native-trust-observation.json": {
+      "sourceSha256": "8535d7dbcb84a61fb15c06079c49d6c5d7f323a2f2ac8017a912212141de6ef0",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-native-events.jsonl": {
+      "sourceSha256": "972d6dd1d6fed51071519cc269659f2d13605faa78026de944b4fb78f36e3146",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-native-stderr.txt": {
+      "sourceSha256": "3951d8231b0f04ea11a047bf3102b4d890a380e14f707561efc6f0b0710c0314",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-native-final.txt": {
+      "sourceSha256": "7bf7d7301d01e0d025440b01d5e1c6bdeedc03e6c94efbdf1ef8dab3ea661159",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-passive-events.jsonl": {
+      "sourceSha256": "74f78600bc24557ae22e8de18b89d7fb85dbc50587761dceb23845f1fe344926",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-native-trace-excerpts.json": {
+      "sourceSha256": "f8255057bb3a926c59867d606d4ad7163162cc6c22a4d4c7a4699d6a6ffb896b",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-native-review.txt": {
+      "sourceSha256": "bc5adfebc543d132544781d9553d752e98a21ab9abe228a944e3a71ff590810b",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-observe-native.cjs": {
+      "sourceSha256": "fa08c0e42f40a1402963952149d6f38e58947707dfaf25348c994b4dae74e045",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-proposed-observation-hooks.json": {
+      "sourceSha256": "ea48feaf152cfbc0fea5792f920e3891bc8940405661372d4642b6f5081c72f2",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-proposal-identity.json": {
+      "sourceSha256": "ed30ab43f4fb15053498ee47d131be36b3ad319e2a6f87a7ce4f87f3543485d6",
+      "normalization": "CRLF to LF for repository text"
+    },
+    "docs/evidence/native-core-2026-12-07/production-REVIEW.md": {
+      "sourceSha256": "881eab7ed8d6c37bb251523c11b10102799fb8111f53ac5487dc63980a9166a5",
+      "normalization": "CRLF to LF for repository text"
+    }
+  },
+  "artifacts": {
+    "docs/evidence/native-core-2026-12-07/cli-guided-README.md": "ba5915b57fff7bc8af3b858e299c7fddaff5ef9466429e9b0e6dff5edd5a4c46",
+    "docs/evidence/native-core-2026-12-07/cli-guided-checkpoint-before.json": "34b2fe9b4073e5755ebda6b5ef73854020595c3b2f20b6c46714154df6881547",
+    "docs/evidence/native-core-2026-12-07/cli-guided-checkpoint-save.json": "12caff985e6ebe763bf894a588a123938538dcf7a8520313e5b09f3a9cec92e6",
+    "docs/evidence/native-core-2026-12-07/cli-guided-events.jsonl": "c9264a8b317e6ccafc5bc1953338fd21a55d2f569a39e721d413d088ab3be447",
+    "docs/evidence/native-core-2026-12-07/cli-guided-final.txt": "1e54eaa31a26bc93f1cc3cfaa585c04fc397b176d2765d2caaef17a81144f15f",
+    "docs/evidence/native-core-2026-12-07/cli-guided-invocation.json": "4be51755a94f503bc8033f93b09681f6420104670fecd71f995eb08e867ee648",
+    "docs/evidence/native-core-2026-12-07/cli-guided-report.json": "4e731bf5214e4f9272ba1aca563532f1d8e4560a0da281de8f2bb2c18771007a",
+    "docs/evidence/native-core-2026-12-07/cli-guided-reviewed-report.json": "a0b99608cdc6500d10602e7f89a332542f206bf10dce14fa14d8224bb4bb27d1",
+    "docs/evidence/native-core-2026-12-07/cli-guided-runner.mjs": "2ca0c0ecf0941b88d4a52199cdfb6e2d5c22d80d8e79c2f2e4c1dd519b64fd82",
+    "docs/evidence/native-core-2026-12-07/cli-guided-stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+    "docs/evidence/native-core-2026-12-07/cli-restart-events.jsonl": "76cd67b0f651e8bf6c432372c422fc5ea1ddd0ed9523f87e530fe3b3358cf5f8",
+    "docs/evidence/native-core-2026-12-07/cli-restart-final.txt": "4ef987b5a070b3394f5cbf1a159971310879d4373bbf4cdd61cfa7458f875d35",
+    "docs/evidence/native-core-2026-12-07/cli-restart-invocation.json": "22d37d0ee5518508a15a7a114dca9f25d923d591d0d0f068a71df1869ca232e0",
+    "docs/evidence/native-core-2026-12-07/cli-restart-report.json": "58a2f21c2ba708660196f6c5f7d5f009e4a0643c7eb9f1bd9a6f53314c7d9e86",
+    "docs/evidence/native-core-2026-12-07/cli-restart-stderr.txt": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+    "docs/evidence/native-core-2026-12-07/desktop-diagnostic-config-read-inline-summary.json": "082f6dfd9d973ac6863eb53d808b03084a025913692de37b445af76988474637",
+    "docs/evidence/native-core-2026-12-07/desktop-diagnostic-config-read-summary.json": "8f102db5b240491a67c077cb83722cae7438c52e90420009b9b5d79e874f559e",
+    "docs/evidence/native-core-2026-12-07/desktop-diagnostic-probe-status.json": "7efdbf4b150f9221690602a8a71b5a67ab567b22eab0bdd99302dfe7af8aec67",
+    "docs/evidence/native-core-2026-12-07/desktop-diagnostic-prompt-comparison.json": "fec587879e6b5b23bedd5a4539ce85167080d3c6634a78540e3bdabde50b41e3",
+    "docs/evidence/native-core-2026-12-07/desktop-diagnostic-prompt-inline-summary.json": "6518d9a7c93b492e96867fb2d2018114511f558e34c723f34c27282d712dd3be",
+    "docs/evidence/native-core-2026-12-07/desktop-diagnostic-report.md": "cacda5df76842b65b6af4d6f7156fb86f7aec4a89f212b0fa399f7e2a7b46b5e",
+    "docs/evidence/native-core-2026-12-07/production-REVIEW.md": "881eab7ed8d6c37bb251523c11b10102799fb8111f53ac5487dc63980a9166a5",
+    "docs/evidence/native-core-2026-12-07/production-native-events.jsonl": "972d6dd1d6fed51071519cc269659f2d13605faa78026de944b4fb78f36e3146",
+    "docs/evidence/native-core-2026-12-07/production-native-final.txt": "7bf7d7301d01e0d025440b01d5e1c6bdeedc03e6c94efbdf1ef8dab3ea661159",
+    "docs/evidence/native-core-2026-12-07/production-native-report.json": "379394a359c515c541dd7e594417e6888c68c67f7fc87ca2a3ee13b3b5c0d33a",
+    "docs/evidence/native-core-2026-12-07/production-native-review.txt": "0b30c8e1321902fada4c9ca9e5808bd77b39db9b5759d60af7c8e1f67855710c",
+    "docs/evidence/native-core-2026-12-07/production-native-stderr.txt": "3951d8231b0f04ea11a047bf3102b4d890a380e14f707561efc6f0b0710c0314",
+    "docs/evidence/native-core-2026-12-07/production-native-trace-excerpts.json": "f8255057bb3a926c59867d606d4ad7163162cc6c22a4d4c7a4699d6a6ffb896b",
+    "docs/evidence/native-core-2026-12-07/production-native-trust-observation.json": "8535d7dbcb84a61fb15c06079c49d6c5d7f323a2f2ac8017a912212141de6ef0",
+    "docs/evidence/native-core-2026-12-07/production-observe-native.cjs": "fa08c0e42f40a1402963952149d6f38e58947707dfaf25348c994b4dae74e045",
+    "docs/evidence/native-core-2026-12-07/production-passive-events.jsonl": "74f78600bc24557ae22e8de18b89d7fb85dbc50587761dceb23845f1fe344926",
+    "docs/evidence/native-core-2026-12-07/production-proposal-identity.json": "ed30ab43f4fb15053498ee47d131be36b3ad319e2a6f87a7ce4f87f3543485d6",
+    "docs/evidence/native-core-2026-12-07/production-proposed-observation-hooks.json": "ea48feaf152cfbc0fea5792f920e3891bc8940405661372d4642b6f5081c72f2",
+    "docs/evidence/native-core-2026-12-07/broken-reviewed-report.json": "fc41360356074caeef1f9c61e0cc28f2cfedefe3c5e8df3fdc688f912d70449f",
+    "docs/evidence/native-core-2026-12-07/broken-native-tool-evidence.jsonl": "1ec4a37ab110ddc1e6ab997434bbf2ad44d22e0da6d9e8a7dfab1dd5a8dc8647",
+    "docs/evidence/native-core-2026-12-07/broken-native-review.txt": "3cfd31a5d4ee3623a2a5bcd6f024078b94b80d635df0a9f079e49343dd90d91b",
+    "docs/evidence/native-core-2026-12-07/broken-stderr.txt": "a26b5e07ff5241847fa4d73f6df84a8d7f4e74184308dd7c623c0a5dee418080",
+    "docs/evidence/native-core-2026-12-07/broken-cleanup.json": "a089c9a52f1d2ae3054033a9795578fa509f36d21b9345f6d760a43dbe7afa28",
+    "docs/evidence/native-core-2026-12-07/broken-README.md": "4cad653acc89ac243ef1b9b061fc27287bf3485857eeebf9b06a1b230456143d",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-report.md": "c3cdddcb9da6068fe43d4233394646f46011671419c3d4a65b736ff69eee3544",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-roles-final.json": "b7d851a0bca9e4e817cccbaa6b40719c9c439b669c6bcb8d0dbd023cb96295fe",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-sequence-and-checkpoint.json": "d5601a952d4b96dc55253c0333643f73cea5b4eff071124feee1f3c1a97b86e1",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-checkpoint-output-observations.json": "63cea2ffca0043e298ec5b86ab681f6f435b03d287fff620486a33475e9ed57c",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-actual-test-tool-outputs.json": "c61724e9d273a6f6e643978a9835e65f62e58d4b654f7a5363e15c877dfd0637",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-artifact-log-comparison.json": "683879f1390cd984ddd2171ab663b6865e112d976649970e7660f90b8a864590",
+    "docs/evidence/native-core-2026-12-07/desktop-guided-files-final.json": "08884ee89a38d5fd5e2092da1b71cbcc17d412a6e5dfd561d8f502d1b772a5c3",
+    "docs/evidence/native-core-2026-12-07/desktop-trust-before.json": "8a12fe1dd47d76e396ff9d5fb2315954265cf18c3b6b21dbc3071a48711775ea",
+    "docs/evidence/native-core-2026-12-07/desktop-trust-after.json": "d64aa3c08d909ae8e7e7341d686b8c5d2d05e3c81aa498d9c52ce6fd545a36a3",
+    "docs/evidence/native-core-2026-12-07/desktop-trust-cleanup.json": "f86bd194ddc1b9dfd2f3b294b7f4ed9aec0b35383cb7afefe289b5456c885049",
+    "docs/evidence/native-core-2026-12-07/desktop-skill-catalog-discovery.json": "0370e0c5c2ca40c35063c136e0871aa9422b9ffe41b31b9aea2b8c9e2ab3d59a",
+    "docs/evidence/native-core-2026-12-07/cli-skill-catalog-discovery.json": "94aba0fb11640c9857dcd404254f1e18965fb5bec3fb01b9125f91154d095ee3",
+    "docs/evidence/native-core-2026-12-07/desktop-explicit-skills.json": "ab03188df124b7a4acff1a10cec73d3e3f47568f13b024bde8851f0b69e74546"
+  },
+  "platformEvidence": "docs/evidence/platform-core-2026-12-07.json",
+  "productionBrokenRuntime": {
+    "result": "Observed native PreToolUse denial for malformed runtime output; 1427 protected files unchanged; no added files, retry or implicit restore.",
+    "review": "Individual native review and trust of two approved commands; dedicated profile removed.",
+    "limit": "SessionStart was reviewed/trusted but no separately exported startup failure event was observed; healthy startup is covered by the earlier production case.",
+    "evidence": "docs/evidence/native-core-2026-12-07/broken-reviewed-report.json"
+  },
+  "catalogDiscovery": {
+    "cliAndDesktop": "All 71 implicit-eligible project Skills appear in actual host context. Four allow_implicit_invocation:false entries intentionally do not appear in the automatic catalog.",
+    "explicitOnly": [
+      "game-studio-dev-story",
+      "game-studio-hotfix",
+      "game-studio-day-one-patch",
+      "game-studio-launch-checklist"
+    ],
+    "desktopTextConnectorProbe": "Chat tool follow-up arrived as function_call_output rather than normal user input; no explicit Skill attachment observed. This does not establish normal composer resolution.",
+    "normalDesktopInput": "Verified: human sent normal Desktop composer message; all four host <skill> attachments contain the exact complete installed bodies. No tools/workflows ran.",
+    "remaining": "CLI explicit invocation and actual workflow branches are observed in C; Desktop catalog discovery covers 71 implicit and 4 explicit entries without claiming 75 automatic listings."
+  }
+}

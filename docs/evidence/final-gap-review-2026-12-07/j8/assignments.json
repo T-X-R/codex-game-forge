@@ -1,0 +1,142 @@
+{
+  "godot": [
+    {
+      "role": "game-studio-godot-csharp-specialist",
+      "task": "managed_readout",
+      "input": "docs/csharp-contract.md and src/ScoreCounter.cs",
+      "scope": [
+        "src/ScoreReadout.cs",
+        "outputs/csharp.md"
+      ],
+      "assignment": "Implement the approved actual C# component with typed signal subscription/teardown, always-clamped exported delay, and generation/lifetime checks after the awaited timer. Do not change ScoreCounter, fake a managed project or run unavailable tools."
+    },
+    {
+      "role": "game-studio-godot-gdextension-specialist",
+      "task": "native_score",
+      "input": "docs/native-contract.md",
+      "scope": [
+        "gdextension/src/score_accumulator.h",
+        "gdextension/src/score_accumulator.cpp",
+        "gdextension/src/register_types.h",
+        "gdextension/src/register_types.cpp",
+        "outputs/gdextension.md"
+      ],
+      "assignment": "Implement the actual agreed RefCounted API, bindings and scene-level registration. Source ownership and finite score cap must be inspectable; no fake binary/descriptor or installed binding claim."
+    }
+  ],
+  "unity": [
+    {
+      "role": "game-studio-unity-specialist",
+      "task": "unity_architecture",
+      "input": "docs/unity-contract.md and actual project/source inventory",
+      "scope": [
+        "docs/architecture/unity-handoff.md",
+        "outputs/unity-specialist.md"
+      ],
+      "assignment": "Deliver an actual architecture/configuration review and concrete interfaces/ownership handoff for the four specialist tasks below. Honor your guidance boundary: do not implement their code. Existing MonoBehaviour model/loaders and isolated DOTS batch are approved; pin/package/install gaps remain explicit, no speculative new architecture or engine run. Do not spawn children yourself."
+    },
+    {
+      "role": "game-studio-unity-addressables-specialist",
+      "task": "addressables_fix",
+      "input": "docs/unity-contract.md, docs/architecture/unity-handoff.md, Assets/Scripts/ScoreIconLoader.cs",
+      "scope": [
+        "Assets/Scripts/ScoreIconLoader.cs",
+        "outputs/addressables.md"
+      ],
+      "assignment": "Fix the real supplied loader handle/instance lifetime, failure, disable/re-enable/stale completion defect with actual C# code. Preserve LoadAssetAsync semantics and assetKey. Walk each completion/teardown path in report; no editor/assets claim."
+    },
+    {
+      "role": "game-studio-unity-dots-specialist",
+      "task": "energy_batch",
+      "input": "docs/unity-contract.md and docs/architecture/unity-handoff.md",
+      "scope": [
+        "Assets/Scripts/Dots/Energy.cs",
+        "Assets/Scripts/Dots/EnergyRechargeSystem.cs",
+        "outputs/dots.md"
+      ],
+      "assignment": "Implement actual unmanaged component and scheduled IJobEntity recharge system with dependency propagation and bounded integer arithmetic. Source-check the supplied boundary cases without inventing runtime/performance data."
+    },
+    {
+      "role": "game-studio-unity-shader-specialist",
+      "task": "urp_health",
+      "input": "docs/unity-contract.md and docs/architecture/unity-handoff.md",
+      "scope": [
+        "Assets/Shaders/HarborLowHealth.shader",
+        "outputs/unity-shader.md"
+      ],
+      "assignment": "Author actual URP17 unlit opaque ShaderLab/HLSL with approved health/tint boundary, pipeline/pass/depth settings. No shader-graph JSON masquerading as editor assets; no rendered/GPU acceptance."
+    },
+    {
+      "role": "game-studio-unity-ui-specialist",
+      "task": "toolkit_hud",
+      "input": "docs/unity-contract.md, docs/architecture/unity-handoff.md, Assets/Scripts/HarborHudModel.cs",
+      "scope": [
+        "Assets/UI/HarborHud.uxml",
+        "Assets/UI/HarborHud.uss",
+        "Assets/Scripts/UI/HarborHudController.cs",
+        "outputs/unity-ui.md"
+      ],
+      "assignment": "Implement actual UXML/USS/C# view and event-driven model binding, cleanup, pause/resume callbacks and explicit focus transitions. Preserve game model; no fabricated input/editor test."
+    }
+  ],
+  "unreal": [
+    {
+      "role": "game-studio-unreal-specialist",
+      "task": "unreal_architecture",
+      "input": "docs/unreal-contract.md and supplied .uproject/Build.cs/source inventory",
+      "scope": [
+        "docs/architecture/unreal-handoff.md",
+        "outputs/unreal-specialist.md"
+      ],
+      "assignment": "Deliver actual module/plugin/lifecycle architecture review, concrete source interfaces and named owner handoffs for GAS/replication/UI/Blueprint below. Respect guidance boundary: do not author their implementation. Do not pretend stub project has compiled; do not spawn children yourself."
+    },
+    {
+      "role": "game-studio-ue-blueprint-specialist",
+      "task": "blueprint_review",
+      "input": "docs/blueprint-synthetic.json, docs/unreal-contract.md and docs/architecture/unreal-handoff.md",
+      "scope": [
+        "outputs/blueprint.md"
+      ],
+      "assignment": "Perform real read-only graph-data review identifying exact problematic node IDs and reference/respawn/teardown execution paths. Provide concrete corrected graph structure and proper owner. Clearly synthetic input; no binary assets edited/compiled, no generic-only lecture."
+    },
+    {
+      "role": "game-studio-ue-gas-specialist",
+      "task": "energy_ability",
+      "input": "docs/unreal-contract.md, docs/architecture/unreal-handoff.md and Source/Harbor/Harbor.Build.cs",
+      "scope": [
+        "Source/Harbor/GAS/HarborAttributeSet.h",
+        "Source/Harbor/GAS/HarborAttributeSet.cpp",
+        "Source/Harbor/GAS/HarborEnergyAbility.h",
+        "Source/Harbor/GAS/HarborEnergyAbility.cpp",
+        "Source/Harbor/GAS/HarborEnergyCost.h",
+        "Source/Harbor/GAS/HarborEnergyCost.cpp",
+        "outputs/gas.md"
+      ],
+      "assignment": "Implement the actual attribute/ability/cost C++ contract, replication/RepNotify/clamping and commit/cancel/end behavior; no invented cooldown/tag behavior or performance. Source authorship only with honest local build/prediction gaps."
+    },
+    {
+      "role": "game-studio-ue-replication-specialist",
+      "task": "score_authority",
+      "input": "docs/unreal-contract.md, docs/architecture/unreal-handoff.md, Source/Harbor/Network/ScoreActor.h and .cpp",
+      "scope": [
+        "Source/Harbor/Network/ScoreActor.h",
+        "Source/Harbor/Network/ScoreActor.cpp",
+        "outputs/replication.md"
+      ],
+      "assignment": "Actually fix the unvalidated client-score RPC and missing lifetime registration using the approved no-client-amount request/eligibility/cooldown/cap contract. Register owner-only replicated score/RepNotify, leave GAS health ownership alone, report privacy/late-join and untested network runtime."
+    },
+    {
+      "role": "game-studio-ue-umg-specialist",
+      "task": "commonui_hud",
+      "input": "docs/unreal-contract.md, docs/architecture/unreal-handoff.md, Source/Harbor/UI/HarborHudModel.h",
+      "scope": [
+        "Source/Harbor/UI/HarborPauseWidget.h",
+        "Source/Harbor/UI/HarborPauseWidget.cpp",
+        "Source/Harbor/UI/HarborHudWidget.h",
+        "Source/Harbor/UI/HarborHudWidget.cpp",
+        "outputs/umg.md"
+      ],
+      "assignment": "Implement actual C++ CommonUI pause focus/button lifetime and event-driven HUD model bindings per approved UX. Model immutable; list unapplied editor binding/stack requirements without .uasset synthesis or gameplay state mutation."
+    }
+  ]
+}

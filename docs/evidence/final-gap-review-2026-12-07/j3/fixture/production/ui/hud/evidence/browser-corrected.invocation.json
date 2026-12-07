@@ -1,0 +1,25 @@
+{
+  "node": "node24",
+  "invocation": [
+    "node24",
+    "tests/ui-browser.mjs",
+    "browser-corrected"
+  ],
+  "browserPath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "args": [
+    "--headless=new",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--disable-extensions",
+    "--mute-audio",
+    "--remote-debugging-port=0",
+    "--user-data-dir=fixture/production/ui/hud/evidence/browser-corrected-profile",
+    "--window-size=1280,720",
+    "about:blank"
+  ],
+  "server": "127.0.0.1:63049",
+  "processCount": 1
+}

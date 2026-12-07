@@ -1,0 +1,8 @@
+Both workflows are COMPLETE:
+
+- [Current scoring GDD](</private/tmp/game-studio-c-j1-4541249/Shared Web game/design/gdd/scoring.md>) records implemented **+2**, evidence, acceptance criteria and unresolved intent.
+- [Dated Tuning spec](</private/tmp/game-studio-c-j1-4541249/Shared Web game/design/quick-specs/space-press-score-gain-2026-12-07.md>) proposes **2→3** in the existing `rules.js` literal. The numeric range remains undocumented. GDD update: not required for this delivery.
+
+Handoff: resolve the missing epic/story prerequisite, author the story, run standard-tier story readiness, then implement and verify.
+
+Only these two files were added; all 1,487 existing files remained unchanged. Tests and browser play were not run. Fixture decisions remain synthetic, without player or release approval.

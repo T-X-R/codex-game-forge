@@ -1,0 +1,51 @@
+{
+  "fixture": "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy",
+  "productionConfig": "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy/.codex/hooks.json",
+  "productionHookLauncher": "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy/.game-studio/hook.cjs",
+  "passiveObserver": "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/observe-native.cjs",
+  "proposedConfig": "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/proposed-observation-hooks.json",
+  "reviewCommand": "codex --profile game-studio-production-hooks-review-a1c5kj7n --cd /private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy --disable plugins --disable apps --disable memories",
+  "notActivated": true,
+  "trustGranted": false,
+  "hooksExecuted": false,
+  "files": {
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy/.codex/hooks.json": {
+      "sha256": "f15ee0d04d0c1a4d070b89a5bcb6712d9fec95440bef93ea5a71d0dcec31fb02",
+      "bytes": 3115
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy/.game-studio/hook.cjs": {
+      "sha256": "c631b17a46e96cac2d4ea792ace8b32a2fe145600e77ad210c718e1fc610c8a2",
+      "bytes": 2428
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/healthy/.game-studio/run.cjs": {
+      "sha256": "6d3182076511c02a0df572c7aa04e399932b6d950d3b2b39298adf2417289db8",
+      "bytes": 2558
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/observe-native.cjs": {
+      "sha256": "fa08c0e42f40a1402963952149d6f38e58947707dfaf25348c994b4dae74e045",
+      "bytes": 1154
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/proposed-observation-hooks.json": {
+      "sha256": "ea48feaf152cfbc0fea5792f920e3891bc8940405661372d4642b6f5081c72f2",
+      "bytes": 1512
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/REVIEW.md": {
+      "sha256": "d496eed974f46c7263eb42c510a0d30da8bd34daeabd546e6d7771a1ed04c7ed",
+      "bytes": 7731
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/native-prompt.txt": {
+      "sha256": "bca425141bd885b7c87949960e3381aecc5fb37048d29720b11031072a4b7072",
+      "bytes": 1194
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/manifest.json": {
+      "sha256": "711a4a5f67e089a12fd1d27a5a45197326711ba5f94be1cca60a58ea57defe8c",
+      "bytes": 20701
+    },
+    "/private/tmp/game-studio-production-hooks-review-a1c5kj7n/review/review-command.txt": {
+      "sha256": "55bb218dc8528d65aa44cc951cb267780cd10157fabb597d008f017122b7983e",
+      "bytes": 221
+    }
+  },
+  "proposedTemporaryProfile": "/Users/tori/.codex/game-studio-production-hooks-review-a1c5kj7n.config.toml",
+  "profilePolicy": "Create only this named test profile after approval; native UI owns its Hook trust; inherit existing sign-in without copying authentication or trust files; remove this profile after observation."
+}

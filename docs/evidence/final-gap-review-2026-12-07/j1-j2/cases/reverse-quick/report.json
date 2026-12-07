@@ -1,0 +1,13 @@
+{
+  "case": "reverse-quick",
+  "code": 0,
+  "signal": null,
+  "threadId": "01a25015-10b5-7291-8f98-c5dc82b08345",
+  "changed": [],
+  "added": [
+    "design/quick-specs/space-press-score-gain-2026-12-07.md",
+    "design/gdd/scoring.md"
+  ],
+  "status": "not_assessed",
+  "reason": "Actual workflow/role/output assertions require separate evidence review; exit zero is not semantic PASS."
+}

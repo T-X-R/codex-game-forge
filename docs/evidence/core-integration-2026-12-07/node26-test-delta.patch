@@ -1,0 +1,48 @@
+diff --git a/toolkit/test/hooks-adapter.test.mjs b/toolkit/test/hooks-adapter.test.mjs
+index f6f6fed..b96b037 100644
+--- a/toolkit/test/hooks-adapter.test.mjs
++++ b/toolkit/test/hooks-adapter.test.mjs
+@@ -90,25 +90,34 @@ test('output uses event-specific native denial and never grants permission or co
+   assert.match(hookOutput('SessionStart', { context: 'x'.repeat(9000) }).hookSpecificOutput.additionalContext, /truncated/);
+ });
+ 
+-test('dispatch runs handlers in order, stops at denial and refuses empty coverage', async () => {
+-  const input = normalizeHook(tool('PreToolUse'));
++async function dispatchProject(t) {
++  const root = await mkdtemp(join(tmpdir(), 'studio-hook-dispatch-'));
++  t.after(() => rm(root, { recursive: true, force: true }));
++  await writeFile(join(root, 'project.yaml'), 'schema_version: 1\n');
++  return root;
++}
++
++test('dispatch runs handlers in order, stops at denial and refuses empty coverage', async t => {
++  const root = await dispatchProject(t);
++  const input = normalizeHook(tool('PreToolUse', { cwd: root }));
+   const called = [];
+   const handler = (name, result) => ({ name, events: ['PreToolUse'], run: async () => { called.push(name); return result; } });
+-  const result = await dispatchHook(input, process.cwd(), [handler('scope', { context: 'First' }),
++  const result = await dispatchHook(input, root, [handler('scope', { context: 'First' }),
+     handler('registry', { deny: 'Required ID removed' }), handler('later', {})]);
+   assert.deepEqual(called, ['scope', 'registry']);
+   assert.equal(result.hookSpecificOutput.permissionDecision, 'deny');
+   assert.equal(result.hookSpecificOutput.additionalContext, 'First');
+-  await assert.rejects(dispatchHook(input, process.cwd(), []), { code: 'HOOK_NOT_CONFIGURED' });
+-  await assert.rejects(dispatchHook(input, process.cwd(), [handler('same', {}), handler('same', {})]), { code: 'INVALID_HOOK_HANDLERS' });
++  await assert.rejects(dispatchHook(input, root, []), { code: 'HOOK_NOT_CONFIGURED' });
++  await assert.rejects(dispatchHook(input, root, [handler('same', {}), handler('same', {})]), { code: 'INVALID_HOOK_HANDLERS' });
+ });
+ 
+-test('handler error or invalid response stops dispatch without a fabricated success', async () => {
+-  const input = normalizeHook(wire('Stop', { stop_hook_active: true }));
++test('handler error or invalid response stops dispatch without a fabricated success', async t => {
++  const root = await dispatchProject(t);
++  const input = normalizeHook(wire('Stop', { cwd: root, stop_hook_active: true }));
+   let laterRan = false;
+   const later = { name: 'later', events: ['Stop'], run: async () => { laterRan = true; return {}; } };
+   const bad = { name: 'bad', events: ['Stop'], run: async () => { throw new Error('Cannot save'); } };
+-  await assert.rejects(dispatchHook(input, process.cwd(), [bad, later]), /Cannot save/);
+-  await assert.rejects(dispatchHook(input, process.cwd(), [{ ...bad, run: async () => ({ deny: 'Again' }) }, later]), { code: 'INVALID_HOOK_OUTPUT' });
++  await assert.rejects(dispatchHook(input, root, [bad, later]), /Cannot save/);
++  await assert.rejects(dispatchHook(input, root, [{ ...bad, run: async () => ({ deny: 'Again' }) }, later]), { code: 'INVALID_HOOK_OUTPUT' });
+   assert.equal(laterRan, false);
+ });

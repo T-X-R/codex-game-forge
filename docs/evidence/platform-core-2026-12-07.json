@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-07",
+  "initialRevision": "e9d3c0fa85b5f6ef2cd209881e3a65a2f3e32afd",
+  "initialPrRun": "https://github.com/T-X-R/codex-game-studio/actions/runs/47792570786",
+  "result": "Initial Windows failure corrected; both actual fixed-revision runs succeeded, seven jobs each.",
+  "windowsFailures": [
+    "newline filename invalid before guard called",
+    "rename failure injection used POSIX suffix instead of canonical platform path",
+    "test assumed literal script path instead of Windows encoded PowerShell command"
+  ],
+  "corrections": [
+    "Retain newline coverage on supporting systems; all systems exercise legal spaced/Unicode names and malformed JSON cases.",
+    "Inject EIO at join(result.plan.project, production, migration-report.md).",
+    "Decode UTF16LE EncodedCommand before checking the launcher; assert Windows encoding explicitly."
+  ],
+  "localCheck": {
+    "node": "24.22.3",
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "initialCorrectionFailure": "An initial injection fix used the noncanonical /var root; corrected to actual plan.project. Initial 33-pass/1-fail log preserved."
+  },
+  "productionChanged": false,
+  "artifacts": {
+    "docs/evidence/platform-core-2026-12-07/ci-fixed-pr.json": "d5e94fca594872d482d75d7d718e7dd49817efdd096108349081a42fdc082252",
+    "docs/evidence/platform-core-2026-12-07/ci-fixed-push.json": "ff9d0b73cba1af25103136ba1189b6a566b74ce556898ef50bfa8fac39c9d9da",
+    "docs/evidence/platform-core-2026-12-07/ci-fixed-summary.json": "d26a9e1d00b24e51a3f5eec8f8a6fa45ddc151489e23e5d5da2d5c8ae9aff95d",
+    "docs/evidence/platform-core-2026-12-07/ci-initial-pr.json": "7a7f24679aad62e76c8ca4cd6915f2d69de68930640ff2558cc42f4def415cde",
+    "docs/evidence/platform-core-2026-12-07/node24-focused-final.txt": "47fa047e717705b386951f5a1a8b8c2c9c01cb5029da6edc12bc224bad98cd94",
+    "docs/evidence/platform-core-2026-12-07/node24-focused-initial.txt": "a25b2b09b88f672387cb34a63f89732a096fb908fd71a23b6072f87c25e1508a",
+    "docs/evidence/platform-core-2026-12-07/windows24-fixed.txt": "f2c74b05cdf3bf52474b637818e07dc3026e729bdd678d0d4edfb82b496cc5b9",
+    "docs/evidence/platform-core-2026-12-07/windows24-initial.txt": "14e3e19761a228b629204124d5fd52f2d59b6e98d3c7361da2352563e54965b5"
+  },
+  "fixedRevision": "640de7a",
+  "fixedRuns": [
+    "https://github.com/T-X-R/codex-game-studio/actions/runs/47794451247",
+    "https://github.com/T-X-R/codex-game-studio/actions/runs/47794461743"
+  ],
+  "fixedWindows": {
+    "tests": 819,
+    "passed": 740,
+    "failed": 0,
+    "skipped": 79,
+    "pack": "passed",
+    "audit": "0 vulnerabilities",
+    "correctedAssertions": "All three original failing assertions executed and passed. Platform-specific skips remain skips; no native POSIX signal-injection or Bash parity success is inferred on Windows."
+  }
+}

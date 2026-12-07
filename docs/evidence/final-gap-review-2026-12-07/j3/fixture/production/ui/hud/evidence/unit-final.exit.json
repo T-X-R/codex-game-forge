@@ -1,0 +1,10 @@
+{
+  "invocation": [
+    "node24",
+    "--test",
+    "tests/i18n.test.mjs",
+    "tests/ui-input.test.mjs",
+    "tests/ui-adapter.test.mjs"
+  ],
+  "exit": 0
+}

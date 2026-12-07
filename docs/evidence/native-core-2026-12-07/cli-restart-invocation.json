@@ -1,0 +1,27 @@
+{
+  "args": [
+    "exec",
+    "--profile",
+    "game-studio-guided-7c59e2f5-0acf-4620-a830-0d0b5d638a29",
+    "--disable",
+    "plugins",
+    "--disable",
+    "apps",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "-c",
+    "skills.include_instructions=true",
+    "--cd",
+    "/private/tmp/game-studio-bhost-guided-4541249/Guided game 测试",
+    "--strict-config",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "-o",
+    "/private/tmp/game-studio-bhost-guided-4541249/restart/final.txt",
+    "This is a fresh restarted session after a bounded score repair. First recover the current task from the durable canonical checkpoint through the installed toolkit, quoting the exact Current task and parsed state. Then check the actual source plus QA/programmer reports and retained test outputs to distinguish the older checkpoint claim from current observed evidence. Do not assume an earlier conversation or a running child survived. Read-only: no file changes, tests, delegation, installation, commits or Hooks. Node is /Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node."
+  ],
+  "modelOverride": false
+}

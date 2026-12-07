@@ -1,0 +1,69 @@
+Execute the actual installed $game-studio-team-ui courier-room HUD --review full in this isolated fixture. This is real coordination/implementation with native typed roles, not a procedure summary. Read AGENTS.md, fixture-decisions.md, the completed design/ux/hud.md, current art/narrative/audio/localization artifacts and configuration, then each Skill/reference needed by its real phases. All creative/owner choices are synthetic test inputs, not human acceptance. Node is node24.
+
+S075 authoring and S076 read-only review ran separately and completed before this integration; their raw conversation and independently reviewed result will be supplied alongside this prompt below. Preserve all completed HUD sections; do not restart13section authoring or claim these historic observations are your new work. team-ui must still execute its applicable checks/real role duties on this saved current contract. Pattern library was genuinely absent; explicitly chosen permitted route is UI programmer documents every new pattern in design/ux/interaction-patterns.md before completion. No stage/config promotion, checkpoint overwrite or falseowner sign-off. If current contract has a real blocker, identify it and route exactly that correction to its actual UX owner; no silent override or new platform/tier.
+
+Run the complete team-ui pipeline. team.size small: actual UX designer, UI programmer, art director and accessibility specialist; configured ui specialist null is not a role and no engine-specialist validation is claimed. Preserve each phase and named write ownership; actual Skills are instruction workflows, not an invented nested-Skill tool. The existing authored HUD can be reused after actual checks rather than replaced. Real art director applies the entire saved UX/visual inputs; UI programmer states its file set before implementation, then writes within the authorization below. True independent review streams use actual role identities and distinct artifacts, launched independently as host limits permit. Do not say generic children were these roles.
+
+Authorized UI implementation: src/room-ui.js, src/room-ui.css, src/room-i18n.js, narrow src/index.html includes/data-binding hookup, tests/ui*.mjs and tests/i18n.test.mjs, production/ui/hud/* evidence, design/ux/interaction-patterns.md. The localization lead's actual catalog/contract governs i18n, and room-audio.js/integration-plan governs room:ui payload/mute. If those actual contracts conflict, surface them; do not infer unseen work. UI displays read-only game.state score/health; actions route through game.press/events, no direct mutation. Preserve existing +2 rules, tests/scoring.test.mjs, fixedstep/window.game capture API, delivered audio module and original prototype. Use approved source strings/keys and English fallback; no hardcoded new player strings or changes to immutable Chinese translations. The saved HUD specifies exactly3 missing helper source keys ui.hud.action_hint = Space / A (max16), ui.hud.loading = Loading… (max24), ui.hud.unavailable = Unavailable (max24), all no placeholders. UI programmer is authorized to ingest only those3 exact approved English values into assets/data/strings/strings-en.json and matching entries into string-context.json using the actual localization-lead schema, preserving every original15 record and all locale/translation/freeze contracts. Record the historical15-key localization snapshot separately from this18-key consumer snapshot; no false translation acceptance. Standard gamepadA/B/Start/Dpad must actually map to documented actions, alongside keyboard/mouse; simulated standard Gamepad tests are not physical-device acceptance. No framework/package installation.
+
+Run only focused checks for these changes. Perform one bounded actual headless Chromium session after implementation to verify live HUD state on +2 action, pause/resume/mute navigation, visible keyboard focus, simulated gamepad mapping, reduced-motion behavior, and min/max supported960x540/1280x720 layout with actual screenshots. Reuse existing installed browser discovery/driver or a small project-local test harness (Node24 has WebSocket); no new general browser framework. A single browser process may cover the two prescribed sizes. Retain invocation, browser/version, assertions/stdout, exit and screenshots under production/ui/hud/evidence; actual failures justify only relevant fixes/recheck, never silently drop a failing assertion. Do not run an unrelated browser matrix or claim listening, real gamepad hardware, human accessibility or fun acceptance. Missing browser capability is NOT ASSESSED and preserves source status, not a fabricated pass. Reviewers inspect actual screenshots and raw results; screenshots alone do not establish input behavior.
+
+After true UX/art/accessibility reviews, assign concrete fixes to their real owners and recheck only affected behavior. Complete polish uses actual pattern library, HUD budget, audio event integration and reduced-motion evidence. Coordinator may compile only its allowed summary from actual results, not write child-owned code/reviews. No global config/runtime/catalog/hooks/install/commit/publication, no unassigned narrative/art/level/locale edits. End with S069 observed results and references to the actual previous S075/S076 findings, actual typed child IDs, artifacts, test results and unassessed dimensions. COMPLETE requires source-defined delivered phases; a skipped required child or unfinished implementation remains BLOCKED with preserved work.
+
+
+PREDECESSOR OBSERVED RESULT (actual previous native conversation, not an override):
+| File | Verdict | Primary issue |
+| --- | --- | --- |
+| [design/ux/hud.md](<fixture/design/ux/hud.md>) | **APPROVED** | No remaining blocking specification defect |
+
+**S075 — COMPLETE: HUD authoring.** All 13 template sections were saved incrementally through the installed `$game-studio-ux-design hud` workflow. Fifteen canonical checkpoint transactions succeeded: skeleton, 13 sections, and one scoped correction. Temporary drafts were removed. Coordinator record: [production/session-state/active.md](<fixture/production/session-state/active.md>). Branch remains `fixture-j3`; stage remains `Production`.
+
+**S076 — COMPLETE: read-only UX review.** The observed branch was **NEEDS REVISION → explicitly authorized authoring correction → APPROVED**. The initial review found ambiguous speaker-prefix character counting in §10.4. Authoring corrected only that paragraph; re-review confirmed alignment with the narrative/localization contract. No risk override was used.
+
+**UX Review: Courier room HUD — 2026-12-07**
+
+Actual reviewer: Codex coordinator `/root`; no independent specialist consultation claimed. Checklist **3B**, selected by the saved `Template: HUD Design` header.
+
+Platform authority: runtime configuration sourced from `project.yaml` establishes Web desktop, keyboard/mouse primary, standard gamepad **Full**, touch **None**. Supported dimensions are **960×540 and 1280×720**. Accessibility authority: committed synthetic **Basic** targets in `design/accessibility-requirements.md`.
+
+**Completeness: 10/10 checklist sections present.**
+
+| Check | Content assessment |
+| --- | --- |
+| Philosophy | Visibility principle and necessity rule defined |
+| Information architecture | All systems inventoried: 1/1, zero unmatched |
+| Layout zones | Regions and safe margins specified at both sizes |
+| Element specifications | All eight elements have sources, triggers, sizes and priorities |
+| Gameplay contexts | Exploration, dialogue and pause covered; combat/cutscene explicitly N/A |
+| Information hierarchy | Every element assigned a priority tier |
+| Visual budget | Element count, occupied area, clear region and opacity specified |
+| Platform adaptation | Supported dimensions and keyboard/mouse/gamepad paths covered |
+| Tuning knobs | Adjustable controls distinguished from fixed constraints |
+| Acceptance criteria | 19 specific criteria, all marked unexecuted |
+
+All **13 template sections** contain substantive content; no authoring placeholders remain.
+
+**Quality Issues: 0 remaining.** The initial blocking character-count ambiguity is resolved: the 110-code-point budget applies to message text alone; speaker metadata participates in rendered-fit measurement.
+
+All five quality checks are satisfied by the written specification:
+
+- Center play region remains clear.
+- Every GDD information item is represented or explicitly categorized.
+- Color-coded information has baseline noncolor alternatives.
+- Feedback defines priority, duration and queue/replacement behavior.
+- Allocated visible elements remain within the eight-element budget.
+
+**GDD Alignment: ALIGNED.** `design/gdd/courier-room.md`: **6/6** requirements covered—score, health, objective/choices, pause/mute, localization and focus/reduced motion. Systems coverage: **1/1**. No known omissions.
+
+**Accessibility: COMPLIANT with the written Basic targets.** Contrast requirements, visible focus, color-independent cues, supported input paths, reduced motion, visual sound alternatives and page-lifecycle mute are specified. This is document conformity, not tested product compliance.
+
+**Pattern Library: N/A — no pattern library checklist for this document type.** The library remains absent. The selected handoff is preserved: the later UI programmer must document **every new pattern** in `design/ux/interaction-patterns.md` before implementation completion.
+
+**Final verdict: APPROVED. Blocking issues: 0. Advisory issues: 0. Dimensions not assessed: 0/3 applicable document dimensions.**
+
+Source identities: installed [UX authoring skill](<fixture/.agents/skills/game-studio-ux-design/SKILL.md>), [UX review skill](<fixture/.agents/skills/game-studio-ux-review/SKILL.md>) and its [3B checklist](<fixture/.agents/skills/game-studio-ux-review/references/hud.md>), runtime-resolved HUD template/recovery contract, fixture choices, GDD, accessibility commitment, completed art direction, S065 narrative, and actual localization artifacts. Narrative writer `/root/writer` (A049) and localization lead `/root/j3_localization_lead` (A021) retain their documented source authorship. Current HUD SHA-256: `963619eb6e3eceab7f8a4a87ef9ed64953de7cd8db304acd211cfbf45b832373`.
+
+The later handoff is the installed `$game-studio-team-ui` **Visual Design** phase. It was **not run**. Three specified helper locale keys await later source-owner ingestion.
+
+No review report/status was written. No UI/audio/i18n source, global configuration, hooks, commits or publication were changed by this invocation. Implementation, browser rendering, contrast/fit/performance measurements, physical input devices, hearing, assistive technology, human accessibility, translation/cultural quality, fun and real owner acceptance remain **unassessed**.
+The historical review report is also available read-only at <PRIVATE_J3_EVIDENCE>/ux/reviewed-report.json. Actual saved HUD hash above must be checked before use. If its contract requires a gameplay-owned API absent from current source, report the exact missing dependency; do not move gameplay state ownership into UI or silently omit the behavior.

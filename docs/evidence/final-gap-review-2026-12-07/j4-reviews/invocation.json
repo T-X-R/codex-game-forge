@@ -1,0 +1,29 @@
+{
+  "args": [
+    "/Users/tori/.hermes/node/bin/codex",
+    "exec",
+    "--profile",
+    "game-studio-j4-5f3f459b66ab405b85a222fce85c6169",
+    "--strict-config",
+    "--disable",
+    "plugins",
+    "--disable",
+    "apps",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "-c",
+    "skills.include_instructions=true",
+    "--cd",
+    "/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--json",
+    "-o",
+    "/private/tmp/game-studio-c-j4-roles-s1fkgoy4/reviews/final.txt",
+    "-"
+  ],
+  "modelOverride": false
+}

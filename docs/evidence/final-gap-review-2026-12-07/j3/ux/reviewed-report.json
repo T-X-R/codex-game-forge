@@ -1,0 +1,27 @@
+{
+  "status": "PASS_SCOPED_HUD_AUTHOR_REVIEW",
+  "items": [
+    "S075",
+    "S076"
+  ],
+  "facts": {
+    "templateSections": 13,
+    "reviewChecklistSections": 10,
+    "gddRequirements": 6,
+    "actualCheckpointTransactions": 15,
+    "finalHudSha256": "963619eb6e3eceab7f8a4a87ef9ed64953de7cd8db304acd211cfbf45b832373",
+    "initialVerdict": "NEEDS REVISION",
+    "finding": "Speaker-prefix character counting ambiguity",
+    "actualCorrection": "One paragraph §10.4;110-code-point limit message only, speaker participates in rendered fit",
+    "finalVerdict": "APPROVED",
+    "newHelperSourceKeysPendingIngestion": 3
+  },
+  "limits": [
+    "Document readiness only; no runtime/browser/accessibility/human/translation acceptance.",
+    "Coordinator actual Skill execution, no independent typed reviewer claimed.",
+    "Three helper keys still absent at this historical snapshot; later UI authorized ingestion.",
+    "No template completeness claim is implementation acceptance."
+  ],
+  "nativeMetadata": "ux/native-metadata.json",
+  "privateTracesPublished": false
+}

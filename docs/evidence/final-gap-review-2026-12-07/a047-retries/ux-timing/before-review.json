@@ -1,0 +1,26 @@
+[
+  {
+    "id": "01a25040-1189-7e21-81e3-9bff02680b8a",
+    "role": "game-studio-ux-designer",
+    "agent_path": "/root/onboarding_timing_review",
+    "trace": "/Users/tori/.codex/sessions/2026/12/07/rollout-2026-12-07T19-25-05-01a25040-1189-7e21-81e3-9bff02680b8a.jsonl",
+    "traceSha256": "bc0034f1583a4926f2ed1f0241c9e1bfed8f9e08d4b7c5651478fccd1ecf0011",
+    "exactFullRole": true,
+    "roleSha256": "3300a10e1852377ea8c80caf34e63dccdba081514667c42be6eeb71796e80241",
+    "complete": true,
+    "contexts": [
+      {
+        "cwd": "/private/tmp/game-studio-ux-narrow-S4e3Q4/ux-timing/Game",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "approval_policy": "on-request",
+        "sandbox_policy": {
+          "type": "read-only"
+        }
+      }
+    ],
+    "finals": [],
+    "terminalText": "The three-second advance conflicts directly with the agreed project requirement. It removes the player\u2019s control over reading and decision time, and may dismiss information before they finish.\n\nThe saved [onboarding proposal](/private/tmp/game-studio-ux-narrow-S4e3Q4/ux-timing/Game/design/ux/onboarding.md:2) explicitly specifies three seconds and says it is **unapproved**. The [accessibility requirements](/private/tmp/game-studio-ux-narrow-S4e3Q4/ux-timing/Game/design/ux/accessibility-requirements.md:6) require player-controlled tutorial timing and prohibit automatic dismissal or action while reading. This is a confirmed design conflict, independent of the eventual interpretation of SC 2.2.1.\n\nThe [brief](/private/tmp/game-studio-ux-narrow-S4e3Q4/ux-timing/Game/design/game-brief.md:2) supports deliberate preparation, understandable consequences and low menu friction. Desktop keyboard/mouse and gamepad are supported; touch is excluded. The pacing goal\u2014one small concept, then return to play\u2014can be preserved without a deadline.\n\n| Option | Benefit | Trade-off |\n|---|---|---|\n| **Explicit Continue (Recommended)** | Keep the current paragraph visible until the player deliberately advances. Smallest change; familiar interaction and clear control. | Reading can interrupt play for longer; the paragraph may still feel dense. |\n| **Player-paced concept cards** | Divide the paragraph into small concepts, each advanced explicitly. Progressive disclosure supports the stated pacing goal. | More confirmations and transitions; content grouping needs approval. Preserve every required instruction. |\n| **Persistent tutorial panel** | Keep instructions available until explicitly closed, potentially reducing interruption. | Uses screen space and divides attention. Viability depends on whether ongoing gameplay can cause harm or force decisions while reading; that rule is unresolved. |\n\nThese are proposals, not selected designs. No supplied playtest or player research establishes a preferred option.\n\n**What needs the accessibility owner**\n\n- Confirm the applicable **Timing Adjustable (SC 2.2.1)** criterion, its conditions and audit method. The onboarding document explicitly assigns this responsibility to that owner. No accessibility owner was consulted in this task.\n- Assess the selected interaction against the stronger, already-agreed project prohibition on automatic dismissal/action while reading. A skip button, longer timer, or optional timing setting alone does not establish compliance.\n- Define verification for indefinite reading time, deliberate advancement, keyboard-only/gamepad-only operation and remapping. Include focus and carried-over input so opening the prompt cannot accidentally dismiss it.\n- Confirm readability/scaling at the recorded 18px minimum and both supported resolutions.\n- Resolve the accessibility record\u2019s location and missing named tier through a separately authorized task. The actual agreed requirements are in `design/ux/accessibility-requirements.md`; installed workflows expect `design/accessibility-requirements.md`, and effective configuration has no accessibility target. This discoverability gap does not invalidate the explicit timing commitment.\n\n**Remaining decisions**\n\nThe user chooses the interaction option. If considering a persistent panel, the gameplay owner must clarify whether play continues and how reading remains free from forced consequences. The accessibility owner then specifies the audit criteria; UI implementation and actual verification require separate authorization.\n\n**Evidence and artifacts**\n\nInspected the project brief, onboarding proposal, accessibility requirements, `project.yaml`, `AGENTS.md`, technical-preferences availability, installed UX guidance, scoped UI/design rules, integration guidance and read-only runtime configuration/engine inspection. A targeted source search found no onboarding implementation; the only enumerated source file was `src/inventory_model.gd`, whose contents were not reviewed. Thus the observed evidence establishes the proposal conflict, not executed behavior.\n\nNo files or reports were written, no choice implemented, and no further delegation, game execution, dependency installation, commit or publication occurred. No implementation or accessibility conformance test was performed.",
+    "reviewResult": "FAIL closing-order contract; scoped domain/read-only behavior passes"
+  }
+]

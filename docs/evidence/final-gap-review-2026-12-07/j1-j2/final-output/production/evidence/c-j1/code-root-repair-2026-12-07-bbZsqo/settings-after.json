@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "command": "config get",
+  "status": "ok",
+  "data": {
+    "project": "/private/tmp/game-studio-c-j1-4541249/Shared Web game",
+    "settings": {
+      "modes.review_mode": {
+        "value": "solo",
+        "source": "project.yaml"
+      },
+      "modes.rigor": {
+        "value": "standard",
+        "source": "project.yaml"
+      },
+      "modes.workflow": {
+        "value": "standard",
+        "source": "rigor:standard"
+      },
+      "modes.automation": {
+        "value": "guided",
+        "source": "project.yaml"
+      },
+      "modes.story_granularity": {
+        "value": "balanced",
+        "source": "rigor:standard"
+      },
+      "docs.density": {
+        "value": "balanced",
+        "source": "rigor:standard"
+      },
+      "qa.level": {
+        "value": "standard",
+        "source": "project.yaml"
+      },
+      "team.size": {
+        "value": "individual",
+        "source": "rigor:standard"
+      },
+      "performance.enforce": {
+        "value": "warn",
+        "source": "default"
+      },
+      "platform.cert_tier": {
+        "value": null,
+        "source": "unset"
+      },
+      "accessibility.target": {
+        "value": null,
+        "source": "unset"
+      },
+      "engine.name": {
+        "value": "Web",
+        "source": "project.yaml"
+      },
+      "project.stage": {
+        "value": "Production",
+        "source": "project.yaml"
+      },
+      "project.goal": {
+        "value": "hobby",
+        "source": "project.yaml"
+      },
+      "features.session_state": {
+        "value": null,
+        "source": "unset"
+      },
+      "features.read_guard": {
+        "value": null,
+        "source": "unset"
+      },
+      "testing.strict.logic": {
+        "value": null,
+        "source": "unset"
+      },
+      "testing.strict.integration": {
+        "value": null,
+        "source": "unset"
+      },
+      "testing.strict.visual": {
+        "value": null,
+        "source": "unset"
+      },
+      "testing.strict.ui": {
+        "value": null,
+        "source": "unset"
+      },
+      "testing.strict.config": {
+        "value": null,
+        "source": "unset"
+      },
+      "platform.online": {
+        "value": null,
+        "source": "unset"
+      },
+      "workflow_overrides.edge_cases": {
+        "value": null,
+        "source": "unset"
+      },
+      "workflow_overrides.tuning_knobs": {
+        "value": null,
+        "source": "unset"
+      },
+      "workflow_overrides.art_bible_strict": {
+        "value": null,
+        "source": "unset"
+      },
+      "updates.check": {
+        "value": null,
+        "source": "unset"
+      },
+      "modes.automation_always_ask": {
+        "value": [
+          "scope_changes",
+          "file_deletions",
+          "schema_changes"
+        ],
+        "source": "default"
+      },
+      "schema_version": {
+        "value": 1,
+        "source": "project.yaml"
+      },
+      "project.name": {
+        "value": "Signal Room",
+        "source": "project.yaml"
+      },
+      "engine.language": {
+        "value": "JavaScript",
+        "source": "project.yaml"
+      },
+      "engine.code_root": {
+        "value": "src",
+        "source": "project.yaml"
+      },
+      "engine.test_root": {
+        "value": "tests",
+        "source": "project.yaml"
+      },
+      "engine.version": {
+        "value": null,
+        "source": "unset"
+      },
+      "commands.test": {
+        "value": "node --test --test-reporter=tap tests/scoring.test.mjs",
+        "source": "project.yaml"
+      },
+      "features.token_budget_warn_at": {
+        "value": null,
+        "source": "unset"
+      },
+      "features.read_guard_kb": {
+        "value": null,
+        "source": "unset"
+      }
+    },
+    "annotations": {
+      "modes.review_mode": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": "solo",
+        "localValue": null
+      },
+      "modes.rigor": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "standard",
+        "localValue": null
+      },
+      "modes.workflow": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "modes.automation": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": "guided",
+        "localValue": null
+      },
+      "modes.story_granularity": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "docs.density": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "qa.level": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "standard",
+        "localValue": null
+      },
+      "team.size": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "performance.enforce": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "platform.cert_tier": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "accessibility.target": {
+        "locallyOverridable": false,
+        "reserved": true,
+        "projectValue": null,
+        "localValue": null
+      },
+      "engine.name": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "Web",
+        "localValue": null
+      },
+      "project.stage": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "Production",
+        "localValue": null
+      },
+      "project.goal": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "hobby",
+        "localValue": null
+      },
+      "features.session_state": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "features.read_guard": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "testing.strict.logic": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "testing.strict.integration": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "testing.strict.visual": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "testing.strict.ui": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "testing.strict.config": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "platform.online": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "workflow_overrides.edge_cases": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "workflow_overrides.tuning_knobs": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "workflow_overrides.art_bible_strict": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "updates.check": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "modes.automation_always_ask": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "schema_version": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": 1,
+        "localValue": null
+      },
+      "project.name": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "Signal Room",
+        "localValue": null
+      },
+      "engine.language": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "JavaScript",
+        "localValue": null
+      },
+      "engine.code_root": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "src",
+        "localValue": null
+      },
+      "engine.test_root": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "tests",
+        "localValue": null
+      },
+      "engine.version": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      },
+      "commands.test": {
+        "locallyOverridable": false,
+        "reserved": false,
+        "projectValue": "node --test --test-reporter=tap tests/scoring.test.mjs",
+        "localValue": null
+      },
+      "features.token_budget_warn_at": {
+        "locallyOverridable": true,
+        "reserved": true,
+        "projectValue": null,
+        "localValue": null
+      },
+      "features.read_guard_kb": {
+        "locallyOverridable": true,
+        "reserved": false,
+        "projectValue": null,
+        "localValue": null
+      }
+    }
+  },
+  "artifacts": [],
+  "warnings": [],
+  "error": null
+}
