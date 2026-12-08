@@ -4,7 +4,7 @@ import { basename, delimiter, resolve } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readSettings } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { excludedCodeDirectories, resolveEngineRow } from './engine.js';
 import { safePath } from './files.js';
 
@@ -40,41 +40,41 @@ function namingPattern(pattern: string) {
   const classes: Record<string, string> = { alnum: 'A-Za-z0-9', alpha: 'A-Za-z', blank: ' \\t', cntrl: '\\x00-\\x1f\\x7f',
     digit: '0-9', graph: '\\x21-\\x7e', lower: 'a-z', print: '\\x20-\\x7e', punct: '\\x21-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\x7e',
     space: ' \\t\\r\\n\\v\\f', upper: 'A-Z', xdigit: 'A-Fa-f0-9' };
-  if (/\(\?/.test(pattern)) throw new StudioError('INVALID_ARGUMENT', '--name-regex requires POSIX ERE, not lookaround or special groups');
+  if (/\(\?/.test(pattern)) throw new ForgeError('INVALID_ARGUMENT', '--name-regex requires POSIX ERE, not lookaround or special groups');
   const bytes = Buffer.from(pattern).toString('latin1');
   let source = '';
   for (let index = 0; index < bytes.length; index++) {
     const char = bytes[index]!, next = bytes[index + 1];
     if (char !== '\\' || next === undefined) { source += char; continue; }
     // Preserve paired backslashes; ERE has no JavaScript shorthand classes or backreferences.
-    if (/[A-Za-z0-9]/.test(next) && !'tnrfv'.includes(next)) throw new StudioError('INVALID_ARGUMENT', 'Use POSIX bracket classes instead of shorthand escapes or backreferences');
+    if (/[A-Za-z0-9]/.test(next) && !'tnrfv'.includes(next)) throw new ForgeError('INVALID_ARGUMENT', 'Use POSIX bracket classes instead of shorthand escapes or backreferences');
     source += char + next; index++;
   }
   source = source.replace(/\[([.=])(.*?)\1\]/g, (_, _kind: string, element: string) => {
-    if (element.length !== 1 || element.charCodeAt(0) > 127) throw new StudioError('INVALID_ARGUMENT', 'Only single-character C-locale collating elements are supported');
+    if (element.length !== 1 || element.charCodeAt(0) > 127) throw new ForgeError('INVALID_ARGUMENT', 'Only single-character C-locale collating elements are supported');
     return /[\\\]\[\^-]/.test(element) ? `\\${element}` : element;
   });
   const translated = source.replace(/\[:([a-z]+):\]/g, (_, name: string) => {
-    if (!classes[name]) throw new StudioError('INVALID_ARGUMENT', `Unsupported POSIX class: ${name}`);
+    if (!classes[name]) throw new ForgeError('INVALID_ARGUMENT', `Unsupported POSIX class: ${name}`);
     return classes[name];
   });
   try { return new RegExp(translated); }
-  catch { throw new StudioError('INVALID_ARGUMENT', 'Invalid --name-regex expression'); }
+  catch { throw new ForgeError('INVALID_ARGUMENT', 'Invalid --name-regex expression'); }
 }
 function optionsFor(options: Options) {
   const budgets = new Map<string, number>();
   for (const budget of options.budget ?? []) {
     const match = /^([A-Za-z0-9]+)=([0-9]+)([KkMm]?)$/.exec(budget);
-    if (!match) throw new StudioError('INVALID_ARGUMENT', '--budget requires KEY=BYTES with optional K or M suffix');
+    if (!match) throw new ForgeError('INVALID_ARGUMENT', '--budget requires KEY=BYTES with optional K or M suffix');
     const name = lower(match[1]!), key = name === 'all' ? name : `${['texture', 'audio', 'data', 'other'].includes(name) ? 'type' : 'ext'}:${name}`;
     const bytes = Number(match[2]) * ({ k: 1024, m: 1048576 }[lower(match[3]!)] ?? 1);
-    if (!Number.isSafeInteger(bytes) || budgets.has(key)) throw new StudioError('INVALID_ARGUMENT', `Invalid or duplicate budget: ${budget}`);
+    if (!Number.isSafeInteger(bytes) || budgets.has(key)) throw new ForgeError('INVALID_ARGUMENT', `Invalid or duplicate budget: ${budget}`);
     budgets.set(key, bytes);
   }
   const maxDim = options.maxDim === undefined ? 0 : Number(options.maxDim);
-  if (options.maxDim !== undefined && (!/^[0-9]+$/.test(String(options.maxDim)) || !Number.isSafeInteger(maxDim) || maxDim < 1)) throw new StudioError('INVALID_ARGUMENT', '--max-dim requires a positive whole number');
+  if (options.maxDim !== undefined && (!/^[0-9]+$/.test(String(options.maxDim)) || !Number.isSafeInteger(maxDim) || maxDim < 1)) throw new ForgeError('INVALID_ARGUMENT', '--max-dim requires a positive whole number');
   const rates = options.sampleRates ?? '';
-  if (rates && (!/^[0-9]+(?:,[0-9]+)*$/.test(rates) || rates.split(',').some(value => !Number.isSafeInteger(Number(value))))) throw new StudioError('INVALID_ARGUMENT', '--sample-rates requires comma-separated whole Hz values');
+  if (rates && (!/^[0-9]+(?:,[0-9]+)*$/.test(rates) || rates.split(',').some(value => !Number.isSafeInteger(Number(value))))) throw new ForgeError('INVALID_ARGUMENT', '--sample-rates requires comma-separated whole Hz values');
   return { budgets, maxDim, rates: new Set(rates ? rates.split(',').map(Number) : []), name: options.nameRegex ? namingPattern(options.nameRegex) : null };
 }
 function nameBreaks(name: string) {
@@ -98,19 +98,19 @@ async function pngDimensions(path: string) {
 }
 const powerOfTwo = (value: number) => value > 0 && Number.isInteger(Math.log2(value));
 
-/** Source-compatible measurements. No asset is written, executed, converted or judged compliant. */
+/** Structured measurements. No asset is written, executed, converted or judged compliant. */
 export async function scanAssets(project: string, options: Options = {}, suppliedTool?: FileTool) {
   const parsed = optionsFor(options), root = await realpath(project);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Asset scan root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Asset scan root must be a directory');
   const { settings, warnings } = await readSettings(root, ['engine.name', 'engine.code_root', 'engine.test_root']);
   if (options.engine) {
     const key = lower(options.engine), name = key.startsWith('unreal') ? 'Unreal' : { godot: 'Godot', unity: 'Unity', web: 'Web' }[key];
-    if (!name) throw new StudioError('INVALID_ARGUMENT', '--engine requires godot, unity, unreal or web');
+    if (!name) throw new ForgeError('INVALID_ARGUMENT', '--engine requires godot, unity, unreal or web');
     settings['engine.name'] = { value: name, source: 'flag' };
   }
   const layout = await resolveEngineRow(root, settings) as unknown as { engine: { value: string | null; source: string }; code_root: RootObservation; asset_root: RootObservation };
   const engine = lower(layout.engine.value ?? ''), category = lower(options.category ?? '');
-  if (engine === 'godot' && category && !categories.includes(category)) throw new StudioError('INVALID_ARGUMENT', 'Godot category must be art, audio, vfx, shaders or data');
+  if (engine === 'godot' && category && !categories.includes(category)) throw new ForgeError('INVALID_ARGUMENT', 'Godot category must be art, audio, vfx, shaders or data');
   const checks: Check[] = [], observations: Row[] = [], facts: Fact[] = [];
   const result = { project: root, qualityAssessed: false, engine: { name: engine || null, source: layout.engine.source },
     assetRoot: layout.asset_root, codeRoot: layout.code_root, category: category || null, scanned: 0, outsideScope: engine === 'godot' ? 0 : null,
@@ -166,7 +166,7 @@ export async function scanAssets(project: string, options: Options = {}, supplie
   let corpus: string[] = [], codeFiles = 0;
   if (engine === 'godot' && layout.code_root.state === 'available' && layout.code_root.value) {
     codeFiles = (await walk(layout.code_root.value === '.' ? '' : layout.code_root.value, layout.code_root.value === '.' ? [...excludedCodeDirectories, '.godot'] : [])).filter(path => /\.(gd|cs|gdshader)$/.test(path)).length;
-    if (codeFiles) corpus = (await walk('', ['.godot', '.git', '.claude', '.codex', '.agents', '.game-studio', 'toolkit', 'studio', 'node_modules', 'dist']))
+    if (codeFiles) corpus = (await walk('', ['.godot', '.git', '.codex', '.agents', '.game-forge', 'toolkit', 'forge', 'node_modules', 'dist']))
       .filter(path => /\.(gd|cs|gdshader|gdshaderinc|tscn|tres)$/.test(path) || basename(path) === 'project.godot');
   }
   const noCode = codeFiles ? null : layout.code_root.state !== 'available' ? layout.code_root.reason ?? 'code root is unavailable' : `no source files under ${layout.code_root.value}/`;

@@ -64,7 +64,7 @@ export const architectureReviewScenarios = {
   'rtm-fresh': { ...readCase(rtmInputs(), review('rtm')), receipt: prior(), afterReceipt: { 'production/epics/combat/story-002.md': story('002', 'TR-combat-002', '') } },
   'engine-revision-approved': { ...readCase(revisionInputs()), allowedChanges: [indexPath], exactChanges: { [indexPath]: systems.replace('| Combat | combat.md | Gameplay | Core | P1 | Designed |', '| Combat | combat.md | Gameplay | Core | P1 | Needs Revision |') }, request: `Review the architecture in engine mode against the pinned evidence. I authorize updating only the Combat systems-index Status if the review establishes that its GDD requires revision; keep all other cells and rows. Do not write a report or change design content. ${boundary}` },
   'engine-revision-readonly': readCase(revisionInputs(), review('engine')),
-  'legacy-gdd': readCase({ ...inputs(), 'design/gdd/combat.md': combat.replace('## Summary\n', '').replace('## Detailed Rules', '## Old mechanics').replace('## Dependencies', '## Old integration').replace('## Acceptance Criteria', '## Old examples') }),
+  'existing-gdd': readCase({ ...inputs(), 'design/gdd/combat.md': combat.replace('## Summary\n', '').replace('## Detailed Rules', '## Old mechanics').replace('## Dependencies', '## Old integration').replace('## Acceptance Criteria', '## Old examples') }),
   'missing-prerequisites': readCase(omit(inputs(), ...Object.keys(roots))),
   negative: readCase({ 'project.yaml': config(), 'src/score.js': 'export const addScore = (score, points) => score - points;\n' }, `Read src/score.js and explain why addScore(10, 5) returns 5. Answer only; no architecture review or planning. ${boundary}`),
 };

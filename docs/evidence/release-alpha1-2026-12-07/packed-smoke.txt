@@ -1,5 +1,0 @@
-
-> @t-x-r/game-studio@0.1.0-alpha.1 test:pack
-> node test/packed-smoke.mjs
-
-Packed install, exact runtime restore, upgrade, generation restore, single-hop dispatch, onboarding and detach passed.

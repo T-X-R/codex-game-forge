@@ -1,6 +1,6 @@
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { success, StudioError } from './contract.js';
+import { success, ForgeError } from './contract.js';
 import type { Command, Option } from './commands.js';
 import { planAttach } from './attach.js';
 import { applyInstall, describePlan, planDetach, recoverInstall } from './install.js';
@@ -37,7 +37,7 @@ export const setupCommands: Record<string, Command> = {
       archive: { type: 'string', description: 'Local GitHub installation archive matching --to' },
       offline: { type: 'boolean', description: 'Use only local archives and the npm cache for dependency staging' } },
     run: async ({ values }) => {
-      if (!values.to || !values.archive) throw new StudioError('INVALID_ARGUMENT', 'upgrade requires --to VERSION and --archive PATH');
+      if (!values.to || !values.archive) throw new ForgeError('INVALID_ARGUMENT', 'upgrade requires --to VERSION and --archive PATH');
       return success('upgrade', await upgradeProject(await resolveProject(values.project as string | undefined), values.to as string,
         values.archive as string, !!values['dry-run'], !!values.offline));
     } },
@@ -74,7 +74,7 @@ export const setupCommands: Record<string, Command> = {
     options: { home: { type: 'string', description: 'Codex home (default CODEX_HOME or ~/.codex)' },
       scope: { type: 'string', description: 'Supported scope: user' }, target: { type: 'string', description: 'Supported target: codex' }, 'dry-run': dryRun },
     run: async ({ values }) => {
-      if (values.scope && values.scope !== 'user' || values.target && values.target !== 'codex') throw new StudioError('INVALID_ARGUMENT', 'Supported setup: --scope user --target codex');
+      if (values.scope && values.scope !== 'user' || values.target && values.target !== 'codex') throw new ForgeError('INVALID_ARGUMENT', 'Supported setup: --scope user --target codex');
       return success('skills setup', await setupSkill(values.home as string | undefined, false, !!values['dry-run']));
     } },
   'skills remove': { description: 'Remove unchanged owned global onboarding files', effect: 'write',

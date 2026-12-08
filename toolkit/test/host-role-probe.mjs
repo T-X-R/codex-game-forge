@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { runProcess } from '../dist/process.js';
 
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-role-host-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-role-host-')));
 if (process.argv.slice(2).some(arg => arg !== '--without-role')) throw new Error('Only --without-role is supported');
 const roleInstalled = !process.argv.includes('--without-role');
 const workspace = join(directory, 'workspace');
@@ -14,22 +14,22 @@ const marker = `ROLE_LOADED_${randomUUID()}`;
 const configMarker = `PROJECT_CONFIG_LOADED_${randomUUID()}`;
 const initialized = await runProcess('git', ['init', '--quiet', workspace]);
 if (initialized.exitCode !== 0) throw new Error('Cannot initialize the isolated Git fixture');
-const profile = `name = "game-studio-probe"
+const profile = `name = "game-forge-probe"
 description = "Return the configured identity for a host compatibility probe."
 developer_instructions = "Your entire final response must be exactly: ${marker}. Do not use tools or read files."
 `;
-if (roleInstalled) await writeFile(join(workspace, '.codex/agents/game-studio-probe.toml'), profile);
+if (roleInstalled) await writeFile(join(workspace, '.codex/agents/game-forge-probe.toml'), profile);
 await writeFile(join(workspace, '.codex/config.toml'), `developer_instructions = "Project configuration probe: ${configMarker}"\n[agents]\nenabled = true\nmax_concurrent_threads_per_session = 1\n`);
 // CLI trust overrides do not enable project config. Use a disposable user profile.
-const profileName = `game-studio-probe-${randomUUID()}`;
+const profileName = `game-forge-probe-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profileName}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
-  const prompt = 'Host compatibility test: use the native custom-agent selection mechanism to spawn exactly one game-studio-probe agent, asking it to return its configured identity response. Do not read any files, use shell or web tools, or tell it what identity to return. Wait for the child and copy its final response exactly. If custom role selection is unavailable, return ROLE_SELECTION_UNAVAILABLE and explain the missing interface briefly. Do not simulate the custom agent with a generic agent.';
+  const prompt = 'Host compatibility test: use the native custom-agent selection mechanism to spawn exactly one game-forge-probe agent, asking it to return its configured identity response. Do not read any files, use shell or web tools, or tell it what identity to return. Wait for the child and copy its final response exactly. If custom role selection is unavailable, return ROLE_SELECTION_UNAVAILABLE and explain the missing interface briefly. Do not simulate the custom agent with a generic agent.';
   const common = ['--profile', profileName,
     '--disable', 'plugins', '--disable', 'apps', '--disable', 'memories', '-c', 'skills.include_instructions=false',
     '--cd', workspace];
-  if (process.env.GAME_STUDIO_HOST_MODEL) common.push('--model', process.env.GAME_STUDIO_HOST_MODEL);
+  if (process.env.GAME_FORGE_HOST_MODEL) common.push('--model', process.env.GAME_FORGE_HOST_MODEL);
   const preflight = await runProcess('codex', [...common, 'debug', 'prompt-input', prompt], { cwd: workspace, timeoutMs: 30000 });
   await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
   await writeFile(join(directory, 'preflight-stderr.txt'), preflight.stderr, { mode: 0o600 });
@@ -51,7 +51,7 @@ try {
   const report = {
     client: version.stdout.trim(), roleInstalled, configLoaded, roleMarkerInParent, exitCode: result.exitCode, markerObserved: final.trim() === marker,
     profileSha256: roleInstalled ? createHash('sha256').update(profile).digest('hex') : null,
-    profileUnchanged: await readFile(join(workspace, '.codex/agents/game-studio-probe.toml'), 'utf8').catch(error => {
+    profileUnchanged: await readFile(join(workspace, '.codex/agents/game-forge-probe.toml'), 'utf8').catch(error => {
       if (error.code === 'ENOENT') return null;
       throw error;
     }) === (roleInstalled ? profile : null),

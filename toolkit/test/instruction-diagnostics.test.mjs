@@ -10,11 +10,11 @@ import { hash } from '../dist/files.js';
 test('diagnostics report actual owned files without inferring loading or reading unowned/global instructions', async t => {
   const root = await mkdtemp(join(tmpdir(), 'studio-instruction-diagnostics-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const skill = '.agents/skills/game-studio-example/SKILL.md', role = '.codex/agents/game-studio-example.toml';
+  const skill = '.agents/skills/game-forge-example/SKILL.md', role = '.codex/agents/game-forge-example.toml';
   await applyInstall(await planInstall(root, { 'AGENTS.md': 'User rules\n', [skill]: 'Skill\n', [role]: 'Role\n' }, '0.1.0-alpha.0'));
   await mkdir(join(root, '.agents/skills/personal'), { recursive: true });
   await writeFile(join(root, '.agents/skills/personal/SKILL.md'), 'Private unrelated instruction');
-  const manifest = await readFile(join(root, '.game-studio/install.json'), 'utf8');
+  const manifest = await readFile(join(root, '.game-forge/install.json'), 'utf8');
   const first = await inspectInstructions(root);
   assert.equal(first.loadVerified, false);
   assert.equal(first.automaticLoadEvent, 'unavailable');
@@ -28,6 +28,6 @@ test('diagnostics report actual owned files without inferring loading or reading
   await symlink(join(root, 'AGENTS.md'), join(root, role));
   // The shared ownership loader rejects unsafe inventory before any file inspection.
   await assert.rejects(inspectInstructions(root), { code: 'UNSAFE_PATH' });
-  assert.equal(await readFile(join(root, '.game-studio/install.json'), 'utf8'), manifest);
+  assert.equal(await readFile(join(root, '.game-forge/install.json'), 'utf8'), manifest);
   await assert.rejects(readFile(join(root, 'production/session-logs/instructions.log')), { code: 'ENOENT' });
 });

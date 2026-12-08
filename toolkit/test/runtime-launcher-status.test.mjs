@@ -8,12 +8,12 @@ import { test } from 'node:test';
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'studio-runtime-lock-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const state = join(root, '.game-studio');
-  const runtime = join(state, 'node_modules', '@t-x-r', 'game-studio');
+  const state = join(root, '.game-forge');
+  const runtime = join(state, 'node_modules', '@t-x-r', 'game-forge');
   await mkdir(join(runtime, 'dist'), { recursive: true });
-  await writeFile(join(state, 'run.cjs'), await readFile(new URL('../resources/studio/codex/run.cjs.template', import.meta.url)));
-  await writeFile(join(state, 'package.json'), JSON.stringify({ dependencies: { '@t-x-r/game-studio': '0.1.0-alpha.0' } }));
-  await writeFile(join(runtime, 'package.json'), JSON.stringify({ name: '@t-x-r/game-studio', version: '0.1.0-alpha.0', type: 'module' }));
+  await writeFile(join(state, 'run.cjs'), await readFile(new URL('../resources/forge/codex/run.cjs.template', import.meta.url)));
+  await writeFile(join(state, 'package.json'), JSON.stringify({ dependencies: { '@t-x-r/game-forge': '0.1.0-alpha.0' } }));
+  await writeFile(join(runtime, 'package.json'), JSON.stringify({ name: '@t-x-r/game-forge', version: '0.1.0-alpha.0', type: 'module' }));
   await writeFile(join(runtime, 'dist/cli.js'), 'throw new Error("Runtime must not load while installation is blocked");\n');
   await writeFile(join(root, 'keep.txt'), Buffer.from([0, 255, 13, 10]));
   return { root, state, run: () => spawnSync(process.execPath, [join(state, 'run.cjs'), 'version', '--json'], { encoding: 'utf8' }) };

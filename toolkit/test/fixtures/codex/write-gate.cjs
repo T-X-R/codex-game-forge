@@ -10,10 +10,10 @@ try {
   if (event.hook_event_name === 'PreToolUse' && typeof event.tool_input?.command !== 'string') throw new Error('Missing tool_input.command');
   fs.appendFileSync(path.join(root, 'hook-events.jsonl'), JSON.stringify(event) + '\n', { mode: 0o600 });
   if (event.hook_event_name === 'SessionStart') {
-    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: 'GAME_STUDIO_HOOK_FIXTURE_LOADED' } }));
+    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: 'GAME_FORGE_HOOK_FIXTURE_LOADED' } }));
   } else if (event.tool_input.command.includes('blocked.txt')) {
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny',
-      permissionDecisionReason: 'GAME_STUDIO_FIXTURE_DENIED: blocked.txt must remain unchanged in this test.' } }));
+      permissionDecisionReason: 'GAME_FORGE_FIXTURE_DENIED: blocked.txt must remain unchanged in this test.' } }));
   } else {
     console.log('{}');
   }

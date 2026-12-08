@@ -1,4 +1,4 @@
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { planDays } from './plan-math.js';
 
 export type Row = string[];
@@ -8,7 +8,7 @@ export type CutOperation =
   | { op: 'back'; item: string; state: 'built' | 'not_yet' }
   | { op: 'dates'; target: string; freeze: string; what: string }
   | { op: 'polish' | 'tick' | 'drop'; row: string };
-export function invalid(message: string): never { throw new StudioError('INVALID_ARGUMENT', message); }
+export function invalid(message: string): never { throw new ForgeError('INVALID_ARGUMENT', message); }
 export function date(value: string): string { planDays(value, value); return value; }
 export function today(): string {
   const now = new Date();
@@ -148,7 +148,7 @@ export function editStory(text: string, mapping: Row[], path: string, on: string
     if (map[0] === 'cut') {
       lines[requirementLine] = line.replace(match[0], () => `Brief Out of scope: ${map[2]}`);
       if (statusLine >= 0 && !/^(complete|done)([^a-z]|$)/i.test(facts.status)) {
-        status(`Blocked — BLOCKED: cut by game-studio-cut ${on}: ${map[3]}`); row = ['story', 'blocked', path, `feature ${map[1]}`];
+        status(`Blocked — BLOCKED: cut by game-forge-cut ${on}: ${map[3]}`); row = ['story', 'blocked', path, `feature ${map[1]}`];
       } else row = ['story', 'moved', path, `feature ${map[1]}, its status kept`];
     } else { lines[requirementLine] = line.replace(match[0], () => `Brief MVP feature ${map[2]}`); row = ['story', 'renumbered', path, `feature ${map[1]} -> ${map[2]}`]; }
   } else {
@@ -169,13 +169,13 @@ export function editStory(text: string, mapping: Row[], path: string, on: string
 }
 
 export function editPolish(text: string | null, title: string, ops: CutOperation[], on: string) {
-  const lines = text ? linesOf(text) : [`# Polish list: ${gameName(title)}`, `<!-- game-studio-cut ${on}. Tick [x] when done. Each row says where it came from. -->`];
+  const lines = text ? linesOf(text) : [`# Polish list: ${gameName(title)}`, `<!-- game-forge-cut ${on}. Tick [x] when done. Each row says where it came from. -->`];
   const visible = visibleLines(lines);
   const actualTitle = visible.find(line => line.startsWith('# Polish list: '))?.slice(15) ?? '';
-  if (gameName(actualTitle) !== gameName(title)) throw new StudioError('FILE_CONFLICT', `Polish list belongs to another game: ${actualTitle}`, 4);
+  if (gameName(actualTitle) !== gameName(title)) throw new ForgeError('FILE_CONFLICT', `Polish list belongs to another game: ${actualTitle}`, 4);
   const open = new Map<string, number>(), ticked = new Map<string, number>(), dropped = new Set<number>(), rows: Row[] = [];
   for (const [index, line] of lines.entries()) {
-    lines[index] = line.replace(/^<!-- (?:\/cut|game-studio-cut) [0-9-]+\./, `<!-- game-studio-cut ${on}.`);
+    lines[index] = line.replace(/^<!-- (?:\/cut|game-forge-cut) [0-9-]+\./, `<!-- game-forge-cut ${on}.`);
     if (/^- \[ \] /.test(visible[index]!)) open.set(line.slice(6), index);
     if (/^- \[[xX]\] /.test(visible[index]!)) ticked.set(line.slice(6), index);
   }

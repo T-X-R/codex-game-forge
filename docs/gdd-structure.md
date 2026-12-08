@@ -3,11 +3,11 @@
 Use the pinned CLI from an attached game workspace:
 
 ```sh
-node .game-studio/run.cjs check --kind gdd --json
-node .game-studio/run.cjs check design/gdd/combat.md --kind gdd --json
+node .game-forge/run.cjs check --kind gdd --json
+node .game-forge/run.cjs check design/gdd/combat.md --kind gdd --json
 ```
 
-This portable implementation migrates `.claude/scripts/gdd-structure-check.sh`.
+This helper checks game design document structure.
 It reads files without modifying them or launching tools. Without a file argument,
 it scans only top-level `design/gdd/*.md` system documents, excluding concept,
 pillars, indexes, registries, sound bible and cross-review reports. An explicit

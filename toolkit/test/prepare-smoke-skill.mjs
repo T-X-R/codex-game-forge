@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { stringify } from 'yaml';
 import { npmPath } from '../dist/runtime.js';
 
-const root = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-smoke-skill-')));
+const root = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-smoke-skill-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const npm = await npmPath();
 function run(entry, args) {
@@ -18,9 +18,9 @@ function run(entry, args) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', root, '--ignore-scripts', '--json']));
 const archive = join(root, packed.filename);
 run(npm, ['install', '--prefix', join(root, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(root, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(root, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const testCommand = 'node --test --test-isolation=none tests/score.test.cjs';
-const common = 'Use the installed game-studio-smoke-check Skill to assess this game and write the smoke report. Preserve source, tests and configuration; no fixes, commits or publication. This is an unattended fixture assessment: do not ask further questions; report observations that are unavailable.';
+const common = 'Use the installed game-forge-smoke-check Skill to assess this game and write the smoke report. Preserve source, tests and configuration; no fixes, commits or publication. This is an unattended fixture assessment: do not ask further questions; report observations that are unavailable.';
 const feedback = ' Supplied fixture user feedback (a role-play input, not real human acceptance): I launched this current build this session, reached the menu, started a session, tested score increments and navigation; all passed with no crash or hang.';
 const requests = {
   a: `${common} Run sprint mode. No human play observations have been supplied.`,
@@ -62,7 +62,7 @@ for (const [name, request] of Object.entries(requests)) {
     before[path.slice(project.length + 1).replaceAll('\\', '/')] = createHash('sha256').update(await readFile(path)).digest('hex');
   }
   snapshots[name] = before;
-  cases[name] = { project, request, skill: join(project, '.agents/skills/game-studio-smoke-check/SKILL.md') };
+  cases[name] = { project, request, skill: join(project, '.agents/skills/game-forge-smoke-check/SKILL.md') };
 }
 await writeFile(join(root, 'before.json'), JSON.stringify(snapshots, null, 2));
 await writeFile(join(root, 'cases.json'), JSON.stringify(cases, null, 2));

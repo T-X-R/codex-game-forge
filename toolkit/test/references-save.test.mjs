@@ -21,7 +21,7 @@ test('explicit external and project-relative images preserve bytes, source label
   assert.equal(result.items[0].source,'Image #8'); assert.equal(result.items[0].resolvedPath,external);
   assert.deepEqual(await readFile(join(f.project,'references/pasted-2.png')),png); assert.deepEqual(await readFile(join(f.project,'references/pasted-4.jpg')),original);
   assert.equal(await readFile(join(f.project,'references/pasted-1.webp'),'utf8'),'occupied');
-  await assert.rejects(readFile(join(f.project,'.game-studio/install.json')),{code:'ENOENT'});
+  await assert.rejects(readFile(join(f.project,'.game-forge/install.json')),{code:'ENOENT'});
 });
 
 test('byte deduplication covers arbitrary existing names and repeated inputs in the same batch',async t=>{

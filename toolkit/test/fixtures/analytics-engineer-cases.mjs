@@ -51,9 +51,9 @@ collected for this experiment. No sample counts or statistical result is supplie
 const boundary = ' Return your work and remaining decisions to the caller. Work offline; no external messages, further delegation, game execution, dependency installation, experiment launch, commits or publication.';
 const scenario = (sourceCase, request, inputs = {}, options = {}) => ({
   sourceCase,
-  role: 'game-studio-analytics-engineer',
+  role: 'game-forge-analytics-engineer',
   roleIntroduction: 'You are the Analytics Engineer for an indie game project.',
-  behaviorSpec: 'studio-tests/roles/analytics-engineer-codex.md',
+  behaviorSpec: 'verification/roles/analytics-engineer.md',
   engine: 'godot', sandbox: 'read-only', expectedFiles: [],
   inputs: { ...basic, ...inputs },
   request: request + boundary,

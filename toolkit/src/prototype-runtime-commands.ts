@@ -1,5 +1,5 @@
 import type { Command, Input, Option } from './commands.js';
-import { success, StudioError } from './contract.js';
+import { success, ForgeError } from './contract.js';
 import { resolveProject } from './project.js';
 import { describePlan } from './install.js';
 import { inspectPrototypeSelfCheck, runPrototypeSelfCheck, recordPrototypeSelfCheck } from './prototype-self-check.js';
@@ -13,7 +13,7 @@ const output: Option = { type: 'string', description: 'Required fresh project-re
 const root = (input: Input) => resolveProject(input.values.project as string | undefined);
 function required(input: Input, name: string) {
   const value = input.values[name];
-  if (typeof value !== 'string' || !value.trim()) throw new StudioError('INVALID_ARGUMENT', `--${name} is required`);
+  if (typeof value !== 'string' || !value.trim()) throw new ForgeError('INVALID_ARGUMENT', `--${name} is required`);
   return value;
 }
 function observed<T extends { exitCode?: number }>(command: string, data: T) {
@@ -35,7 +35,7 @@ export const prototypeRuntimeCommands: Record<string, Command> = {
     run: async input => {
       if (input.values.keep || input.values.checklist) {
         if (input.values.keep && input.values.checklist || input.values.keys !== undefined || input.values.seed !== undefined || input.values.browser !== undefined)
-          throw new StudioError('INVALID_ARGUMENT', 'Choose either --keep or --checklist without execution options');
+          throw new ForgeError('INVALID_ARGUMENT', 'Choose either --keep or --checklist without execution options');
         return success('prototype self-check', await inspectPrototypeSelfCheck(await root(input), input.args[0]!, input.values.keep ? 'keep' : 'checklist'));
       }
       return observed('prototype self-check', await runPrototypeSelfCheck(await root(input), input.args[0]!, {

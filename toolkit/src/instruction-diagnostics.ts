@@ -8,8 +8,8 @@ export async function inspectInstructions(project: string) {
   const root = await canonicalRoot(project);
   const { manifest } = await loadManifest(root);
   const paths = new Set(['AGENTS.md', ...Object.keys(manifest.files).filter(path =>
-    /^\.agents\/skills\/game-studio(?:-[a-z0-9]+)*\/SKILL\.md$/.test(path) ||
-    /^\.codex\/agents\/game-studio-[a-z0-9-]+\.toml$/.test(path))]);
+    /^\.agents\/skills\/game-forge(?:-[a-z0-9]+)*\/SKILL\.md$/.test(path) ||
+    /^\.codex\/agents\/game-forge-[a-z0-9-]+\.toml$/.test(path))]);
   const sources: { path: string; state: 'available' | 'missing' | 'not_assessed'; sha256: string | null; reason?: string }[] = [];
   for (const path of [...paths].sort()) {
     try {
@@ -25,6 +25,6 @@ export async function inspectInstructions(project: string) {
     scope: 'Project AGENTS.md and installer-owned toolkit Skill/role entrypoints; no global instruction scan', sources,
     limitations: ['Available files and their hashes do not prove host loading, path-trigger behavior or agent compliance.',
       'Unowned instructions are outside this inventory; absence from the list is not evidence they were not loaded.'],
-    readGuidance: { path: await resourcePath('studio/docs/explicit-read-guidance.md'), automaticInterception: false },
+    readGuidance: { path: await resourcePath('forge/docs/explicit-read-guidance.md'), automaticInterception: false },
     notifications: { mechanism: 'native-codex-presentation', customEventInstalled: false, deliveryAssessed: false } };
 }

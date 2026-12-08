@@ -28,7 +28,7 @@ for (const [name, scenario] of Object.entries(cases)) {
   assert.deepEqual(changed.sort(), [...allowed[name]].sort(), `${name}: unexpected original file changes`);
   const added = Object.keys(after).filter(path => !Object.hasOwn(scenario.before, path));
   for (const path of added) {
-    assert.ok(allowed[name].length && path.startsWith('.game-studio/backups/'),
+    assert.ok(allowed[name].length && path.startsWith('.game-forge/backups/'),
       `${name}: unexpected new file ${path}`);
   }
   const project = parse(await readFile(join(scenario.project, 'project.yaml'), 'utf8'));
@@ -47,7 +47,7 @@ for (const [name, scenario] of Object.entries(cases)) {
   assert.deepEqual(project, expectedProject, `${name}: project configuration`);
   assert.deepEqual(personal, expectedPersonal, `${name}: personal configuration`);
   const output = JSON.parse(execFileSync(process.execPath,
-    [join(scenario.project, '.game-studio/run.cjs'), 'config', 'get', '--json'],
+    [join(scenario.project, '.game-forge/run.cjs'), 'config', 'get', '--json'],
     { cwd: scenario.cwd, encoding: 'utf8', timeout: 30000 }));
   assert.equal(output.status, 'ok');
   assert.equal(output.data.settings['modes.review_mode'].value, 'solo');

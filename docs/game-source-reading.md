@@ -1,13 +1,9 @@
 # Read an existing HTML game's source
 
-Development builds include `game read`; this command is not in the published
-`v0.1.0-alpha.0` archive. It supplies observations to `game-studio-reverse-document`
-without copying, executing or modifying the game.
-
 ```sh
-node .game-studio/run.cjs game read prototypes/demo --json
-node .game-studio/run.cjs game read standalone.html --json
-node .game-studio/run.cjs game read . --project <game-root> --json
+node .game-forge/run.cjs game read prototypes/demo --json
+node .game-forge/run.cjs game read standalone.html --json
+node .game-forge/run.cjs game read . --project <game-root> --json
 ```
 
 A folder selects `index.html`; a file must be HTML. Paths stay inside the selected

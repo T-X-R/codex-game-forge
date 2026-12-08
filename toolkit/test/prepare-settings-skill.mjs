@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { npmPath } from '../dist/runtime.js';
 
-const root = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-settings-skill-')));
+const root = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-settings-skill-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const npm = await npmPath();
 function run(entry, args) {
@@ -17,7 +17,7 @@ function run(entry, args) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', root, '--ignore-scripts', '--json']));
 const archive = join(root, packed.filename);
 run(npm, ['install', '--prefix', join(root, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(root, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(root, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const base = '# Retain this game record\nschema_version: 1\nproject:\n  name: Settings trial\nengine:\n  name: Web\nmodes:\n  rigor: full\n  automation: guided\n  review_mode: lean\ndocs:\n  density: thorough\naccessibility:\n  target: none\n';
 const local = '# Personal preferences\nmodes:\n  review_mode: solo\n';
 const requests = {
@@ -43,7 +43,7 @@ for (const [name, request] of Object.entries(requests)) {
     before[relative] = createHash('sha256').update(await readFile(path)).digest('hex');
   }
   cases[name] = { project, cwd: join(project, 'src/nested'), request, before,
-    skill: join(project, '.agents/skills/game-studio-project-settings/SKILL.md') };
+    skill: join(project, '.agents/skills/game-forge-project-settings/SKILL.md') };
 }
 await writeFile(join(root, 'cases.json'), JSON.stringify(cases, null, 2));
 console.log(JSON.stringify({ evidence: root, cases: join(root, 'cases.json'), archive }));

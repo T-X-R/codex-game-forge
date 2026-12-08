@@ -9,10 +9,10 @@ import { runProcess } from '../dist/process.js';
 import { npmPath } from '../dist/runtime.js';
 import { findBrowser } from '../dist/capture.js';
 
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-growth-live-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-growth-live-')));
 const project = join(directory, 'Web game 验证');
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
-const launcher = join(project, '.game-studio/run.cjs');
+const launcher = join(project, '.game-forge/run.cjs');
 const invocations = [];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 async function execute(entry, args, cwd = directory, expected = 0) {
@@ -31,7 +31,7 @@ try {
   // First installation is online; offline restore requires its dependency cache.
   const prefix = join(directory, 'installed-cli');
   await execute(npm, ['install', '--prefix', prefix, archive, '--ignore-scripts', '--no-audit', '--no-fund']);
-  const cli = join(prefix, 'node_modules/@t-x-r/game-studio/dist/cli.js');
+  const cli = join(prefix, 'node_modules/@t-x-r/game-forge/dist/cli.js');
   await command(cli, ['init', project, '--engine', 'web']);
   await command(cli, ['restore', '--project', project, '--archive', archive, '--offline']);
   await command(launcher, ['prototype', 'scaffold', 'demo', '--project', project]);

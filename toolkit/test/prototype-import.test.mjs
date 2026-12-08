@@ -34,7 +34,7 @@ test('all source export classes route to references; web project and named-page 
 });
 test('copy refuses unsafe entries and transaction failure leaves original bytes and no imported files',async t=>{
  const root=await fixture(t),source=await fixture(t,{'index.html':html});await symlink(join(source,'index.html'),join(source,'link'),'file');await assert.rejects(importPrototype(root,source,'unsafe'),{code:'UNSAFE_PATH'});await rm(join(source,'link'));
- await mkdir(join(root,'.game-studio'));await writeFile(join(root,'.game-studio/transaction.json'),'unresolved');await assert.rejects(importPrototype(root,source,'blocked'));await assert.rejects(readFile(join(root,'prototypes/blocked/index.html')),{code:'ENOENT'});await assert.rejects(readFile(join(root,'.gitattributes')),{code:'ENOENT'});assert.equal(await readFile(join(source,'index.html'),'utf8'),html);
+ await mkdir(join(root,'.game-forge'));await writeFile(join(root,'.game-forge/transaction.json'),'unresolved');await assert.rejects(importPrototype(root,source,'blocked'));await assert.rejects(readFile(join(root,'prototypes/blocked/index.html')),{code:'ENOENT'});await assert.rejects(readFile(join(root,'.gitattributes')),{code:'ENOENT'});assert.equal(await readFile(join(source,'index.html'),'utf8'),html);
 });
 test('baseline verification hashes raw stored Git bytes and distinguishes same, changed, missing',async t=>{
  const root=await fixture(t),source=await fixture(t,{'index.html':html,'binary.dat':Buffer.from([0,255,128,13,10])});git(root,['init','-q']);await importPrototype(root,source,'base');git(root,['add','--','prototypes/base','.gitattributes']);git(root,['commit','-qm','fixture']);git(root,['tag','baseline/base']);

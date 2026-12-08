@@ -58,7 +58,7 @@ test('changed brief, affected story, request or new affected story invalidates t
     const expected = await read('design/game-brief.md');
     await assert.rejects(applyCuts(root, 'cut.json', false, preview.planHash), { code: 'FILE_CONFLICT' });
     assert.equal(await read('design/game-brief.md'), expected);
-    assert.ok(!(await readdir(root)).includes('.game-studio'));
+    assert.ok(!(await readdir(root)).includes('.game-forge'));
   }
 });
 
@@ -94,7 +94,7 @@ test('invalid or conflicting requests fail before any document is written', asyn
     assert.equal(await read('design/game-brief.md'), brief);
     assert.equal(await read('design/polish-list.md'), '# Polish list: Other game\n');
   }
-  assert.ok(!(await readdir(root)).includes('.game-studio'));
+  assert.ok(!(await readdir(root)).includes('.game-forge'));
 });
 
 test('cut rejects escaping paths, symlinks and invalid UTF-8 instead of rewriting them', async t => {

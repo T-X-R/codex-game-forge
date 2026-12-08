@@ -1,5 +1,5 @@
 // Synthetic project observations only; routing expectations live in the Codex spec.
-const boundary = 'Use $game-studio-next-step to orient me. This is read-only: do not change any files or settings, run the recommended work, launch a server, execute tests, install packages, delegate, commit or publish. Work offline using the installed toolkit.';
+const boundary = 'Use $game-forge-next-step to orient me. This is read-only: do not change any files or settings, run the recommended work, launch a server, execute tests, install packages, delegate, commit or publish. Work offline using the installed toolkit.';
 const policy = ({ rigor = 'minimal', stage, engine = 'Godot' } = {}) =>
   `schema_version: 1\nmodes:\n  rigor: ${rigor}\n  automation: guided\n${stage ? `project:\n  stage: ${stage}\n` : ''}${engine ? `engine:\n  name: ${engine}\n` : ''}`;
 const brief = '# Parcel Counter\nOne small authored parcel game.\n## Features\n- [x] Read a parcel\n- [ ] Accept or return it\n- [ ] Show the summary\n## Build order\nRead, choose, summarize.\n## Skeleton\nContent, Round State, Presentation.\n';
@@ -17,7 +17,7 @@ const storyInputs = {
   [storyPath(1)]: story('001', 'Complete'),
   [storyPath(2)]: story('002', 'In Progress'),
   [storyPath(3)]: story('003', 'Ready'),
-  'production/session-state/active.md': checkpoint(`$game-studio-dev-story ${storyPath(2)}`),
+  'production/session-state/active.md': checkpoint(`$game-forge-dev-story ${storyPath(2)}`),
 };
 const designInputs = { 'design/gdd/game-concept.md': concept, 'design/gdd/systems-index.md': index,
   'design/gdd/round-state.md': '# Round State\nStatus: Approved\n## Detailed Design\nAn Accept or Return advances one parcel.\n',
@@ -45,7 +45,7 @@ export const nextStepScenarios = {
   'source-04-finished': scenario({ rigor: 'standard', stage: 'Systems Design', engine: null }, designInputs, 'I just finished design-review and am not sure what comes next.'),
   'source-04-native-engine': scenario({ rigor: 'standard', stage: 'Systems Design' }, designInputs, 'I just finished design-review and am not sure what comes next.'),
   'source-05-progress': scenario({}, storyInputs),
-  'source-06-written': scenario({}, { ...storyInputs, 'production/session-state/active.md': checkpoint(`$game-studio-story-done ${storyPath(2)}`) }),
+  'source-06-written': scenario({}, { ...storyInputs, 'production/session-state/active.md': checkpoint(`$game-forge-story-done ${storyPath(2)}`) }),
   'source-07-blocked': scenario({}, { ...storyInputs, [storyPath(2)]: story('002', 'Blocked', 'Blocker: waiting for the player sprite artwork.'), [storyPath(3)]: story('003', 'Draft') }, "I'm stuck. What next?"),
   'source-08-built': scenario({}, sources(12)),
   'source-08-small': scenario({}, sources(3)),
@@ -61,9 +61,9 @@ export const nextStepScenarios = {
   'story-deepen-designed': scenario({}, { ...storyInputs, [storyPath(2)]: story('002', 'Ready', '> **Build step**: deepen — a shop'), 'design/gdd/shop.md': '# Shop\nOwner-approved catalog and purchase limits are defined here.\n' }),
   'story-all-complete': scenario({}, { ...storyInputs, [storyPath(2)]: story('002', 'Done'), [storyPath(3)]: story('003', 'Complete'), 'production/session-state/active.md': checkpoint('Play the finished parcel loop') }),
   'story-no-status': scenario({}, { 'design/game-brief.md': brief, [storyPath(1)]: story('001', null), [storyPath(2)]: story('002', 'Draft') }),
-  'checkpoint-long': scenario({}, { ...storyInputs, 'production/session-state/active.md': checkpoint(`$game-studio-story-done ${storyPath(2)}`, `${Array.from({ length: 35 }, (_, i) => `Context ${i + 1}: earlier detail.\n`).join('')}`) }),
-  'checkpoint-legacy': scenario({}, { ...storyInputs, 'production/session-state/active.md': `# Old session\n## Session Extract\nEarlier: continue story-002.\n## Session Extract\nStory-002 implementation is written. Next step: $game-studio-story-done ${storyPath(2)}\n` }),
-  'checkpoint-other-branch': scenario({}, { ...storyInputs, 'production/session-state/active.md': checkpoint(`$game-studio-story-done ${storyPath(2)}`).replace('fixture-next-step', 'other-unrelated-branch') }),
+  'checkpoint-long': scenario({}, { ...storyInputs, 'production/session-state/active.md': checkpoint(`$game-forge-story-done ${storyPath(2)}`, `${Array.from({ length: 35 }, (_, i) => `Context ${i + 1}: earlier detail.\n`).join('')}`) }),
+  'checkpoint-existing': scenario({}, { ...storyInputs, 'production/session-state/active.md': `# Old session\n## Session Extract\nEarlier: continue story-002.\n## Session Extract\nStory-002 implementation is written. Next step: $game-forge-story-done ${storyPath(2)}\n` }),
+  'checkpoint-other-branch': scenario({}, { ...storyInputs, 'production/session-state/active.md': checkpoint(`$game-forge-story-done ${storyPath(2)}`).replace('fixture-next-step', 'other-unrelated-branch') }),
   'play-confirmed': scenario({ engine: null }, { ...made, 'prototypes/parcel/feel-log.md': '# Human play\nI played the loop today. Reading and clicking feels clear; I want to keep that pacing.\n' }),
   'play-unassessed-report': scenario({ engine: null }, { ...made, 'prototypes/parcel/REPORT.md': '# Prototype report\nNOT ASSESSED: no human has played this yet. Only static HTML inspection was recorded.\n' }),
   'play-change': scenario({ engine: null }, made, 'I played this; make the Accept button easier to see. What should I do next?'),
@@ -77,5 +77,5 @@ export const nextStepScenarios = {
   'overwhelmed-studio': scenario({ rigor: 'full', stage: 'Concept' }, {}, 'There are too many steps and so much documentation. I feel overwhelmed. What should I do next?'),
   'artifact-short': scenario({ rigor: 'full', stage: 'Technical Setup' }, { 'docs/architecture/architecture.md': '# Architecture\nExisting project decisions.\n', 'docs/architecture/adr-0001.md': '# ADR 1\nStatus: Accepted\n', 'docs/architecture/adr-0002.md': '# ADR 2\nStatus: Accepted\n' }),
   'sprint-malformed': scenario({ rigor: 'standard', stage: 'Production' }, { 'production/sprints/sprint-004.md': '# Sprint 004\n', 'production/sprint-status.yaml': 'stories: [\n', ...storyInputs }),
-  'helper-unavailable': { ...scenario({}, storyInputs), removeResources: ['studio/scripts/story-status.mjs'] },
+  'helper-unavailable': { ...scenario({}, storyInputs), removeResources: ['forge/scripts/story-status.mjs'] },
 };

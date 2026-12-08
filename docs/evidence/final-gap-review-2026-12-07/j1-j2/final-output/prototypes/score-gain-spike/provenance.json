@@ -1,9 +1,0 @@
-{
-  "sourcePath": "prototypes/imported/rules.js",
-  "sourceSha256": "6609407e6f07d809df43130fe54b602c084272356c95e1b009d56bc6db3d4b1c",
-  "sourceBytes": 76,
-  "copiedBody": "function awardScore(score, pressed) { return pressed ? score + 3 : score; }\n",
-  "copyPath": "prototypes/score-gain-spike/observed-rule.js",
-  "method": "Observed source bytes copied after checking approved literal +3; header only added; no game import",
-  "assets": "None required; no .gitattributes found during bounded inspection"
-}

@@ -2,8 +2,8 @@
 const fs=require('node:fs');const path=require('node:path');const {fileURLToPath}=require('node:url');
 const args=process.argv.slice(2),url=new URL(args.at(-1)),png=args.find(arg=>arg.startsWith('--screenshot=')).slice(13);
 if(url.searchParams.has('bot')){
- const html=fs.readFileSync(fileURLToPath(url),'utf8'),bot=path.join(path.dirname(fileURLToPath(url)),'__studio_check_bot.js');
- if(!html.includes('__studio_check_bot.js')||!fs.readFileSync(bot,'utf8').includes('fixture bot'))process.exit(3);
+ const html=fs.readFileSync(fileURLToPath(url),'utf8'),bot=path.join(path.dirname(fileURLToPath(url)),'__forge_check_bot.js');
+ if(!html.includes('__forge_check_bot.js')||!fs.readFileSync(bot,'utf8').includes('fixture bot'))process.exit(3);
 }
 const {crc32,deflateSync}=require('node:zlib');
 function chunk(type,data){const name=Buffer.from(type),head=Buffer.alloc(4),tail=Buffer.alloc(4);head.writeUInt32BE(data.length);tail.writeUInt32BE(crc32(Buffer.concat([name,data])));return Buffer.concat([head,name,data,tail]);}

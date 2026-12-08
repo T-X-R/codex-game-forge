@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { startPreview } from '../dist/preview.js';
 import { checkPrototype } from '../dist/check.js';
 test('preview serves only the chosen directory and rejects private paths, symlinks and foreign hosts', async t => {
-  const root = await mkdtemp(join(tmpdir(), 'game-studio-preview-'));
+  const root = await mkdtemp(join(tmpdir(), 'game-forge-preview-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, 'index.html'), '<title>Game</title>');
   await writeFile(join(root, '.env'), 'secret');
@@ -24,7 +24,7 @@ test('preview serves only the chosen directory and rejects private paths, symlin
   assert.equal((await fetch(`${url}missing.js`)).status, 404);
 });
 test('static checks find syntax errors and missing local scripts without executing the game', async t => {
-  const root = await mkdtemp(join(tmpdir(), 'game-studio-check-'));
+  const root = await mkdtemp(join(tmpdir(), 'game-forge-check-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, 'index.html'), '<script>globalThis.executed = true;</script>');
   assert.equal((await checkPrototype(root)).checks[0].status, 'ok');

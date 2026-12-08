@@ -14,8 +14,8 @@ const output = resolve(values.output);
 await mkdir(output); // Refuse overwriting earlier evidence.
 const root = await mkdtemp(join(output, 'game with spaces '));
 const runtime = values.runtime ? resolve(values.runtime) : fileURLToPath(new URL('..', import.meta.url));
-const helper = join(runtime, 'resources/studio/scripts/godot-parse-check.gd');
-const original = fileURLToPath(new URL('../../.claude/scripts/godot-parse-check.gd', import.meta.url));
+const helper = join(runtime, 'resources/forge/scripts/godot-parse-check.gd');
+const original = fileURLToPath(new URL('../../forge/scripts/godot-parse-check.gd', import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const files = {
   'project.godot': 'config_version=5\n[application]\nconfig/name="Script load fixture"\n[autoload]\nGlobalState="*res://state.gd"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n',
@@ -47,7 +47,7 @@ try {
     { name: 'mixed-continues-after-error', paths: ['res://broken.gd', 'res://valid.gd'], code: 1, ok: ['res://valid.gd'], failed: ['res://broken.gd'] },
     { name: 'no-arguments', paths: [], code: 2, ok: [], failed: [] },
   ];
-  for (const [label, script] of [['source', original], ['installed', helper]]) {
+  for (const [label, script] of [['canonical', original], ['installed', helper]]) {
     for (const item of cases) {
       const name = `${label}-${item.name}`;
       const result = await run(name, ['--headless', '--path', root, '--log-file', join(output, `${name}.log`), '-s', script, '--', ...item.paths]);

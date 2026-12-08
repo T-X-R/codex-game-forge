@@ -6,14 +6,14 @@ import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
-const skill = '.agents/skills/game-studio-architecture-review';
+const skill = '.agents/skills/game-forge-architecture-review';
 const sourceRoot = resolve(import.meta.dirname, '../..');
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'studio-architecture-inputs-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const write = async (path, bytes) => { await mkdir(dirname(join(root, path)), { recursive: true }); await writeFile(join(root, path), bytes); };
   const script = `${skill}/scripts/review-inputs.mjs`;
-  for (const path of [script, 'studio/scripts/review-receipts.mjs']) {
+  for (const path of [script, 'forge/scripts/review-receipts.mjs']) {
     await mkdir(dirname(join(root, path)), { recursive: true }); await copyFile(join(sourceRoot, path), join(root, path));
   }
   for (const path of ['design/gdd/combat.md', 'design/gdd/inventory 数据.md', 'docs/architecture/adr-0001.md',
@@ -23,10 +23,10 @@ async function fixture(t) {
   await write('project.yaml', "engine:\n  name: Godot\n  version: '4.6'\nmodes:\n  workflow: full\n");
   // Test routing fixture uses the real config reader and real receipt implementation.
   // Archive/pinned-runtime installation remains a separate test:pack/native check.
-  await write('.game-studio/run.cjs', `const fs=require('node:fs');
+  await write('.game-forge/run.cjs', `const fs=require('node:fs');
 (async()=>{const args=process.argv.slice(2); fs.appendFileSync('.host-calls.jsonl',JSON.stringify(args)+'\\n');
 let data;if(args[0]==='config'){const {readSettings}=await import(${JSON.stringify(pathToFileURL(join(sourceRoot, 'toolkit/dist/config.js')).href)});data=await readSettings(process.cwd());}
-else if(args.join(' ')==='resource path studio/scripts/review-receipts.mjs --json'){data={path:require('node:path').resolve('studio/scripts/review-receipts.mjs')};}
+else if(args.join(' ')==='resource path forge/scripts/review-receipts.mjs --json'){data={path:require('node:path').resolve('forge/scripts/review-receipts.mjs')};}
 else throw Error('Unexpected fixture command');console.log(JSON.stringify({status:'ok',data}));})().catch(e=>{console.error(e.message);process.exitCode=2;});\n`);
   const run = (...args) => spawnSync(process.execPath, [join(root, script), ...args], { cwd: root, encoding: 'utf8' });
   return { root, write, run };
@@ -47,12 +47,12 @@ test('global receipt collection includes non-target documents, all references an
   for (const path of hidden) assert.ok(!data.inputs.includes(path), path);
   for (const path of ['design/gdd/inventory 数据.md', 'docs/architecture/tr-registry.yaml', 'docs/architecture/architecture.md',
     'docs/engine-reference/godot/current-best-practices.md', `${skill}/references/unread.md`,
-    `${skill}/scripts/review-inputs.mjs`, 'studio/scripts/review-receipts.mjs', 'project.local.yaml', 'extra 实际.md']) assert.ok(data.inputs.includes(path), path);
+    `${skill}/scripts/review-inputs.mjs`, 'forge/scripts/review-receipts.mjs', 'project.local.yaml', 'extra 实际.md']) assert.ok(data.inputs.includes(path), path);
   assert.deepEqual(data.inputs, [...new Set(data.inputs)].sort());
   assert.ok(data.missing.includes('docs/consistency-failures.md'));
   const calls = (await readFile(join(root, '.host-calls.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse);
   assert.equal(calls.filter(args => args[0] === 'config').length, 1);
-  assert.deepEqual(calls[1], ['resource', 'path', 'studio/scripts/review-receipts.mjs', '--json']);
+  assert.deepEqual(calls[1], ['resource', 'path', 'forge/scripts/review-receipts.mjs', '--json']);
 });
 
 test('real shared receipts detect formerly omitted files, additions and historical deletions', async t => {
@@ -116,8 +116,8 @@ test('failed or invalid pinned configuration/resource cannot fabricate a receipt
   const { write, run } = await fixture(t);
   await write('project.yaml', 'engine: [invalid\n');
   let result = run('hash'); assert.equal(result.status, 2); assert.doesNotMatch(result.stdout, /Reviewed-Content-Hash:/);
-  await write('.game-studio/run.cjs', 'console.log(JSON.stringify({status:"ok",data:{}}));\n');
+  await write('.game-forge/run.cjs', 'console.log(JSON.stringify({status:"ok",data:{}}));\n');
   result = run('check', 'missing.md'); assert.equal(result.status, 2); assert.match(result.stderr, /lacks engine.name/);
-  await write('.game-studio/run.cjs', 'if(process.argv[2]==="config")console.log(JSON.stringify({status:"ok",data:{settings:{"engine.name":{value:null}}}}));else process.exitCode=9;\n');
+  await write('.game-forge/run.cjs', 'if(process.argv[2]==="config")console.log(JSON.stringify({status:"ok",data:{settings:{"engine.name":{value:null}}}}));else process.exitCode=9;\n');
   result = run('hash'); assert.equal(result.status, 2); assert.match(result.stderr, /Pinned resource failed/);
 });

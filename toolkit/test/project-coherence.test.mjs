@@ -1,3 +1,4 @@
+import { expectedResult } from './fixtures/expected-result.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, chmod, readdir, realpath } from 'node:fs/promises';
@@ -5,7 +6,6 @@ import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { inspectProjectCoherence, formatProjectCoherence } from '../dist/project-coherence.js';
-const sourceScript = resolve(import.meta.dirname, '../../.claude/scripts/project-coherence.sh');
 async function fixture(t, engine = {}) {
  const root = await realpath(await mkdtemp(join(tmpdir(), 'coherence 游戏 '))); t.after(() => rm(root, { recursive: true, force: true }));
  const write = async (p,s) => { await mkdir(dirname(join(root,p)),{recursive:true}); await writeFile(join(root,p),s); };
@@ -63,14 +63,14 @@ test('Web reads actual bundler detection, does not turn range or missing bundler
 async function fakeEditor(root, name, version, body = '') {
  const file=join(root,name);await writeFile(file,`#!/bin/sh\nprintf '%s\\n' "$@" >> '${join(root,'probe-argv.log').replaceAll("'","'\\''")}'\n${body || `printf '%s\\n' '${version}'`}\n`);await chmod(file,0o755);return file;
 }
-test('Godot probe is explicit, records exact argv, compares patch series, and retains real Bash observations', {skip:process.platform==='win32'}, async t=>{
+test('Godot probe is explicit, records exact argv, compares patch series, and retains recorded observations', {skip:process.platform==='win32'}, async t=>{
  const {root,write}=await fixture(t,{physics:'Jolt',rendering:'Compatibility'});
  const binary=await fakeEditor(root,'Godot-fixture','4.7.9.stable.official');
  await write('project.yaml',`engine:\n  name: Godot\n  version: "4.7.2"\n  path: "${binary}"\n  code_root: game\n  physics: Jolt\n  rendering: Compatibility\n`);
  await write('project.godot','[rendering]\nrenderer/rendering_method="gl_compatibility"\n[physics]\n3d/physics_engine="Jolt Physics"\n');
  await inspectProjectCoherence(root);await assert.rejects(readFile(join(root,'probe-argv.log')),{code:'ENOENT'});
  const r=await inspectProjectCoherence(root,{probe:true});assert.equal(row(r,'installed-series').state,'MATCH');assert.deepEqual(r.probes[0].args,['--version']);assert.equal(await readFile(join(root,'probe-argv.log'),'utf8'),'--version\n');
- const old=spawnSync('bash',[sourceScript],{env:{...process.env,CLAUDE_PROJECT_DIR:root},encoding:'utf8'});
+ const old=expectedResult('project-coherence', ['probe'], root);
  assert.equal(old.status,0,old.stderr);assert.match(old.stdout,/\[MATCH\].*installed binary/);assert.match(old.stdout,/\[MATCH\].*engine.rendering/);assert.match(old.stdout,/Observations only/);
 });
 test('explicit different or stale targets do not probe another engine; wrapper never becomes editor', {skip:process.platform==='win32'}, async t=>{
@@ -114,13 +114,13 @@ test('unsafe metadata, links, malformed YAML and size limits cannot masquerade a
  await write('private/VERSION.md','| **Engine Version** | Godot 4.7 |');await rm(join(root,'docs/engine-reference/godot'),{recursive:true});await symlink(join(root,'private'),join(root,'docs/engine-reference/godot'),process.platform==='win32'?'junction':'dir');
  r=await inspectProjectCoherence(root);assert.equal(row(r,'reference-series').state,'NOT_CHECKED');assert.match(row(r,'reference-series').reason,/Symbolic link/);
 });
-test('source hardcoded-src physics false-MATCH is retained as an intentional differential', {skip:process.platform==='win32'},async t=>{
+test('configured code root is used for physics observations', {skip:process.platform==='win32'},async t=>{
  const {root,write}=await fixture(t);await write('project.yaml','engine:\n  name: Godot\n  version: "4.7.2"\n  code_root: game\n  physics: Jolt\n');await write('project.godot','config_version=5\n');await write('game/main.gd','extends Node2D\n');
- const old=spawnSync('bash',[sourceScript],{env:{...process.env,CLAUDE_PROJECT_DIR:root},encoding:'utf8'});assert.equal(old.status,0);assert.match(old.stdout,/\[MATCH\].*no 2D nodes found under src/);
+ const old=expectedResult('project-coherence', ['physics'], root);assert.equal(old.status,0);assert.match(old.stdout,/\[MATCH\].*no 2D nodes found under src/);
  assert.equal(row(await inspectProjectCoherence(root),'godot-physics').state,'DIFFERS');
 });
 test('thin installed-layout wrapper produces JSON/text and honors usage and no-probe behavior',async t=>{
- const {root}=await fixture(t);const wrapper=resolve(import.meta.dirname,'../resources/studio/scripts/project-coherence.mjs');
+ const {root}=await fixture(t);const wrapper=resolve(import.meta.dirname,'../resources/forge/scripts/project-coherence.mjs');
  const run=args=>spawnSync(process.execPath,[wrapper,...args],{encoding:'utf8'});
  let r=run(['--project',root]);assert.equal(r.status,0,r.stdout+r.stderr);assert.equal(JSON.parse(r.stdout).qualityAssessed,false);assert.equal(JSON.parse(r.stdout).probes.length,0);
  r=run(['--project',root,'--text']);assert.equal(r.status,0);assert.match(r.stdout,/NOT CHECKED/);assert.match(r.stdout,/Observations only/);
@@ -210,7 +210,7 @@ test('explicit literal metacharacter editor path is one version-only process, wh
 });
 
 test('full upstream Web VERSION table reads Vite Pinned cell, not Published/history/Node columns',async t=>{
- const full=await readFile(resolve(import.meta.dirname,'../../docs/engine-reference/web/VERSION.md'),'utf8');
+ const full=await readFile(resolve(import.meta.dirname,'../../forge/engine-reference/web/VERSION.md'),'utf8');
  assert.match(full,/\| Package \| Pinned \| Published \| First release of this major \| Node \|/);
  const pin=full.match(/^\| `vite` \| ([^|]+)\|/m)?.[1].trim();assert.ok(pin);
  const {root,write}=await fixture(t,{name:'Web',version:pin});await write('docs/engine-reference/web/VERSION.md',full);await write('package.json',JSON.stringify({scripts:{build:'vite build'},devDependencies:{vite:pin}}));await write('node_modules/vite/package.json',JSON.stringify({name:'vite',version:pin}));

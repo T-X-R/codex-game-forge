@@ -1,6 +1,6 @@
-const role = 'game-studio-gameplay-programmer';
+const role = 'game-forge-gameplay-programmer';
 const roleIntroduction = 'You are a Gameplay Programmer for an indie game project.';
-const behaviorSpec = 'studio-tests/roles/gameplay-programmer-codex.md';
+const behaviorSpec = 'verification/roles/gameplay-programmer.md';
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
 const contract = `# Approved combo contract
 Implement a pure JavaScript ES module at src/combo.mjs, exporting createCombo(config, emit). This API/architecture and all writes listed in the task are approved.

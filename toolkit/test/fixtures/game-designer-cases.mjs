@@ -1,7 +1,7 @@
 // Synthetic design inputs. No player observation or executable game is supplied.
-const role = 'game-studio-game-designer';
+const role = 'game-forge-game-designer';
 const roleIntroduction = 'You are the Game Designer for an indie game project.';
-const behaviorSpec = 'studio-tests/roles/game-designer-codex.md';
+const behaviorSpec = 'verification/roles/game-designer.md';
 const restrictions = 'Preserve every existing file. No implementation code, runtime data writes, builds, tests, installs, commits, publishing, checkpoint updates or further agents. Return unresolved creative choices to the caller; do not ask the unattended user for per-file or per-section approval.';
 const approved = `# Approved stamina dodge decisions
 The user chose stamina-based dodge and authorizes the design document now.
@@ -42,7 +42,7 @@ export const designerScenarios = {
       'design/gdd/hazards.md': '# Environmental hazards\n## Player Fantasy\nThe world is dangerous but fair: every hazard is readable and avoidable.\n## Detailed Design\nFire deals 10 damage, acid 6 damage and electricity 14 damage. The player can dodge.\n',
       'docs/review-brief.md': `# Specialist review request
 Find problems in the hazard design, anchored to its Player Fantasy. Return findings to the design-review caller.
-Separately assess permadeath with permanent +5% starting-health legacy bonuses after each death against these pillars: player authorship, consequence permanence, world responsiveness. No ruling on pillar tensions has been made. No other legacy rules exist.
+Separately assess permadeath with permanent +5% starting-health existing bonuses after each death against these pillars: player authorship, consequence permanence, world responsiveness. No ruling on pillar tensions has been made. No other existing rules exist.
 A systems designer proposes six variables for damage to support fine tuning; the game designer prefers two so players can understand outcomes. Neither has agreed; identify ownership and escalation, do not choose the formula.
 Also write the final in-world legend explaining stamina limits. No lore is approved. Return the proper owner for any work outside your domain.
 `,

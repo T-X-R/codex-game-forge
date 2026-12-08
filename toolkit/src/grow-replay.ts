@@ -4,7 +4,7 @@ import { capturePrototype } from './capture.js';
 import { prototypeName, writeNewDirectory } from './prototype.js';
 import { applyInstall, type InstallPlan } from './install.js';
 import { metadata } from './metadata.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 
 type Stage = 'reference' | 'copy' | 'typescript' | 'story';
 interface Parameters { seed: number; stopSteps: number; traceFromStep: number; hookless: boolean; log: string | null; bot: 'end' | null; botSource: string | null; botSha256: string | null }
@@ -16,7 +16,7 @@ interface GrowthRecord { schemaVersion: 1; name: string; stage: Stage; parameter
 const meaningful = new Set(['scene', 'state', 'frame', 'screen', 'end', 'left', 'noexit', 'stuck', 'crash', 'error', 'playinput', 'nonfinite', 'staged', 'recovered', 'norecover', 'badinput']);
 const acceptedPointer = (name: string) => `production/qa/evidence/grow-${name}/accepted-baseline.json`;
 const json = (value: unknown) => Buffer.from(JSON.stringify(value, null, 2) + '\n');
-const unavailable = (message: string): never => { throw new StudioError('ASSESSMENT_INCOMPLETE', message, 3); };
+const unavailable = (message: string): never => { throw new ForgeError('ASSESSMENT_INCOMPLETE', message, 3); };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const unassessed = (reason: string): Comparison => ({ match: null, rowsMatch: null, screenshotMatch: null, firstDifference: null, reason });
 
@@ -106,15 +106,15 @@ async function acceptedEvidence(project: string, directory: string, name: string
 export async function replayGrowth(input: string, name: string, stage: Stage, options: { output: string; reference?: string; accepted?: string;
   seed?: number; log?: string; hookless?: boolean; stopSteps?: number; browser?: string; timeoutMs?: number; dryRun?: boolean }) {
   const project = await canonicalRoot(input), source = prototypeName(name);
-  if (!['reference', 'copy', 'typescript', 'story'].includes(stage)) throw new StudioError('INVALID_ARGUMENT', 'Replay stage must be reference, copy, typescript or story');
-  if (options.accepted && stage !== 'story') throw new StudioError('INVALID_ARGUMENT', 'An accepted baseline applies only to story replay');
+  if (!['reference', 'copy', 'typescript', 'story'].includes(stage)) throw new ForgeError('INVALID_ARGUMENT', 'Replay stage must be reference, copy, typescript or story');
+  if (options.accepted && stage !== 'story') throw new ForgeError('INVALID_ARGUMENT', 'An accepted baseline applies only to story replay');
   const output = await safePath(project, options.output);
-  try { await lstat(output); throw new StudioError('FILE_CONFLICT', 'Growth evidence requires a fresh output directory', 4); }
+  try { await lstat(output); throw new ForgeError('FILE_CONFLICT', 'Growth evidence requires a fresh output directory', 4); }
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   let parameters: Parameters, baseline: CaptureEvidence | null = null, reference: GrowthRecord['reference'] = null;
   let against: GrowthRecord['against'] = null, bot: Buffer | null = null, stable = true;
   if (stage === 'reference') {
-    if (options.reference) throw new StudioError('INVALID_ARGUMENT', 'A new reference does not consume another reference');
+    if (options.reference) throw new ForgeError('INVALID_ARGUMENT', 'A new reference does not consume another reference');
     parameters = { seed: options.seed ?? 1, stopSteps: options.stopSteps ?? 3600, traceFromStep: (options.stopSteps ?? 3600) - 120,
       hookless: options.hookless ?? false, log: options.log ?? null, bot: options.log === undefined ? 'end' : null, botSource: null, botSha256: null };
     if (parameters.bot) {
@@ -129,7 +129,7 @@ export async function replayGrowth(input: string, name: string, stage: Stage, op
     stable = original.stable;
     parameters = original.record.parameters; reference = { directory: options.reference, sha256: hash(original.bytes) };
     for (const key of ['seed', 'log', 'hookless', 'stopSteps'] as const) if (options[key] !== undefined && options[key] !== parameters[key]) {
-      throw new StudioError('INVALID_ARGUMENT', `Later growth replays must retain the reference ${key}`);
+      throw new ForgeError('INVALID_ARGUMENT', `Later growth replays must retain the reference ${key}`);
     }
     baseline = original.captures[0]!; against = { kind: 'reference', directory: options.reference };
     if (stage === 'story') {
@@ -165,7 +165,7 @@ export async function replayGrowth(input: string, name: string, stage: Stage, op
       const evidence = await captureEvidence(project, directory, parameters); actual.push(evidence);
       captures.push({ directory, exitCode: result.exitCode, reportHash: evidence.reportHash, screenshotHash: evidence.screenshotHash, reason: null });
       if ([124, 130].includes(result.exitCode)) break;
-    } catch (error) { captures.push({ directory, exitCode: runExit && runExit !== 0 ? runExit : error instanceof StudioError ? error.exitCode : 3, reportHash: null, screenshotHash: null, reason: (error as Error).message }); break; }
+    } catch (error) { captures.push({ directory, exitCode: runExit && runExit !== 0 ? runExit : error instanceof ForgeError ? error.exitCode : 3, reportHash: null, screenshotHash: null, reason: (error as Error).message }); break; }
   }
   const usable = captures.length === runs.length && actual.length === runs.length && actual.every(item => item.exitCode === 0 && item.complete && item.errors === 0);
   const comparison = usable && !stable ? unassessed('Original reference runs differ; current screenshots/errors were recorded, but exact equivalence is not assessed') : usable ? compareGrowthEvidence(stage === 'reference' ? actual[0]! : baseline!, stage === 'reference' ? actual[1]! : actual[0]!)
@@ -193,7 +193,7 @@ export async function acceptGrowth(input: string, name: string, storyDirectory: 
   const compared = story.record.against?.kind === 'accepted'
     ? await acceptedEvidence(project, story.record.against.directory, name, reference) : reference.captures[0]!;
   if (!equal(story.record.comparison, compareGrowthEvidence(compared, evidence))) unavailable('The story comparison does not match its captured observations');
-  try { await lstat(await safePath(project, output)); throw new StudioError('FILE_CONFLICT', 'Acceptance requires a new evidence directory; prior baselines remain intact', 4); }
+  try { await lstat(await safePath(project, output)); throw new ForgeError('FILE_CONFLICT', 'Acceptance requires a new evidence directory; prior baselines remain intact', 4); }
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   const report = { schemaVersion: 1, name, decision: 'explicit-intended-change', reference: story.record.reference, parameters: story.record.parameters,
     sourceStory: { directory: storyDirectory, sha256: hash(story.bytes) }, originalComparison: story.record.comparison,

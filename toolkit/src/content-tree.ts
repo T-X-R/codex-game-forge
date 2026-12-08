@@ -1,12 +1,12 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { posix } from 'node:path';
 import { safePath } from './files.js';
-import { validateSkill, validateRole, runtimeIssues, type ContentIssue } from './content-check.js';
+import { validateSkill, validateRole, type ContentIssue } from './content-check.js';
 import { commandIssues } from './content-commands.js';
 
 interface LocatedIssue extends ContentIssue { path: string; root: string }
-const roots = ['.agents/skills', 'studio/onboarding', '.codex/agents'];
-const bundled = (path: string) => ['.agents/', '.codex/agents/', 'studio/'].some(prefix => path.startsWith(prefix));
+const roots = ['.agents/skills', 'forge/onboarding', '.codex/agents'];
+const bundled = (path: string) => ['.agents/', '.codex/agents/', 'forge/'].some(prefix => path.startsWith(prefix));
 
 export async function inspectContent(root: string, options: { projectResources?: string } = {}) {
   const issues: LocatedIssue[] = [];
@@ -40,7 +40,7 @@ export async function inspectContent(root: string, options: { projectResources?:
     issues.push(...commandIssues(body).map(issue => ({ path, root: base, ...issue })));
     for (const match of body.matchAll(/\[[^\]\n]*\]\((?:<([^>\n]+)>|([^\s)]+))(?:\s+"[^"\n]*")?\)/g)) await reference(path, (match[1] ?? match[2])!, base);
     for (const match of body.matchAll(/^ {0,3}\[[^\]\n]+\]:\s*(?:<([^>\n]+)>|(\S+))/gm)) await reference(path, (match[1] ?? match[2])!, base);
-    for (const match of body.matchAll(/\bresource\s+path\s+(studio\/[a-zA-Z0-9_./-]+)/g)) await reference(path, match[1]!, base, true);
+    for (const match of body.matchAll(/\bresource\s+path\s+(forge\/[a-zA-Z0-9_./-]+)/g)) await reference(path, match[1]!, base, true);
   }
 
   async function document(path: string, base = root) {
@@ -49,11 +49,6 @@ export async function inspectContent(root: string, options: { projectResources?:
     visited.add(key);
     const body = await readFile(await safePath(base, path), 'utf8');
     record(path, base);
-    // Shared migration documentation may describe retained upstream inputs.
-    // Runtime syntax is forbidden in active Skill guidance and role instructions.
-    if (roots.slice(0, 2).some(prefix => path.startsWith(`${prefix}/`))) {
-      issues.push(...runtimeIssues(body).map(issue => ({ path, root: base, ...issue })));
-    }
     await references(path, body, base);
   }
 
@@ -67,14 +62,14 @@ export async function inspectContent(root: string, options: { projectResources?:
   }
 
   for (const prefix of roots) {
-    if (options.projectResources && prefix === 'studio/onboarding') continue;
+    if (options.projectResources && prefix === 'forge/onboarding') continue;
     let entries;
     try { entries = await readdir(await safePath(root, prefix), { withFileTypes: true }); }
     catch (error) { add(prefix, 'MISSING_TREE', `Cannot inspect required content tree: ${(error as Error).message}`); continue; }
     if (options.projectResources) {
       const ownedName = (entryName: string) => {
         const name = prefix === '.codex/agents' ? entryName.replace(/\.toml$/, '') : entryName;
-        return name === 'game-studio' || name.startsWith('game-studio-');
+        return name === 'game-forge' || name.startsWith('game-forge-');
       };
       unassessedFiles.push(...entries.filter(entry => !ownedName(entry.name)).map(entry => `${prefix}/${entry.name}`));
       entries = entries.filter(entry => ownedName(entry.name));

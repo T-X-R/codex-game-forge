@@ -25,14 +25,14 @@ import { metadata } from '../dist/metadata.js';
 import { compareVersions, readUpgradeArchive } from '../dist/upgrade-archive.js';
 const exec = promisify(execFile);
 const targetVersion = '0.2.0';
-const skill = '.agents/skills/game-studio-kept/SKILL.md';
-const role = '.codex/agents/game-studio-kept.toml';
-const removed = '.agents/skills/game-studio-retired/SKILL.md';
-const added = '.agents/skills/game-studio-added/SKILL.md';
-const resource = fileURLToPath(new URL('../resources/studio/codex/', import.meta.url));
+const skill = '.agents/skills/game-forge-kept/SKILL.md';
+const role = '.codex/agents/game-forge-kept.toml';
+const removed = '.agents/skills/game-forge-retired/SKILL.md';
+const added = '.agents/skills/game-forge-added/SKILL.md';
+const resource = fileURLToPath(new URL('../resources/forge/codex/', import.meta.url));
 
 async function workspace(t) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-upgrade 空间 ')));
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-upgrade 空间 ')));
   t.after(() => rm(root, { recursive: true, force: true }));
   return root;
 }
@@ -58,14 +58,14 @@ async function installed(t) {
   await write(root, 'AGENTS.md', 'user instructions\n');
   await write(root, '.gitignore', 'secret.txt\n');
   await applyInstall(await planInstall(root, {
-    '.game-studio/package.json': JSON.stringify({ name: 'game-studio-project-runtime', private: true, dependencies: { [metadata.name]: metadata.version } }, null, 2) + '\n',
-    '.game-studio/run.cjs': `const {pathToFileURL}=require('node:url'); const path=require('node:path'); import(pathToFileURL(path.join(__dirname,'node_modules/${metadata.name}/dist/cli.js')).href);\n`,
+    '.game-forge/package.json': JSON.stringify({ name: 'game-forge-project-runtime', private: true, dependencies: { [metadata.name]: metadata.version } }, null, 2) + '\n',
+    '.game-forge/run.cjs': `const {pathToFileURL}=require('node:url'); const path=require('node:path'); import(pathToFileURL(path.join(__dirname,'node_modules/${metadata.name}/dist/cli.js')).href);\n`,
     [skill]: 'old skill', [role]: 'old role', [removed]: 'old removed skill',
-    'AGENTS.md': 'user instructions\n<!-- game-studio:start -->\nold guide\n<!-- game-studio:end -->\n',
-    '.gitignore': 'secret.txt\n# game-studio:start\nold ignore\n# game-studio:end\n',
+    'AGENTS.md': 'user instructions\n<!-- game-forge:start -->\nold guide\n<!-- game-forge:end -->\n',
+    '.gitignore': 'secret.txt\n# game-forge:start\nold ignore\n# game-forge:end\n',
   }, metadata.version, { 'AGENTS.md': 'user instructions\n', '.gitignore': 'secret.txt\n' }));
-  await write(root, `.game-studio/node_modules/${metadata.name}/package.json`, JSON.stringify({ name: metadata.name, version: metadata.version, type: 'module' }));
-  await write(root, `.game-studio/node_modules/${metadata.name}/dist/cli.js`, `console.log(JSON.stringify({version:${JSON.stringify(metadata.version)}}));`);
+  await write(root, `.game-forge/node_modules/${metadata.name}/package.json`, JSON.stringify({ name: metadata.name, version: metadata.version, type: 'module' }));
+  await write(root, `.game-forge/node_modules/${metadata.name}/dist/cli.js`, `console.log(JSON.stringify({version:${JSON.stringify(metadata.version)}}));`);
   return root;
 }
 async function archive(t, overrides = {}) {
@@ -73,7 +73,7 @@ async function archive(t, overrides = {}) {
   const pkg = join(root, 'package');
   const { brokenEntrypoint, ...packageOverrides } = overrides;
   const packageValue = { name: metadata.name, version: targetVersion, private: true, type: 'module',
-    gameStudio: { installationSchema: 1 }, engines: { node: '>=24 <27' },
+    gameForge: { installationSchema: 1 }, engines: { node: '>=24 <27' },
     scripts: { postinstall: "node -e \"require('node:fs').writeFileSync('unexpected-postinstall','bad')\"" }, ...packageOverrides };
   await write(pkg, 'package.json', JSON.stringify(packageValue));
   await write(pkg, 'dist/cli.js', brokenEntrypoint ? 'throw new Error(\"broken runtime\");' :
@@ -83,13 +83,13 @@ async function archive(t, overrides = {}) {
   await write(pkg, `resources/${added}`, 'added skill');
   await write(pkg, `resources/${role}`, 'new role');
   for (const name of ['run.cjs.template', 'AGENTS.md.template', 'gitignore.template']) {
-    await write(pkg, `resources/studio/codex/${name}`, await readFile(join(resource, name)));
+    await write(pkg, `resources/forge/codex/${name}`, await readFile(join(resource, name)));
   }
   const result = await exec(process.execPath, [await npmPath(), 'pack', '--json', '--ignore-scripts', '--pack-destination', root], { cwd: pkg });
   return join(root, JSON.parse(result.stdout)[0].filename);
 }
 function invoke(root, args = ['version']) {
-  const result = spawnSync(process.execPath, [join(root, '.game-studio/run.cjs'), ...args], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [join(root, '.game-forge/run.cjs'), ...args], { encoding: 'utf8' });
   return { ...result, body: JSON.parse(result.stdout) };
 }
 
@@ -99,9 +99,9 @@ test('exact version validation rejects downgrades, ranges and unsupported archiv
   for (const value of ['latest', '^1.0.0', '01.0.0', '1.0.0-01']) assert.throws(() => compareVersions(value, '1.0.0'), { code: 'INVALID_ARGUMENT' });
   const root = await installed(t), before = await snapshot(root);
   const good = await archive(t);
-  await assert.rejects(prepareUpgrade(root, '0.0.1', good), { code: 'UNSUPPORTED_MIGRATION' });
+  await assert.rejects(prepareUpgrade(root, '0.0.1', good), { code: 'UNSUPPORTED_VERSION' });
   await assert.rejects(prepareUpgrade(root, '0.3.0', good), { code: 'INVALID_ARCHIVE' });
-  const unsupported = await archive(t, { gameStudio: { installationSchema: 2 } });
+  const unsupported = await archive(t, { gameForge: { installationSchema: 2 } });
   await assert.rejects(prepareUpgrade(root, targetVersion, unsupported), { code: 'INVALID_ARCHIVE' });
   assert.deepEqual(await snapshot(root), before);
 });
@@ -111,7 +111,7 @@ test('dry-run previews complete managed changes without writing or staging', asy
   const result = await upgradeProject(root, targetVersion, source, true, true);
   assert.equal(result.dryRun, true);
   assert.equal(result.preparation.network, false);
-  assert.ok(result.changes.some(change => change.path === '.game-studio/runtime.json'));
+  assert.ok(result.changes.some(change => change.path === '.game-forge/runtime.json'));
   assert.ok(result.changes.some(change => change.path === removed && change.action === 'restore-or-remove'));
   assert.deepEqual(await snapshot(root), before);
   assert.equal(invoke(root).body.version, metadata.version);
@@ -134,7 +134,7 @@ test('real npm staging upgrades all owned content together, ignores scripts and 
   await assert.rejects(stat(join(root, removed)), { code: 'ENOENT' });
   assert.equal(await readFile(join(root, 'game.js'), 'utf8'), 'user game');
   assert.ok((await readFile(join(root, 'AGENTS.md'), 'utf8')).startsWith('user instructions\n'));
-  assert.equal((await readFile(join(root, `.game-studio/node_modules/${metadata.name}/dist/cli.js`))).toString('base64'), before[`.game-studio/node_modules/${metadata.name}/dist/cli.js`]);
+  assert.equal((await readFile(join(root, `.game-forge/node_modules/${metadata.name}/dist/cli.js`))).toString('base64'), before[`.game-forge/node_modules/${metadata.name}/dist/cli.js`]);
   await assert.rejects(stat(join(state.runtimeRoot, `node_modules/${metadata.name}/unexpected-postinstall`)), { code: 'ENOENT' });
   const lock = JSON.parse(await readFile(join(state.runtimeRoot, 'package-lock.json'), 'utf8'));
   assert.equal(lock.packages[''].dependencies[metadata.name], targetVersion);
@@ -155,7 +155,7 @@ test('edited owned, removed-owned and unrelated conflicting paths stop before st
     assert.deepEqual(await snapshot(root), before);
   }
   const root = await installed(t);
-  await write(root, '.game-studio/runtime.json', '{}');
+  await write(root, '.game-forge/runtime.json', '{}');
   const before = await snapshot(root);
   await assert.rejects(upgradeProject(root, targetVersion, source, false, true), { code: 'INVALID_INSTALLATION' });
   assert.deepEqual(await snapshot(root), before);
@@ -169,15 +169,15 @@ test('stage dependency or CLI failure leaves the old runtime and managed files u
   }
   assert.deepEqual(await snapshot(root), before);
   assert.equal(invoke(root).body.version, metadata.version);
-  assert.deepEqual(await readdir(join(root, '.game-studio/runtimes')), []);
+  assert.deepEqual(await readdir(join(root, '.game-forge/runtimes')), []);
 });
 
 test('interrupted activation blocks calls, recovers before-images and leaves the staged runtime retained', async t => {
   const root = await installed(t), before = await snapshot(root), source = await archive(t);
   const prepared = await prepareUpgrade(root, targetVersion, source, true);
   await stageUpgrade(prepared);
-  await write(root, '.game-studio/transaction.json', JSON.stringify(prepared.plan));
-  const throughPin = prepared.plan.changes.findIndex(change => change.path === '.game-studio/package.json');
+  await write(root, '.game-forge/transaction.json', JSON.stringify(prepared.plan));
+  const throughPin = prepared.plan.changes.findIndex(change => change.path === '.game-forge/package.json');
   for (const change of prepared.plan.changes.slice(0, throughPin + 1)) await write(root, change.path, change.after);
   assert.equal((await inspectRuntime(root)).state, 'installing');
   const blocked = invoke(root);
@@ -188,20 +188,20 @@ test('interrupted activation blocks calls, recovers before-images and leaves the
   for (const [path, bytes] of Object.entries(before)) assert.equal(after[path], bytes, path);
   assert.equal(invoke(root).body.version, metadata.version);
   assert.ok(await stat(join(root, prepared.relativeRoot, 'package-lock.json')));
-  await assert.rejects(stat(join(root, '.game-studio/runtime.json')), { code: 'ENOENT' });
+  await assert.rejects(stat(join(root, '.game-forge/runtime.json')), { code: 'ENOENT' });
 });
 
 test('restore repairs the active generation only; attach cannot downgrade and detach preserves runtime/game data', async t => {
   const root = await installed(t), source = await archive(t);
   const result = await upgradeProject(root, targetVersion, source, false, true);
   const state = await inspectRuntime(root);
-  const legacy = await readFile(join(root, `.game-studio/node_modules/${metadata.name}/dist/cli.js`));
+  const existing = await readFile(join(root, `.game-forge/node_modules/${metadata.name}/dist/cli.js`));
   await rm(join(state.runtimeRoot, 'node_modules'), { recursive: true });
   assert.equal((await inspectRuntime(root)).state, 'missing');
   await restoreRuntime(root, undefined, false, true);
   assert.equal(invoke(root).body.version, targetVersion);
-  assert.deepEqual(await readFile(join(root, `.game-studio/node_modules/${metadata.name}/dist/cli.js`)), legacy);
-  await assert.rejects(planAttach(root), { code: 'UNSUPPORTED_MIGRATION' });
+  assert.deepEqual(await readFile(join(root, `.game-forge/node_modules/${metadata.name}/dist/cli.js`)), existing);
+  await assert.rejects(planAttach(root), { code: 'UNSUPPORTED_VERSION' });
   await applyInstall(await planDetach(root));
   assert.equal(await readFile(join(root, 'AGENTS.md'), 'utf8'), 'user instructions\n');
   assert.equal(await readFile(join(root, 'game.js'), 'utf8'), 'user game');
@@ -246,11 +246,11 @@ test('archive reader accepts npm extended paths and rejects malformed or unsafe 
 
 test('retired files restore original user content and preserve unrelated neighboring files', async t => {
   const root = await installed(t), source = await archive(t);
-  const manifestPath = join(root, '.game-studio/install.json');
+  const manifestPath = join(root, '.game-forge/install.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
   manifest.files[removed].original = 'original user guide';
   await writeFile(manifestPath, JSON.stringify(manifest));
-  const neighbor = '.agents/skills/game-studio-retired/personal.txt';
+  const neighbor = '.agents/skills/game-forge-retired/personal.txt';
   await write(root, neighbor, 'my notes');
   await upgradeProject(root, targetVersion, source, false, true);
   assert.equal(await readFile(join(root, removed), 'utf8'), 'original user guide');
@@ -266,5 +266,5 @@ test('a stale prepared upgrade refuses concurrent edits before activation', asyn
   await assert.rejects(applyInstall(prepared.plan), { code: 'FILE_CONFLICT' });
   assert.equal(invoke(root).body.version, metadata.version);
   assert.equal(await readFile(join(root, skill), 'utf8'), 'changed while staging');
-  await assert.rejects(stat(join(root, '.game-studio/runtime.json')), { code: 'ENOENT' });
+  await assert.rejects(stat(join(root, '.game-forge/runtime.json')), { code: 'ENOENT' });
 });

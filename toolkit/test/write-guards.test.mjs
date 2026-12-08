@@ -122,7 +122,7 @@ test('prototype headers/import boundaries and active string freeze are observed,
   assert.equal(result.observations.filter(row => row.code === 'PROTOTYPE_IMPORT').length, 2);
   assert.ok(codes(result).includes('FREEZE'));
   assert.ok(!codes(result).includes('AGENT_SCOPE_NOT_ASSESSED'));
-  const agent = await observeProposedWrites(root, { ...event(root, command), agentType: 'game-studio-gameplay-programmer' });
+  const agent = await observeProposedWrites(root, { ...event(root, command), agentType: 'game-forge-gameplay-programmer' });
   assert.equal(agent.observations.filter(row => row.code === 'AGENT_SCOPE_NOT_ASSESSED').length, 3);
   assert.ok(!codes(agent).includes('AGENT_WRITE'), 'old blanket new-file-only exception is not a Codex authorization policy');
 });

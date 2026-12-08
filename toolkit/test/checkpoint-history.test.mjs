@@ -41,8 +41,8 @@ test('append previews without writes, creates blank recovery fields, preserves i
   assert.equal(await text(root), saved);
 });
 
-test('append preserves CRLF/unterminated legacy bytes; retries cannot rewind later notes or reuse IDs', async t => {
-  const original = '# Legacy\r\nExisting note without final newline';
+test('append preserves CRLF/unterminated existing bytes; retries cannot rewind later notes or reuse IDs', async t => {
+  const original = '# Existing\r\nExisting note without final newline';
   const root = await fixture(t, original), input = 'New thought\nSecond line';
   await mutate(root, 'append', input, 'append-one');
   assert.equal(await text(root), original + '\r\n\r\nNew thought\r\nSecond line\r\n');
@@ -79,7 +79,7 @@ test('rotation preserves quoted-marker header and exact CRLF narrative bytes, th
 test('missing/short state is a no-op; malformed regions and invalid narrative cannot erase recovery', async t => {
   const empty = await fixture(t);
   assert.deepEqual((await mutate(empty, 'rotate')).plan.changes, []);
-  for (const value of [checkpoint + 'one\ntwo\n', 'legacy', '<!-- CHECKPOINT -->\nmissing close', '<!-- /CHECKPOINT -->\n<!-- CHECKPOINT -->']) {
+  for (const value of [checkpoint + 'one\ntwo\n', 'unstructured', '<!-- CHECKPOINT -->\nmissing close', '<!-- /CHECKPOINT -->\n<!-- CHECKPOINT -->']) {
     const root = await fixture(t, value);
     if (value.startsWith(checkpoint)) assert.equal((await mutate(root, 'rotate')).action, 'unchanged');
     else await assert.rejects(mutate(root, 'rotate'), { code: 'INVALID_CHECKPOINT' });
@@ -101,7 +101,7 @@ test('archive conflict or interrupted transaction preserves recoverable narrativ
   await assert.rejects(applyInstall(result.plan), { code: 'FILE_CONFLICT' });
   assert.equal(await text(root), initial); assert.equal(await text(root, result.archive), 'Concurrent archive\n');
   const retry = await planCheckpointHistory(root, 'rotate', { expectedHash: hash(initial) });
-  await put(root, '.game-studio/transaction.json', JSON.stringify(retry.plan));
+  await put(root, '.game-forge/transaction.json', JSON.stringify(retry.plan));
   await put(root, result.archive, retry.plan.changes[0].after);
   await recoverInstall(root);
   assert.equal(await text(root), initial); assert.equal(await text(root, result.archive), 'Concurrent archive\n');

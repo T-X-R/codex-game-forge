@@ -1,12 +1,12 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Json, Setting } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { resourcePath } from './resources.js';
 
-const frameworkDirectories = ['.claude', '.codex', '.agents', '.game-studio', '.git', 'toolkit', 'studio',
-  'production', 'design', 'docs', 'studio-tests', 'prototypes'];
+const frameworkDirectories = ['.codex', '.agents', '.game-forge', '.git', 'toolkit', 'forge',
+  'production', 'design', 'docs', 'verification', 'prototypes'];
 export const excludedCodeDirectories = [...frameworkDirectories, 'tests', 'tools', 'node_modules', 'dist'];
 
 async function inspectRoot(root: string, value: Json, source: string, kind: 'code' | 'test' | 'asset', explicit: boolean, allowMissing = false): Promise<Json> {
@@ -36,16 +36,16 @@ async function inspectRoot(root: string, value: Json, source: string, kind: 'cod
     }
     return { value: path, source, state: 'available' };
   } catch (error) {
-    if (error instanceof StudioError && error.code === 'UNSAFE_PATH') return invalid(error.message);
+    if (error instanceof ForgeError && error.code === 'UNSAFE_PATH') return invalid(error.message);
     throw error;
   }
 }
 
 export async function resolveEngineRow(root: string, settings: Record<string, Setting>, options: { allowMissing?: boolean } = {}): Promise<Json> {
-  const table = await readFile(await resourcePath('studio/engines/engines.tsv'), 'utf8');
+  const table = await readFile(await resourcePath('forge/engines/engines.tsv'), 'utf8');
   const [header, ...rows] = table.trimEnd().split(/\r?\n/).map(line => line.split('\t'));
   if (header?.join(',') !== 'engine,code_root,test_root,asset_root,run,build,test,smoke' || rows.some(row => row.length !== 8)) {
-    throw new StudioError('INVALID_RESOURCE', 'The bundled engine command table is malformed', 3);
+    throw new ForgeError('INVALID_RESOURCE', 'The bundled engine command table is malformed', 3);
   }
   const engine = settings['engine.name']!;
   const row = rows.find(row => row[0] === engine.value);

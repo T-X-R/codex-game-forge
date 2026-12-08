@@ -49,7 +49,7 @@ test('explicit evaluation is bounded and script exceptions remain not assessed',
 
 test('shared bridge and requested standard panel use the same JSON data; no unrequested panel is added',async t=>{
   const root=await fixture(t); const page=join(root,'prototypes/demo/index.html');
-  const template=await readFile(await resourcePath('.agents/skills/game-studio-prototype/references/templates/tune.js'),'utf8');
+  const template=await readFile(await resourcePath('.agents/skills/game-forge-prototype/references/templates/tune.js'),'utf8');
   await writeFile(join(root,'prototypes/demo/tune.js'),template.replaceAll('@QUESTION@','test').replaceAll('@DATE@','2026-12-07'));
   await writeFile(page,(await readFile(page,'utf8')).replace('<script src="config.js"></script>','<script src="config.js"></script>\n<script src="tune.js"></script>'));
   const result=await planGrowthCopy(root,'demo'); assert.equal(result.exitCode,0); assert.equal(result.tuning,'shared'); await applyInstall(result.plan);

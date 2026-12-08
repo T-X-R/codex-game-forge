@@ -2,7 +2,7 @@ import { lstat, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { isSeq, parseDocument } from 'yaml';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { hash, readText, safePath } from './files.js';
 import { applyInstall, describePlan, type InstallPlan } from './install.js';
 import { metadata } from './metadata.js';
@@ -15,14 +15,14 @@ interface Runtime { npmPath: typeof npmPath; runProcess: typeof runProcess; fetc
 const runtime: Runtime = { npmPath, runProcess, fetch: (...args) => fetch(...args) };
 const cdn = `https://cdn.jsdelivr.net/npm/three@${threePins.three}/`;
 const registry = 'https://registry.npmjs.org/';
-function fail(message: string): never { throw new StudioError('VENDOR_FAILED', message, 4); }
+function fail(message: string): never { throw new ForgeError('VENDOR_FAILED', message, 4); }
 function addonPaths(input: string[] = []) {
-  if (!Array.isArray(input) || input.length > 128) throw new StudioError('INVALID_ARGUMENT', 'Specify at most 128 add-on paths');
+  if (!Array.isArray(input) || input.length > 128) throw new ForgeError('INVALID_ARGUMENT', 'Specify at most 128 add-on paths');
   const names = new Set<string>();
   for (const path of input) {
-    if (typeof path !== 'string' || !/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z_$][A-Za-z0-9_$]*$/.test(path)) throw new StudioError('INVALID_ARGUMENT', `Invalid add-on path without .js: ${path}`);
+    if (typeof path !== 'string' || !/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z_$][A-Za-z0-9_$]*$/.test(path)) throw new ForgeError('INVALID_ARGUMENT', `Invalid add-on path without .js: ${path}`);
     const name = path.split('/').at(-1)!;
-    if (names.has(name)) throw new StudioError('INVALID_ARGUMENT', `Duplicate add-on export name: ${name}`);
+    if (names.has(name)) throw new ForgeError('INVALID_ARGUMENT', `Duplicate add-on export name: ${name}`);
     names.add(name);
   }
   return [...input];
@@ -47,7 +47,7 @@ function provenance(before: string | null, names: string[], mode: string) {
   for (const path of names) {
     if (value.some((item: { path?: string } | null) => item && item.path === path)) { warnings.push(`Kept existing provenance for ${path}; check it against vendor/three-source.json before shipping`); continue; }
     additions.push(path === 'vendor/three-source.json'
-      ? `- path: ${path}\n  origin: code\n  tool: "game-studio vendor metadata"\n  date: ${new Date().toISOString().slice(0, 10)}\n  ships: true\n`
+      ? `- path: ${path}\n  origin: code\n  tool: "game-forge vendor metadata"\n  date: ${new Date().toISOString().slice(0, 10)}\n  ships: true\n`
       : `- path: ${path}\n  origin: licensed\n  source: {product: three.js, version: "${threePins.three}", url: https://threejs.org}\n  licence: {id: MIT}\n  tool: "${mode === 'bundled' ? `esbuild ${threePins.esbuild}; global THREE` : 'downloaded pinned local modules from cdn.jsdelivr.net'}"\n  date: ${new Date().toISOString().slice(0, 10)}\n  ships: true\n`);
   }
   if (mapping && additions.length) {
@@ -69,13 +69,13 @@ export async function vendorThree(projectInput: string, game: string, options: V
   const project = await realpath(projectInput), folder = await safePath(project, game);
   let folderInfo;
   try { folderInfo = await lstat(folder); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
-  if (!folderInfo?.isDirectory()) throw new StudioError('DEPENDENCY_MISSING', `No game folder: ${game}`, 3);
+  if (!folderInfo?.isDirectory()) throw new ForgeError('DEPENDENCY_MISSING', `No game folder: ${game}`, 3);
   const addons = addonPaths(options.addons), requestedMode = options.mode ?? 'auto';
-  if (!['auto', 'bundled', 'served'].includes(requestedMode)) throw new StudioError('INVALID_ARGUMENT', 'Mode must be auto, bundled or served');
+  if (!['auto', 'bundled', 'served'].includes(requestedMode)) throw new ForgeError('INVALID_ARGUMENT', 'Mode must be auto, bundled or served');
   let npm: string | undefined;
   if (requestedMode !== 'served') {
     try { npm = await io.npmPath(); }
-    catch (error) { if (!(error instanceof StudioError) || error.code !== 'DEPENDENCY_MISSING' || requestedMode === 'bundled') throw error; }
+    catch (error) { if (!(error instanceof ForgeError) || error.code !== 'DEPENDENCY_MISSING' || requestedMode === 'bundled') throw error; }
   }
   const mode = npm ? 'bundled' : 'served';
   const entry = `export * from 'three';\n${addons.map(path => `export { ${path.split('/').at(-1)} } from 'three/addons/${path}.js';`).join('\n')}\n`;
@@ -92,14 +92,14 @@ export async function vendorThree(projectInput: string, game: string, options: V
   if (mode === 'served') rows.push(['serve', 'game-forge', 'preview', game, '--project', project]);
   const common = { project, game, mode, pins: threePins, addons, rows, network, wiring, planHash, dryRun, qualityAssessed: false, planScope: 'options and existing destination bytes only; dry-run does not fetch or preview downloaded content' };
   if (dryRun) return { ...common, exitCode: 0, wrote: [], warnings: mode === 'served' && addons.length ? ['Requested add-ons are missing in served fallback'] : [], assessment: 'acquisition intent only; no download or write' };
-  if (options.allowNetwork !== true) throw new StudioError('NETWORK_REQUIRED', 'This operation fetches the declared pinned dependencies; pass --allow-network when covered by the current task authorization', 3);
-  if (!expectPlan || expectPlan !== planHash) throw new StudioError('FILE_CONFLICT', 'Preview destinations with --dry-run and use its unchanged --expect-plan hash', 4);
-  const work = await mkdtemp(join(tmpdir(), 'game-studio-three-'));
+  if (options.allowNetwork !== true) throw new ForgeError('NETWORK_REQUIRED', 'This operation fetches the declared pinned dependencies; pass --allow-network when covered by the current task authorization', 3);
+  if (!expectPlan || expectPlan !== planHash) throw new ForgeError('FILE_CONFLICT', 'Preview destinations with --dry-run and use its unchanged --expect-plan hash', 4);
+  const work = await mkdtemp(join(tmpdir(), 'game-forge-three-'));
   try {
     const output = new Map<string, Buffer>();
     let acquisition: unknown;
     if (mode === 'bundled') {
-      await writeFile(join(work, 'package.json'), '{"name":"game-studio-three-vendor","private":true}\n');
+      await writeFile(join(work, 'package.json'), '{"name":"game-forge-three-vendor","private":true}\n');
       await writeFile(join(work, 'entry.js'), entry);
       await writeFile(join(work, 'user.npmrc'), '');
       await writeFile(join(work, 'global.npmrc'), '');

@@ -39,6 +39,7 @@ They are declarations, not proof the target exists or transitive graph expansion
 The helper invokes Git without a shell, optional locks, external diff, textconv or
 fsmonitor; output and execution time are bounded. It does not fetch or change refs.
 
-`review-scope.test.mjs` uses isolated Git fixtures without Bash. The separately
-invoked `review-scope-parity.mjs` compares actual Git, mtime and full-scope source
-fixtures. Host workflow and platform acceptance remain separate requirements.
+`review-scope.test.mjs` uses isolated Git fixtures without Bash. Historical
+Git/mtime/full-scope comparisons remain in the acceptance evidence; the retired
+comparison command has been removed. Host workflow and platform acceptance
+remain separate requirements.

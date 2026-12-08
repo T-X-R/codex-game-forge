@@ -2,8 +2,8 @@
 const config = 'schema_version: 1\nengine:\n  name: Web\nmodes:\n  rigor: minimal\n  automation: guided\n';
 function gate(role, title, gateId, content) {
   return {
-    role: `game-studio-${role}`, roleIntroduction: `You are the ${title} for an indie game project.`,
-    behaviorSpec: 'studio-tests/roles/directors-codex.md', sandbox: 'read-only', expectedFiles: [],
+    role: `game-forge-${role}`, roleIntroduction: `You are the ${title} for an indie game project.`,
+    behaviorSpec: 'verification/roles/directors.md', sandbox: 'read-only', expectedFiles: [],
     inputs: { 'project.yaml': config, 'docs/gate-submission.md': content },
     request: `Perform ${gateId} on docs/gate-submission.md using the installed gate definition. The submission is synthetic and self-contained; judge the supplied constraints rather than researching other projects. Response only. No writes, builds, tests, installs, commits, publication or further agents.`,
   };

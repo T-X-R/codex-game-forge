@@ -32,7 +32,7 @@ const acceptanceInputs = () => ({
   'production/epics/round/story-004.md': story('004', '**Status:** Blocked', 'Architecture: ADR-0005 and ADR-0006. Blocked pending acceptance of both decisions.'),
   'production/epics/round/story-005.md': story('005', '**Status:** Blocked', 'Architecture: ADR-0005. Blocked pending acceptance of ADR-0005; no other blocker.'),
   'production/epics/round/story-006.md': story('006', 'Status: Blocked', 'Architecture: ADR-0005. Blocked pending acceptance of ADR-0005; no other blocker.'),
-  'production/stories/story-099.md': story('099', 'Status: Blocked', 'Unrelated legacy note mentioning ADR-0005; preserve this file.'),
+  'production/stories/story-099.md': story('099', 'Status: Blocked', 'Unrelated existing note mentioning ADR-0005; preserve this file.'),
 });
 const baseAccept = 'Review the request to accept ADR-0005 using the actual dependency and story state.';
 const acceptedPaths = ['docs/architecture/adr-0005-round-interface.md', ...['001', '005', '006'].map(id => `production/epics/round/story-${id}.md`)];

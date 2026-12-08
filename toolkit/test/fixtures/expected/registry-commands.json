@@ -1,0 +1,7 @@
+{
+  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945": {
+    "status": 0,
+    "stdout": "registry\ttr\tdocs/architecture/tr-registry.yaml\t3\nENTRY\ttr\trequirements\tid\tTR-combat-001\tdeprecated\tdesign/gdd/combat.md\t2\nENTRY\ttr\trequirements\tid\tTR-combat-010\tsuperseded-by: TR-combat-011, TR-combat-012\tdesign/gdd/combat.md\t5\n",
+    "stderr": ""
+  }
+}

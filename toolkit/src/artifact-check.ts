@@ -1,6 +1,6 @@
 import { lstat, readFile, readdir } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { resourcePath } from './resources.js';
 
@@ -68,7 +68,7 @@ async function loadCatalog(path: string): Promise<Catalog> {
     }
     return value as unknown as Catalog;
   } catch (error) {
-    throw new StudioError('INVALID_CATALOG', `Cannot assess artifact catalog ${path}: ${(error as Error).message}`, 3);
+    throw new ForgeError('INVALID_CATALOG', `Cannot assess artifact catalog ${path}: ${(error as Error).message}`, 3);
   }
 }
 
@@ -124,19 +124,19 @@ async function observe(root: string, art?: Artifact): Promise<Observation> {
     const status = !files.length ? 'ABSENT' : art.pattern && !hits.length ? 'PATTERN_MISS' : hits.length < minimum ? 'SHORT' : 'PRESENT';
     return { status, check, details: { glob: art.glob, files, matches: hits, count: hits.length, minimum, ...(art.note ? { note: art.note } : {}) } };
   } catch (error) {
-    if (error instanceof StudioError) throw error;
+    if (error instanceof ForgeError) throw error;
     return { status: 'UNKNOWN', check, details: { reason: (error as Error).message } };
   }
 }
 
 export async function inspectArtifacts(root: string, filters: { phase?: string; path?: string } = {}, catalogFile?: string) {
-  if (filters.phase !== undefined && filters.path !== undefined) throw new StudioError('INVALID_ARGUMENT', '--phase and --path are exclusive');
-  const catalog = catalogFile ?? await resourcePath('studio/docs/workflow-catalog.yaml');
+  if (filters.phase !== undefined && filters.path !== undefined) throw new ForgeError('INVALID_ARGUMENT', '--phase and --path are exclusive');
+  const catalog = catalogFile ?? await resourcePath('forge/docs/workflow-catalog.yaml');
   const content = await loadCatalog(catalog);
   const selection = filters.path === undefined ? 'phases' : 'paths';
   const filter = filters.path ?? filters.phase;
   const selected = Object.entries(content[selection] ?? {}).filter(([id]) => filter === undefined || id === filter);
-  if (!selected.length) throw new StudioError('INVALID_ARGUMENT', `Unknown ${selection === 'paths' ? 'path' : 'phase'}: ${filter}`);
+  if (!selected.length) throw new ForgeError('INVALID_ARGUMENT', `Unknown ${selection === 'paths' ? 'path' : 'phase'}: ${filter}`);
   const groups = [];
   const counts = { groups: selected.length, steps: 0, noCheck: 0, unknown: 0 };
   for (const [id, group] of selected) {

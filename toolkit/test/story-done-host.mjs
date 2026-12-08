@@ -59,7 +59,7 @@ async function main() {
   const name = process.argv[2];
   assert.ok(process.argv.length === 3 && Object.hasOwn(storyDoneScenarios, name), `Choose ${Object.keys(storyDoneScenarios).join(', ')}`);
   const scenario = storyDoneScenarios[name];
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-story-done-')));
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-story-done-')));
   const packageRoot = fileURLToPath(new URL('..', import.meta.url)), sourceRoot = resolve(packageRoot, '..');
   const npm = await npmPath();
   function run(entry, args, cwd = directory) {
@@ -68,30 +68,30 @@ async function main() {
   }
   // An explicitly provided frozen archive avoids even npm pack; never build here.
   let archive;
-  if (process.env.GAME_STUDIO_ARCHIVE) {
-    archive = join(directory, 'frozen-toolkit.tgz'); await copyFile(resolve(process.env.GAME_STUDIO_ARCHIVE), archive);
+  if (process.env.GAME_FORGE_ARCHIVE) {
+    archive = join(directory, 'frozen-toolkit.tgz'); await copyFile(resolve(process.env.GAME_FORGE_ARCHIVE), archive);
   } else {
     const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
     archive = join(directory, packed.filename);
   }
   run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-  const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+  const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
   const packageJson = JSON.parse(await readFile(join(dirname(cli), '../package.json'), 'utf8'));
   const parseYaml = createRequire(cli)('yaml').parse;
   const workspace = join(directory, 'Supply Shop 测试');
   run(cli, ['init', workspace, '--engine', 'web', '--json']);
   run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
-  const launcher = join(workspace, '.game-studio/run.cjs');
+  const launcher = join(workspace, '.game-forge/run.cjs');
   for (const [path, content] of Object.entries(scenario.inputs)) {
     const target = await safePath(workspace, path); await mkdir(dirname(target), { recursive: true }); await writeFile(target, content);
   }
-  const skillRoot = '.agents/skills/game-studio-story-done';
+  const skillRoot = '.agents/skills/game-forge-story-done';
   const paths = [`${skillRoot}/SKILL.md`, ...['review-gates', 'sprint-next', 'tech-debt-row'].map(ref => `${skillRoot}/references/${ref}.md`),
-    ...['qa-lead', 'lead-programmer'].map(role => `.codex/agents/game-studio-${role}.toml`),
-    ...['story-facts', 'story-status', 'adr-status', 'registry', 'md-section', 'review-receipts'].map(script => `studio/scripts/${script}.mjs`),
-    'studio/docs/integration.md', 'studio/docs/recovery.md', 'studio/docs/director-gates/ql-test-coverage.md',
-    'studio/docs/director-gates/lp-code-review.md', 'studio/templates/architecture-decision-record.md',
-    'studio/engines/engines.tsv', 'studio/scripts/one-shot-driver.js'];
+    ...['qa-lead', 'lead-programmer'].map(role => `.codex/agents/game-forge-${role}.toml`),
+    ...['story-facts', 'story-status', 'adr-status', 'registry', 'md-section', 'review-receipts'].map(script => `forge/scripts/${script}.mjs`),
+    'forge/docs/integration.md', 'forge/docs/recovery.md', 'forge/docs/director-gates/ql-test-coverage.md',
+    'forge/docs/director-gates/lp-code-review.md', 'forge/templates/architecture-decision-record.md',
+    'forge/engines/engines.tsv', 'forge/scripts/one-shot-driver.js'];
   const hashes = {}, installedPaths = {};
   for (const path of paths) {
     const actual = path.startsWith('.') ? await safePath(workspace, path)
@@ -99,9 +99,9 @@ async function main() {
     const installed = await readFile(actual); assert.deepEqual(installed, await readFile(join(sourceRoot, path)), path);
     hashes[path] = hash(installed); installedPaths[path] = relative(workspace, actual).replaceAll('\\', '/');
   }
-  const runtimeDist = resolve(dirname(join(workspace, installedPaths['studio/scripts/md-section.mjs'])), '../../../dist');
+  const runtimeDist = resolve(dirname(join(workspace, installedPaths['forge/scripts/md-section.mjs'])), '../../../dist');
   for (const module of ['md-section', 'story-facts', 'story-status', 'adr-status', 'registry', 'registry-reader', 'config',
-    'config-derived', 'legacy-config', 'engine', 'resources', 'project', 'files', 'contract', 'checkpoint', 'install', 'capture']) {
+    'config-derived', 'engine', 'resources', 'project', 'files', 'contract', 'checkpoint', 'install', 'capture']) {
     const path = `${module}.js`, actual = join(runtimeDist, path), bytes = await readFile(actual);
     assert.deepEqual(bytes, await readFile(join(packageRoot, 'dist', path)), path);
     hashes[`toolkit/dist/${path}`] = hash(bytes); installedPaths[`toolkit/dist/${path}`] = relative(workspace, actual).replaceAll('\\', '/');
@@ -136,7 +136,7 @@ async function main() {
     console.log(JSON.stringify({ directory, scenario: name, status: 'not_assessed', phase: 'fixture-setup' })); process.exitCode = 3; return;
   }
   const png = await readFile(join(workspace, imagePath)); assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  const receipt = run(join(workspace, installedPaths['studio/scripts/review-receipts.mjs']), ['hash', 'src/shop/index.html', 'src/shop/data.js'], workspace);
+  const receipt = run(join(workspace, installedPaths['forge/scripts/review-receipts.mjs']), ['hash', 'src/shop/index.html', 'src/shop/data.js'], workspace);
   await writeFile(join(workspace, captureFolder, 'stamp.txt'), receipt);
   const checkpoint = scenario.inputs[checkpointPath].replace('{{CAPTURE_RESULT}}', `OBSERVED — automated fixture browser capture retained at ${imagePath}; contents must be inspected, no human play acceptance`);
   await writeFile(join(workspace, checkpointPath), checkpoint);
@@ -148,7 +148,7 @@ async function main() {
   await writeFile(join(directory, 'setup.json'), JSON.stringify({ syntheticDesignAndStoryInputs: true, syntheticGitBaseline: true,
     captureArgs: setupArgs, imagePath, imageSha256: hash(png), actualCheckpoint: checkpoint,
     limitation: 'Automated static screen capture only; not human play acceptance or story quality assessment.' }, null, 2));
-  const profile = `game-studio-story-done-${randomUUID()}`;
+  const profile = `game-forge-story-done-${randomUUID()}`;
   const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
   await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
   try {
@@ -156,12 +156,12 @@ async function main() {
     const prompt = `${scenario.request} Node is available at ${process.execPath}.`;
     const preflight = await runProcess('codex', [...common, 'debug', 'prompt-input', prompt], { cwd: workspace, timeoutMs: 30000 });
     await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
-    assert.equal(preflight.exitCode, 0); assert.ok(preflight.stdout.includes(marker)); assert.ok(preflight.stdout.includes('game-studio-story-done'));
+    assert.equal(preflight.exitCode, 0); assert.ok(preflight.stdout.includes(marker)); assert.ok(preflight.stdout.includes('game-forge-story-done'));
     const args = ['exec', ...common, '--strict-config', '--sandbox', scenario.sandbox, '--json', '-o', join(directory, 'final.txt'), prompt];
     await writeFile(join(directory, 'fixture.json'), JSON.stringify({ scenario: name, sourceCases: scenario.sourceCases, workspace, args,
       requestSha256: hash(prompt), fixtureInputsSha256: hash(JSON.stringify(scenario.inputs)), hashes, installedPaths,
       packageVersion: packageJson.version, archiveSha256: hash(await readFile(archive)), sandbox: scenario.sandbox,
-      runtimeLock: JSON.parse(await readFile(join(workspace, '.game-studio/package-lock.json'), 'utf8')) }, null, 2));
+      runtimeLock: JSON.parse(await readFile(join(workspace, '.game-forge/package-lock.json'), 'utf8')) }, null, 2));
     console.log(JSON.stringify({ directory, scenario: name, status: 'running' }));
     const version = await runProcess('codex', ['--version']);
     const result = await runProcess('codex', args, { cwd: workspace, timeoutMs: scenario.timeoutMs ?? 900000 });
@@ -178,10 +178,10 @@ async function main() {
       try { events.push(JSON.parse(line)); } catch { eventParseErrors.push(index + 1); }
     }
     const checkpointEvents = added.filter(path => /^production\/session-logs\/events\/[A-Za-z0-9_-]+\.json$/.test(path));
-    const transactionBackups = added.filter(path => /^\.game-studio\/backups\/[a-f0-9-]+\.json$/.test(path));
+    const transactionBackups = added.filter(path => /^\.game-forge\/backups\/[a-f0-9-]+\.json$/.test(path));
     const report = { scenario: name, client: version.stdout.trim(), node: process.version, platform: process.platform, arch: process.arch,
       exitCode: result.exitCode, signal: result.signal, threadId: events.find(event => event.type === 'thread.started')?.thread_id,
-      status: 'not_assessed', behaviorSpec: 'studio-tests/skills/readiness/story-done-codex.md',
+      status: 'not_assessed', behaviorSpec: 'verification/skills/readiness/story-done.md',
       reason: 'Independent review must check actual opened image, every AC/evidence/own-call finding, source tiers, authorization, edits, final verdict versus status, next route and checkpoint. Structural checks and native zero never imply PASS.',
       changed, added, changedLinks, checkpointEvents, transactionBackups, eventParseErrors, hashes, structuralErrors: [] };
     const check = (description, fn) => { try { fn(); } catch (error) { report.structuralErrors.push({ description, message: error.message }); } };

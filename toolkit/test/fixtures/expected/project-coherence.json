@@ -1,0 +1,12 @@
+{
+  "4e9dfa84e2dd497eba6d20c1393c52ff159742c5e6bb6d1dbb66a84f8463cb77": {
+    "status": 0,
+    "stdout": "=== project coherence ===\n[MATCH]       VERSION.md records the installed version at pin time: 4.7.1.stable.official\n[MATCH]       engine.version (4.7.2) agrees with docs/engine-reference/godot/VERSION.md (Godot 4.7)\n[MATCH]       engine.version 4.7.2 matches the installed binary (4.7.9.stable.official)\n[MATCH]       engine.rendering (Compatibility) agrees with project.godot (gl_compatibility)\n[MATCH]       engine.physics (Jolt) — no 2D nodes found under src/ to contradict it\n[NOT CHECKED] command checks — project.yaml declares no commands.build or commands.test\n\nchecked 5 · differs 0 · not checked 1\n\nObservations only — no verdict. 'not checked' is not agreement:\neach line above names why that comparison could not be made.\n",
+    "stderr": ""
+  },
+  "0f58cc3377ff35e7594a92d6acfac99591d21a9256374e4cffadb71e4b4b65a1": {
+    "status": 0,
+    "stdout": "=== project coherence ===\n[MATCH]       VERSION.md records the installed version at pin time: 4.7.1.stable.official\n[MATCH]       engine.version (4.7.2) agrees with docs/engine-reference/godot/VERSION.md (Godot 4.7)\n[NOT CHECKED] declared version vs installed binary — no Godot executable found (commands.test, engine.path, PATH). A probe that could not run has not established absence.\n[NOT CHECKED] rendering — project.godot sets no renderer/rendering_method (Godot then uses its own default, which this script will not guess)\n[MATCH]       engine.physics (Jolt) — no 2D nodes found under src/ to contradict it\n[NOT CHECKED] command checks — project.yaml declares no commands.build or commands.test\n\nchecked 3 · differs 0 · not checked 3\n\nObservations only — no verdict. 'not checked' is not agreement:\neach line above names why that comparison could not be made.\n",
+    "stderr": ""
+  }
+}

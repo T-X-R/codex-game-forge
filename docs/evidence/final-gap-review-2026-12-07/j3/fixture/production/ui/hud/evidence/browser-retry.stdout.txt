@@ -1,9 +1,0 @@
-HARNESS profile ready; starting project-local HTTP listener
-HARNESS local listener ready; discovering installed Chromium
-HARNESS spawning discovered Chromium with disposable profile
-PASS actual HUD mounted with true-only canvas suppression and initial authoritative values
-PASS keyboard Space shows actual +2 by next UI render
-PASS idle adds zero and game action emits no UI cue
-PASS held repeat does not add another gameplay edge
-FAIL blur clears queued UI gameplay intent without held replay
-Harness exit 1; actual assertions 5

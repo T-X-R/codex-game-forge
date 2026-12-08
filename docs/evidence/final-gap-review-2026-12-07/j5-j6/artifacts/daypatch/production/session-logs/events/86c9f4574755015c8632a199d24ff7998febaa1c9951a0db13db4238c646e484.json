@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "type": "checkpoint.saved",
-  "eventId": "86c9f4574755015c8632a199d24ff7998febaa1c9951a0db13db4238c646e484",
-  "operationHash": "86c9f4574755015c8632a199d24ff7998febaa1c9951a0db13db4238c646e484",
-  "previousHash": "missing",
-  "checkpointHash": "bb69f8829659a7aaf96d8ba89744c03eef1ea151028550e9b232f03cf1807e06",
-  "recordedAt": "2026-12-07T11:11:18.274Z"
-}

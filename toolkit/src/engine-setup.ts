@@ -1,6 +1,6 @@
 import { enums, parseConfig, type Json, type Setting } from './config.js';
 import { planConfigSetMany } from './config-write.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { resolveEngineRow } from './engine.js';
 import { deriveSetting } from './config-derived.js';
 import { parseMdSections } from './md-section.js';
@@ -29,12 +29,12 @@ const labels: Record<string, string> = {
   'testing.framework': 'Framework', 'qa.coverage_minimum': 'Minimum Coverage',
 };
 function object(value: Json | undefined, key: string): Record<string, Json> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new StudioError('INVALID_ARGUMENT', `${key} requires a mapping`);
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ForgeError('INVALID_ARGUMENT', `${key} requires a mapping`);
   return value;
 }
 function text(value: Json | undefined, key: string, multiline = false): string {
   if (typeof value !== 'string' || !value.trim() || value === 'null' || value.includes('\0') || (!multiline && /[\r\n]/.test(value))) {
-    throw new StudioError('INVALID_ARGUMENT', `${key} requires a nonempty ${multiline ? '' : 'single-line '}string; quote versions in YAML`);
+    throw new ForgeError('INVALID_ARGUMENT', `${key} requires a nonempty ${multiline ? '' : 'single-line '}string; quote versions in YAML`);
   }
   return value;
 }
@@ -42,36 +42,36 @@ function edits(input: string): [string, string][] {
   const data = (parseConfig(input, 'engine setup input').toJS({ maxAliasCount: 50 }) ?? {}) as Record<string, Json>;
   const engine = object(data.engine, 'engine');
   for (const key of ['name', 'language']) text(engine[key], `engine.${key}`);
-  if (!enums['engine.name']!.includes(engine.name as string)) throw new StudioError('INVALID_ARGUMENT', 'engine.name must be Godot, Unity, Unreal or Web');
+  if (!enums['engine.name']!.includes(engine.name as string)) throw new ForgeError('INVALID_ARGUMENT', 'engine.name must be Godot, Unity, Unreal or Web');
   const unversionedWeb = engine.name === 'Web' && engine.version === null;
   if (!unversionedWeb) text(engine.version, 'engine.version');
   if (!unversionedWeb && (!/^\d[0-9A-Za-z.+_-]*$/.test(engine.version as string) || /(?:^|[.-])[xX](?:$|[.-])/.test(engine.version as string))) {
-    throw new StudioError('INVALID_ARGUMENT', 'engine.version must record an explicit version, not latest, a range or a placeholder');
+    throw new ForgeError('INVALID_ARGUMENT', 'engine.version must record an explicit version, not latest, a range or a placeholder');
   }
   const entries: [string, string][] = [];
   const append = (key: string, value: Json, multiline = false) => entries.push([key, value === null ? 'null' : text(value, key, multiline)]);
   for (const [block, blockValue] of Object.entries(data)) {
-    if (!Object.hasOwn(fields, block)) throw new StudioError('INVALID_ARGUMENT', `Unknown engine setup block: ${block}`);
+    if (!Object.hasOwn(fields, block)) throw new ForgeError('INVALID_ARGUMENT', `Unknown engine setup block: ${block}`);
     for (const [field, value] of Object.entries(object(blockValue, block))) {
       const key = `${block}.${field}`;
-      if (!fields[block]!.includes(field)) throw new StudioError('INVALID_ARGUMENT', `Unknown engine setup field: ${key}`);
+      if (!fields[block]!.includes(field)) throw new ForgeError('INVALID_ARGUMENT', `Unknown engine setup field: ${key}`);
       if ((key === 'specialists.additional' || key === 'platform.targets') && value !== null) {
-        if (!Array.isArray(value)) throw new StudioError('INVALID_ARGUMENT', `${key} requires an array of names`);
+        if (!Array.isArray(value)) throw new ForgeError('INVALID_ARGUMENT', `${key} requires an array of names`);
         value.forEach(item => text(item, key));
         entries.push([key, JSON.stringify(value)]);
       } else if (block === 'commands' && value !== null && typeof value === 'object') {
         const commands = object(value, key);
-        if (!Object.keys(commands).length) throw new StudioError('INVALID_ARGUMENT', `${key} requires at least one OS command`);
+        if (!Object.keys(commands).length) throw new ForgeError('INVALID_ARGUMENT', `${key} requires at least one OS command`);
         for (const [os, command] of Object.entries(commands)) {
-          if (!['windows', 'macos', 'linux', 'default'].includes(os)) throw new StudioError('INVALID_ARGUMENT', `Unknown command OS: ${os}`);
+          if (!['windows', 'macos', 'linux', 'default'].includes(os)) throw new ForgeError('INVALID_ARGUMENT', `Unknown command OS: ${os}`);
           append(`${key}.${os}`, command, true);
         }
       } else if ((block === 'performance' || key === 'qa.coverage_minimum') && value !== null) {
-        if (typeof value !== 'number' || !Number.isFinite(value)) throw new StudioError('INVALID_ARGUMENT', `${key} requires a number or null`);
+        if (typeof value !== 'number' || !Number.isFinite(value)) throw new ForgeError('INVALID_ARGUMENT', `${key} requires a number or null`);
         entries.push([key, String(value)]);
       } else {
         if (['platform.gamepad_support', 'platform.touch_support'].includes(key) && value !== null &&
-            (typeof value !== 'string' || !/^(Full|Partial|None)$/i.test(value))) throw new StudioError('INVALID_ARGUMENT', `${key} requires Full, Partial, None or null`);
+            (typeof value !== 'string' || !/^(Full|Partial|None)$/i.test(value))) throw new ForgeError('INVALID_ARGUMENT', `${key} requires Full, Partial, None or null`);
         append(key, value, block === 'commands');
       }
     }
@@ -95,7 +95,7 @@ function mirror(content: string, values: Map<string, string>, previousEngine: un
   const sections = new Map<string, ReturnType<typeof parseMdSections>['headings'][number]>();
   for (const title of Object.keys(mirrorSections)) {
     const matches = parsed.find(`## ${title}`);
-    if (matches.length > 1) throw new StudioError('FILE_CONFLICT', `Duplicate technical preference section: ${title}`, 4);
+    if (matches.length > 1) throw new ForgeError('FILE_CONFLICT', `Duplicate technical preference section: ${title}`, 4);
     if (matches[0]) sections.set(title, matches[0]);
   }
   const found = new Set<string>();
@@ -108,7 +108,7 @@ function mirror(content: string, values: Map<string, string>, previousEngine: un
     const owner = parsed.headings.filter(h => h.first <= index + 1 && h.last >= index + 1).at(-1);
     const expected = Object.entries(mirrorSections).find(([, labels]) => labels.includes(label))![0];
     if (owner && owner.level >= 2 && owner !== sections.get(expected)) continue;
-    if (found.has(label)) throw new StudioError('FILE_CONFLICT', `Duplicate technical preference label: ${label}`, 4);
+    if (found.has(label)) throw new ForgeError('FILE_CONFLICT', `Duplicate technical preference label: ${label}`, 4);
     found.add(label);
     let value = values.get(label)!;
     let approved = match[3]!, comment = '';
@@ -117,7 +117,7 @@ function mirror(content: string, values: Map<string, string>, previousEngine: un
       const start = commentStart + (index === 0 && content.startsWith('\uFEFF') ? 1 : 0);
       const beforeComment = line.slice(0, start).replace(/^\uFEFF/, '');
       if (parsed.visible[index]!.trimEnd() !== beforeComment.trimEnd()) {
-        throw new StudioError('FILE_CONFLICT', `Reconcile interleaved comment and value text at technical preference label: ${label}`, 4);
+        throw new ForgeError('FILE_CONFLICT', `Reconcile interleaved comment and value text at technical preference label: ${label}`, 4);
       }
       approved = line.slice(match[1]!.length, start).trimEnd();
       comment = match[3]!.slice(approved.length);
@@ -125,7 +125,7 @@ function mirror(content: string, values: Map<string, string>, previousEngine: un
     if (label === 'Language') {
       const both = /^(?:Both\b|GDScript\s*\([^)]*\)\s*,\s*C#\s*\(|GDScript\s*\+\s*C#(?=$|\s|[,;(]))/i.test(approved);
       if (both && (changedLanguage || engine !== 'Godot' || value !== 'GDScript')) {
-        throw new StudioError('FILE_CONFLICT', 'The approved Both language choice needs explicit rich-language reconciliation before changing engine or primary language.', 4);
+        throw new ForgeError('FILE_CONFLICT', 'The approved Both language choice needs explicit rich-language reconciliation before changing engine or primary language.', 4);
       }
       if (!changedLanguage && (both || approved.startsWith(`${value} (`))) value = approved;
     }
@@ -146,7 +146,7 @@ function mirror(content: string, values: Map<string, string>, previousEngine: un
         }));
       if (populatedRouting || nested.some(h => /(?:GDScript|C#|\.gd\b|\.cs\b|\.csproj\b)/i.test(h.title) ||
           parsed.lines.slice(h.first, h.last).some((line, offset) => parsed.prose[h.first + offset] && /(?:\.gd|\.cs|\.csproj)\b/.test(line)))) {
-        throw new StudioError('FILE_CONFLICT', 'Existing per-file language rules need explicit reconciliation before changing engine or primary language.', 4);
+        throw new ForgeError('FILE_CONFLICT', 'Existing per-file language rules need explicit reconciliation before changing engine or primary language.', 4);
       }
     }
   }
@@ -177,7 +177,7 @@ export async function planEngineSetup(root: string, input: string) {
   const configBefore = await readText(await safePath(project, 'project.yaml'));
   const { plan, warnings } = await planConfigSetMany(project, entries);
   const configChange = plan.changes.find(change => change.path === 'project.yaml');
-  if (configChange && configChange.before !== configBefore) throw new StudioError('FILE_CONFLICT', 'project.yaml changed during engine setup planning', 4);
+  if (configChange && configChange.before !== configBefore) throw new ForgeError('FILE_CONFLICT', 'project.yaml changed during engine setup planning', 4);
   const configAfter = configChange?.after ?? configBefore!;
   const document = parseConfig(configAfter, 'project.yaml');
   const config = document.toJS({ maxAliasCount: 50 }) as Record<string, Json>;
@@ -191,7 +191,7 @@ export async function planEngineSetup(root: string, input: string) {
     const unresolvedModule = document.getIn(['engine', 'name']) === 'Unreal' && key === 'test_root' &&
       document.getIn(['engine', key]) == null && directory.state === 'not_assessed';
     if (unresolvedModule) warnings.push(`test_root remains unresolved: ${directory.reason}; configure the actual Unreal module when known.`);
-    else if (!['available', 'missing'].includes(directory.state as string)) throw new StudioError('INVALID_ARGUMENT', `engine.${key}: ${directory.reason}`);
+    else if (!['available', 'missing'].includes(directory.state as string)) throw new ForgeError('INVALID_ARGUMENT', `engine.${key}: ${directory.reason}`);
     if (directory.state === 'missing') warnings.push(`${key} ${directory.value} has not been created; configure its scaffold before running engine operations.`);
   }
   const version = document.getIn(['engine', 'version']);
@@ -204,7 +204,7 @@ export async function planEngineSetup(root: string, input: string) {
       value.forEach(item => text(item, key));
       values.set(label, value.length ? value.join(', ') : 'None');
     } else if ((key.startsWith('performance.') || key === 'qa.coverage_minimum') && value !== null) {
-      if (typeof value !== 'number' || !Number.isFinite(value)) throw new StudioError('INVALID_ARGUMENT', `${key} requires a number or null`);
+      if (typeof value !== 'number' || !Number.isFinite(value)) throw new ForgeError('INVALID_ARGUMENT', `${key} requires a number or null`);
       values.set(label, String(value));
     } else values.set(label, value === null ? '[TO BE CONFIGURED]' : text(value, key));
   }
@@ -212,17 +212,14 @@ export async function planEngineSetup(root: string, input: string) {
     const platform = object(config.platform, 'platform');
     const inputSettings = Object.fromEntries(['targets', 'primary_input', 'gamepad_support', 'touch_support']
       .map(field => [`platform.${field}`, { value: platform[field] ?? null, source: 'project.yaml' }]));
-    const methods = (await deriveSetting('input_methods', inputSettings, project, { project: config,
-      preferences: { values: {}, source: 'unset', input: { methods: null, primary: null } } })).value as Record<string, Json>;
+    const methods = (await deriveSetting('input_methods', inputSettings, project, { project: config })).value as Record<string, unknown>;
     const names: Record<string, string> = { 'keyboard/mouse': 'Keyboard/Mouse', gamepad: 'Gamepad', touch: 'Touch' };
     const selected = methods.methods as string[];
     values.set('Input Methods', selected.length ? selected.map(value => names[value] ?? value).join(', ') : '[TO BE CONFIGURED]');
   }
   const path = 'docs/technical-preferences.md';
   const before = await readText(await safePath(project, path));
-  const legacy = before === null ? await readText(await safePath(project, '.claude/docs/technical-preferences.md')) : null;
-  if (legacy !== null) warnings.push('Preserved the legacy technical preference document as migration input; review its retained notes for obsolete instructions.');
-  const after = mirror(before ?? legacy ?? '# Technical Preferences\n\nProject configuration is recorded in `project.yaml`; this document mirrors its engine choices.\n', values, parseConfig(configBefore ?? '{}', 'project.yaml').getIn(['engine', 'name']),
+  const after = mirror(before ?? '# Technical Preferences\n\nProject configuration is recorded in `project.yaml`; this document mirrors its engine choices.\n', values, parseConfig(configBefore ?? '{}', 'project.yaml').getIn(['engine', 'name']),
     parseConfig(configBefore ?? '{}', 'project.yaml').getIn(['engine', 'language']), document.getIn(['engine', 'name']));
   // Guard both documents even when only one needs new bytes, so a concurrent edit
   // cannot leave the pair inconsistent. Neither file becomes installer-owned.

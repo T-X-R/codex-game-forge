@@ -26,10 +26,10 @@ test('cut and back share original feature numbering and synchronize each story w
     '# Game Brief: Demo\n## Features\n- [ ] B\n- [ ] C\n## Out of scope\n- [-] A · cut: scope (2026-12-03)\n');
   assert.deepEqual(result.mapping, [['cut', '1', 'A', 'scope'], ['num', '2', '1'], ['back', 'C', '2']]);
   const cut = editStory(story('Brief MVP feature 1'), result.mapping, 'a.md', on);
-  assert.equal(cut.after, story('Brief Out of scope: A', `Blocked — BLOCKED: cut by game-studio-cut ${on}: scope`));
+  assert.equal(cut.after, story('Brief Out of scope: A', `Blocked — BLOCKED: cut by game-forge-cut ${on}: scope`));
   const renumbered = editStory(story('Brief MVP feature 2', 'In Progress'), result.mapping, 'b.md', on);
   assert.equal(renumbered.after, story('Brief MVP feature 1', 'In Progress'));
-  const restored = editStory(story('Brief Out of scope: C', 'Blocked — BLOCKED: cut by game-studio-cut'), result.mapping, 'c.md', on);
+  const restored = editStory(story('Brief Out of scope: C', 'Blocked — BLOCKED: cut by game-forge-cut'), result.mapping, 'c.md', on);
   assert.equal(restored.after, story('Brief MVP feature 2'));
   assert.equal(editStory(story('TR-combat-001'), result.mapping, 'unrelated.md', on), null);
 });

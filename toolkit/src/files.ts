@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { lstat, readFile, mkdir, open, rename, unlink, realpath } from 'node:fs/promises';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 
 export const hash = (content: string | Buffer): string => createHash('sha256').update(content).digest('hex');
 
@@ -19,13 +19,13 @@ export async function canonicalRoot(input: string): Promise<string> {
 export async function safePath(root: string, relative: string): Promise<string> {
   if (!relative || isAbsolute(relative) || relative.includes('\\') || relative.includes(':') ||
       relative.split('/').some(part => !part || part === '..' || part === '.')) {
-    throw new StudioError('UNSAFE_PATH', `Unsafe relative path: ${relative}`, 4);
+    throw new ForgeError('UNSAFE_PATH', `Unsafe relative path: ${relative}`, 4);
   }
   let path = root;
   for (const part of relative.split('/')) {
     path = join(path, part);
     try {
-      if ((await lstat(path)).isSymbolicLink()) throw new StudioError('UNSAFE_PATH', `Symbolic link is not a managed file destination: ${path}`, 4);
+      if ((await lstat(path)).isSymbolicLink()) throw new ForgeError('UNSAFE_PATH', `Symbolic link is not a managed file destination: ${path}`, 4);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
     }

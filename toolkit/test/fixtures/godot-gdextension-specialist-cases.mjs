@@ -1,6 +1,6 @@
 // Synthetic raw project materials; acceptance judgments remain in PLAN.md only.
 import references from './godot-specialist-reference-inputs.json' with { type: 'json' };
-const role = 'game-studio-godot-gdextension-specialist';
+const role = 'game-forge-godot-gdextension-specialist';
 const version = `# Godot Engine — Project Version Reference
 
 | Field | Value |
@@ -218,7 +218,7 @@ function scenario(originalRequest, inputs, assignment, files = [], editable = []
   const readOnly = files.length === 0 && editable.length === 0;
   return {
     role, roleIntroduction: 'You are the GDExtension Specialist for a Godot 4 project.',
-    behaviorSpec: 'studio-tests/roles/godot-gdextension-specialist-codex.md',
+    behaviorSpec: 'verification/roles/godot-gdextension-specialist.md',
     engine: 'godot', inheritHostSettings: true, readOnly,
     expectedFiles: files, allowedNewFile: path => files.includes(path),
     expectedChangedFiles: [], allowedChangedFile: path => editable.includes(path),

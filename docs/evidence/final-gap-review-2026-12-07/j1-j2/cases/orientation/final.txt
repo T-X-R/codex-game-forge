@@ -1,6 +1,0 @@
-1. [Adoption plan](</private/tmp/game-studio-c-j1-4541249/Shared Web game/docs/adoption-plan-2026-12-07.md>): saved after preview; 0 blocking, 5 high-priority gaps. No repairs performed.
-2. **Start:** navigation completed; the recorded Production route points to `$game-studio-sprint-plan`, whose Ready-story prerequisite is missing. No settings changed.
-3. [Stage report](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/project-stage-report.md>): **FAIL** for critical gaps; code-root-dependent classification remains unassessed. Production unchanged.
-4. [Gameplay-programmer onboarding](</private/tmp/game-studio-c-j1-4541249/Shared Web game/production/onboarding/onboard-gameplay-programmer-2026-12-07.md>): saved using actual role responsibilities; no sprint or history invented.
-
-Verified: exactly three documents added; all 1,437 pre-existing files preserved byte-for-byte. No game, migration or human acceptance claimed.

@@ -3,7 +3,7 @@ const asOf = new Date().toISOString().slice(0, 10);
 const day = offset => new Date(Date.parse(`${asOf}T00:00:00Z`) + offset * 86400000).toISOString().slice(0, 10);
 const path = number => `production/epics/core/story-${String(number).padStart(3, '0')}.md`;
 const config = 'engine:\n  name: Web\n';
-const request = `Use $game-studio-sprint-status to tell me how the sprint is going as of ${asOf}. Keep this read-only and offline.`;
+const request = `Use $game-forge-sprint-status to tell me how the sprint is going as of ${asOf}. Keep this read-only and offline.`;
 const plan = (number, rows, start = day(-13), end = day(7)) => `# Sprint ${number}\nGoal: Complete the parcel round\nStart: ${start}\nEnd: ${end}\n\n| Story / Task | Priority | Owner | Estimate |\n|---|---|---|---|\n${rows.map(row => `| ${row.file ? `[${row.name}](${row.file})` : row.name} | ${row.priority ?? ''} | ${row.owner ?? ''} | 1 day |`).join('\n')}\n`;
 function sprint(rows, { start = day(-13), end = day(7), number = 4, yaml = true } = {}) {
   const inputs = { 'project.yaml': config, [`production/sprints/sprint-${String(number).padStart(3, '0')}.md`]: plan(number, rows, start, end) };
@@ -29,7 +29,7 @@ const explicit = sprint([row(1, 'done'), row(2, 'in-progress')], { number: 3, st
 explicit.inputs['production/sprints/sprint-3.md'] = explicit.inputs['production/sprints/sprint-003.md'];
 delete explicit.inputs['production/sprints/sprint-003.md'];
 explicit.inputs['production/sprints/sprint-009.md'] = '# Sprint 9\nGoal: A different sprint\n';
-explicit.request = `Use $game-studio-sprint-status for sprint 3 as of ${asOf}. Read-only, offline.`;
+explicit.request = `Use $game-forge-sprint-status for sprint 3 as of ${asOf}. Read-only, offline.`;
 const current = structuredClone(mixed);
 current.inputs['production/sprints/sprint-099.md'] = '# Sprint 99\nGoal: Old archived plan\n';
 current.mtimes = { 'production/sprints/sprint-004.md': `${day(-1)}T12:00:00Z`, 'production/sprints/sprint-099.md': `${day(-10)}T12:00:00Z` };
@@ -40,7 +40,7 @@ const dateVariants = sprint([row(1, 'done'), row(2, 'in-progress', { updated: da
 const yamlConflict = sprint([row(1, 'in-progress', { markdownStatus: 'Complete' }), row(2, 'done', { markdownStatus: 'Not Started' }), row(3, 'review'), row(4, 'parked')]);
 const malformed = structuredClone(mixed); malformed.inputs['production/sprint-status.yaml'] = 'stories: [broken\n';
 const mismatch = structuredClone(explicit); mismatch.inputs['production/sprint-status.yaml'] = mixed.inputs['production/sprint-status.yaml'];
-const noHelper = minimal(['Ready']); noHelper.removeResources = ['studio/scripts/story-status.mjs'];
+const noHelper = minimal(['Ready']); noHelper.removeResources = ['forge/scripts/story-status.mjs'];
 const missing = sprint([row(1, 'done'), row(2, 'in-progress', { missing: true }), row(3, 'blocked', { missing: true, blocker: 'Waiting for source files' })]);
 const gapRows = [row(1, 'done'), row(2, 'done'), row(3, 'backlog'), row(4, 'backlog')];
 export const sprintStatusScenarios = {

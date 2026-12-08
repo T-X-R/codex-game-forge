@@ -11,7 +11,7 @@ import { runProcess } from '../dist/process.js';
 import { safePath } from '../dist/files.js';
 import { uiScenarios, mutable, allowedNew } from './fixtures/ui-programmer-cases.mjs';
 
-const roleName = 'game-studio-ui-programmer';
+const roleName = 'game-forge-ui-programmer';
 const rolePath = `.codex/agents/${roleName}.toml`;
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -37,8 +37,8 @@ async function snapshot(workspace) {
   return { files, symlinks };
 }
 async function engineEvidence(expected, required) {
-  const executable = process.env.GAME_STUDIO_GODOT;
-  if (!executable) return { status: required ? 'not_assessed' : 'not_requested', reason: 'GAME_STUDIO_GODOT is not set; no editor is installed or downloaded by this host.' };
+  const executable = process.env.GAME_FORGE_GODOT;
+  if (!executable) return { status: required ? 'not_assessed' : 'not_requested', reason: 'GAME_FORGE_GODOT is not set; no editor is installed or downloaded by this host.' };
   let actualPath;
   try { actualPath = await realpath(executable); }
   catch (error) { if (error.code !== 'ENOENT') throw error; return { status: 'not_assessed', executable, reason: 'Configured editor path is missing.' }; }
@@ -69,7 +69,7 @@ async function freeze(workspace, expected, destination) {
   assert.deepEqual((await snapshot(destination)).files, expected.files);
 }
 async function nativeRun({ directory, workspace, scenarioName, scenario, before, engine, packageIntegrity, prompt, resume }) {
-  const profile = `game-studio-ui-${randomUUID()}`;
+  const profile = `game-forge-ui-${randomUUID()}`;
   const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
   await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
   try {
@@ -124,7 +124,7 @@ async function nativeRun({ directory, workspace, scenarioName, scenario, before,
 async function fresh(name) {
   assert.ok(Object.hasOwn(uiScenarios, name), `Choose ${Object.keys(uiScenarios).join(', ')}`);
   const scenario = uiScenarios[name];
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-ui-role-')));
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-ui-role-')));
   await writeJson(directory, 'inputs.json', scenario.inputs);
   const engine = await engineEvidence(scenario.expectedVersion, scenario.needsEngine);
   await writeJson(directory, 'engine-preflight.json', engine);
@@ -138,7 +138,7 @@ async function fresh(name) {
   const [packed] = json(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
   const archive = join(directory, packed.filename);
   run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-  const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+  const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
   const workspace = join(directory, 'UI game 测试');
   run(cli, ['init', workspace, '--engine', 'godot', '--json']);
   run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
@@ -187,7 +187,7 @@ async function resumeQuestion(source, parentPath, childPath) {
   assert.deepEqual(child.context, parent.context, 'Original child did not inherit model/permissions');
   const engine = await engineEvidence(scenario.expectedVersion, true);
   if (engine.status !== 'available') { console.log(JSON.stringify(engine)); process.exitCode = 3; return; }
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-ui-answer-')));
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-ui-answer-')));
   await writeJson(directory, 'before.json', before); await writeJson(directory, 'engine-preflight.json', engine);
   await freeze(workspace, before, join(directory, 'before-workspace'));
   const sourceHashes = {};
@@ -215,7 +215,7 @@ async function observe(source) {
   assert.ok(before.files['src/ui/inventory_screen.tscn'], 'No actual UI scene to observe');
   const engine = await engineEvidence(uiScenarios[fixture.scenario].expectedVersion, true);
   if (engine.status !== 'available') { console.log(JSON.stringify(engine)); process.exitCode = 3; return; }
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-ui-observation-')));
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-ui-observation-')));
   await writeJson(directory, 'before.json', before);
   await freeze(workspace, before, join(directory, 'before-workspace'));
   const sourceHashes = {};

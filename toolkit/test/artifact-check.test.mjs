@@ -22,7 +22,7 @@ async function fixture(t) {
 
 test('artifact scan uses the packaged catalog and reports full phase denominators without inventing verdicts', async t => {
   const { write, run } = await fixture(t);
-  await write('studio/docs/workflow-catalog.yaml', 'phases: {}');
+  await write('forge/docs/workflow-catalog.yaml', 'phases: {}');
   const result = run();
   assert.equal(result.status, 0, result.stdout);
   const data = result.body.data;
@@ -34,12 +34,12 @@ test('artifact scan uses the packaged catalog and reports full phase denominator
   assert.ok(data.counts.noCheck > 0);
   assert.equal(step(data, 'concept', 'game-concept').status, 'ABSENT');
   assert.equal(step(data, 'concept', 'engine-setup').status, 'PRESENT');
-  assert.equal(step(data, 'concept', 'engine-setup').command, '$game-studio-setup-engine');
+  assert.equal(step(data, 'concept', 'engine-setup').command, '$game-forge-setup-engine');
   assert.equal(step(data, 'production', 'implement').status, 'NO_CHECK');
   assert.match(step(data, 'production', 'implement').details.note, /In Progress/);
 });
 
-test('minimal path scans only its five steps and engine alternatives handle quotes, real tabs and placeholders', async t => {
+test('minimal path scans only its five steps and engine settings use the YAML declaration', async t => {
   const { root, write, run } = await fixture(t);
   await write('project.yaml', 'engine:\n  name:\t"Godot"\n');
   const inspect = () => run('--path', 'minimal');
@@ -54,8 +54,7 @@ test('minimal path scans only its five steps and engine alternatives handle quot
   const preference = '- **Engine**: Godot 4.7\n';
   await write('docs/technical-preferences.md', preference);
   const engine = step(inspect().body.data, 'minimal', 'engine-setup');
-  assert.equal(engine.status, 'PRESENT');
-  assert.equal(engine.details.alternative, 2);
+  assert.equal(engine.status, 'ABSENT');
   assert.equal(await readFile(join(root, 'docs/technical-preferences.md'), 'utf8'), preference);
 });
 

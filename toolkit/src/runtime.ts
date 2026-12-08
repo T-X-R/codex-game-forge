@@ -6,48 +6,48 @@ import { metadata } from './metadata.js';
 import { resourcePath } from './resources.js';
 import { exists } from './project.js';
 import { readText, safePath, atomicWrite, hash } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { lockInstallation } from './install.js';
 
 export async function runtimeFiles(): Promise<Record<string, string>> {
   return {
-    '.game-studio/package.json': `${JSON.stringify({ name: 'game-studio-project-runtime', private: true,
+    '.game-forge/package.json': `${JSON.stringify({ name: 'game-forge-project-runtime', private: true,
       dependencies: { [metadata.name]: metadata.version } }, null, 2)}\n`,
-    '.game-studio/run.cjs': await readFile(await resourcePath('studio/codex/run.cjs.template'), 'utf8'),
+    '.game-forge/run.cjs': await readFile(await resourcePath('forge/codex/run.cjs.template'), 'utf8'),
   };
 }
 
 export interface RuntimePointer { schemaVersion: 1; version: string; directory: string; archiveHash: string }
 export async function runtimeLocation(project: string, expectedVersion: string) {
-  const content = await readText(await safePath(project, '.game-studio/runtime.json'));
-  if (content === null) return { relative: '.game-studio', pointer: null };
+  const content = await readText(await safePath(project, '.game-forge/runtime.json'));
+  if (content === null) return { relative: '.game-forge', pointer: null };
   let pointer: RuntimePointer;
   try {
     pointer = JSON.parse(content);
     if (pointer.schemaVersion !== 1 || pointer.version !== expectedVersion ||
         !/^runtimes\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pointer.directory) ||
         !/^[a-f0-9]{64}$/.test(pointer.archiveHash)) throw new Error();
-  } catch { throw new StudioError('INVALID_INSTALLATION', 'Invalid active runtime generation; preserve its pointer and recover the installation', 4); }
-  return { relative: `.game-studio/${pointer.directory}`, pointer };
+  } catch { throw new ForgeError('INVALID_INSTALLATION', 'Invalid active runtime generation; preserve its pointer and recover the installation', 4); }
+  return { relative: `.game-forge/${pointer.directory}`, pointer };
 }
 
 export async function installationBusy(project: string) {
   for (const path of ['install.lock', 'transaction.json', 'recovery.lock']) {
-    if (await readText(await safePath(project, `.game-studio/${path}`)) !== null) return true;
+    if (await readText(await safePath(project, `.game-forge/${path}`)) !== null) return true;
   }
   return false;
 }
 
 export async function inspectRuntime(project: string, holdingInstallLock = false) {
   if (!holdingInstallLock && await installationBusy(project)) return { state: 'installing', expectedVersion: null, installedVersion: null, entry: null, runtimeRoot: null };
-  const packagePath = await safePath(project, '.game-studio/package.json');
+  const packagePath = await safePath(project, '.game-forge/package.json');
   const content = await readText(packagePath);
   if (content === null) return { state: 'unattached', expectedVersion: null, installedVersion: null, entry: null, runtimeRoot: null };
   let expectedVersion: string;
   try {
     expectedVersion = JSON.parse(content).dependencies[metadata.name];
     if (typeof expectedVersion !== 'string' || !/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(expectedVersion)) throw new Error();
-  } catch { throw new StudioError('INVALID_INSTALLATION', 'Runtime package must pin an exact toolkit version', 4); }
+  } catch { throw new ForgeError('INVALID_INSTALLATION', 'Runtime package must pin an exact toolkit version', 4); }
   const location = await runtimeLocation(project, expectedVersion);
   const runtimeRoot = await safePath(project, location.relative);
   const root = await safePath(project, `${location.relative}/node_modules/${metadata.name}`);
@@ -56,13 +56,13 @@ export async function inspectRuntime(project: string, holdingInstallLock = false
     const generation = await readText(join(runtimeRoot, 'package.json'));
     try {
       if (generation === null || JSON.parse(generation).dependencies?.[metadata.name] !== expectedVersion) throw new Error();
-    } catch { throw new StudioError('INVALID_INSTALLATION', 'Active runtime generation does not match the project pin; no legacy fallback is allowed', 4); }
+    } catch { throw new ForgeError('INVALID_INSTALLATION', 'Active runtime generation does not match the project pin', 4); }
   }
   const installed = await readText(join(root, 'package.json'));
   if (installed === null) return { state: 'missing', expectedVersion, installedVersion: null, entry, runtimeRoot };
   let value;
   try { value = JSON.parse(installed); }
-  catch { throw new StudioError('INVALID_INSTALLATION', 'Malformed installed toolkit package', 4); }
+  catch { throw new ForgeError('INVALID_INSTALLATION', 'Malformed installed toolkit package', 4); }
   const state = value.name !== metadata.name || value.version !== expectedVersion ? 'mismatch'
     : await exists(entry) ? 'ready' : 'missing';
   return { state, expectedVersion, installedVersion: value.version, entry, runtimeRoot };
@@ -90,12 +90,12 @@ export async function npmPath(): Promise<string> {
       if (!['ENOENT', 'ENOTDIR', 'EACCES', 'ELOOP'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
     }
   }
-  throw new StudioError('DEPENDENCY_MISSING', 'npm-cli.js is required; install npm alongside Node or make its installation available on PATH', 3);
+  throw new ForgeError('DEPENDENCY_MISSING', 'npm-cli.js is required; install npm alongside Node or make its installation available on PATH', 3);
 }
 
 export async function restoreRuntime(project: string, archive?: string, dryRun = false, offline = false) {
-  if (await installationBusy(project)) throw new StudioError('INSTALL_LOCKED', 'Wait for installation or run game-forge recover after its writer exits', 4);
-  if ((await inspectRuntime(project)).state === 'unattached') throw new StudioError('NEEDS_INPUT', 'Attach this project before restoring its runtime', 4);
+  if (await installationBusy(project)) throw new ForgeError('INSTALL_LOCKED', 'Wait for installation or run game-forge recover after its writer exits', 4);
+  if ((await inspectRuntime(project)).state === 'unattached') throw new ForgeError('NEEDS_INPUT', 'Attach this project before restoring its runtime', 4);
   if (dryRun) return restoreUnlocked(project, archive, true, offline);
   const release = await lockInstallation(project);
   try { return await restoreUnlocked(project, archive, false, offline); }
@@ -104,13 +104,13 @@ export async function restoreRuntime(project: string, archive?: string, dryRun =
 
 async function restoreUnlocked(project: string, archive?: string, dryRun = false, offline = false) {
   const runtime = await inspectRuntime(project, !dryRun);
-  if (runtime.state === 'unattached') throw new StudioError('NEEDS_INPUT', 'Attach this project before restoring its runtime', 4);
+  if (runtime.state === 'unattached') throw new ForgeError('NEEDS_INPUT', 'Attach this project before restoring its runtime', 4);
   const location = await runtimeLocation(project, runtime.expectedVersion!);
   const root = await safePath(project, location.relative);
   const lock = await safePath(project, `${location.relative}/package-lock.json`);
   const locked = await exists(lock);
-  if (archive && locked) throw new StudioError('FILE_CONFLICT', 'A runtime lock already exists; restore it without --archive', 4);
-  if (!locked && !archive && metadata.private) throw new StudioError('DEPENDENCY_MISSING', 'This build is distributed as a GitHub archive. For the first restore, supply --archive /path/to/game-studio.tgz.', 3);
+  if (archive && locked) throw new ForgeError('FILE_CONFLICT', 'A runtime lock already exists; restore it without --archive', 4);
+  if (!locked && !archive && metadata.private) throw new ForgeError('DEPENDENCY_MISSING', 'This build is distributed as a GitHub archive. For the first restore, supply --archive /path/to/game-forge.tgz.', 3);
   const args = [locked ? 'ci' : 'install', '--ignore-scripts', '--no-audit', '--no-fund'];
   if (archive) args.push(join(root, 'runtime.tgz'));
   if (offline) args.push('--offline');
@@ -123,29 +123,29 @@ async function restoreUnlocked(project: string, archive?: string, dryRun = false
   if (archive) {
     const target = await safePath(project, `${location.relative}/runtime.tgz`);
     const content = await readFile(resolve(archive));
-    if (location.pointer && hash(content) !== location.pointer.archiveHash) throw new StudioError('FILE_CONFLICT', 'Archive differs from this runtime generation', 4);
+    if (location.pointer && hash(content) !== location.pointer.archiveHash) throw new ForgeError('FILE_CONFLICT', 'Archive differs from this runtime generation', 4);
     if (await exists(target)) {
-      if (!(await readFile(target)).equals(content)) throw new StudioError('FILE_CONFLICT', 'Project runtime.tgz differs from the selected archive', 4);
+      if (!(await readFile(target)).equals(content)) throw new ForgeError('FILE_CONFLICT', 'Project runtime.tgz differs from the selected archive', 4);
     } else await writeFile(target, content, { flag: 'wx' });
   }
   try {
     const execution = await runProcess(process.execPath, [await npmPath(), ...args], { cwd: root, timeoutMs: 120_000,
       env: { ...process.env, npm_config_ignore_scripts: 'true' } });
-    if (execution.exitCode !== 0) throw new StudioError('RESTORE_FAILED',
+    if (execution.exitCode !== 0) throw new ForgeError('RESTORE_FAILED',
       `npm restore exited ${execution.exitCode}: ${(execution.stderr || execution.stdout).slice(0, 1000)}`,
       [124, 130].includes(execution.exitCode) ? execution.exitCode : 3);
   } catch (error) {
-    if (error instanceof StudioError && [124, 130].includes(error.exitCode)) throw error;
-    throw new StudioError('RESTORE_FAILED', `npm could not restore the project runtime: ${(error as Error).message.slice(0, 1000)}`, 3);
+    if (error instanceof ForgeError && [124, 130].includes(error.exitCode)) throw error;
+    throw new ForgeError('RESTORE_FAILED', `npm could not restore the project runtime: ${(error as Error).message.slice(0, 1000)}`, 3);
   } finally { if (await readText(packagePath) !== original) await atomicWrite(packagePath, original); }
   if (archive) {
     const value = JSON.parse((await readText(lock))!);
     value.packages[''].dependencies = JSON.parse(original).dependencies;
-    if (!value.packages[`node_modules/${metadata.name}`]) throw new StudioError('RUNTIME_MISMATCH', 'Archive did not install the expected toolkit package', 4);
+    if (!value.packages[`node_modules/${metadata.name}`]) throw new ForgeError('RUNTIME_MISMATCH', 'Archive did not install the expected toolkit package', 4);
     value.packages[`node_modules/${metadata.name}`].resolved = 'file:runtime.tgz';
     await atomicWrite(lock, `${JSON.stringify(value, null, 2)}\n`);
   }
-  if ((await inspectRuntime(project, true)).state !== 'ready') throw new StudioError('RUNTIME_MISMATCH', 'Restored archive does not match the project version pin', 4);
+  if ((await inspectRuntime(project, true)).state !== 'ready') throw new ForgeError('RUNTIME_MISMATCH', 'Restored archive does not match the project version pin', 4);
   return plan;
 }
 

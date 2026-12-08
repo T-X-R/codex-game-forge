@@ -13,7 +13,7 @@ try { await access(output); throw new Error('Independent evidence already exists
 catch (error) { if (error.code !== 'ENOENT') throw error; }
 const report = JSON.parse(await readFile(join(directory, 'report.json'), 'utf8'));
 assert.ok(['gameplay-implement', 'gameplay-minimal'].includes(report.scenario));
-assert.equal(report.role, 'game-studio-gameplay-programmer');
+assert.equal(report.role, 'game-forge-gameplay-programmer');
 assert.equal(report.exitCode, 0); assert.deepEqual(report.changed, []); assert.deepEqual(report.outsideScope, []);
 const workspace = join(directory, 'QA game 测试');
 const source = join(workspace, 'src/combo.mjs');

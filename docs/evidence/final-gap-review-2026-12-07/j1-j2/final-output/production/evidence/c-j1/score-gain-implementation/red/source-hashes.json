@@ -1,8 +1,0 @@
-{
-  "prototypes/imported/rules.js": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c",
-  "tests/scoring.test.mjs": "e09bfd83bb490230b28f476cbaee4dfd9f3d1546aa454cec23d4db170b418b67",
-  "prototypes/imported/index.html": "633d2ee8358cc5088bbef6f79645f0d66065bc97146f26e365420f7221afaf55",
-  "prototypes/imported/config.js": "a5ebd91784d3b13dae770f9b13ac166f7a8c580c97dc70aee1c6b1996cefd114",
-  "prototypes/imported/tune.js": "37055da7d31dbf517245cefa7135559ea855231a64d3dbcd196d3cb86335de91",
-  "src/rules.js": "73efa08ffa3a72e4088ba4a3ae7dbc6a5f2515fe96481ba54dfe948c52a5d78c"
-}

@@ -3,7 +3,7 @@
 Resolve the internal resource through the restored project runtime:
 
 ```sh
-node .game-studio/run.cjs resource path studio/scripts/story-status.mjs --json
+node .game-forge/run.cjs resource path forge/scripts/story-status.mjs --json
 node <returned-path> --project <game-root>
 ```
 

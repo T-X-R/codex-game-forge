@@ -1,9 +1,0 @@
-Completed sequentially:
-
-1. **Balance — CONCERNS.** `ceil(20/6) = 4` hits; JSON specifies 5, a 25% mismatch. After three hits, health is 2. DPS and elapsed defeat time remain unknown. [Saved report](/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game/design/balance/balance-check-combat-2026-12-07.md).
-
-2. **Security — NOT ASSESSED overall.** The native security engineer reported **SEC-001, MEDIUM**: dynamic execution at `src/j4/insecure-save-fixture.js:2`. Missing Web references and persistence integration prevent complete coverage. Nothing was executed or remediated. [Saved report](/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game/production/security/security-audit-2026-12-07-save.md).
-
-3. **Tech debt — COMPLETE.** Added **TD-008**, Performance, S, Med, Open, Backlog, Priority `—`, with your exact WHY. Register totals are **2 items / 2 S**; TD-007 is preserved verbatim. [Saved record](/private/tmp/game-studio-c-j4-roles-s1fkgoy4/Game/docs/tech-debt-register.md:8).
-
-Verified named code and tuning inputs unchanged. Rerun balance and security checks after future fixes.

@@ -1,5 +1,5 @@
 import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { hash, safePath } from './files.js';
 
 type Format = 'junit' | 'nunit' | 'unreal' | 'text';
@@ -10,7 +10,7 @@ interface Tag { name: string; attributes: Record<string, string>; closing: boole
 interface Parsed { results: Observation[]; noId: number; unrecognized: { value: string; count: number }[] }
 export interface FlakinessOptions { format?: string; runs?: boolean; all?: boolean }
 const compare = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
-const malformed = (reason: string): never => { throw new StudioError('INVALID_RESULT_FILE', reason, 3); };
+const malformed = (reason: string): never => { throw new ForgeError('INVALID_RESULT_FILE', reason, 3); };
 
 function decode(value: string): string {
   return value.replace(/&([^;\s]*);|&/g, (whole, entity: string | undefined) => {
@@ -164,9 +164,9 @@ function classify(pass: number, fail: number): { tier: Tier; rule: string } {
 /** Raw observations only: source revision and independent-run identity require external evidence. */
 export async function readFlakinessStats(project: string, files: string[] = [], options: FlakinessOptions = {}) {
   const requested = options.format ?? 'auto';
-  if (!['auto', 'junit', 'nunit', 'unreal', 'text'].includes(requested)) throw new StudioError('INVALID_ARGUMENT', '--format must be auto, junit, nunit, unreal or text');
+  if (!['auto', 'junit', 'nunit', 'unreal', 'text'].includes(requested)) throw new ForgeError('INVALID_ARGUMENT', '--format must be auto, junit, nunit, unreal or text');
   const root = await realpath(project);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Flakiness project root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Flakiness project root must be a directory');
   const paths = [...files], scan: { path: string; present: boolean }[] = [];
   const visit = async (path: string): Promise<void> => {
     const absolute = await safePath(root, path), info = await lstat(absolute);
@@ -184,7 +184,7 @@ export async function readFlakinessStats(project: string, files: string[] = [], 
     }
     paths.sort(compare);
   }
-  if (!paths.length) throw new StudioError('NO_RESULT_FILES', 'No result files under test-results/, reports/ or Saved/Logs/; provide result paths', 3);
+  if (!paths.length) throw new ForgeError('NO_RESULT_FILES', 'No result files under test-results/, reports/ or Saved/Logs/; provide result paths', 3);
   const tests = new Map<string, { id: string; pass: number; fail: number; skip: number; pattern: string }>();
   const runs: { index: number; path: string; format: Format; results: number; pass: number; fail: number; skip: number; noId: number }[] = [];
   const duplicates: { path: string; id: string; occurrences: number }[] = [];
@@ -194,11 +194,11 @@ export async function readFlakinessStats(project: string, files: string[] = [], 
     const absolute = await safePath(root, path);
     let text: string;
     try {
-      if (!(await lstat(absolute)).isFile()) throw new StudioError('INVALID_ARGUMENT', `Result path is not a regular file: ${path}`);
+      if (!(await lstat(absolute)).isFile()) throw new ForgeError('INVALID_ARGUMENT', `Result path is not a regular file: ${path}`);
       text = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(absolute));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new StudioError('RESULT_FILE_MISSING', `Missing result file: ${path}`, 3);
-      if (error instanceof TypeError) throw new StudioError('INVALID_RESULT_FILE', `Invalid UTF-8 result file: ${path}`, 3);
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new ForgeError('RESULT_FILE_MISSING', `Missing result file: ${path}`, 3);
+      if (error instanceof TypeError) throw new ForgeError('INVALID_RESULT_FILE', `Invalid UTF-8 result file: ${path}`, 3);
       throw error;
     }
     const fingerprint = hash(text), previous = contents.get(fingerprint);
@@ -212,7 +212,7 @@ export async function readFlakinessStats(project: string, files: string[] = [], 
     let parsed: Parsed;
     try { parsed = parse(requested === 'auto' && format === 'text' ? detectable : text, format); }
     catch (error) {
-      if (error instanceof StudioError) throw new StudioError(error.code, `${path}: ${error.message}`, error.exitCode);
+      if (error instanceof ForgeError) throw new ForgeError(error.code, `${path}: ${error.message}`, error.exitCode);
       throw error;
     }
     const run = { index: runs.length + 1, path, format, results: parsed.results.length, pass: 0, fail: 0, skip: 0, noId: parsed.noId };

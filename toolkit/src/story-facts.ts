@@ -1,6 +1,6 @@
 import { readFile, readdir, realpath, stat } from 'node:fs/promises';
 import { safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { parseDocument } from 'yaml';
 
 type State = 'COMPLETE' | 'IN_REVIEW' | 'IN_PROGRESS' | 'TODO' | 'BLOCKED' | 'OTHER' | 'NO_STATUS';
@@ -109,7 +109,7 @@ function parseStory(path: string, text: string, sprintStatus: string | null, opt
 
 export async function readStoryFacts(input: string, options: Options = {}): Promise<StoryFactsResult> {
   const scope = options.scope ?? 'all';
-  if (!['all', 'sprint', 'paths'].includes(scope) || !['coarse', 'balanced', 'fine'].includes(options.granularity ?? 'coarse')) throw new StudioError('INVALID_ARGUMENT', 'Invalid story scope or granularity');
+  if (!['all', 'sprint', 'paths'].includes(scope) || !['coarse', 'balanced', 'fine'].includes(options.granularity ?? 'coarse')) throw new ForgeError('INVALID_ARGUMENT', 'Invalid story scope or granularity');
   const root = await realpath(input), result: StoryFactsResult = { qualityAssessed: false,
     scope: scope === 'all' ? 'production/epics/**/story-*.md' : scope === 'sprint' ? 'production/sprint-status.yaml' : 'paths',
     stories: [], lint: [], lintEnabled: options.lint ?? false, missingPaths: [], counts: Object.fromEntries(states.map(s => [s, 0])) as Record<State, number>, sprintMissing: false, exitCode: 0 };
@@ -130,11 +130,11 @@ export async function readStoryFacts(input: string, options: Options = {}): Prom
     try { text = await readFile(await safePath(root, 'production/sprint-status.yaml'), 'utf8'); }
     catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; result.sprintMissing = true; result.exitCode = 3; return result; }
     const document = parseDocument(text);
-    if (document.errors.length) throw new StudioError('INVALID_SPRINT', `Cannot parse production/sprint-status.yaml: ${document.errors[0]!.message}`, 1);
+    if (document.errors.length) throw new ForgeError('INVALID_SPRINT', `Cannot parse production/sprint-status.yaml: ${document.errors[0]!.message}`, 1);
     let plan;
     try { plan = document.toJS(); }
-    catch (error) { throw new StudioError('INVALID_SPRINT', `Cannot convert production/sprint-status.yaml: ${(error as Error).message}`, 1); }
-    const invalid = () => new StudioError('INVALID_SPRINT', 'Sprint plan must be a mapping with a stories array of file paths and optional string statuses', 1);
+    catch (error) { throw new ForgeError('INVALID_SPRINT', `Cannot convert production/sprint-status.yaml: ${(error as Error).message}`, 1); }
+    const invalid = () => new ForgeError('INVALID_SPRINT', 'Sprint plan must be a mapping with a stories array of file paths and optional string statuses', 1);
     if (!plan || typeof plan !== 'object' || Array.isArray(plan)) throw invalid();
     if (plan.stories !== undefined && !Array.isArray(plan.stories)) throw invalid();
     for (const entry of plan.stories ?? []) {

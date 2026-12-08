@@ -1,3 +1,0 @@
-Error: 960 exploration safe insets/clear center/no overlap
-    at check (file://fixture/tests/ui-browser.mjs:18:25)
-    at file://fixture/tests/ui-browser.mjs:159:7

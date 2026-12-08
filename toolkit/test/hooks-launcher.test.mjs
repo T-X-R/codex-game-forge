@@ -10,8 +10,8 @@ const success = output => ({ schemaVersion: 1, command: 'hooks dispatch', status
 async function fixture(t, scenario = { reply: success({}) }) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'studio-hook-launcher-')));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const state = join(root, '.game-studio'); await mkdir(state);
-  const launcher = join(state, 'hook.cjs'); await writeFile(launcher, await readFile(await resourcePath('studio/codex/hook.cjs.template')));
+  const state = join(root, '.game-forge'); await mkdir(state);
+  const launcher = join(state, 'hook.cjs'); await writeFile(launcher, await readFile(await resourcePath('forge/codex/hook.cjs.template')));
   await writeFile(join(state, 'scenario.json'), JSON.stringify(scenario));
   await writeFile(join(state, 'run.cjs'), `
 const fs = require('node:fs'), path = require('node:path');
@@ -88,7 +88,7 @@ test('every non-Pre failure warns with exit 1, never exit 2 or permission/contin
 
 test('actual pinned runner reports missing runtime instead of implicitly restoring or producing a normal response', async t => {
   const { state, run } = await fixture(t);
-  await writeFile(join(state, 'run.cjs'), await readFile(await resourcePath('studio/codex/run.cjs.template')));
+  await writeFile(join(state, 'run.cjs'), await readFile(await resourcePath('forge/codex/run.cjs.template')));
   await writeFile(join(state, 'package.json'), JSON.stringify({ dependencies: { [metadata.name]: metadata.version } }));
   const pre = run(), preReply = nativeReply(pre); assert.equal(pre.status, 0);
   assert.equal(preReply.hookSpecificOutput.permissionDecision, 'deny'); assert.match(preReply.hookSpecificOutput.permissionDecisionReason, /restore --project/);

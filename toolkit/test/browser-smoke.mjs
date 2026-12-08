@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { scaffoldPrototype } from '../dist/prototype.js';
 import { capturePrototype } from '../dist/capture.js';
 import { pageShot } from '../dist/page-shot.js';
-const root = await mkdtemp(join(tmpdir(), 'game-studio-browser-test-'));
+const root = await mkdtemp(join(tmpdir(), 'game-forge-browser-test-'));
 try {
   await scaffoldPrototype(root, 'replay');
   const htmlPath = join(root, 'prototypes/replay/index.html');

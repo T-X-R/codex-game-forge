@@ -3,9 +3,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runProcess } from '../../dist/process.js';
 
-const role = 'game-studio-lead-programmer';
+const role = 'game-forge-lead-programmer';
 const roleIntroduction = 'You are the Lead Programmer for an indie game project.';
-const behaviorSpec = 'studio-tests/roles/lead-programmer-codex.md';
+const behaviorSpec = 'verification/roles/lead-programmer.md';
 const project = 'schema_version: 1\nengine:\n  name: Web\n  language: JavaScript\n  code_root: src\n  test_root: tests\nmodes:\n  automation: guided\n  rigor: standard\n';
 const restrictions = 'Preserve all existing files. No fixes, test execution, installs, configuration/status changes, commits, publishing, checkpoints or further agents. Return decisions to the caller; this task is unattended.';
 const combat = `/** Create combat behavior from external tuning and an injected event sink. */

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { scaffoldPrototype, importPrototype, packagePrototype } from '../dist/prototype.js';
 async function fixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'game-studio-prototype-'));
+  const root = await mkdtemp(join(tmpdir(), 'game-forge-prototype-'));
   t.after(() => rm(root, { recursive: true, force: true })); return root;
 }
 test('scaffold previews without writes, escapes user prose and refuses overwrite', async t => {

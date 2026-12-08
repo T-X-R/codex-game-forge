@@ -1,6 +1,6 @@
 import { runEngineSuite, type SuiteOptions } from './test-suite.js';
 import { readConfig, readSettings } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { readText, safePath } from './files.js';
 import { exists } from './project.js';
 import { runProcess } from './process.js';
@@ -12,7 +12,7 @@ import { hasGodotErrors } from './engine-verify.js';
 
 async function executeCommand(command: string, cwd: string, timeoutMs: number) {
   if (process.platform !== 'win32') return runProcess('/bin/sh', ['-c', command], { cwd, timeoutMs });
-  const directory = await mkdtemp(join(tmpdir(), 'game-studio-command-'));
+  const directory = await mkdtemp(join(tmpdir(), 'game-forge-command-'));
   try {
     const script = join(directory, 'run.cmd');
     // A batch context retains ERRORLEVEL (including command-not-found 9009).
@@ -25,16 +25,16 @@ async function executeCommand(command: string, cwd: string, timeoutMs: number) {
 
 const operations = new Set(['test', 'smoke', 'build']);
 export async function resolveCommand(root: string, kind: string, platform: NodeJS.Platform = process.platform, override?: string) {
-  if (!operations.has(kind)) throw new StudioError('INVALID_ARGUMENT', 'Test kind must be test, smoke or build');
+  if (!operations.has(kind)) throw new ForgeError('INVALID_ARGUMENT', 'Test kind must be test, smoke or build');
   const os = platform === 'win32' ? 'windows' : platform === 'darwin' ? 'macos' : platform;
   if (override !== undefined) {
-    if (!override.trim()) throw new StudioError('INVALID_ARGUMENT', 'An explicit command must not be empty');
+    if (!override.trim()) throw new ForgeError('INVALID_ARGUMENT', 'An explicit command must not be empty');
     return { command: override, source: 'invocation:--command', os, reason: null };
   }
   const config = await readConfig(await safePath(root, 'project.yaml'));
   const commands = config.commands;
   if (commands !== undefined && commands !== null && (typeof commands !== 'object' || Array.isArray(commands))) {
-    throw new StudioError('INVALID_CONFIG', 'commands must be a mapping');
+    throw new ForgeError('INVALID_CONFIG', 'commands must be a mapping');
   }
   let value = commands?.[kind];
   let source = `project.yaml:commands.${kind}`;
@@ -44,7 +44,7 @@ export async function resolveCommand(root: string, kind: string, platform: NodeJ
     const key = value[os] !== undefined && value[os] !== null ? os : 'default';
     value = value[key]; source += `.${key}`;
   }
-  if (value !== undefined && value !== null && typeof value !== 'string') throw new StudioError('INVALID_CONFIG', `${source} must be a shell command string`);
+  if (value !== undefined && value !== null && typeof value !== 'string') throw new ForgeError('INVALID_CONFIG', `${source} must be a shell command string`);
   if (typeof value === 'string' && value.trim()) return { command: value, source, os, reason: null };
   if (mapped) return { command: null, source, os, reason: `No ${kind} command is configured for ${os}` };
   const { settings } = await readSettings(root, ['engine.name', 'engine_row']);
@@ -55,7 +55,7 @@ export async function resolveCommand(root: string, kind: string, platform: NodeJ
     const packageText = await readText(await safePath(root, 'package.json'));
     let pkg;
     try { pkg = packageText === null ? null : JSON.parse(packageText); }
-    catch { throw new StudioError('INVALID_CONFIG', 'Cannot inspect scripts in malformed package.json'); }
+    catch { throw new ForgeError('INVALID_CONFIG', 'Cannot inspect scripts in malformed package.json'); }
     if (!pkg || typeof pkg.scripts?.[kind] !== 'string' || !pkg.scripts[kind].trim()) {
       return { command: null, source: 'engine table', os, reason: `Web engine default requires package.json scripts.${kind}` };
     }
@@ -72,12 +72,12 @@ export async function resolveCommand(root: string, kind: string, platform: NodeJ
 export async function runConfiguredTest(project: string, kind: string, output: string,
   options: SuiteOptions & { command?: string; suite?: boolean } = {}) {
   if (options.suite) {
-    if (kind !== 'test') throw new StudioError('INVALID_ARGUMENT', 'Suite mode applies only to the test operation');
+    if (kind !== 'test') throw new ForgeError('INVALID_ARGUMENT', 'Suite mode applies only to the test operation');
     return runEngineSuite(project, output, await resolveCommand(project, kind, process.platform, options.command), executeCommand, options);
   }
   const timeoutMs = options.timeoutMs ?? 120000;
-  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 1800000) throw new StudioError('INVALID_ARGUMENT', 'Timeout must be 100–1800000 milliseconds');
-  if (await exists(await safePath(project, output))) throw new StudioError('FILE_CONFLICT', 'Test evidence requires a new output directory', 4);
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 1800000) throw new ForgeError('INVALID_ARGUMENT', 'Timeout must be 100–1800000 milliseconds');
+  if (await exists(await safePath(project, output))) throw new ForgeError('FILE_CONFLICT', 'Test evidence requires a new output directory', 4);
   const selected = await resolveCommand(project, kind, process.platform, options.command);
   if (options.dryRun) return { ...selected, kind, project, output, timeoutMs, status: 'planned', exitCode: 0, processExitCode: null };
   const engine = (await readSettings(project, ['engine.name'])).settings['engine.name']!.value;
@@ -88,7 +88,7 @@ export async function runConfiguredTest(project: string, kind: string, output: s
   if (selected.command !== null) {
     try { execution = await executeCommand(selected.command, project, timeoutMs); launched = true; }
     catch (error) {
-      if (!(error instanceof StudioError) || error.code !== 'DEPENDENCY_MISSING') throw error;
+      if (!(error instanceof ForgeError) || error.code !== 'DEPENDENCY_MISSING') throw error;
       reason = error.message;
     }
   }

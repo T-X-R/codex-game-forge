@@ -46,7 +46,7 @@ test('save creates a checkpoint and one immutable event; unchanged content is a 
   assert.equal((await readdir(join(root, 'production/session-logs/events'))).length, 1);
 });
 
-test('updating a legacy checkpoint preserves status, narrative, quotes and CRLF', async t => {
+test('updating a unstructured checkpoint preserves status, narrative, quotes and CRLF', async t => {
   const prefix = '# Game\r\n<!-- STATUS -->\r\nEpic: Movement\r\n<!-- /STATUS -->\r\n\r\n<!-- CHECKPOINT -->\r\n';
   const suffix = '<!-- /CHECKPOINT -->\r\n\r\n## Notes\r\nKeep my history.\r\n';
   const root = await fixture(t, prefix + 'Old task\r\n' + suffix);
@@ -55,13 +55,13 @@ test('updating a legacy checkpoint preserves status, narrative, quotes and CRLF'
   assert.equal(await readFile(join(root, path), 'utf8'), prefix + body.replaceAll('\n', '\r\n') + suffix);
 });
 
-test('markerless legacy records retain their entire narrative during migration', async t => {
-  const legacy = '# Old notes\nThe player rejected the original controls.\n';
-  const root = await fixture(t, legacy);
+test('markerless existing records retain their entire narrative during migration', async t => {
+  const existing = '# Old notes\nThe player rejected the original controls.\n';
+  const root = await fixture(t, existing);
   const shown = await showCheckpoint(root);
-  assert.equal(shown.state, 'legacy');
+  assert.equal(shown.state, 'unstructured');
   await applyInstall((await planCheckpointSave(root, body, shown.sha256)).plan);
-  assert.ok((await readFile(join(root, path), 'utf8')).endsWith(legacy));
+  assert.ok((await readFile(join(root, path), 'utf8')).endsWith(existing));
 });
 
 test('malformed markers, empty input, missing hash and reused event IDs cannot overwrite state', async t => {
@@ -99,8 +99,8 @@ test('competing saves reject stale state and retries never rewind a newer checkp
 test('an interrupted two-file save rolls back from its journal and can be retried', async t => {
   const root = await fixture(t);
   const { plan } = await planCheckpointSave(root, body, 'missing', 'interrupt');
-  await mkdir(join(root, '.game-studio'));
-  await writeFile(join(root, '.game-studio/transaction.json'), JSON.stringify(plan));
+  await mkdir(join(root, '.game-forge'));
+  await writeFile(join(root, '.game-forge/transaction.json'), JSON.stringify(plan));
   await mkdir(join(root, 'production/session-state'), { recursive: true });
   await writeFile(join(root, path), plan.changes[0].after);
   await recoverInstall(root);

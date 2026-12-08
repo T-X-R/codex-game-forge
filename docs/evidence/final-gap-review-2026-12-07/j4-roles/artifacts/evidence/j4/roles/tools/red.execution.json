@@ -1,9 +1,0 @@
-{
-  "argv": [
-    "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
-    "tools/j4/check-enemies.mjs",
-    "fixtures/j4/enemies-valid.json"
-  ],
-  "exitCode": 1,
-  "meaning": "Missing-module observation, not behavioral regression proof"
-}

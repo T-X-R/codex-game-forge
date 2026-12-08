@@ -64,12 +64,12 @@ test('Unreal ambiguity skips only module README and records unresolved identity 
 test('non-Vite Web keeps real runner/build/lock commands and reuses exact canonical Playwright', async () => {
   const root = await fixture('Web', '', webFiles); const { data, exitCode } = await call(root, 'web', {});
   assert.equal(exitCode, 0); assert.equal(file(data, 'playwright.config.ts').state, 'CREATED');
-  const canonical = await readFile(fileURLToPath(new URL('../resources/studio/templates/web-growth/playwright.config.ts', import.meta.url)), 'utf8');
+  const canonical = await readFile(fileURLToPath(new URL('../resources/forge/templates/web-growth/playwright.config.ts', import.meta.url)), 'utf8');
   assert.equal(await readFile(join(root, 'playwright.config.ts'), 'utf8'), canonical);
   const readme = await readFile(join(root, 'tests/README.md'), 'utf8');
   assert.match(readme, /webpack/); assert.doesNotMatch(readme, /Web \(Vite|dist-single|page-shot\.sh/);
   const ci = await readFile(join(root, '.github/workflows/tests.yml'), 'utf8');
-  assert.match(ci, /npm ci/); assert.match(ci, /npm run build/); assert.match(ci, /npm test/); assert.match(ci, /GAME_STUDIO_BROWSER/);
+  assert.match(ci, /npm ci/); assert.match(ci, /npm run build/); assert.match(ci, /npm test/); assert.match(ci, /GAME_FORGE_BROWSER/);
   assert.doesNotMatch(ci, /playwright install/); assert.ok(needs(data).includes('npm_install'));
 });
 
@@ -128,7 +128,7 @@ test('engine mismatch, unsafe names, invalid Unity root and engine-specific flag
 
 test('list is path-only via installed wrapper in a path with spaces, invalid/duplicate options fail', async () => {
   const root = await fixture('Godot');
-  const wrapper = fileURLToPath(new URL('../resources/studio/scripts/test-scaffold.mjs', import.meta.url));
+  const wrapper = fileURLToPath(new URL('../resources/forge/scripts/test-scaffold.mjs', import.meta.url));
   const run = (...args) => spawnSync(process.execPath, [wrapper, '--project', root, ...args], { encoding:'utf8' });
   const list = run('godot','--list'); assert.equal(list.status,0,list.stdout+list.stderr); assert.equal(list.stdout.trim().split('\n').length,6); assert.ok(list.stdout.includes('.gdignore_placeholder'));
   for (const args of [['godot','--dry-run','--list'],['godot','--date','2026-01-01','--date','2026-01-02'],['godot','--wat']]) assert.equal(run(...args).status,2);
@@ -143,10 +143,10 @@ test('a parent file produces a per-path FAILED while independent paths still fil
 });
 
 test('custom Godot test root, old keep file and full version/local override semantics are retained', async () => {
-  const root = await fixture('Godot','  test_root: qa tests\n',{'project.local.yaml':'engine:\n  version: 9.9.9\n','qa tests/unit/.gitkeep':'legacy keep\n'});
+  const root = await fixture('Godot','  test_root: qa tests\n',{'project.local.yaml':'engine:\n  version: 9.9.9\n','qa tests/unit/.gitkeep':'existing keep\n'});
   const {data}=await call(root,'godot',{});
   assert.equal(file(data,'qa tests/unit/.gdignore_placeholder').state,'CREATED');
-  assert.equal(await readFile(join(root,'qa tests/unit/.gitkeep'),'utf8'),'legacy keep\n');
+  assert.equal(await readFile(join(root,'qa tests/unit/.gitkeep'),'utf8'),'existing keep\n');
   assert.match(await readFile(join(root,'tests/README.md'),'utf8'),/-a "res:\/\/qa tests"/);
   const ci=await readFile(join(root,'.github/workflows/tests.yml'),'utf8'); assert.match(ci,/godot-version: '4\.7\.2'/); assert.match(ci,/qa tests\/unit/); assert.doesNotMatch(ci,/9\.9\.9/);
   assert.ok(data.warnings.some(x=>x.includes('not locally overridable')));
@@ -168,7 +168,7 @@ test('malformed Unity package is rejected before any write and missing framework
 test('non-default Web test root changes only canonical Playwright testDir', async () => {
   const root=await fixture('Web','  test_root: qa tests\n',webFiles);
   const result=await call(root,'web',{}); assert.equal(result.exitCode,0);
-  const canonical=await readFile(fileURLToPath(new URL('../resources/studio/templates/web-growth/playwright.config.ts',import.meta.url)),'utf8');
+  const canonical=await readFile(fileURLToPath(new URL('../resources/forge/templates/web-growth/playwright.config.ts',import.meta.url)),'utf8');
   assert.equal(await readFile(join(root,'playwright.config.ts'),'utf8'),canonical.replace("testDir: 'tests/integration'",'testDir: "qa tests/integration"'));
 });
 
@@ -177,14 +177,14 @@ test('missing package resource is a visible per-path SKIPPED and never a silent 
   const isolated=await mkdtemp(join(tmpdir(),'scaffold installed resource '));
   const base=fileURLToPath(new URL('..',import.meta.url));
   await cp(join(base,'dist'),join(isolated,'dist'),{recursive:true});
-  await mkdir(join(isolated,'resources/studio/templates'),{recursive:true}); await mkdir(join(isolated,'resources/studio/scripts'),{recursive:true});
-  for (const name of ['test-scaffold','web-growth']) await cp(join(base,'resources/studio/templates',name),join(isolated,'resources/studio/templates',name),{recursive:true});
-  await cp(join(base,'resources/studio/engines'),join(isolated,'resources/studio/engines'),{recursive:true});
-  await cp(join(base,'resources/studio/scripts/test-scaffold.mjs'),join(isolated,'resources/studio/scripts/test-scaffold.mjs'));
+  await mkdir(join(isolated,'resources/forge/templates'),{recursive:true}); await mkdir(join(isolated,'resources/forge/scripts'),{recursive:true});
+  for (const name of ['test-scaffold','web-growth']) await cp(join(base,'resources/forge/templates',name),join(isolated,'resources/forge/templates',name),{recursive:true});
+  await cp(join(base,'resources/forge/engines'),join(isolated,'resources/forge/engines'),{recursive:true});
+  await cp(join(base,'resources/forge/scripts/test-scaffold.mjs'),join(isolated,'resources/forge/scripts/test-scaffold.mjs'));
   await writeFile(join(isolated,'package.json'),'{"type":"module"}');
   await symlink(await realpath(join(base,'node_modules')),join(isolated,'node_modules'),process.platform==='win32'?'junction':'dir');
-  await rm(join(isolated,'resources/studio/templates/test-scaffold/smoke.md'));
-  const root=await fixture('Godot'); const proc=spawnSync(process.execPath,[join(isolated,'resources/studio/scripts/test-scaffold.mjs'),'--project',root,'godot'],{encoding:'utf8'});
+  await rm(join(isolated,'resources/forge/templates/test-scaffold/smoke.md'));
+  const root=await fixture('Godot'); const proc=spawnSync(process.execPath,[join(isolated,'resources/forge/scripts/test-scaffold.mjs'),'--project',root,'godot'],{encoding:'utf8'});
   assert.equal(proc.status,3,proc.stdout+proc.stderr); const result=JSON.parse(proc.stdout);
   assert.equal(file(result,'tests/smoke/critical-paths.md').state,'SKIPPED'); assert.ok(needs(result).includes('template_resource'));
   await assert.rejects(readFile(join(root,'tests/smoke/critical-paths.md')), {code:'ENOENT'});
@@ -204,10 +204,10 @@ test('all generated workflow YAML parses, rendered inputs leave no internal toke
     const result=await call(root,engine,{});
     const raw=await readFile(join(root,'.github/workflows/tests.yml'),'utf8');
     assert.equal(parseDocument(raw).errors.length,0,raw); assert.doesNotMatch(raw,/@[A-Z_]+@/);
-    const doc=await readFile(join(root,'tests/README.md'),'utf8'); assert.doesNotMatch(doc,/@[A-Z_]+@|\.claude\//);
+    const doc=await readFile(join(root,'tests/README.md'),'utf8'); assert.doesNotMatch(doc,/@[A-Z_]+@/);
     if (engine==='Unity') assert.match(doc,/\| Logic .*`Assets\/Tests\/EditMode\//);
     const smoke=await readFile(join(root,'tests/smoke/critical-paths.md'),'utf8');
-    assert.equal([...smoke.matchAll(/^\d\. /gm)].length,8); assert.match(smoke,/once save system is implemented/); assert.match(smoke,/game-studio-smoke-check/);
+    assert.equal([...smoke.matchAll(/^\d\. /gm)].length,8); assert.match(smoke,/once save system is implemented/); assert.match(smoke,/game-forge-smoke-check/);
     assert.equal(result.data.qualityAssessed,false);
   }
 });
@@ -253,11 +253,11 @@ test('independent review: every Unreal .uproject in local README uses actual pro
   await call(root,'unreal',{}); const doc=await readFile(join(root,'Source/ActualModule/Private/Checks/README.md'),'utf8');
   assert.equal([...doc.matchAll(/Shooter\.uproject/g)].length,4); assert.doesNotMatch(doc,/ProductSpec\.uproject/); assert.match(doc,/RunTests ProductSpec\./); assert.match(doc,/Git Bash/);
 });
-test('independent review: empty/null engine and UE5 alias use actual settings without rewriting input; other invalid/conflicting values reject',async()=>{
-  for (const [primary,label,arg,want] of [['','Godot 4.7.2','godot','Godot'],[null,'Godot 4.7.2','godot','Godot'],['UE5','UE5 5.7.1','unreal','Unreal'],['','UE5 5.7.1','unreal','Unreal']]) {
+test('independent review: empty/null engine and canonical names use actual settings without rewriting input; other invalid/conflicting values reject',async()=>{
+  for (const [primary,label,arg,want] of [['','Godot 4.7.2','godot','Godot'],[null,'Godot 4.7.2','godot','Godot'],['Unreal','Unreal 5.7.1','unreal','Unreal'],['','Unreal 5.7.1','unreal','Unreal']]) {
     const root=await fixture('Godot','',{'docs/technical-preferences.md':`# Technical Preferences\n\n**Engine**: ${label}\n`});
     const yaml=`engine:\n  name: ${JSON.stringify(primary)}\n`; await writeFile(join(root,'project.yaml'),yaml);
-    const {data}=await call(root,arg,{dryRun:true}); assert.equal(data.engine,want); assert.equal(data.engineSelection.source,primary?'project.yaml':'docs/technical-preferences.md');
+    const {data}=await call(root,arg,{dryRun:true}); assert.equal(data.engine,want); assert.equal(data.engineSelection.source,primary?'project.yaml':'argument');
     assert.equal(await readFile(join(root,'project.yaml'),'utf8'),yaml); assert.deepEqual((await readdir(root)).sort(),['docs','project.yaml']);
   }
   for (const primary of ['Bogus','UE55','Unity',false]) {

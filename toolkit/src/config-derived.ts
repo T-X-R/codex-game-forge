@@ -1,7 +1,6 @@
 import type { Json, Setting } from './config.js';
 import { resolveEngineRow } from './engine.js';
-import { StudioError } from './contract.js';
-import type { readLegacyPreferences } from './legacy-config.js';
+import { ForgeError } from './contract.js';
 
 const testTypes = ['logic', 'integration', 'visual', 'ui', 'config'];
 export const derivedDependencies: Record<string, string[]> = {
@@ -26,21 +25,17 @@ function method(value: string) {
 }
 
 export async function deriveSetting(key: string, settings: Record<string, Setting>, root: string,
-  context: { project: Record<string, Json>; preferences: Awaited<ReturnType<typeof readLegacyPreferences>> }): Promise<Setting> {
+  context: { project: Record<string, Json> }): Promise<Setting> {
   if (key === 'engine_row') return { value: await resolveEngineRow(root, settings), source: 'derived:engine table' };
   if (key === 'input_methods') {
-    if (!Object.hasOwn(context.project, 'platform')) {
-      const { methods, primary } = context.preferences.input;
-      return { value: { methods: methods === null ? null : [...new Set(methods.split(',').map(method).filter(Boolean))], primary },
-        source: methods === null ? 'unset' : context.preferences.source };
-    }
+    if (!Object.hasOwn(context.project, 'platform')) return { value: { methods: null, primary: null }, source: 'unset' };
     const platform = context.project.platform;
-    if (platform !== null && (typeof platform !== 'object' || Array.isArray(platform))) throw new StudioError('INVALID_CONFIG', 'platform must be a mapping');
+    if (platform !== null && (typeof platform !== 'object' || Array.isArray(platform))) throw new ForgeError('INVALID_CONFIG', 'platform must be a mapping');
     const targets = settings['platform.targets']!.value;
-    if (targets !== null && (!Array.isArray(targets) || targets.some(value => typeof value !== 'string'))) throw new StudioError('INVALID_CONFIG', 'platform.targets must be a string array');
+    if (targets !== null && (!Array.isArray(targets) || targets.some(value => typeof value !== 'string'))) throw new ForgeError('INVALID_CONFIG', 'platform.targets must be a string array');
     for (const path of ['platform.primary_input', 'platform.gamepad_support', 'platform.touch_support']) {
       const value = settings[path]!.value;
-      if (value !== null && typeof value !== 'string') throw new StudioError('INVALID_CONFIG', `${path} must be a string`);
+      if (value !== null && typeof value !== 'string') throw new ForgeError('INVALID_CONFIG', `${path} must be a string`);
     }
     const methods = new Set<string>();
     if ((targets as string[] | null)?.some(value => ['pc', 'web'].includes(value.toLowerCase()))) methods.add('keyboard/mouse');
@@ -58,7 +53,7 @@ export async function deriveSetting(key: string, settings: Record<string, Settin
       const setting = settings[`specialists.${role}`]!;
       if (setting.value !== null && (role === 'additional'
         ? !Array.isArray(setting.value) || setting.value.some(item => typeof item !== 'string')
-        : typeof setting.value !== 'string')) throw new StudioError('INVALID_CONFIG', `Invalid specialists.${role}`);
+        : typeof setting.value !== 'string')) throw new ForgeError('INVALID_CONFIG', `Invalid specialists.${role}`);
       value[role] = role === 'primary' && primary ? { value: primary, source: 'derived:engine.name' } : { ...setting };
     }
     return { value, source: 'derived:specialists' };

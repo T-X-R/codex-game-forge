@@ -31,16 +31,16 @@ test('lifecycle input preserves actual identity, startup and already-stopping st
     assert.equal(normalizeHook(wire('SessionStart', { source })).source, source);
   }
   assert.equal(normalizeHook(wire('PreCompact', { trigger: 'auto' })).trigger, 'auto');
-  const child = normalizeHook(wire('SubagentStop', { agent_id: 'child-1', agent_type: 'game-studio-qa-tester',
+  const child = normalizeHook(wire('SubagentStop', { agent_id: 'child-1', agent_type: 'game-forge-qa-tester',
     stop_hook_active: true, last_assistant_message: null }));
   assert.equal(child.agentId, 'child-1');
-  assert.equal(child.agentType, 'game-studio-qa-tester');
+  assert.equal(child.agentType, 'game-forge-qa-tester');
   assert.equal(child.stopHookActive, true);
   assert.equal(child.lastAssistantMessage, null);
   assert.equal(normalizeHook(wire('SubagentStart', { agent_id: 'child-1', agent_type: 'default' })).agentType, 'default');
 });
 
-test('unknown events and invalid native shapes fail instead of accepting Claude payloads', () => {
+test('unknown events and invalid native shapes fail instead of accepting unrecognized payloads', () => {
   for (const value of [null, [], {}, wire('Notification'), wire('SessionStart', { source: 'invented' }),
     wire('PreCompact', { trigger: 'invented' }), wire('Stop', { stop_hook_active: 'false' }),
     wire('SubagentStart', { agent_id: 'x' }), tool('PreToolUse', { tool_input: { patch: 'not command' } }),

@@ -1,1 +1,0 @@
-window.DEVELOPMENT_TUNING_SENTINEL = true;

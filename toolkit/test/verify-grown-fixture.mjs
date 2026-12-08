@@ -16,7 +16,7 @@ const evidence = join(dirname(project), 'independent-verification');
 await mkdir(evidence); // Each verification keeps its own evidence; never replace a prior run.
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const browser = await findBrowser();
-process.env.GAME_STUDIO_BROWSER = browser;
+process.env.GAME_FORGE_BROWSER = browser;
 const npm = await npmPath();
 const runs = [];
 async function run(entry, args, expected = 0) {
@@ -63,7 +63,7 @@ await run(npm, ['test']);
 await run(npm, ['run', 'smoke']);
 
 const output = 'production/evidence/independent-typescript';
-const captured = await run(join(project, '.game-studio/run.cjs'), ['capture', 'dist-single', '--project', project,
+const captured = await run(join(project, '.game-forge/run.cjs'), ['capture', 'dist-single', '--project', project,
   '--browser', browser, '--seed', '7', '--log', 'Enter Space wait:1 Space wait:1', '--output', output, '--json']);
 const result = JSON.parse(captured.stdout);
 assert.equal(result.status, 'ok');

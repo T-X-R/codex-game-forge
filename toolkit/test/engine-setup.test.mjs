@@ -10,7 +10,7 @@ const { readSettings } = await import('../dist/config.js');
 
 const selection = { engine: { name: 'Godot', version: '4.6.1', language: 'GDScript', code_root: 'src', test_root: 'tests',
   rendering: 'Compatibility', physics: 'Godot Physics 2D' },
-  specialists: { code: 'game-studio-godot-gdscript-specialist', additional: [] },
+  specialists: { code: 'game-forge-godot-gdscript-specialist', additional: [] },
   naming: { variables: 'snake_case' }, commands: { test: { macos: 'custom-test --headless', windows: 'custom-test.exe --headless' } } };
 async function fixture(t, files = {}) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'studio engine setup ')));
@@ -59,14 +59,6 @@ test('setup preserves mirror notes, CRLF, unspecified fields and OS command over
   assert.match(after, /Keep this rule\.\r\n/);
   assert.equal(after.replaceAll('\r\n', '').includes('\n'), false);
   assert.equal(parse(await readFile(join(root, 'project.yaml'), 'utf8')).commands.test.linux, 'existing-test');
-});
-
-test('an existing legacy preference document is preserved as migration input including custom notes', async t => {
-  const legacy = '# My preferences\n- **Engine**: Unity 6000.0.1f1\n## Allowed Libraries\nOnly my-library.\n';
-  const root = await fixture(t, { '.claude/docs/technical-preferences.md': legacy });
-  await applyInstall((await planEngineSetup(root, JSON.stringify(selection))).plan);
-  assert.equal(await readFile(join(root, '.claude/docs/technical-preferences.md'), 'utf8'), legacy);
-  assert.match(await readFile(join(root, 'docs/technical-preferences.md'), 'utf8'), /Only my-library\./);
 });
 
 test('invalid input rejects the whole setup without changing files', async t => {

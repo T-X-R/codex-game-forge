@@ -19,7 +19,7 @@ const url=new URL(process.argv.at(-1)), page=fileURLToPath(url), html=fs.readFil
 let value=/GROW_VALUE=([A-Z]+)/.exec(html)?.[1]||'A';
 const counter=${JSON.stringify(join(root,'counter'))};let n=fs.existsSync(counter)?Number(fs.readFileSync(counter,'utf8')):0;fs.writeFileSync(counter,String(++n));
 if(value==='UNSTABLE')value=String(n);
-if(query.get('bot')) {const bot=fs.readFileSync(path.join(path.dirname(page),'__studio_check_bot.js'),'utf8');if(!html.includes('__studio_check_bot.js'))throw Error('bot not injected');value+=':'+(/BOT_VALUE=([0-9]+)/.exec(bot)?.[1]||'none');}
+if(query.get('bot')) {const bot=fs.readFileSync(path.join(path.dirname(page),'__forge_check_bot.js'),'utf8');if(!html.includes('__forge_check_bot.js'))throw Error('bot not injected');value+=':'+(/BOT_VALUE=([0-9]+)/.exec(bot)?.[1]||'none');}
 const row=(...x)=>process.stderr.write('[1:CONSOLE:1] "RUN|'+x.join('|')+'", source: file:///fixture (1)\\n');
 const stop=Number(query.get('stop')),trace=Number(query.get('trace'));if(!Number.isInteger(stop)||trace!==stop-120)throw Error('missing stop/trace');
 row('scene',0,'play');row('state',stop,'score='+value);for(let step=trace+1;step<=stop;step++)row('frame',step,value+':'+step);

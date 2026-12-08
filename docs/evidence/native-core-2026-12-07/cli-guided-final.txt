@@ -1,5 +1,0 @@
-Both native children completed in order: QA first, then the dependent gameplay programmer.
-
-The programmer changed only `src/score.js` to use `value + config.increment`. The exact authorized test command exited `0`: **3 passed, 0 failed**; stderr was empty.
-
-Reports and evidence: [QA](production/qa/native-guided/qa.md), [programmer](production/qa/native-guided/programmer.md), [green TAP](production/qa/native-guided/green.tap), [stderr](production/qa/native-guided/green.stderr). Tests and configuration were preserved.

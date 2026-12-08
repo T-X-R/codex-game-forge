@@ -9,7 +9,7 @@ import { exercisePackedHooks } from './hooks-packed.mjs';
 import { exercisePackedWorkflowAdditions } from './workflow-additions-packed.mjs';
 import { exercisePackedPrototypeAdditions } from './prototype-additions-packed.mjs';
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
-const temp = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-pack-')));
+const temp = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-pack-')));
 const npm = await npmPath();
 function execute(entry, args, cwd = temp) {
   return execFileSync(process.execPath, [entry, ...args], { cwd, encoding: 'utf8', timeout: 120000,
@@ -18,29 +18,29 @@ function execute(entry, args, cwd = temp) {
 function command(entry, ...args) { return JSON.parse(execute(entry, [...args, '--json'])); }
 try {
   const [packed] = JSON.parse(execute(npm, ['pack', packageRoot, '--pack-destination', temp, '--ignore-scripts', '--json']));
-  assert.ok(packed.files.some(file => file.path === 'resources/studio/onboarding/game-studio/SKILL.md'));
-  assert.ok(packed.files.some(file => file.path === 'resources/studio/templates/web-setup/.gitignore.tmpl'));
-  assert.ok(packed.files.every(file => !file.path.startsWith('src/') && !file.path.includes('.claude')));
+  assert.ok(packed.files.some(file => file.path === 'resources/forge/onboarding/game-forge/SKILL.md'));
+  assert.ok(packed.files.some(file => file.path === 'resources/forge/templates/web-setup/.gitignore.tmpl'));
+  assert.ok(packed.files.every(file => !file.path.startsWith('src/')));
   const archive = join(temp, packed.filename);
   const prefix = join(temp, 'cli');
   execute(npm, ['install', '--prefix', prefix, archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-  const globalRoot = join(prefix, 'node_modules/@t-x-r/game-studio');
+  const globalRoot = join(prefix, 'node_modules/@t-x-r/game-forge');
   const globalCli = join(globalRoot, 'dist/cli.js');
   const installedBins = await readdir(join(prefix, 'node_modules/.bin'));
   assert.ok(installedBins.includes('game-forge'));
-  assert.ok(!installedBins.some(name => /^game-studio(?:\.cmd|\.ps1)?$/.test(name)));
+  assert.deepEqual(JSON.parse(await readFile(join(globalRoot, 'package.json'), 'utf8')).bin, { 'game-forge': 'dist/cli.js' });
   const { inspectContent } = await import(pathToFileURL(join(globalRoot, 'dist/content-tree.js')).href);
   const contentRoot = join(globalRoot, 'resources');
   assert.equal((await inspectContent(contentRoot)).status, 'valid');
-  const reference = join(contentRoot, '.agents/skills/game-studio-project-settings/references/choosing-settings.md');
+  const reference = join(contentRoot, '.agents/skills/game-forge-project-settings/references/choosing-settings.md');
   const referenceBytes = await readFile(reference);
   await rm(reference);
   try {
     const broken = await inspectContent(contentRoot);
     assert.equal(broken.status, 'invalid');
-    assert.ok(broken.issues.some(issue => issue.code === 'MISSING_RESOURCE' && issue.path.endsWith('game-studio-project-settings/SKILL.md')));
+    assert.ok(broken.issues.some(issue => issue.code === 'MISSING_RESOURCE' && issue.path.endsWith('game-forge-project-settings/SKILL.md')));
   } finally { await writeFile(reference, referenceBytes); }
-  await writeFile(reference, Buffer.concat([referenceBytes, Buffer.from('\nRun `game-studio removed-command --json`.\n')]));
+  await writeFile(reference, Buffer.concat([referenceBytes, Buffer.from('\nRun `game-forge removed-command --json`.\n')]));
   try {
     const stale = await inspectContent(contentRoot);
     assert.equal(stale.status, 'invalid');
@@ -48,39 +48,20 @@ try {
   } finally { await writeFile(reference, referenceBytes); }
   assert.equal((await inspectContent(contentRoot)).status, 'valid');
   assert.equal(command(globalCli, 'version').status, 'ok');
-  const legacy = join(temp, 'legacy game');
-  await mkdir(join(legacy, 'production'), { recursive: true });
-  await writeFile(join(legacy, 'production/stage.txt'), 'Polish\r\n');
-  await writeFile(join(legacy, 'production/review-mode.txt'), 'none\n');
-  const migrationPreview = command(globalCli, 'config', 'migrate', '--project', legacy, '--dry-run').data;
-  assert.equal(migrationPreview.action, 'migrate');
-  assert.deepEqual(migrationPreview.changes.map(change => change.path), ['project.yaml', 'production/migration-report.md']);
-  await assert.rejects(readFile(join(legacy, 'project.yaml')), { code: 'ENOENT' });
-  assert.throws(() => command(globalCli, 'attach', '--project', legacy), error => error.status === 4 && JSON.parse(error.stdout).error.code === 'MIGRATION_REQUIRED');
-  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy).data.action, 'migrate');
-  assert.match(await readFile(join(legacy, 'project.yaml'), 'utf8'), /stage: Polish/);
-  assert.match(await readFile(join(legacy, 'production/migration-report.md'), 'utf8'), /none renamed to solo/);
-  assert.equal(await readFile(join(legacy, 'production/stage.txt'), 'utf8'), 'Polish\r\n');
-  assert.equal(command(globalCli, 'attach', '--project', legacy).status, 'ok');
-  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy, '--finalize', '--dry-run').data.action, 'finalize');
-  assert.equal(await readFile(join(legacy, 'production/stage.txt'), 'utf8'), 'Polish\r\n');
-  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy, '--finalize').data.action, 'finalize');
-  await assert.rejects(readFile(join(legacy, 'production/stage.txt')), { code: 'ENOENT' });
-  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy, '--finalize').data.action, 'noop');
   const project = join(temp, '我的 game');
   assert.equal(command(globalCli, 'init', project, '--engine', 'web').status, 'ok');
-  assert.match(await readFile(join(project, 'AGENTS.md'), 'utf8'), /resource path studio\/rules\/index.md/);
-  const ruleFiles = (await readdir(join(packageRoot, '..', 'studio/rules'))).filter(file => file.endsWith('.md'));
+  assert.match(await readFile(join(project, 'AGENTS.md'), 'utf8'), /resource path forge\/rules\/index.md/);
+  const ruleFiles = (await readdir(join(packageRoot, '..', 'forge/rules'))).filter(file => file.endsWith('.md'));
   assert.equal(ruleFiles.length, 15);
   for (const file of ruleFiles) {
-    const id = `studio/rules/${file}`;
+    const id = `forge/rules/${file}`;
     assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', id).data.path), await readFile(join(packageRoot, '..', id)));
   }
   for (const [alias, replacement] of [['changelog', 'write-changelog'], ['help', 'next-step'], ['settings', 'project-settings']]) {
-    await assert.rejects(readFile(join(project, `.agents/skills/game-studio-${alias}/SKILL.md`)), { code: 'ENOENT' });
-    assert.ok(await readFile(join(project, `.agents/skills/game-studio-${replacement}/SKILL.md`)));
+    await assert.rejects(readFile(join(project, `.agents/skills/game-forge-${alias}/SKILL.md`)), { code: 'ENOENT' });
+    assert.ok(await readFile(join(project, `.agents/skills/game-forge-${replacement}/SKILL.md`)));
   }
-  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'unreal-specialist', 'ue-umg-specialist', 'ue-blueprint-specialist', 'ue-gas-specialist', 'ue-replication-specialist', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
+  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'unreal-specialist', 'ue-umg-specialist', 'ue-blueprint-specialist', 'ue-gas-specialist', 'ue-replication-specialist', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-forge-${role}.toml`);
   for (const role of roles) {
     assert.equal(await readFile(join(project, role), 'utf8'),
       await readFile(join(packageRoot, '..', role), 'utf8'));
@@ -98,69 +79,69 @@ try {
     ['art-bible', ['SKILL.md', 'references/lens-art-director.md', 'references/lens-technical-artist.md', 'references/lens-ux-designer.md', 'references/sign-off-and-handoff.md']],
   ]) {
     for (const file of files) {
-      const path = `.agents/skills/game-studio-${skill}/${file}`;
+      const path = `.agents/skills/game-forge-${skill}/${file}`;
       assert.deepEqual(await readFile(join(project, path)), await readFile(join(packageRoot, '..', path)));
     }
   }
   for (const name of ['prototype-report.md', 'vertical-slice-report.md']) {
-    const id = `studio/docs/templates/${name}`;
+    const id = `forge/docs/templates/${name}`;
     assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', id).data.path),
       await readFile(join(packageRoot, '..', id)));
   }
-  const incidentTemplate = 'studio/docs/templates/incident-response.md';
+  const incidentTemplate = 'forge/docs/templates/incident-response.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', incidentTemplate).data.path),
     await readFile(join(packageRoot, '..', incidentTemplate)));
-  const historyResource = 'studio/docs/release-history.md';
+  const historyResource = 'forge/docs/release-history.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', historyResource).data.path),
     await readFile(join(packageRoot, '..', historyResource)));
-  const recoveryResource = 'studio/docs/error-recovery-protocol.md';
+  const recoveryResource = 'forge/docs/error-recovery-protocol.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', recoveryResource).data.path),
     await readFile(join(packageRoot, '..', recoveryResource)));
-  const artBibleTemplate = 'studio/templates/art-bible.md';
+  const artBibleTemplate = 'forge/templates/art-bible.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', artBibleTemplate).data.path),
     await readFile(join(packageRoot, '..', artBibleTemplate)));
-  const uxSkill = '.agents/skills/game-studio-ux-design';
+  const uxSkill = '.agents/skills/game-forge-ux-design';
   for (const entry of (await readdir(join(packageRoot, '..', uxSkill), { recursive: true, withFileTypes: true })).filter(entry => entry.isFile())) {
     const file = relative(join(packageRoot, '..', uxSkill), join(entry.parentPath, entry.name));
     assert.deepEqual(await readFile(join(project, uxSkill, file)), await readFile(join(packageRoot, '..', uxSkill, file)));
   }
   for (const template of ['ux-spec.md', 'hud-design.md', 'interaction-pattern-library.md', 'accessibility-requirements.md']) {
-    const id = `studio/templates/${template}`;
+    const id = `forge/templates/${template}`;
     assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', id).data.path), await readFile(join(packageRoot, '..', id)));
   }
   for (const file of ['SKILL.md', 'references/inventory.md', 'references/spec-and-manifest.md']) {
-    const path = `.agents/skills/game-studio-asset-spec/${file}`;
+    const path = `.agents/skills/game-forge-asset-spec/${file}`;
     assert.deepEqual(await readFile(join(project, path)), await readFile(join(packageRoot, '..', path)));
   }
   for (const file of ['SKILL.md', 'references/facts-and-policy.md', 'references/checklist.md', 'references/qa-lead-gate.md']) {
-    const path = `.agents/skills/game-studio-story-readiness/${file}`;
+    const path = `.agents/skills/game-forge-story-readiness/${file}`;
     assert.deepEqual(await readFile(join(project, path)), await readFile(join(packageRoot, '..', path)));
   }
   for (const gate of ['ql-story-ready', 'ql-test-coverage', 'lp-code-review', 'lp-feasibility', 'nd-consistency']) {
-    const id = `studio/docs/director-gates/${gate}.md`;
+    const id = `forge/docs/director-gates/${gate}.md`;
     const result = command(globalCli, 'resource', 'path', id);
     assert.equal(await readFile(result.data.path, 'utf8'), await readFile(join(packageRoot, '..', id), 'utf8'));
   }
   for (const stage of ['systems-design', 'technical-setup', 'pre-production', 'production', 'polish', 'release']) {
-    const id = `studio/docs/phase-gates/gate-${stage}.md`;
+    const id = `forge/docs/phase-gates/gate-${stage}.md`;
     const result = command(globalCli, 'resource', 'path', id);
     assert.equal(await readFile(result.data.path, 'utf8'), await readFile(join(packageRoot, '..', id), 'utf8'));
   }
   for (const name of ['difficulty-curve', 'player-journey', 'systems-index', 'game-design-document', 'architecture-decision-record', 'guidance/game-design-document-guide']) {
-    const id = `studio/templates/${name}.md`;
+    const id = `forge/templates/${name}.md`;
     const result = command(globalCli, 'resource', 'path', id);
     assert.equal(await readFile(result.data.path, 'utf8'), await readFile(join(packageRoot, '..', id), 'utf8'));
   }
   for (const path of ['SKILL.md', ...['tiers', 'checks', 'assessment', 'verdict', 'stage', 'next-steps'].map(name => `references/${name}.md`)]) {
-    const id = `.agents/skills/game-studio-gate-check/${path}`;
+    const id = `.agents/skills/game-forge-gate-check/${path}`;
     assert.equal(await readFile(join(project, id), 'utf8'), await readFile(join(packageRoot, '..', id), 'utf8'));
   }
   for (const path of ['SKILL.md', 'references/reviews.md', 'references/index-and-handoff.md']) {
-    const id = `.agents/skills/game-studio-map-systems/${path}`;
+    const id = `.agents/skills/game-forge-map-systems/${path}`;
     assert.equal(await readFile(join(project, id), 'utf8'), await readFile(join(packageRoot, '..', id), 'utf8'));
   }
   for (const skill of ['design-system', 'design-review', 'architecture-decision', 'create-architecture', 'architecture-review', 'next-step', 'sprint-status', 'story-done', 'setup-engine', 'test-setup']) {
-    const path = `.agents/skills/game-studio-${skill}`;
+    const path = `.agents/skills/game-forge-${skill}`;
     const source = join(packageRoot, '..', path);
     const expected = [];
     for (const entry of await readdir(source, { recursive: true, withFileTypes: true })) {
@@ -173,9 +154,9 @@ try {
       .filter(entry => entry.isFile()).map(entry => relative(join(project, path), join(entry.parentPath, entry.name)));
     assert.deepEqual(installed.sort(), expected.sort());
   }
-  const registryHelper = command(globalCli, 'resource', 'path', 'studio/scripts/registry.mjs').data.path;
-  const webDetector = command(globalCli, 'resource', 'path', 'studio/scripts/web-detect.mjs').data.path;
-  assert.deepEqual(await readFile(webDetector), await readFile(join(packageRoot, '../studio/scripts/web-detect.mjs')));
+  const registryHelper = command(globalCli, 'resource', 'path', 'forge/scripts/registry.mjs').data.path;
+  const webDetector = command(globalCli, 'resource', 'path', 'forge/scripts/web-detect.mjs').data.path;
+  assert.deepEqual(await readFile(webDetector), await readFile(join(packageRoot, '../forge/scripts/web-detect.mjs')));
   const existingWeb = join(temp, 'existing webpack game');
   await mkdir(join(existingWeb, 'SRC'), { recursive: true });
   const webPackage = JSON.stringify({ scripts: { dev: 'vite', build: 'webpack', test: 'jest' },
@@ -194,7 +175,7 @@ try {
   assert.equal(webFacts.testRunners[0].name, 'jest');
   assert.equal(webFacts.libraries[0].package, 'phaser');
   assert.equal(await readFile(join(existingWeb, 'package.json'), 'utf8'), webPackage);
-  assert.deepEqual(await readFile(registryHelper), await readFile(join(packageRoot, '../studio/scripts/registry.mjs')));
+  assert.deepEqual(await readFile(registryHelper), await readFile(join(packageRoot, '../forge/scripts/registry.mjs')));
   const registryProject = join(temp, 'registry 项目');
   await mkdir(join(registryProject, 'docs/architecture'), { recursive: true });
   await writeFile(join(registryProject, 'docs/architecture/tr-registry.yaml'), 'requirements:\n- id: TR-demo-007\n  status: deprecated\n');
@@ -204,35 +185,27 @@ try {
   const observations = JSON.parse(execute(registryHelper, ['--project', registryProject, 'validate']));
   assert.deepEqual(observations.diagnostics, []);
   assert.deepEqual(observations.registries.map(row => row.state), ['missing', 'read', 'missing']);
-  const legacyTr = 'requirements:\n- id: TR-demo-007\n  status: superseded-by: TR-demo-008\n';
-  await writeFile(join(registryProject, 'docs/architecture/tr-registry.yaml'), legacyTr);
-  const legacyObservation = JSON.parse(execute(registryHelper, ['--project', registryProject, 'list', 'tr']));
-  assert.equal(legacyObservation.qualityAssessed, false);
-  assert.equal(legacyObservation.registries[0].state, 'read');
-  assert.equal(legacyObservation.entries[0].fields.status, 'superseded-by: TR-demo-008');
-  assert.ok(legacyObservation.diagnostics.some(row => row.code === 'UNQUOTED'));
-  assert.equal(await readFile(join(registryProject, 'docs/architecture/tr-registry.yaml'), 'utf8'), legacyTr);
-  const designResource = 'studio/docs/roles/game-designer.md';
+  const designResource = 'forge/docs/roles/game-designer.md';
   const designPath = command(globalCli, 'resource', 'path', designResource).data.path;
   assert.equal(await readFile(designPath, 'utf8'), await readFile(join(packageRoot, '..', designResource), 'utf8'));
   await assert.rejects(readFile(join(project, '.codex/config.toml')), { code: 'ENOENT' });
-  assert.match(await readFile(join(project, '.agents/skills/game-studio-prototype/SKILL.md'), 'utf8'), /name: game-studio-prototype/);
+  assert.match(await readFile(join(project, '.agents/skills/game-forge-prototype/SKILL.md'), 'utf8'), /name: game-forge-prototype/);
   for (const path of ['SKILL.md', 'references/choosing-settings.md']) {
-    assert.equal(await readFile(join(project, '.agents/skills/game-studio-project-settings', path), 'utf8'),
-      await readFile(join(packageRoot, '../.agents/skills/game-studio-project-settings', path), 'utf8'));
+    assert.equal(await readFile(join(project, '.agents/skills/game-forge-project-settings', path), 'utf8'),
+      await readFile(join(packageRoot, '../.agents/skills/game-forge-project-settings', path), 'utf8'));
   }
   for (const path of ['SKILL.md', 'references/runners.md', 'references/checks.md', 'references/verdict.md']) {
-    assert.equal(await readFile(join(project, '.agents/skills/game-studio-smoke-check', path), 'utf8'),
-      await readFile(join(packageRoot, '../.agents/skills/game-studio-smoke-check', path), 'utf8'));
+    assert.equal(await readFile(join(project, '.agents/skills/game-forge-smoke-check', path), 'utf8'),
+      await readFile(join(packageRoot, '../.agents/skills/game-forge-smoke-check', path), 'utf8'));
   }
-  assert.equal(await readFile(join(project, '.agents/skills/game-studio-prototype/references/grow.md'), 'utf8'),
-    await readFile(join(packageRoot, '../.agents/skills/game-studio-prototype/references/grow.md'), 'utf8'));
+  assert.equal(await readFile(join(project, '.agents/skills/game-forge-prototype/references/grow.md'), 'utf8'),
+    await readFile(join(packageRoot, '../.agents/skills/game-forge-prototype/references/grow.md'), 'utf8'));
   for (const path of ['hook.ts', 'tune.ts']) {
-    assert.equal(await readFile(join(globalRoot, 'resources/studio/templates/web-growth-support', path), 'utf8'),
-      await readFile(join(packageRoot, '../studio/templates/web-growth-support', path), 'utf8'));
+    assert.equal(await readFile(join(globalRoot, 'resources/forge/templates/web-growth-support', path), 'utf8'),
+      await readFile(join(packageRoot, '../forge/templates/web-growth-support', path), 'utf8'));
   }
   command(globalCli, 'restore', '--project', project, '--archive', archive, '--offline');
-  const launcher = join(project, '.game-studio/run.cjs');
+  const launcher = join(project, '.game-forge/run.cjs');
   await exercisePackedWorkflowAdditions(command, launcher, join(temp, 'workflow-additions'), join(packageRoot, '..'));
   await exercisePackedPrototypeAdditions(command, launcher, join(temp, 'prototype-additions'), join(packageRoot, '..'));
   const noBugRecords = command(launcher, 'bug', 'stats', '--project', project);
@@ -316,15 +289,15 @@ try {
   assert.equal(await readFile(join(planningProject, 'docs/tech-debt-register.md'), 'utf8'), debtInput);
   assert.equal(await readFile(join(planningProject, 'results.log'), 'utf8'), resultLog);
   for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'unreal-specialist', 'ue-umg-specialist', 'ue-blueprint-specialist', 'ue-gas-specialist', 'ue-replication-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
-    const godotRole = `.codex/agents/game-studio-${role}.toml`;
+    const godotRole = `.codex/agents/game-forge-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;
-    assert.ok(restoredGodotRole.startsWith(join(project, '.game-studio/node_modules')));
+    assert.ok(restoredGodotRole.startsWith(join(project, '.game-forge/node_modules')));
     assert.deepEqual(await readFile(restoredGodotRole), await readFile(join(packageRoot, '..', godotRole)));
   }
   for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5], ['scope-check', 1], ['ux-design', 8], ['ux-review', 4], ['release-checklist', 3], ['write-changelog', 2], ['patch-notes', 2], ['team-ui', 2], ['team-release', 2], ['launch-checklist', 4]]) {
-    const setupId = `.agents/skills/game-studio-${skill}`;
+    const setupId = `.agents/skills/game-forge-${skill}`;
     const restoredSetup = JSON.parse(execute(launcher, ['resource', 'path', setupId, '--json'], project)).data.path;
-    assert.ok(restoredSetup.startsWith(join(project, '.game-studio/node_modules')));
+    assert.ok(restoredSetup.startsWith(join(project, '.game-forge/node_modules')));
     const setupFiles = (await readdir(restoredSetup, { recursive: true, withFileTypes: true })).filter(file => file.isFile());
     assert.equal(setupFiles.length, count);
     for (const file of setupFiles) {
@@ -332,10 +305,10 @@ try {
       assert.deepEqual(await readFile(join(restoredSetup, name)), await readFile(join(packageRoot, '..', setupId, name)));
     }
   }
-  const receipts = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/review-receipts.mjs', '--json'], project)).data.path;
-  assert.ok(receipts.startsWith(join(project, '.game-studio/node_modules')));
-  assert.deepEqual(await readFile(receipts), await readFile(join(packageRoot, '../studio/scripts/review-receipts.mjs')));
-  const receiptWrapper = join(project, '.agents/skills/game-studio-design-review/scripts/review-receipts.mjs');
+  const receipts = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/review-receipts.mjs', '--json'], project)).data.path;
+  assert.ok(receipts.startsWith(join(project, '.game-forge/node_modules')));
+  assert.deepEqual(await readFile(receipts), await readFile(join(packageRoot, '../forge/scripts/review-receipts.mjs')));
+  const receiptWrapper = join(project, '.agents/skills/game-forge-design-review/scripts/review-receipts.mjs');
   const receiptInput = 'receipt input 数据.md';
   await writeFile(join(project, receiptInput), 'reviewed content\n');
   const stamps = execute(receipts, ['hash', receiptInput], project);
@@ -351,7 +324,7 @@ try {
   const reviewProject = join(temp, 'review inputs 项目');
   command(globalCli, 'init', reviewProject, '--engine', 'web');
   command(globalCli, 'restore', '--project', reviewProject, '--archive', archive, '--offline');
-  const reviewInputs = join(reviewProject, '.agents/skills/game-studio-architecture-review/scripts/review-inputs.mjs');
+  const reviewInputs = join(reviewProject, '.agents/skills/game-forge-architecture-review/scripts/review-inputs.mjs');
   for (const [path, content] of [
     ['design/gdd/combat.md', 'Combat rules'], ['design/gdd/other.md', 'Other rules'],
     ['docs/architecture/adr-0001.md', 'Decision'], ['docs/architecture/tr-registry.yaml', 'requirements: []'],
@@ -365,17 +338,17 @@ try {
   assert.equal(reviewSet.qualityAssessed, false); assert.equal(reviewSet.engine, 'Web');
   for (const path of ['design/gdd/other.md', 'docs/architecture/tr-registry.yaml',
     'docs/architecture/architecture.md', 'docs/engine-reference/web/current-best-practices.md',
-    '.agents/skills/game-studio-architecture-review/references/writes-and-records.md']) assert.ok(reviewSet.inputs.includes(path), path);
-  assert.ok(reviewSet.inputs.some(path => path.startsWith('.game-studio/node_modules/') && path.endsWith('/studio/scripts/review-receipts.mjs')));
+    '.agents/skills/game-forge-architecture-review/references/writes-and-records.md']) assert.ok(reviewSet.inputs.includes(path), path);
+  assert.ok(reviewSet.inputs.some(path => path.startsWith('.game-forge/node_modules/') && path.endsWith('/forge/scripts/review-receipts.mjs')));
   await writeFile(join(reviewProject, 'review.md'), execute(reviewInputs, ['hash'], reviewProject));
   assert.match(execute(reviewInputs, ['check', 'review.md'], reviewProject), /UNCHANGED: docs\/architecture\/tr-registry.yaml/);
   await writeFile(join(reviewProject, 'docs/architecture/tr-registry.yaml'), 'requirements: [changed]\n');
   assert.match(execute(reviewInputs, ['check', 'review.md'], reviewProject), /CHANGED: docs\/architecture\/tr-registry.yaml/);
   await rm(join(reviewProject, 'docs/engine-reference/web/modules/core.md'));
   assert.throws(() => execute(reviewInputs, ['hash'], reviewProject), error => error.status === 2 && /UNRESOLVED:/.test(error.stderr.toString()));
-  const storyHelper = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/story-status.mjs', '--json'], project)).data.path;
-  assert.ok(storyHelper.startsWith(join(project, '.game-studio/node_modules')));
-  assert.deepEqual(await readFile(storyHelper), await readFile(join(packageRoot, '../studio/scripts/story-status.mjs')));
+  const storyHelper = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/story-status.mjs', '--json'], project)).data.path;
+  assert.ok(storyHelper.startsWith(join(project, '.game-forge/node_modules')));
+  assert.deepEqual(await readFile(storyHelper), await readFile(join(packageRoot, '../forge/scripts/story-status.mjs')));
   const storyProject = join(temp, 'story 项目');
   await mkdir(join(storyProject, 'production/epics/one'), { recursive: true });
   await writeFile(join(storyProject, 'production/epics/one/story-01.md'), 'Status: Ready\n');
@@ -386,9 +359,9 @@ try {
   assert.deepEqual(storyRows.stories.map(row => row.group), ['IN_REVIEW', 'TODO']);
   assert.match(execute(storyHelper, ['--project', storyProject, '--text']), /^IN_REVIEW    production\/epics\/one\/story-02.md\nTODO/);
   assert.throws(() => execute(storyHelper, []), error => error.status === 2);
-  const factsHelper = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/story-facts.mjs', '--json'], project)).data.path;
-  assert.ok(factsHelper.startsWith(join(project, '.game-studio/node_modules')));
-  assert.deepEqual(await readFile(factsHelper), await readFile(join(packageRoot, '../studio/scripts/story-facts.mjs')));
+  const factsHelper = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/story-facts.mjs', '--json'], project)).data.path;
+  assert.ok(factsHelper.startsWith(join(project, '.game-forge/node_modules')));
+  assert.deepEqual(await readFile(factsHelper), await readFile(join(packageRoot, '../forge/scripts/story-facts.mjs')));
   const facts = JSON.parse(execute(factsHelper, ['--project', storyProject, '--all', '--lint']));
   assert.equal(facts.status, 'observed'); assert.equal(facts.qualityAssessed, false);
   assert.equal(facts.counts.TODO, 1); assert.equal(facts.counts.IN_REVIEW, 1);
@@ -409,17 +382,17 @@ try {
   await writeFile(join(storyProject, 'production/sprint-status.yaml'), 'stories: [{file: production/epics/one/story-02.md, status: review}]\n');
   const sprintFacts = JSON.parse(execute(factsHelper, ['--project', storyProject, '--sprint']));
   assert.equal(sprintFacts.stories.length, 1); assert.equal(sprintFacts.stories[0].sprintStatus, 'review');
-  const sectionHelper = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/md-section.mjs', '--json'], project)).data.path;
-  const restoredWebDetector = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/web-detect.mjs', '--json'], project)).data.path;
-  assert.ok(restoredWebDetector.startsWith(join(project, '.game-studio/node_modules')));
+  const sectionHelper = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/md-section.mjs', '--json'], project)).data.path;
+  const restoredWebDetector = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/web-detect.mjs', '--json'], project)).data.path;
+  assert.ok(restoredWebDetector.startsWith(join(project, '.game-forge/node_modules')));
   assert.deepEqual(JSON.parse(execute(restoredWebDetector, ['--project', existingWeb])), webFacts);
   assert.match(execute(restoredWebDetector, ['--project', existingWeb, '--text']), /engine_version\t-\tpackage.json \^5\.99\.0/);
-  const globalPageShot = command(globalCli, 'resource', 'path', 'studio/scripts/page-shot.mjs').data.path;
-  const restoredPageShot = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/page-shot.mjs', '--json'], project)).data.path;
-  assert.ok(restoredPageShot.startsWith(join(project, '.game-studio/node_modules')));
+  const globalPageShot = command(globalCli, 'resource', 'path', 'forge/scripts/page-shot.mjs').data.path;
+  const restoredPageShot = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/page-shot.mjs', '--json'], project)).data.path;
+  assert.ok(restoredPageShot.startsWith(join(project, '.game-forge/node_modules')));
   await writeFile(join(existingWeb, 'index.html'), '<h1>Existing page</h1>');
   for (const helper of [globalPageShot, restoredPageShot]) {
-    assert.deepEqual(await readFile(helper), await readFile(join(packageRoot, '../studio/scripts/page-shot.mjs')));
+    assert.deepEqual(await readFile(helper), await readFile(join(packageRoot, '../forge/scripts/page-shot.mjs')));
     assert.equal(execute(helper, ['--which', '--browser', process.execPath]).trim(), process.execPath);
     const planned = JSON.parse(execute(helper, ['--project', existingWeb, 'index.html', 'shot', '--browser', process.execPath, '--dry-run']));
     assert.equal(planned.status, 'planned'); assert.equal(planned.replayAssessed, false);
@@ -429,22 +402,22 @@ try {
     await assert.rejects(readFile(join(existingWeb, 'shot/report.json')), { code: 'ENOENT' });
   }
   for (const [runtime, entry] of [['global', globalCli], ['restored', launcher]]) {
-    const testScaffold = command(entry, 'resource', 'path', 'studio/scripts/test-scaffold.mjs', '--project', project).data.path;
-    assert.deepEqual(await readFile(testScaffold), await readFile(join(packageRoot, '../studio/scripts/test-scaffold.mjs')));
-    if (runtime === 'restored') assert.ok(testScaffold.startsWith(join(project, '.game-studio/node_modules')));
-    for (const name of await readdir(join(packageRoot, '../studio/templates/test-scaffold'))) {
-      const id = `studio/templates/test-scaffold/${name}`;
+    const testScaffold = command(entry, 'resource', 'path', 'forge/scripts/test-scaffold.mjs', '--project', project).data.path;
+    assert.deepEqual(await readFile(testScaffold), await readFile(join(packageRoot, '../forge/scripts/test-scaffold.mjs')));
+    if (runtime === 'restored') assert.ok(testScaffold.startsWith(join(project, '.game-forge/node_modules')));
+    for (const name of await readdir(join(packageRoot, '../forge/templates/test-scaffold'))) {
+      const id = `forge/templates/test-scaffold/${name}`;
       const installed = command(entry, 'resource', 'path', id, '--project', project).data.path;
       assert.deepEqual(await readFile(installed), await readFile(join(packageRoot, '..', id)));
     }
-    const parseHelper = command(entry, 'resource', 'path', 'studio/scripts/godot-parse-check.gd', '--project', project).data.path;
-    assert.deepEqual(await readFile(parseHelper), await readFile(join(packageRoot, '../studio/scripts/godot-parse-check.gd')));
-    if (runtime === 'restored') assert.ok(parseHelper.startsWith(join(project, '.game-studio/node_modules')));
-    const referenceHelper = command(entry, 'resource', 'path', 'studio/scripts/engine-references.mjs', '--project', project).data.path;
-    const coherenceHelper = command(entry, 'resource', 'path', 'studio/scripts/project-coherence.mjs', '--project', project).data.path;
+    const parseHelper = command(entry, 'resource', 'path', 'forge/scripts/godot-parse-check.gd', '--project', project).data.path;
+    assert.deepEqual(await readFile(parseHelper), await readFile(join(packageRoot, '../forge/scripts/godot-parse-check.gd')));
+    if (runtime === 'restored') assert.ok(parseHelper.startsWith(join(project, '.game-forge/node_modules')));
+    const referenceHelper = command(entry, 'resource', 'path', 'forge/scripts/engine-references.mjs', '--project', project).data.path;
+    const coherenceHelper = command(entry, 'resource', 'path', 'forge/scripts/project-coherence.mjs', '--project', project).data.path;
     for (const [helper, name] of [[referenceHelper, 'engine-references'], [coherenceHelper, 'project-coherence']]) {
-      assert.deepEqual(await readFile(helper), await readFile(join(packageRoot, `../studio/scripts/${name}.mjs`)));
-      if (runtime === 'restored') assert.ok(helper.startsWith(join(project, '.game-studio/node_modules')));
+      assert.deepEqual(await readFile(helper), await readFile(join(packageRoot, `../forge/scripts/${name}.mjs`)));
+      if (runtime === 'restored') assert.ok(helper.startsWith(join(project, '.game-forge/node_modules')));
     }
     for (const [engine, version] of [['Godot', '4.7'], ['Unity', '6000.3.26f1'], ['Unreal', '5.8'], ['Web', '8.3.4']]) {
       const target = join(temp, `${runtime} ${engine} references`);
@@ -458,13 +431,13 @@ try {
       const created = JSON.parse(execute(referenceHelper, ['--project', target]));
       assert.equal(created.outcome.state, 'created');
       assert.equal(created.installedVersionAssessed, false);
-      const source = join(packageRoot, '../studio/engine-reference', engine.toLowerCase());
+      const source = join(packageRoot, '../forge/engine-reference', engine.toLowerCase());
       for (const file of await readdir(source, { recursive: true, withFileTypes: true })) {
         if (!file.isFile()) continue;
         const name = relative(source, join(file.parentPath, file.name));
         assert.deepEqual(await readFile(join(target, 'docs/engine-reference', engine.toLowerCase(), name)), await readFile(join(source, name)));
       }
-      assert.deepEqual(await readFile(join(target, 'docs/engine-reference/README.md')), await readFile(join(packageRoot, '../studio/engine-reference/README.md')));
+      assert.deepEqual(await readFile(join(target, 'docs/engine-reference/README.md')), await readFile(join(packageRoot, '../forge/engine-reference/README.md')));
       assert.equal(JSON.parse(execute(referenceHelper, ['--project', target])).outcome.state, 'already_present');
       const observed = JSON.parse(execute(coherenceHelper, ['--project', target]));
       assert.equal(observed.status, 'observed');
@@ -513,19 +486,19 @@ try {
       assert.equal(created.data.outcome.state, 'created');
       assert.equal(created.data.verification.state, 'not_assessed');
       assert.equal(created.data.changes.filter(c => c.action === 'create').length, 14);
-      assert.deepEqual(await readFile(join(freshWeb, '.gitignore')), await readFile(join(packageRoot, '../studio/templates/web-setup/.gitignore.tmpl')));
+      assert.deepEqual(await readFile(join(freshWeb, '.gitignore')), await readFile(join(packageRoot, '../forge/templates/web-setup/.gitignore.tmpl')));
       assert.match(await readFile(join(freshWeb, 'index.html'), 'utf8'), /<title>Packed &lt;game&gt;<\/title>/);
       const source = starter === 'none' ? 'web-growth' : `web-starters/${starter}`;
       for (const file of ['package.json', 'package-lock.json']) {
-        assert.deepEqual(await readFile(join(freshWeb, file)), await readFile(join(packageRoot, '../studio/templates', source, file)));
+        assert.deepEqual(await readFile(join(freshWeb, file)), await readFile(join(packageRoot, '../forge/templates', source, file)));
       }
       assert.equal(await readFile(join(freshWeb, 'project.yaml'), 'utf8'), configuration);
       assert.ok(!(await readdir(freshWeb)).includes('node_modules'));
       assert.throws(() => command(entry, ...args), error => error.status === 3);
     }
   }
-  assert.ok(sectionHelper.startsWith(join(project, '.game-studio/node_modules')));
-  assert.deepEqual(await readFile(sectionHelper), await readFile(join(packageRoot, '../studio/scripts/md-section.mjs')));
+  assert.ok(sectionHelper.startsWith(join(project, '.game-forge/node_modules')));
+  assert.deepEqual(await readFile(sectionHelper), await readFile(join(packageRoot, '../forge/scripts/md-section.mjs')));
   const sectionText = '# Root\r\n## Rules\r\nfirst\r\n### Detail\r\nsecond\r\n## End\r\nlast';
   await writeFile(join(storyProject, 'sections.md'), sectionText);
   const section = JSON.parse(execute(sectionHelper, ['--project', storyProject, 'extract', 'sections.md', 'Rules', '--body']));
@@ -554,18 +527,18 @@ try {
   assert.equal(JSON.parse(writeSection(['set-field', 'sections.md', 'Status', '--text'])).action, 'unchanged');
   assert.throws(() => writeSection(['replace', 'sections.md', 'Missing'], 'payload\n'), error => error.status === 3);
   assert.equal(await readFile(join(storyProject, 'sections.md'), 'utf8'), written);
-  const adrHelper = JSON.parse(execute(launcher, ['resource', 'path', 'studio/scripts/adr-status.mjs', '--json'], project)).data.path;
-  assert.ok(adrHelper.startsWith(join(project, '.game-studio/node_modules')));
-  assert.deepEqual(await readFile(adrHelper), await readFile(join(packageRoot, '../studio/scripts/adr-status.mjs')));
-  const adrTemplatePath = JSON.parse(execute(launcher, ['resource', 'path', 'studio/templates/architecture-decision-record.md', '--json'], project)).data.path;
+  const adrHelper = JSON.parse(execute(launcher, ['resource', 'path', 'forge/scripts/adr-status.mjs', '--json'], project)).data.path;
+  assert.ok(adrHelper.startsWith(join(project, '.game-forge/node_modules')));
+  assert.deepEqual(await readFile(adrHelper), await readFile(join(packageRoot, '../forge/scripts/adr-status.mjs')));
+  const adrTemplatePath = JSON.parse(execute(launcher, ['resource', 'path', 'forge/templates/architecture-decision-record.md', '--json'], project)).data.path;
   const adrTemplate = await readFile(adrTemplatePath, 'utf8');
-  assert.equal(adrTemplate, await readFile(join(packageRoot, '../studio/templates/architecture-decision-record.md'), 'utf8'));
+  assert.equal(adrTemplate, await readFile(join(packageRoot, '../forge/templates/architecture-decision-record.md'), 'utf8'));
   await mkdir(join(storyProject, 'docs/architecture'), { recursive: true });
   await writeFile(join(storyProject, 'docs/architecture/adr-0001.md'), adrTemplate);
   await writeFile(join(storyProject, 'docs/architecture/adr-0002.md'), '## Status\nSuperseded by ADR-0003\n');
   const adrRows = JSON.parse(execute(adrHelper, ['--project', storyProject]));
   assert.equal(adrRows.status, 'observed'); assert.equal(adrRows.qualityAssessed, false);
-  assert.equal(adrRows.templatePath, 'studio/templates/architecture-decision-record.md');
+  assert.equal(adrRows.templatePath, 'forge/templates/architecture-decision-record.md');
   assert.equal(adrRows.templateSections, adrTemplate.split('\n').filter(line => /^## /.test(line)).length);
   assert.ok(adrRows.templateSections > 0);
   assert.deepEqual(adrRows.adrs[0].missing, []); assert.ok(adrRows.adrs[0].unfilled > 0);
@@ -581,7 +554,7 @@ try {
   assert.equal(artifacts.counts.groups, 7);
   assert.equal(artifacts.counts.steps, 49);
   assert.equal(artifacts.qualityAssessed, false);
-  assert.ok(artifacts.catalog.startsWith(join(project, '.game-studio/node_modules')));
+  assert.ok(artifacts.catalog.startsWith(join(project, '.game-forge/node_modules')));
   const minimal = command(launcher, 'check', '--kind', 'artifacts', '--path', 'minimal', '--project', project).data;
   assert.equal(minimal.counts.steps, 5);
   assert.equal(minimal.groups[0].steps.find(step => step.id === 'engine-setup').status, 'PRESENT');
@@ -620,10 +593,10 @@ try {
   assert.equal(installedContent.status, 'ok');
   assert.equal(installedContent.data.scope, 'project-content');
   assert.equal(installedContent.data.behaviorVerified, false);
-  assert.ok(installedContent.data.resourceRoot.startsWith(join(project, '.game-studio', 'node_modules')));
-  const installedSkill = join(project, '.agents/skills/game-studio-start/SKILL.md');
+  assert.ok(installedContent.data.resourceRoot.startsWith(join(project, '.game-forge', 'node_modules')));
+  const installedSkill = join(project, '.agents/skills/game-forge-start/SKILL.md');
   const installedSkillBytes = await readFile(installedSkill);
-  await writeFile(installedSkill, Buffer.concat([installedSkillBytes, Buffer.from('\n`game-studio removed-command`\n')]));
+  await writeFile(installedSkill, Buffer.concat([installedSkillBytes, Buffer.from('\n`game-forge removed-command`\n')]));
   try {
     assert.throws(() => command(launcher, 'check', '--kind', 'content', '--project', project), error => {
       assert.equal(error.status, 5);
@@ -636,7 +609,6 @@ try {
   assert.equal(command(launcher, 'check', '--kind', 'content', '--project', project).status, 'ok');
   assert.equal(command(launcher, 'status', '--project', project).data.settings['engine.name'].value, 'Web');
   command(globalCli, 'config', 'set', 'project.stage', 'Concept', '--project', project);
-  assert.equal(await readFile(join(project, 'production/stage.txt'), 'utf8'), 'Concept\n');
   command(launcher, 'config', 'set', 'modes.automation', 'autonomous', '--local', '--project', project);
   assert.equal(command(globalCli, 'config', 'get', 'modes.automation', '--project', project).data.settings['modes.automation'].source, 'project.local.yaml');
   const automation = command(launcher, 'config', 'get', 'modes.automation', '--project', project);
@@ -718,7 +690,7 @@ try {
   const godotProject = join(temp, 'Godot scaffold');
   command(globalCli, 'init', godotProject, '--engine', 'godot');
   command(globalCli, 'restore', '--project', godotProject, '--archive', archive, '--offline');
-  const godotLauncher = join(godotProject, '.game-studio/run.cjs');
+  const godotLauncher = join(godotProject, '.game-forge/run.cjs');
   await writeFile(join(godotProject, 'engine.json'), JSON.stringify({ engine: {
     name: 'Godot', version: '4.6.1', language: 'GDScript', rendering: 'Compatibility', code_root: 'src', test_root: 'tests',
   } }));
@@ -747,35 +719,35 @@ try {
   }
   command(globalCli, 'detach', '--project', godotProject);
   assert.match(await readFile(join(godotProject, 'project.godot'), 'utf8'), /config_version=5/);
-  const lock = await readFile(join(project, '.game-studio/package-lock.json'), 'utf8');
-  assert.equal(JSON.parse(lock).packages['node_modules/@t-x-r/game-studio'].resolved, 'file:runtime.tgz');
+  const lock = await readFile(join(project, '.game-forge/package-lock.json'), 'utf8');
+  assert.equal(JSON.parse(lock).packages['node_modules/@t-x-r/game-forge'].resolved, 'file:runtime.tgz');
   await rm(archive);
-  assert.ok((await readFile(join(project, '.game-studio/runtime.tgz'))).length > 0);
+  assert.ok((await readFile(join(project, '.game-forge/runtime.tgz'))).length > 0);
   command(globalCli, 'restore', '--project', project, '--offline');
-  assert.equal(await readFile(join(project, '.game-studio/package-lock.json'), 'utf8'), lock);
+  assert.equal(await readFile(join(project, '.game-forge/package-lock.json'), 'utf8'), lock);
   const originalHooks = await exercisePackedHooks(project, launcher, command);
   const packageFile = join(globalRoot, 'package.json');
   const metadata = JSON.parse(await readFile(packageFile, 'utf8'));
   metadata.version = '999.0.0';
   await writeFile(packageFile, JSON.stringify(metadata));
-  const resource = command(globalCli, 'resource', 'path', 'studio/docs/integration.md', '--project', project);
-  assert.ok(resource.data.path.startsWith(join(project, '.game-studio/node_modules')));
-  const pinnedVersion = JSON.parse(await readFile(join(project, '.game-studio/package.json'), 'utf8')).dependencies['@t-x-r/game-studio'];
-  const upgradeArgs = ['upgrade', '--project', project, '--to', pinnedVersion, '--archive', join(project, '.game-studio/runtime.tgz'), '--offline'];
+  const resource = command(globalCli, 'resource', 'path', 'forge/docs/integration.md', '--project', project);
+  assert.ok(resource.data.path.startsWith(join(project, '.game-forge/node_modules')));
+  const pinnedVersion = JSON.parse(await readFile(join(project, '.game-forge/package.json'), 'utf8')).dependencies['@t-x-r/game-forge'];
+  const upgradeArgs = ['upgrade', '--project', project, '--to', pinnedVersion, '--archive', join(project, '.game-forge/runtime.tgz'), '--offline'];
   const upgraded = command(globalCli, ...upgradeArgs);
   const generation = join(project, upgraded.data.runtimeDirectory);
-  assert.ok(generation.startsWith(join(project, '.game-studio/runtimes')));
+  assert.ok(generation.startsWith(join(project, '.game-forge/runtimes')));
   assert.equal(command(launcher, 'version').data.version, pinnedVersion);
-  assert.ok(command(globalCli, 'resource', 'path', 'studio/docs/integration.md', '--project', project).data.path.startsWith(generation));
+  assert.ok(command(globalCli, 'resource', 'path', 'forge/docs/integration.md', '--project', project).data.path.startsWith(generation));
   assert.equal(command(globalCli, ...upgradeArgs).data.changes.length, 0);
   await rm(join(generation, 'node_modules'), { recursive: true });
   command(globalCli, 'restore', '--project', project, '--offline');
   assert.equal(command(launcher, 'version').data.version, pinnedVersion);
-  assert.ok(command(launcher, 'resource', 'path', 'studio/docs/integration.md', '--project', project).data.path.startsWith(generation));
+  assert.ok(command(launcher, 'resource', 'path', 'forge/docs/integration.md', '--project', project).data.path.startsWith(generation));
   assert.equal(command(launcher, 'doctor', '--project', project).data.hooks.events.length, 7);
   command(globalCli, 'hooks', 'remove', '--project', project);
   assert.equal(await readFile(join(project, '.codex/hooks.json'), 'utf8'), originalHooks);
-  await assert.rejects(readFile(join(project, '.game-studio/hook.cjs')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(project, '.game-forge/hook.cjs')), { code: 'ENOENT' });
   command(globalCli, 'skills', 'setup', '--home', join(temp, 'codex-home'));
   command(globalCli, 'skills', 'remove', '--home', join(temp, 'codex-home'));
   command(globalCli, 'detach', '--project', project);

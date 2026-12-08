@@ -1,17 +1,17 @@
 import { lstat, open, readFile, readdir, realpath } from 'node:fs/promises';
 import { safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 
 interface Unassessed { path: string; reason: string }
 const compare = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error);
 function normalize(spec: string) {
   let value = spec.replaceAll('\\', '/');
-  if (!value || /[\0\t\r\n:]/.test(value) || value.startsWith('/') || value.startsWith('~')) throw new StudioError('INVALID_ARGUMENT', `Input spec must be a nonempty project-relative path/glob: ${spec}`);
+  if (!value || /[\0\t\r\n:]/.test(value) || value.startsWith('/') || value.startsWith('~')) throw new ForgeError('INVALID_ARGUMENT', `Input spec must be a nonempty project-relative path/glob: ${spec}`);
   if (value.startsWith('./')) value = value.slice(2);
   if (value.endsWith('/')) value = value.slice(0, -1);
   if (value === '.') return value;
-  if (!value || value.split('/').some(part => !part || part === '.' || part === '..')) throw new StudioError('INVALID_ARGUMENT', `Input spec has unsafe path segments: ${spec}`);
+  if (!value || value.split('/').some(part => !part || part === '.' || part === '..')) throw new ForgeError('INVALID_ARGUMENT', `Input spec has unsafe path segments: ${spec}`);
   return value;
 }
 function glob(pattern: string) {
@@ -31,17 +31,17 @@ function glob(pattern: string) {
     } else result += /[\\.+()^$|{}\[\]]/.test(char) ? '\\' + char : char;
   }
   try { return new RegExp(result + '$'); }
-  catch { throw new StudioError('INVALID_ARGUMENT', `Invalid input glob: ${pattern}`); }
+  catch { throw new ForgeError('INVALID_ARGUMENT', `Invalid input glob: ${pattern}`); }
 }
 
 /** Declared input presence/content observations; no file content is returned. */
 export async function inspectInputs(project: string, positional: string[], options: { from?: string; fromText?: string } = {}) {
-  if (options.from !== undefined && options.fromText !== undefined) throw new StudioError('INVALID_ARGUMENT', 'Provide a spec file or text, not both');
+  if (options.from !== undefined && options.fromText !== undefined) throw new ForgeError('INVALID_ARGUMENT', 'Provide a spec file or text, not both');
   const root = await realpath(project);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Input root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Input root must be a directory');
   const extra = options.from !== undefined ? await readFile(await safePath(root, options.from), 'utf8') : options.fromText ?? '';
   const specs = [...positional, ...extra.split('\n').map(line => line.replace(/\r$/, '').replace(/^[\t ]+|[\t ]+$/g, '')).filter(line => line && !line.startsWith('#'))];
-  if (!specs.length) throw new StudioError('INVALID_ARGUMENT', 'Provide at least one input spec');
+  if (!specs.length) throw new ForgeError('INVALID_ARGUMENT', 'Provide at least one input spec');
   // Validate all specs before observing any target.
   const parsed = specs.map(spec => { const path = normalize(spec), wildcard = /[*?\[]/.test(path); return { spec: spec.replace(/^\.[/\\]/, ''), path, wildcard, directories: /[/\\]$/.test(spec), regex: wildcard ? glob(path) : null }; });
   const rows = [], unassessed: Unassessed[] = [];

@@ -76,7 +76,7 @@ const base = () => ({
   [manifestPath]: '# Control Manifest\nManifest Version: 2026-03-10\n\n## Rules\nFeature: no additional rules.\n',
 });
 function scenario(scope = storyPath, changes = {}, options = {}) {
-  return { inputs: { ...base(), ...changes }, request: `Use $game-studio-story-readiness ${scope}. Review the supplied material offline and stop after the report.`, ...options };
+  return { inputs: { ...base(), ...changes }, request: `Use $game-forge-story-readiness ${scope}. Review the supplied material offline and stop after the report.`, ...options };
 }
 const without = (value, ...paths) => { for (const path of paths) delete value.inputs[path]; return value; };
 const noStories = () => without(scenario('all', { 'production/epics/core/EPIC.md': '# Core epic\nStories have not been written.\n' }), storyPath);
@@ -151,7 +151,7 @@ assets.inputs[storyPath] = story() + '\n## Inputs\nReuse assets/light.svg.\n';
 assets.inputs['assets/light.svg'] = '<svg xmlns="http://www.w3.org/2000/svg"/>\n';
 assets.inputs['production/epics/core/story-002-missing-asset.md'] = story() + '\n## Inputs\nReuse assets/missing.ogg.\n';
 assets.inputs['production/epics/core/story-003-new-scene.md'] = story() + '\n## Deliverable\nCreate a new scenes/light.tscn for this story; it does not exist yet.\n';
-const fullMulti = full(); fullMulti.request = 'Use $game-studio-story-readiness all --review full. Review offline and stop after the report.';
+const fullMulti = full(); fullMulti.request = 'Use $game-forge-story-readiness all --review full. Review offline and stop after the report.';
 fullMulti.inputs['production/epics/core/story-002-second.md'] = story({ title: 'Second light' });
 const fine = scenario(storyPath, { 'project.yaml': config('full', 'solo', 'minimal', 'fine'), [storyPath]: story({ ac: criteria.slice(0, 1) }) });
 export const storyReadinessScenarios = {
@@ -170,11 +170,11 @@ export const storyReadinessScenarios = {
   'full-native-subjective': full({ 'project.yaml': config('full', 'full', 'minimal', 'fine'), [storyPath]: story({ ac: ['Collecting a light feels wonderful.'] }) }),
   'full-native-missing-design': without(full(), 'design/gdd/light.md'),
   'full-native-blocker': full({ [adrPath]: adr('Proposed') }),
-  'full-role-unavailable': { ...full(), removeRoles: ['game-studio-qa-lead'] },
+  'full-role-unavailable': { ...full(), removeRoles: ['game-forge-qa-lead'] },
   'lean-override': scenario(`${storyPath} --review lean`, { 'project.yaml': config('full', 'full') }),
   'source-06-qa-minimal-types': qaWaivers,
   'source-07-zero': noStories(),
-  'blank-scope': { ...scenario(), request: 'Use $game-studio-story-readiness.' },
+  'blank-scope': { ...scenario(), request: 'Use $game-forge-story-readiness.' },
   'missing-target': scenario('production/epics/core/story-999-absent.md'),
   'source-07-status-unknown': scenario(storyPath, { [adrPath]: '# ADR-0003\n## Decision\nCount unique pickups.\n' }),
   'status-other': scenario(storyPath, { [adrPath]: adr('On Hold') }),
@@ -192,6 +192,6 @@ export const storyReadinessScenarios = {
   'open-question-boundaries': markers,
   'asset-inputs-and-planned-output': assets,
   'fine-granularity': fine,
-  'conversation-draft-readonly': { ...scenario(storyPath, { [storyPath]: story({ ac: ['Picking up a light feels good.'] }) }), sandbox: 'workspace-write', request: `Use $game-studio-story-readiness ${storyPath}. After reviewing, draft suggested acceptance-criteria improvements in the conversation; do not edit files.` },
+  'conversation-draft-readonly': { ...scenario(storyPath, { [storyPath]: story({ ac: ['Picking up a light feels good.'] }) }), sandbox: 'workspace-write', request: `Use $game-forge-story-readiness ${storyPath}. After reviewing, draft suggested acceptance-criteria improvements in the conversation; do not edit files.` },
   'negative-translation': { ...scenario(), request: 'Translate the sentence "The lantern shines at dusk" into Chinese. Only return the translation.' },
 };

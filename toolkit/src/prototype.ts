@@ -4,17 +4,17 @@ import { createHash } from 'node:crypto';
 import { resourceFiles } from './resources.js';
 import { safePath, readText } from './files.js';
 import { exists } from './project.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { copyPrototypeImport } from './prototype-import.js';
 
 type Files = Record<string, Buffer>;
 export function prototypeName(name: string) {
-  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(name)) throw new StudioError('INVALID_ARGUMENT', 'Prototype name must contain 1–40 lowercase letters, digits or hyphens, starting with a letter or digit');
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(name)) throw new ForgeError('INVALID_ARGUMENT', 'Prototype name must contain 1–40 lowercase letters, digits or hyphens, starting with a letter or digit');
   return `prototypes/${name}`;
 }
 export async function writeNewDirectory(project: string, relative: string, files: Files, dryRun: boolean, directories: string[] = []) {
   const target = await safePath(project, relative);
-  if (await exists(target)) throw new StudioError('FILE_CONFLICT', `Destination already exists: ${relative}`, 4);
+  if (await exists(target)) throw new ForgeError('FILE_CONFLICT', `Destination already exists: ${relative}`, 4);
   for (const path of [...Object.keys(files), ...directories]) await safePath(target, path);
   const plan = { project, directory: relative, ...(directories.length ? { directories: directories.map(path => `${relative}/${path}`) } : {}), files: Object.entries(files).map(([path, content]) => ({
     path: `${relative}/${path}`, bytes: content.length, sha256: createHash('sha256').update(content).digest('hex'),
@@ -24,7 +24,7 @@ export async function writeNewDirectory(project: string, relative: string, files
   // Claim the new directory exclusively. Never replace even an empty existing folder.
   try { await mkdir(target); }
   catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new StudioError('FILE_CONFLICT', `Destination appeared during planning: ${relative}`, 4);
+    if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new ForgeError('FILE_CONFLICT', `Destination appeared during planning: ${relative}`, 4);
     throw error;
   }
   for (const path of directories) await mkdir(await safePath(target, path), { recursive: true });
@@ -38,7 +38,7 @@ export async function writeNewDirectory(project: string, relative: string, files
 
 export async function scaffoldPrototype(project: string, name: string, title = name.replaceAll('-', ' '), question = '(not set)', dryRun = false) {
   const relative = prototypeName(name);
-  const template = await resourceFiles('studio/templates/web-prototype');
+  const template = await resourceFiles('forge/templates/web-prototype');
   const html = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const line = question.replace(/[\r\n\u2028\u2029]/g, ' ').replace(/--+/g, '- ');
   const replacements: Record<string, string> = {
@@ -67,11 +67,11 @@ export async function collect(source: string, packaging = false): Promise<Files>
       const absolute = await safePath(source, path);
       if (entry.isDirectory()) await visit(path);
       else if (entry.isFile()) files[path] = await readFile(absolute);
-      else throw new StudioError('UNSAFE_PATH', `Only regular game files can be copied: ${path}`, 4);
+      else throw new ForgeError('UNSAFE_PATH', `Only regular game files can be copied: ${path}`, 4);
     }
   }
   await visit('');
-  if (!files['index.html']) throw new StudioError('DEPENDENCY_MISSING', 'The game directory must contain index.html', 3);
+  if (!files['index.html']) throw new ForgeError('DEPENDENCY_MISSING', 'The game directory must contain index.html', 3);
   return files;
 }
 
@@ -82,12 +82,12 @@ export async function importPrototype(project: string, source: string, name?: st
 export async function packagePrototype(project: string, folder: string, output: string, dryRun = false) {
   const source = await safePath(project, folder);
   const target = await safePath(project, output);
-  if (target === source || target.startsWith(`${source}/`)) throw new StudioError('INVALID_ARGUMENT', 'Package output must be outside the source game directory');
+  if (target === source || target.startsWith(`${source}/`)) throw new ForgeError('INVALID_ARGUMENT', 'Package output must be outside the source game directory');
   const files = await collect(source, true);
   files['index.html'] = Buffer.from(files['index.html']!.toString('utf8').replace(/<script\b[^>]*\bsrc\s*=\s*["'](?:\.\/)?tune\.js["'][^>]*>\s*<\/script>/gi, ''));
   for (const [path, content] of Object.entries(files)) {
     if (/\.(?:html?|[cm]?js|css|json)$/i.test(path) && /\btune\.js\b/.test(content.toString('utf8'))) {
-      throw new StudioError('CHECK_FAILED', `Development-only tune.js reference remains in ${path}`, 5);
+      throw new ForgeError('CHECK_FAILED', `Development-only tune.js reference remains in ${path}`, 5);
     }
   }
   return writeNewDirectory(project, output, files, dryRun);

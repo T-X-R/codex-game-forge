@@ -13,7 +13,7 @@ import { parse } from 'yaml';
 const original = JSON.parse(await readFile(join(process.argv[2], 'fixture.json'), 'utf8'));
 assert.equal(original.scenario, 'godot');
 const scenario = await godotScenario();
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-gdunit-command-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-gdunit-command-')));
 const workspace = join(directory, 'game');
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const npm = await npmPath();
@@ -36,7 +36,7 @@ for (const [path, content] of Object.entries(scenario.inputs)) {
 await mkdir(join(workspace, 'tests'), { recursive: true });
 await cp(join(original.workspace, 'tests/combat_damage_test.gd'), join(workspace, 'tests/combat_damage_test.gd'));
 await scenario.prepare(workspace, directory);
-const launcher = join(workspace, '.game-studio/run.cjs');
+const launcher = join(workspace, '.game-forge/run.cjs');
 const passed = await call(launcher, ['test', '--project', workspace, '--output', 'production/qa/evidence/command-pass']);
 assert.equal(passed.data.processExitCode, 0);
 assert.equal(passed.data.engineErrorDetected, false);

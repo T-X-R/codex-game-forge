@@ -12,7 +12,7 @@ export async function exercisePackedWorkflowAdditions(command, entry, project, s
   assert.equal(await readFile(join(project, 'project.yaml'), 'utf8'), 'schema_version: 1\n');
   command(entry, 'config', 'set', 'project.goal', 'sell', '--project', project);
   assert.equal(command(entry, 'config', 'init', '--project', project).data.action, 'noop');
-  await assert.rejects(readFile(join(project, '.game-studio/run.cjs')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(project, '.game-forge/run.cjs')), { code: 'ENOENT' });
 
   await mkdir(join(project, 'design/registry'), { recursive: true });
   await writeFile(join(project, 'design/registry/entities.yaml'), 'entities:\n  - name: Hero\n    status: active\n');
@@ -52,7 +52,7 @@ export async function exercisePackedWorkflowAdditions(command, entry, project, s
   assert.equal(suite.counts.passed, 1); assert.equal(suite.suites[0].ran, true);
 
   let resourceFiles = 0;
-  for (const id of ['.agents/skills/game-studio-start', '.agents/skills/game-studio-prototype']) {
+  for (const id of ['.agents/skills/game-forge-start', '.agents/skills/game-forge-prototype']) {
     const installed = command(entry, 'resource', 'path', id, '--project', project).data.path;
     for (const file of await readdir(join(sourceRoot, id), { recursive: true, withFileTypes: true })) {
       if (!file.isFile()) continue;

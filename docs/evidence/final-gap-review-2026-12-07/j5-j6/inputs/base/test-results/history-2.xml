@@ -1,1 +1,0 @@
-<?xml version="1.0"?><testsuite><testcase classname="History" name="mixed"><failure message="synthetic failure"/></testcase><testcase classname="History" name="persistent"><failure message="synthetic failure"/></testcase><testcase classname="History" name="skip_only"><skipped/></testcase></testsuite>

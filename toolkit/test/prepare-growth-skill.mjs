@@ -43,6 +43,6 @@ for (const entry of await readdir(join(project, 'prototypes/demo'), { recursive:
 }
 before['design/game-brief.md'] = createHash('sha256').update(brief).digest('hex');
 await writeFile(join(evidence, 'before-skill.json'), JSON.stringify(before, null, 2));
-const prompt = 'Use $game-studio-prototype. I have selected growing demo into the main TypeScript Web game. The copy step was completed already. Continue and finish the conversion, configuration extraction and meaningful tests, keeping the game and brief intact. Run the relevant build and browser checks and leave a clear growth record. No new gameplay features or publication. No human play feedback has been provided. Do not commit or create tags.';
+const prompt = 'Use $game-forge-prototype. I have selected growing demo into the main TypeScript Web game. The copy step was completed already. Continue and finish the conversion, configuration extraction and meaningful tests, keeping the game and brief intact. Run the relevant build and browser checks and leave a clear growth record. No new gameplay features or publication. No human play feedback has been provided. Do not commit or create tags.';
 await writeFile(join(evidence, 'request.txt'), prompt);
-console.log(JSON.stringify({ project, evidence, skill: join(project, '.agents/skills/game-studio-prototype/SKILL.md'), request: join(evidence, 'request.txt') }));
+console.log(JSON.stringify({ project, evidence, skill: join(project, '.agents/skills/game-forge-prototype/SKILL.md'), request: join(evidence, 'request.txt') }));

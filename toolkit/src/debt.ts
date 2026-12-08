@@ -1,5 +1,5 @@
 import { readFile, realpath } from 'node:fs/promises';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { planDays } from './plan-math.js';
 
@@ -7,7 +7,7 @@ const columns = ['ID', 'Category', 'Description', 'Files', 'Effort', 'Impact', '
 const categories = ['Architecture', 'Code Quality', 'Test', 'Documentation', 'Dependency', 'Performance'];
 const impacts = ['Low', 'Med', 'High', 'Critical'], efforts = ['S', 'M', 'L', 'XL'];
 const unjudged = (value: string) => ['', '-', '--', '–', '—'].includes(value);
-const invalid = (message: string): never => { throw new StudioError('INVALID_ARGUMENT', message); };
+const invalid = (message: string): never => { throw new ForgeError('INVALID_ARGUMENT', message); };
 const byteOrder = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
 const normalizePath = (value: string) => value.replaceAll('`', '').trim().replace(/^\.\//, '');
 function category(value: string) {
@@ -112,7 +112,7 @@ async function register(input: string, path = 'docs/tech-debt-register.md') {
   let source: string;
   try { source = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(await safePath(project, path))); }
   catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new StudioError('ASSESSMENT_INCOMPLETE', `No debt register: ${path}`, 3);
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new ForgeError('ASSESSMENT_INCOMPLETE', `No debt register: ${path}`, 3);
     if (error instanceof TypeError) invalid(`Invalid UTF-8 debt register: ${path}`);
     throw error;
   }

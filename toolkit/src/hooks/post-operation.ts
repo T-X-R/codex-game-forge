@@ -1,6 +1,6 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { observeWrittenAsset } from '../asset-scan.js';
-import { validateSkill, runtimeIssues } from '../content-check.js';
+import { validateSkill } from '../content-check.js';
 import { commandIssues } from '../content-commands.js';
 import { safePath } from '../files.js';
 import { patchRelativePath, patchTargets } from './proposed-patch.js';
@@ -58,13 +58,13 @@ export async function observePostOperation(projectInput: string, input: HookInpu
         const file = await safePath(project, change.path), info = await stat(file);
         if (!info.isFile() || info.size > 1024 * 1024) throw new Error('Expected a Markdown file of at most 1 MiB');
         const raw = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(file));
-        result.observations.push(...[...runtimeIssues(raw), ...commandIssues(raw)].map(issue => ({ ...issue, path: change.path })));
+        result.observations.push(...commandIssues(raw).map(issue => ({ ...issue, path: change.path })));
       } catch (error) { add('NOT_ASSESSED', change.path, (error as Error).message); }
     }
   }
   for (const name of skills) {
     const path = `.agents/skills/${name}/SKILL.md`;
-    const canonical = /^game-studio(?:-[a-z0-9]+)*$/.test(name);
+    const canonical = /^game-forge(?:-[a-z0-9]+)*$/.test(name);
     try {
       if (!canonical) throw new Error('Toolkit metadata profile does not assess this third-party Skill');
       const file = await safePath(project, path), info = await stat(file);
@@ -73,7 +73,7 @@ export async function observePostOperation(projectInput: string, input: HookInpu
       const metadata = validateSkill(raw, name);
       result.observations.push(...[...metadata.issues, ...commandIssues(metadata.body)].map(issue => ({ ...issue, path })));
     } catch (error) { add('NOT_ASSESSED', path, `Changed Skill entrypoint unavailable: ${(error as Error).message}`); }
-    add('SKILL_CHANGED', path, `Skill modified: ${name}. ${canonical ? `Use the game-studio-skill-test Skill with static ${name} for its complete structural review.` : 'Run the structural validation appropriate to this local Skill.'} Only targeted metadata/runtime/command checks ran here; referenced files and behavioral cases were not tested.`);
+    add('SKILL_CHANGED', path, `Skill modified: ${name}. ${canonical ? `Use the game-forge-skill-test Skill with static ${name} for its complete structural review.` : 'Run the structural validation appropriate to this local Skill.'} Only targeted metadata/runtime/command checks ran here; referenced files and behavioral cases were not tested.`);
   }
   return result;
 }

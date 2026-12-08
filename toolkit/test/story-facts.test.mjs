@@ -1,3 +1,4 @@
+import { expectedResult } from './fixtures/expected-result.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, copyFile, cp } from 'node:fs/promises';
@@ -6,7 +7,6 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const { readStoryFacts, formatStoryFacts } = await import(process.env.STORY_FACTS_MODULE ?? '../dist/story-facts.js');
-const source = resolve(import.meta.dirname, '../../.claude/scripts/story-facts.sh');
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'studio-story-facts-'));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -14,10 +14,8 @@ async function fixture(t) {
   return { root, write };
 }
 const sample = '> **Status**: Ready\n> **Type**: Logic\nLayer: Core\nEstimate: 2h\nADR: ADR-0001, ADR-0002\nTR-combat-001\n## Acceptance Criteria\n- [ ] Health clamps to 0.\n- [x] Event carries new health.\n## QA Test Cases\n- **AC-1** verify\n## Test Evidence\nStatus: Planned\n## Dependencies\nDepends on: Story 001\n';
-function retained(root, args) {
-  const r = spawnSync('bash', [source, '--root', root, ...args], { encoding: 'utf8' });
-  assert.equal(r.error, undefined); return r;
-}
+function retained(root, args, paths) { return expectedResult('story-facts', [args, paths], root); }
+
 test('story facts retain observations, recursive discovery, byte order and source TSV', async t => {
   const { root, write } = await fixture(t);
   for (const path of ['production/epics/战斗/story-10 test.md', 'production/epics/战斗/nested/story-2.md', 'production/epics/.hidden/story-1.md']) await write(path, sample.replaceAll('\n', '\r\n'));
@@ -27,7 +25,7 @@ test('story facts retain observations, recursive discovery, byte order and sourc
   assert.deepEqual(r.stories[0].trIds, ['TR-combat-001']);
   assert.equal(r.stories[0].ac, 2); assert.equal(r.stories[0].qaCases, 1);
   assert.equal(r.stories[0].testEvidence, 'Planned'); assert.equal(r.stories[0].dependsOn, 'Story 001');
-  await t.test('retained Bash TSV differential', { skip: process.platform === 'win32' }, () => assert.equal(formatStoryFacts(r), retained(root, ['--lint']).stdout));
+  await t.test('expected result TSV differential', () => assert.equal(formatStoryFacts(r), retained(root, ['--lint'], r.stories.map(story => story.path)).stdout));
   assert.equal(await readFile(join(root, r.stories[0].path), 'utf8'), sample.replaceAll('\n', '\r\n'));
 });
 test('lint respects type granularity, comment/fence and inline code marker boundaries', async t => {
@@ -38,7 +36,7 @@ test('lint respects type granularity, comment/fence and inline code marker bound
     const r = await readStoryFacts(root, { lint: true, granularity });
     assert.equal(r.lint.some(x => x.rule === 'ac_below_min'), granularity === 'coarse');
     assert.deepEqual(r.lint.filter(x => x.rule === 'marker').map(x => x.detail.split(' ')[0]), ['TODO', 'UNRESOLVED']);
-    await t.test(`retained Bash ${granularity} differential`, { skip: process.platform === 'win32' }, () => assert.equal(formatStoryFacts(r), retained(root, ['--lint', '--granularity', granularity]).stdout));
+    await t.test(`expected result ${granularity} differential`, () => assert.equal(formatStoryFacts(r), retained(root, ['--lint', '--granularity', granularity], r.stories.map(story => story.path)).stdout));
   }
 });
 test('sprint scope retains listed order, quoted paths, partial missing rows and empty versus absent plans', async t => {
@@ -50,7 +48,7 @@ test('sprint scope retains listed order, quoted paths, partial missing rows and 
   await write('production/sprint-status.yaml', 'stories:\n  - file: "production/epics/a/story-1 space.md" # own\n    status: in-progress\n  - file: production/epics/a/story-missing.md # absent\n    status: todo\nother:\n  file: ignored.md\n');
   r = await readStoryFacts(root, { scope: 'sprint', lint: true });
   assert.equal(r.exitCode, 3); assert.equal(r.stories[0].sprintStatus, 'in-progress'); assert.deepEqual(r.missingPaths, ['production/epics/a/story-missing.md']);
-  await t.test('retained Bash partial sprint differential', { skip: process.platform === 'win32' }, () => { const old = retained(root, ['--sprint', '--lint']); assert.equal(old.status, 3); assert.equal(formatStoryFacts(r), old.stdout); });
+  await t.test('expected result partial sprint differential', () => { const old = retained(root, ['--sprint', '--lint'], r.stories.map(story => story.path)); assert.equal(old.status, 3); assert.equal(formatStoryFacts(r), old.stdout); });
 });
 test('empty files are retained as unknown observations instead of disappearing', async t => {
   const { root, write } = await fixture(t); await write('production/epics/a/story-empty.md', '');
@@ -65,7 +63,7 @@ test('explicit paths keep repeated requests and unfilled fields without assignin
   const r = await readStoryFacts(root, { scope: 'paths', paths: [path, path, 'absent.md'], lint: true });
   assert.equal(r.exitCode, 3); assert.equal(r.stories.length, 2); assert.equal(r.stories[0].type, 'UNFILLED'); assert.deepEqual(r.stories[0].adrs, ['n/a']);
   assert.equal(r.lint.filter(x => x.rule === 'unfilled').length, 10);
-  await t.test('retained Bash explicit paths differential', { skip: process.platform === 'win32' }, () => assert.equal(formatStoryFacts(r), retained(root, [path, path, 'absent.md', '--lint']).stdout));
+  await t.test('expected result explicit paths differential', () => assert.equal(formatStoryFacts(r), retained(root, [path, path, 'absent.md', '--lint'], r.stories.map(story => story.path)).stdout));
 });
 test('unsafe paths, invalid granularity and non-directory discovery do not become clean empty scopes', async t => {
   const { root, write } = await fixture(t);
@@ -85,9 +83,9 @@ test('resource process exposes JSON and source text with real exit codes and fla
   await write('package.json', '{"type":"module"}'); await mkdir(join(root, 'dist'));
   await cp(resolve(import.meta.dirname, '../node_modules/yaml'), join(root, 'node_modules/yaml'), { recursive: true });
   for (const name of ['story-facts.js', 'files.js', 'contract.js']) await copyFile(join(built, name), join(root, 'dist', name));
-  await mkdir(join(root, 'resources/studio/scripts'), { recursive: true });
-  const wrapper = join(root, 'resources/studio/scripts/story-facts.mjs');
-  await copyFile(resolve(import.meta.dirname, '../../studio/scripts/story-facts.mjs'), wrapper);
+  await mkdir(join(root, 'resources/forge/scripts'), { recursive: true });
+  const wrapper = join(root, 'resources/forge/scripts/story-facts.mjs');
+  await copyFile(resolve(import.meta.dirname, '../../forge/scripts/story-facts.mjs'), wrapper);
   const call = args => spawnSync(process.execPath, [wrapper, ...args], { encoding: 'utf8' });
   const path = 'production/epics/a/story-1.md'; await write(path, sample);
   let r = call(['--project', root, '--all', '--lint']);
@@ -128,7 +126,7 @@ test('all story types and state groups retain distinct observations across granu
     const r = await readStoryFacts(root, { lint: true, granularity });
     assert.deepEqual(r.counts, { COMPLETE: 2, IN_REVIEW: 1, IN_PROGRESS: 1, TODO: 1, BLOCKED: 1, OTHER: 1, NO_STATUS: 1 });
     assert.equal(r.lint.filter(x => x.rule === 'ac_below_min').length, granularity === 'fine' ? 0 : 7);
-    await t.test(`retained Bash types/states ${granularity} differential`, { skip: process.platform === 'win32' }, () => assert.equal(formatStoryFacts(r), retained(root, ['--lint', '--granularity', granularity]).stdout));
+    await t.test(`expected result types/states ${granularity} differential`, () => assert.equal(formatStoryFacts(r), retained(root, ['--lint', '--granularity', granularity], r.stories.map(story => story.path)).stdout));
   }
 });
 

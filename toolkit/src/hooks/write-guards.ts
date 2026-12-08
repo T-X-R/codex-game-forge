@@ -26,11 +26,11 @@ async function text(root: string, path: string) {
 }
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'Input unavailable';
 const protectedReason = (path: string) => {
-  if (/^production\/epics\/.+\/EPIC\.md$/.test(path)) return 'game-studio-create-epics updates an existing epic in place';
-  if (path === 'project.godot') return 'game-studio-setup-engine preserves an existing Godot project';
-  if (path.startsWith('tests/helpers/')) return 'game-studio-test-helpers preserves existing hand-written helpers';
-  if (path === 'docs/tech-debt-register.md') return 'game-studio-tech-debt appends to the existing register';
-  if (path.startsWith('docs/engine-reference/')) return 'game-studio-setup-engine preserves existing reference documents unless replacement was authorized';
+  if (/^production\/epics\/.+\/EPIC\.md$/.test(path)) return 'game-forge-create-epics updates an existing epic in place';
+  if (path === 'project.godot') return 'game-forge-setup-engine preserves an existing Godot project';
+  if (path.startsWith('tests/helpers/')) return 'game-forge-test-helpers preserves existing hand-written helpers';
+  if (path === 'docs/tech-debt-register.md') return 'game-forge-tech-debt appends to the existing register';
+  if (path.startsWith('docs/engine-reference/')) return 'game-forge-setup-engine preserves existing reference documents unless replacement was authorized';
   return null;
 };
 const codeExtensions = new Set('gd py cs cpp cc cxx h hpp js mjs ts tsx lua html htm md gdshader shader hlsl glsl sh'.split(' '));
@@ -75,9 +75,8 @@ export async function observeProposedWrites(project: string, input: HookInput): 
   }
   let rootsPromise: Promise<{ roots: string[]; engine: string | null }> | undefined;
   const roots = () => rootsPromise ??= (async () => {
-    for (const path of ['project.yaml', 'project.local.yaml', 'docs/technical-preferences.md', 'production/review-mode.txt', 'production/stage.txt']) await text(project, path);
+    for (const path of ['project.yaml', 'project.local.yaml', 'docs/technical-preferences.md']) await text(project, path);
     // The settings resolver can consult this retained optional import when no current preference file exists.
-    if (await text(project, 'docs/technical-preferences.md') === null) await text(project, '.claude/docs/technical-preferences.md');
     const effective = await readSettings(project, ['engine.name', 'engine.code_root', 'engine.test_root']);
     const row = await resolveEngineRow(project, effective.settings, { allowMissing: true }) as { code_root: { value: string | null; state: string; reason?: string } };
     if (row.code_root.state === 'invalid') throw new Error(row.code_root.reason ?? 'Invalid engine code root');
@@ -96,7 +95,7 @@ export async function observeProposedWrites(project: string, input: HookInput): 
       try {
         const engine = (await roots()).engine;
         for (const name of engine ? [engine] : ['Godot', 'Unity', 'Unreal', 'Web']) {
-          if ((await scaffoldPaths(name)).includes(change.path)) { why = 'game-studio-test-setup creates only missing test infrastructure'; break; }
+          if ((await scaffoldPaths(name)).includes(change.path)) { why = 'game-forge-test-setup creates only missing test infrastructure'; break; }
         }
       } catch (error) { add('NOT_ASSESSED', change.path, 'overwrite', `Test-scaffold inventory unavailable: ${errorText(error)}`); }
     }
@@ -104,11 +103,7 @@ export async function observeProposedWrites(project: string, input: HookInput): 
   }
   function config(change: ProposedChange) {
     const { path, after, before } = change;
-    if (path === 'production/review-mode.txt') {
-      if (after === null) return;
-      const lines = after.split(/\r?\n/), at = lines.findIndex(line => line.trim());
-      add('REVIEW_MODE', path, 'config', `Writes explicit review mode ${at < 0 ? '(empty)' : lines[at]!.trim()}; it pins mode beyond rigor-derived selection.`, at < 0 ? undefined : at + 1); return;
-    }
+
     if (!['project.yaml', 'project.local.yaml'].includes(path) || after === null) return;
     let previous = new Map<string, { value: unknown; line: number }>();
     if (before !== null) try { previous = leaves(before, path); } catch (error) { add('NOT_ASSESSED', path, 'config', `Current config cannot be compared: ${errorText(error)}`); }

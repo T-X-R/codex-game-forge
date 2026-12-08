@@ -1,7 +1,7 @@
 import { readFile, mkdir, open, unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { stringify } from 'yaml';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath, hash } from './files.js';
 import { metadata } from './metadata.js';
 import { applyInstall, type Change, type InstallPlan } from './install.js';
@@ -15,7 +15,7 @@ type Capture = Awaited<ReturnType<typeof capturePrototype>>;
 type RuntimeReport = Extract<Capture,{replayComplete:boolean}>;
 type Artifact = {path:string;sha256:string;bytes:number};
 interface Receipt { kind:'prototype-self-check/1'; id:string; folder:string; seed:number; keys:string; time:string; sourceHash:string; sourceStable:boolean; played:boolean; captures:{lane:string;report:string;artifacts:Artifact[]}[]; rows:CheckRow[] }
-function invalid(message:string):never{throw new StudioError('INVALID_ARGUMENT',message);}
+function invalid(message:string):never{throw new ForgeError('INVALID_ARGUMENT',message);}
 function tsv(rows:CheckRow[]){return rows.map(row=>row.map(value=>value.replaceAll('\t',' ').replace(/[\r\n]/g,' ')).join('\t')).join('\n')+'\n';}
 async function fingerprint(project:string,folder:string){
   const files=await readImportFiles(await safePath(project,folder));
@@ -30,7 +30,7 @@ async function state(project:string,folder:string){
 async function locked<T>(project:string,folder:string,action:()=>Promise<T>):Promise<T>{
   const evidence=await safePath(project,`${folder}/evidence`);await mkdir(evidence,{recursive:true});
   const path=await safePath(project,`${folder}/evidence/self-check.lock`);let handle;
-  try{handle=await open(path,'wx',0o600);}catch(error){if((error as NodeJS.ErrnoException).code==='EEXIST')throw new StudioError('CHECK_LOCKED','Another self-check or interrupted run holds this folder lock; inspect it before recovery',4);throw error;}
+  try{handle=await open(path,'wx',0o600);}catch(error){if((error as NodeJS.ErrnoException).code==='EEXIST')throw new ForgeError('CHECK_LOCKED','Another self-check or interrupted run holds this folder lock; inspect it before recovery',4);throw error;}
   try{await handle.writeFile(String(process.pid));return await action();}finally{await handle.close();await unlink(path);}
 }
 function runtimeRows(report:RuntimeReport,lane:string):CheckRow[]{
@@ -57,10 +57,10 @@ export async function runPrototypeSelfCheck(project:string,folder:string,options
   if(!options.keys.trim())invalid('Provide actual start/play keys');
   const seed=options.seed??1;if(!Number.isSafeInteger(seed)||seed<1)invalid('seed must be a positive integer');
   const initial=await inspectPrototypeSelfCheck(project,folder),budget=await state(project,folder);
-  if(budget.count>=2)throw new StudioError('RUN_BUDGET','This round already played twice; record the outcome, or use a specific targeted capture for a remaining fix',2);
+  if(budget.count>=2)throw new ForgeError('RUN_BUDGET','This round already played twice; record the outcome, or use a specific targeted capture for a remaining fix',2);
   if(options.dryRun)return {project,folder,rows:initial.rows,played:false,planned:true,exitCode:0,remaining:2-budget.count,qualityAssessed:false};
   return locked(project,folder,async()=>{
-    const before=await state(project,folder);if(before.count>=2)throw new StudioError('RUN_BUDGET','This round already played twice',2);
+    const before=await state(project,folder);if(before.count>=2)throw new ForgeError('RUN_BUDGET','This round already played twice',2);
     const snapshot=await fingerprint(project,folder),id=randomUUID(),output=`${folder}/evidence/self-check/${id}`,time=new Date().toISOString();
     const rows:CheckRow[]=[['time',time],...initial.rows],captures:Receipt['captures']=[],exitCodes:number[]=[];
     async function run(lane:string,extra:{stopSteps?:number;quietFromStep?:number;traceFromStep?:number}={}):Promise<RuntimeReport|null>{
@@ -70,7 +70,7 @@ export async function runPrototypeSelfCheck(project:string,folder:string,options
         if(!('artifacts'in report))return null;
         captures.push({lane,report:`${output}/${lane}/report.json`,artifacts:report.artifacts.files});
         return report;
-      }catch(error){if(!(error instanceof StudioError)||!['DEPENDENCY_MISSING','ASSESSMENT_UNAVAILABLE'].includes(error.code))throw error;rows.push(['not_assessed',lane,error.message]);return null;}
+      }catch(error){if(!(error instanceof ForgeError)||!['DEPENDENCY_MISSING','ASSESSMENT_UNAVAILABLE'].includes(error.code))throw error;rows.push(['not_assessed',lane,error.message]);return null;}
     }
     const play=await run('play');
     const played=!!play&&play.rows.some(row=>row[0]==='done')&&!play.rows.some(row=>row[0]==='not_assessed');
@@ -110,25 +110,25 @@ function verdicts(input:Record<string,string>){
   });
 }
 async function checkedReceipt(project:string,folder:string,latest:string|null){
-  if(latest===null)throw new StudioError('EVIDENCE_MISSING','Run the native self-check first; authored self-check.tsv is not execution evidence',3);
-  let pointer:{path:string;sha256:string};try{pointer=JSON.parse(latest);}catch{throw new StudioError('EVIDENCE_INVALID','Invalid self-check receipt pointer',4);}
-  if(!pointer.path?.startsWith(`${folder}/evidence/self-check/`)||!pointer.path.endsWith('/summary/report.json')||!/^[a-f0-9]{64}$/.test(pointer.sha256))throw new StudioError('EVIDENCE_INVALID','Invalid self-check receipt location/hash',4);
-  const raw=await readFile(await safePath(project,pointer.path));if(hash(raw)!==pointer.sha256)throw new StudioError('EVIDENCE_CHANGED','Self-check receipt changed',4);
+  if(latest===null)throw new ForgeError('EVIDENCE_MISSING','Run the native self-check first; authored self-check.tsv is not execution evidence',3);
+  let pointer:{path:string;sha256:string};try{pointer=JSON.parse(latest);}catch{throw new ForgeError('EVIDENCE_INVALID','Invalid self-check receipt pointer',4);}
+  if(!pointer.path?.startsWith(`${folder}/evidence/self-check/`)||!pointer.path.endsWith('/summary/report.json')||!/^[a-f0-9]{64}$/.test(pointer.sha256))throw new ForgeError('EVIDENCE_INVALID','Invalid self-check receipt location/hash',4);
+  const raw=await readFile(await safePath(project,pointer.path));if(hash(raw)!==pointer.sha256)throw new ForgeError('EVIDENCE_CHANGED','Self-check receipt changed',4);
   const receipt=JSON.parse(raw.toString('utf8')) as Receipt;
-  if(receipt.kind!=='prototype-self-check/1'||receipt.folder!==folder||!Array.isArray(receipt.captures)||!Array.isArray(receipt.rows))throw new StudioError('EVIDENCE_INVALID','Receipt does not match this game',4);
+  if(receipt.kind!=='prototype-self-check/1'||receipt.folder!==folder||!Array.isArray(receipt.captures)||!Array.isArray(receipt.rows))throw new ForgeError('EVIDENCE_INVALID','Receipt does not match this game',4);
   const guards:Change[]=[{path:pointer.path,before:raw.toString('base64'),after:raw.toString('base64'),encoding:'base64'}],reports=new Map<string,RuntimeReport>();
   for(const capture of receipt.captures){
     const prefix=`${folder}/evidence/self-check/${receipt.id}/${capture.lane}/`;
-    if(!['play','response-input','response-quiet'].includes(capture.lane)||capture.report!==prefix+'report.json'||!Array.isArray(capture.artifacts))throw new StudioError('EVIDENCE_INVALID','Capture identity does not match this round',4);
+    if(!['play','response-input','response-quiet'].includes(capture.lane)||capture.report!==prefix+'report.json'||!Array.isArray(capture.artifacts))throw new ForgeError('EVIDENCE_INVALID','Capture identity does not match this round',4);
     for(const artifact of capture.artifacts){
-      if(!artifact.path.startsWith(prefix))throw new StudioError('EVIDENCE_INVALID','Capture artifact belongs to another round',4);
-      const bytes=await readFile(await safePath(project,artifact.path));if(hash(bytes)!==artifact.sha256||bytes.length!==artifact.bytes)throw new StudioError('EVIDENCE_CHANGED',`Capture artifact changed: ${artifact.path}`,4);
+      if(!artifact.path.startsWith(prefix))throw new ForgeError('EVIDENCE_INVALID','Capture artifact belongs to another round',4);
+      const bytes=await readFile(await safePath(project,artifact.path));if(hash(bytes)!==artifact.sha256||bytes.length!==artifact.bytes)throw new ForgeError('EVIDENCE_CHANGED',`Capture artifact changed: ${artifact.path}`,4);
       const before=bytes.toString('base64');guards.push({path:artifact.path,before,after:before,encoding:'base64'});
     }
-    if(!['report.json','browser.log'].every(file=>capture.artifacts.some(item=>item.path===prefix+file)))throw new StudioError('EVIDENCE_INVALID','Capture needs both original report and browser log',4);
+    if(!['report.json','browser.log'].every(file=>capture.artifacts.some(item=>item.path===prefix+file)))throw new ForgeError('EVIDENCE_INVALID','Capture needs both original report and browser log',4);
     const report=JSON.parse(await readFile(await safePath(project,capture.report),'utf8')) as RuntimeReport;
     const observed=parseConsole(await readFile(await safePath(project,prefix+'browser.log'),'utf8'));
-    if(report.source!==folder||report.seed!==receipt.seed||report.log!==receipt.keys||JSON.stringify(report.rows)!==JSON.stringify(observed.rows)||JSON.stringify(report.uncaught)!==JSON.stringify(observed.uncaught))throw new StudioError('EVIDENCE_INVALID','Capture report does not match source/seed/keys/raw browser rows',4);
+    if(report.source!==folder||report.seed!==receipt.seed||report.log!==receipt.keys||JSON.stringify(report.rows)!==JSON.stringify(observed.rows)||JSON.stringify(report.uncaught)!==JSON.stringify(observed.uncaught))throw new ForgeError('EVIDENCE_INVALID','Capture report does not match source/seed/keys/raw browser rows',4);
     reports.set(capture.lane,report);
   }
   return {receipt,guards,reports};
@@ -137,9 +137,9 @@ export async function recordPrototypeSelfCheck(project:string,folder:string,inpu
   const declared=verdicts(input);
   async function plan(){
     const before=await state(project,folder),checked=await checkedReceipt(project,folder,before.latest),{receipt,reports}=checked;
-    if(receipt.played&&(before.runs??'').split(/\r?\n/).filter(Boolean).at(-1)!==receipt.id)throw new StudioError('EVIDENCE_INVALID','This receipt is not part of the active round',4);
+    if(receipt.played&&(before.runs??'').split(/\r?\n/).filter(Boolean).at(-1)!==receipt.id)throw new ForgeError('EVIDENCE_INVALID','This receipt is not part of the active round',4);
     const snapshot=await fingerprint(project,folder);
-    if(!receipt.sourceStable||receipt.sourceHash!==snapshot.hash)throw new StudioError('EVIDENCE_CHANGED','Game bytes differ from this round; no current-game pass can be recorded',4);
+    if(!receipt.sourceStable||receipt.sourceHash!==snapshot.hash)throw new ForgeError('EVIDENCE_CHANGED','Game bytes differ from this round; no current-game pass can be recorded',4);
     const observations=await inspectPrototypeSelfCheck(project,folder),rows=observations.rows,errors:string[]=[];
     const play=reports.get('play'),playCapture=receipt.captures.find(c=>c.lane==='play'),shot=playCapture?.artifacts.find(a=>a.path.endsWith('/screenshot.png'));
     const bad=play?.rows.some(row=>['crash','error','nonfinite','badinput','botfail'].includes(row[0]!)||row[0]==='uncaught'&&Number(row[1])>0||row[0]==='screen'&&row[4]==='blank');
@@ -178,7 +178,7 @@ export async function recordPrototypeSelfCheck(project:string,folder:string,inpu
     const nearestPath=`${folder}/evidence/nearest-game.txt`,nearest=await optionalText(project,nearestPath),line=nearest?.split(/\r?\n/).find(line=>line.startsWith('Nearest game:'))??'';
     const match=/^Nearest game:\s*([^;]+);(.*)$/.exec(line);
     if(!match||/^(none|no game|nothing|n\/a|na|tbd|unknown|-+|\?+|<name>)$/i.test(match[1]!.trim())||!match[1]!.trim()||!/differs in\s*[^\s<]/.test(match[2]!))errors.push('Nearest game must name a game and a concrete difference');
-    if(errors.length)throw new StudioError('CHECK_RECORD_REFUSED',errors.join('; '),2);
+    if(errors.length)throw new ForgeError('CHECK_RECORD_REFUSED',errors.join('; '),2);
     const document={kind:'check-run/1',assessment:'native evidence and declaration validation',engine:'web',time:receipt.time,round:receipt.id,sourceHash:receipt.sourceHash,receipt:JSON.parse(before.latest!).path,
       checks:[...declared.map(entry=>({...entry,evidence:entry.id==='shot'?shot?.path:entry.id==='outlines'?(entry.result==='pass'?figuresPng:undefined):playCapture?.report})),{id:'brief-words',result:'pass',missed:rows.filter(row=>row[0]==='briefword'&&row[2]==='missed')},{id:'emoji',result:'pass'},{id:'nearest-game',result:'pass',evidence:nearestPath}],
       brief_checklist:rows.filter(row=>row[0]==='checklist').map(row=>({id:row[1],result:row[2]==='pass'?'pass':row[2]==='not_assessed'?'not_run':'fail',why:row[2]==='not_assessed'?row[5]:row[2],evidence:row[3],item:row[4]})),

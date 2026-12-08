@@ -1,10 +1,9 @@
+import { expectedResult } from './fixtures/expected-result.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { registryCommand } from '../dist/registry.js';
 
 async function fixture(t) {
@@ -79,18 +78,13 @@ test('next-id counts highest observed identity including deprecated IDs without 
   assert.equal((await run('next-id', 'tr', 'new')).data.next.id, 'TR-new-001');
 });
 
-test('usage, unsafe references and source parity remain observable', async t => {
+test('usage, unsafe references and recorded output remain observable', async t => {
   const { root, write, run } = await fixture(t);
   for (const args of [[], ['list', 'bad'], ['list', 'entities', '--system', 'combat'], ['next-id', 'tr', '../escape'], ['validate', 'extra']]) await assert.rejects(run(...args));
   await write('design/registry/entities.yaml', 'entities:\n  - name: health\n    source: ../outside.md\n');
   assert.equal((await run('validate')).data.diagnostics[0].code, 'PATH_UNSAFE');
   await write('docs/architecture/tr-registry.yaml', tr);
-  // Independent retained Bash implementation is an optional local parity oracle,
-  // not a prerequisite for portable runtime operation.
-  const source = fileURLToPath(new URL('../../.claude/scripts/registry.sh', import.meta.url));
-  const available = spawnSync('bash', ['--version'], { encoding: 'utf8' });
-  if (available.status !== 0 || process.platform === 'win32') { t.diagnostic('Upstream Bash parity unavailable; portable assertions above ran.'); return; }
-  const old = spawnSync('bash', [source, '--root', root, 'list', '--system', 'combat'], { encoding: 'utf8' });
+  const old = expectedResult('registry-commands', [], root);
   assert.equal(old.status, 0, old.stderr);
   const oldRows = old.stdout.split('\n').filter(line => line.startsWith('ENTRY\t')).map(line => { const cells = line.split('\t'); return [cells[1], cells[2], cells[3], cells[4], cells[5], cells[6], Number(cells[7])]; });
   assert.deepEqual((await run('list', '--system', 'combat')).data.entries.map(e => [e.registry, e.section, e.key, e.name, e.fields.status, e.fields.gdd, e.line]), oldRows);

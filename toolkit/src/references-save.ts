@@ -2,7 +2,7 @@ import { lstat, readFile, readdir, realpath, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { canonicalRoot, hash, safePath } from './files.js';
 import { applyInstall, type InstallPlan } from './install.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { metadata } from './metadata.js';
 
 export type ReferenceInput = string | { path?: string; source?: string; mediaType?: string };
@@ -29,16 +29,16 @@ function imageExtension(bytes: Buffer, mediaType?: string): { extension: string;
 
 /** Plan only explicit file imports; this helper never searches private chat/session storage. */
 export async function planReferencesSave(projectInput: string, inputs: ReferenceInput[]) {
-  if (!Array.isArray(inputs) || !inputs.length) throw new StudioError('INVALID_ARGUMENT', 'Provide at least one local reference image or unresolved attachment source');
+  if (!Array.isArray(inputs) || !inputs.length) throw new ForgeError('INVALID_ARGUMENT', 'Provide at least one local reference image or unresolved attachment source');
   const project = await canonicalRoot(projectInput);
-  if (!(await stat(project)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Reference destination project must be a directory');
+  if (!(await stat(project)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Reference destination project must be a directory');
   const plan: InstallPlan = { project, version: metadata.version, changes: [] };
   const items: ReferenceItem[] = [], images: { item: ReferenceItem; bytes: Buffer; extension: string }[] = [], warnings: string[] = [];
   for (const input of inputs) {
     const value = typeof input === 'string' ? { path: input } : input;
     if (!value || typeof value !== 'object' || Array.isArray(value)
       || ['path', 'source', 'mediaType'].some(key => value[key as keyof typeof value] !== undefined && typeof value[key as keyof typeof value] !== 'string')) {
-      throw new StudioError('INVALID_ARGUMENT', 'Each reference must be a file path or an object with string path/source/mediaType fields');
+      throw new ForgeError('INVALID_ARGUMENT', 'Each reference must be a file path or an object with string path/source/mediaType fields');
     }
     const path = value.path?.trim() ? value.path : null;
     const item: ReferenceItem = { source: value.source ?? path ?? '(unresolved attachment)', inputPath: path, resolvedPath: null,

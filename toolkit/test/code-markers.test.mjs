@@ -90,11 +90,11 @@ test('other check kinds retain positional and option restrictions', async t => {
 test('default flat code roots prune framework directories; explicit scopes remain deliberate', async t => {
   const { root, write, run } = await fixture(t, 'engine:\n  name: Web\n  code_root: .\n');
   await write('main.ts', 'TODO\n'); await write('game/nested.ts', 'HACK\n');
-  for (const folder of ['.claude', '.codex', '.agents', '.game-studio', '.git', 'toolkit', 'studio', 'production', 'design', 'docs', 'tests', 'studio-tests', 'prototypes', 'tools', 'node_modules', 'dist']) await write(`${folder}/ignore.ts`, 'FIXME\n');
+  for (const folder of ['.codex', '.agents', '.game-forge', '.git', 'toolkit', 'forge', 'production', 'design', 'docs', 'tests', 'verification', 'prototypes', 'tools', 'node_modules', 'dist']) await write(`${folder}/ignore.ts`, 'FIXME\n');
   const result = run('--kind', 'markers');
   assert.equal(result.status, 0, result.stdout); assert.deepEqual(result.body.data.files, ['game/nested.ts', 'main.ts']);
   const explicit = await readCodeMarkers(root, { paths: ['.', './game', join(root, 'game')] });
-  assert.equal(explicit.counts.scannedFiles, 18); assert.ok(explicit.files.includes('docs/ignore.ts'));
+  assert.equal(explicit.counts.scannedFiles, 17); assert.ok(explicit.files.includes('docs/ignore.ts'));
 });
 
 test('unknown or invalid code roots remain unassessed; known missing roots and explicit empty scopes report zero', async t => {

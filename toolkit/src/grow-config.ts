@@ -92,7 +92,7 @@ export async function convertGrowthConfig(source: string, prototype: string, eva
     else if (dryRun) { evaluationPlanned = true; result = { entries: null, sliders: null, lost: [], json: null }; }
     else {
       method = 'evaluated';
-      const temporary = await mkdtemp(join(tmpdir(), 'game-studio-config-'));
+      const temporary = await mkdtemp(join(tmpdir(), 'game-forge-config-'));
       try {
         const file = join(temporary, 'config.js'); await writeFile(file, source, { flag: 'wx' });
         const program = `const fs=require('node:fs'),vm=require('node:vm');\ntry { const box={window:{}};box.globalThis=box;vm.createContext(box);vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),box,{filename:'config.js',timeout:2000});\nconst inspect=${describeConfiguration.toString()};process.stdout.write(JSON.stringify(inspect(box.window.CONFIG,vm.runInContext('Object.prototype',box))));\n} catch(error) {process.stdout.write(JSON.stringify({entries:null,sliders:null,lost:[{key:'window.CONFIG',reason:error.message}],json:null}));}`;

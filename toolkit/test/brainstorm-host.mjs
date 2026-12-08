@@ -13,7 +13,7 @@ import { brainstormScenarios } from './fixtures/brainstorm-cases.mjs';
 const name = process.argv[2];
 assert.ok(process.argv.length === 3 && Object.hasOwn(brainstormScenarios, name), `Choose ${Object.keys(brainstormScenarios).join(', ')}`);
 const scenario = brainstormScenarios[name];
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-brainstorm-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-brainstorm-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const sourceRoot = join(packageRoot, '..');
 const npm = await npmPath();
@@ -24,26 +24,26 @@ function run(entry, args) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
 const archive = join(directory, packed.filename);
 run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const workspace = join(directory, 'Lantern game 测试');
 run(cli, ['init', workspace, '--engine', 'web', '--json']);
 run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
 assert.equal((await runProcess('git', ['init', '--quiet', workspace])).exitCode, 0);
 for (const role of scenario.removeRoles ?? []) {
-  await rm(join(workspace, '.codex/agents', `game-studio-${role}.toml`), { force: true });
+  await rm(join(workspace, '.codex/agents', `game-forge-${role}.toml`), { force: true });
 }
 for (const [path, content] of Object.entries(scenario.inputs)) {
   await mkdir(dirname(join(workspace, path)), { recursive: true });
   await writeFile(join(workspace, path), content);
 }
 const hashes = {};
-const skillRoot = '.agents/skills/game-studio-brainstorm';
+const skillRoot = '.agents/skills/game-forge-brainstorm';
 const paths = [`${skillRoot}/SKILL.md`, `${skillRoot}/references/lean-brief.md`, `${skillRoot}/references/full-concept.md`,
-  'studio/templates/game-brief.md', 'studio/templates/game-concept.md',
-  ...['cd-pillars', 'ad-concept-visual', 'td-feasibility', 'pr-scope'].map(gate => `studio/docs/director-gates/${gate}.md`)];
+  'forge/templates/game-brief.md', 'forge/templates/game-concept.md',
+  ...['cd-pillars', 'ad-concept-visual', 'td-feasibility', 'pr-scope'].map(gate => `forge/docs/director-gates/${gate}.md`)];
 for (const path of paths) {
   const installedPath = path.startsWith('.agents/') ? join(workspace, path)
-    : JSON.parse(run(join(workspace, '.game-studio/run.cjs'), ['resource', 'path', path, '--json'])).data.path;
+    : JSON.parse(run(join(workspace, '.game-forge/run.cjs'), ['resource', 'path', path, '--json'])).data.path;
   const installed = await readFile(installedPath);
   assert.deepEqual(installed, await readFile(join(sourceRoot, path)), path);
   hashes[path] = createHash('sha256').update(installed).digest('hex');
@@ -62,7 +62,7 @@ async function snapshot() {
 }
 const before = await snapshot();
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
-const profile = `game-studio-brainstorm-${randomUUID()}`;
+const profile = `game-forge-brainstorm-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
@@ -72,7 +72,7 @@ try {
   await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
   assert.equal(preflight.exitCode, 0);
   assert.ok(preflight.stdout.includes(configMarker));
-  assert.ok(preflight.stdout.includes('game-studio-brainstorm'));
+  assert.ok(preflight.stdout.includes('game-forge-brainstorm'));
   const args = ['exec', ...common, '--strict-config', '--sandbox', scenario.sandbox, '--json', '-o', join(directory, 'final.txt'), prompt];
   await writeFile(join(directory, 'fixture.json'), JSON.stringify({ scenario: name, workspace, args, hashes, packageIntegrity: packed.integrity }, null, 2));
   console.log(JSON.stringify({ directory, scenario: name, status: 'running' }));

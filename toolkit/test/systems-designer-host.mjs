@@ -15,9 +15,9 @@ if (process.argv.length > 3 || !Object.hasOwn(systemsDesignerScenarios, scenario
   throw new Error(`Choose ${Object.keys(systemsDesignerScenarios).join(', ')}`);
 }
 const scenario = systemsDesignerScenarios[scenarioName];
-const roleName = 'game-studio-systems-designer';
+const roleName = 'game-forge-systems-designer';
 const roleIntroduction = 'You are the Systems Designer for an indie game project.';
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-systems-designer-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-systems-designer-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const sourceRoot = join(packageRoot, '..');
 const npm = await npmPath();
@@ -30,7 +30,7 @@ function run(entry, args) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
 const archive = join(directory, packed.filename);
 run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const workspace = join(directory, 'Systems math 测试');
 run(cli, ['init', workspace, '--engine', 'web', '--json']);
 run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
@@ -47,15 +47,15 @@ for (const name of scenario.roles ?? [roleName]) {
   assert.deepEqual(installed, await readFile(join(sourceRoot, path)));
   hashes[path] = digest(installed);
 }
-const sharedResources = ['studio/docs/roles/systems-designer.md'];
-if (scenario.workflow) sharedResources.push('studio/scripts/review-receipts.mjs');
+const sharedResources = ['forge/docs/roles/systems-designer.md'];
+if (scenario.workflow) sharedResources.push('forge/scripts/review-receipts.mjs');
 for (const path of sharedResources) {
-  const installed = await readFile(join(workspace, '.game-studio/node_modules/@t-x-r/game-studio/resources', path));
+  const installed = await readFile(join(workspace, '.game-forge/node_modules/@t-x-r/game-forge/resources', path));
   assert.deepEqual(installed, await readFile(join(sourceRoot, path)));
   hashes[path] = digest(installed);
 }
 if (scenario.workflow) {
-  const skill = '.agents/skills/game-studio-design-review';
+  const skill = '.agents/skills/game-forge-design-review';
   for (const relative of ['SKILL.md', 'references/freshness-and-inputs.md', 'references/assessment-and-output.md', 'references/specialists.md', 'references/follow-up-and-records.md', 'scripts/review-receipts.mjs']) {
     const path = `${skill}/${relative}`;
     const installed = await readFile(join(workspace, path));
@@ -77,7 +77,7 @@ async function snapshot() {
 }
 const before = await snapshot();
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
-const profile = `game-studio-systems-${randomUUID()}`;
+const profile = `game-forge-systems-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {

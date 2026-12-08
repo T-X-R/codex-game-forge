@@ -1,5 +1,0 @@
-
-> @t-x-r/game-studio@0.1.0-alpha.0 test:browser
-> node test/browser-smoke.mjs
-
-{"browser":"HeadlessChrome/158.0.0.0","checks":["fixed-seed state equality","identical screenshots","source preservation","real browser error detection","missing game hook is not assessed","file module loading failure is not assessed","plain scriptless screenshot without a game hook","local module and data access requires explicit file-access","plain capture preserves game sources"]}

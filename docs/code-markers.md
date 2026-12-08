@@ -36,6 +36,3 @@ Non-ASCII filenames therefore need enough bytes when using `?`; this is not a
 Unicode-character glob. Malformed or unknown character classes fail explicitly.
 The source conversion is not a general shell expansion engine. `--long` and
 `--exclude` apply only to marker checks; other check kinds retain their own limits.
-
-The optional maintainer command `node toolkit/test/code-markers-parity.mjs` compares
-real upstream Bash observations. Native runtime and core tests require Node, not Bash.

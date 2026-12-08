@@ -33,9 +33,9 @@ async function snapshot() {
 }
 const before = await snapshot();
 assert.deepEqual(before, afterPrevious, 'Reuse must start from the exact preceding workspace, without regenerated receipts or reinstalling.');
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-design-review-reuse-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-design-review-reuse-')));
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
-const profile = `game-studio-review-reuse-${randomUUID()}`;
+const profile = `game-forge-review-reuse-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
@@ -44,7 +44,7 @@ try {
   const preflight = await runProcess('codex', [...common, 'debug', 'prompt-input', prompt], { cwd: workspace, timeoutMs: 30000 });
   await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
   assert.equal(preflight.exitCode, 0);
-  assert.ok(preflight.stdout.includes('game-studio-design-review'));
+  assert.ok(preflight.stdout.includes('game-forge-design-review'));
   const args = ['exec', ...common, '--strict-config', '--sandbox', 'workspace-write', '--json', '-o', join(directory, 'final.txt'), prompt];
   await writeFile(join(directory, 'fixture.json'), JSON.stringify({ sourceRun, sourceThreadId: previous.threadId, workspace, gdd,
     args, packageIntegrity: fixture.packageIntegrity, hashes: fixture.hashes, syntheticPriorReview: false }, null, 2));

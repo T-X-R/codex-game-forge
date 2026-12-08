@@ -41,8 +41,3 @@ self-references do not prove use. Static missing paths retain first locations an
 reference counts; directory prefixes can cover assets, while dynamic patterns stay
 unresolved. Potential orphans are not deletion recommendations. Other engines need
 additional reference evidence from their consuming workflow.
-
-Core tests use Node and controlled optional-tool observations. The separately run
-`node toolkit/test/asset-scan-parity.mjs` compares a real upstream Bash fixture and
-is not a native Windows core dependency. Actual platform/engine/Skill acceptance
-remains distinct from these helper observations.

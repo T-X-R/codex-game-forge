@@ -3,7 +3,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:pat
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { stringify } from 'yaml';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath, readText } from './files.js';
 import { exists } from './project.js';
 import { runProcess } from './process.js';
@@ -13,12 +13,12 @@ import { metadata } from './metadata.js';
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 const slug = (text: string) => text.toLowerCase().replace(/&[a-z#0-9]*;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
 function validName(name: string) {
-  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(name)) throw new StudioError('INVALID_ARGUMENT', 'Import name must be 1–40 lowercase letters, digits or hyphens, starting with a letter or digit');
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(name)) throw new ForgeError('INVALID_ARGUMENT', 'Import name must be 1–40 lowercase letters, digits or hyphens, starting with a letter or digit');
 }
 async function git(project: string, args: string[]) { return runProcess('git', args, { cwd: project }); }
 async function gitAvailable(project: string) {
   try { return (await git(project, ['rev-parse', '--is-inside-work-tree'])).exitCode === 0; }
-  catch (error) { if (error instanceof StudioError && error.code === 'DEPENDENCY_MISSING') return false; throw error; }
+  catch (error) { if (error instanceof ForgeError && error.code === 'DEPENDENCY_MISSING') return false; throw error; }
 }
 async function readSource(project: string, input: string) {
   const absolute = resolve(project, input);
@@ -39,11 +39,11 @@ async function readSource(project: string, input: string) {
         const location = await safePath(source, path);
         if (entry.isDirectory()) await visit(path);
         else if (entry.isFile()) files[path] = await readFile(location);
-        else throw new StudioError('UNSAFE_PATH', `Only regular source files can be imported: ${path}`, 4);
+        else throw new ForgeError('UNSAFE_PATH', `Only regular source files can be imported: ${path}`, 4);
       }
     }
     await visit('');
-  } else throw new StudioError('UNSAFE_PATH', 'Import source must be a regular file or directory', 4);
+  } else throw new ForgeError('UNSAFE_PATH', 'Import source must be a regular file or directory', 4);
   return { source, shape, files, skipped };
 }
 function classify(files: Record<string, Buffer>, shape: string) {
@@ -104,21 +104,21 @@ export async function readImportFiles(source: string) { return (await readSource
 
 export async function copyPrototypeImport(project: string, source: string, name?: string, dryRun = false) {
   const { observation, bytes } = await inspection(project, source, name);
-  if (!observation.accepted) throw new StudioError('IMPORT_REFUSED', observation.reason, 3);
+  if (!observation.accepted) throw new ForgeError('IMPORT_REFUSED', observation.reason, 3);
   const target = await safePath(observation.project, observation.directory);
-  if (await exists(target)) throw new StudioError('FILE_CONFLICT', `Destination already exists: ${observation.directory}`, 4);
+  if (await exists(target)) throw new ForgeError('FILE_CONFLICT', `Destination already exists: ${observation.directory}`, 4);
   const changes: Change[] = Object.entries(bytes).map(([path, content]) => ({ path: `${observation.directory}/${path}`, before: null, after: content.toString('base64'), encoding: 'base64' }));
   // A tracked attributes rule protects normal clone line endings. No .git writes, commit or tag are implicit.
   if (observation.kind === 'game') {
     const attributes = await attributeChange(observation.project, observation.directory);
-    if (attributes.before !== attributes.after && (observation.source === observation.project || observation.project.startsWith(observation.source + (process.platform === 'win32' ? '\\' : '/')))) throw new StudioError('FILE_CONFLICT', 'Importing the project root would modify its original .gitattributes; choose a separate source or destination project', 4);
+    if (attributes.before !== attributes.after && (observation.source === observation.project || observation.project.startsWith(observation.source + (process.platform === 'win32' ? '\\' : '/')))) throw new ForgeError('FILE_CONFLICT', 'Importing the project root would modify its original .gitattributes; choose a separate source or destination project', 4);
     changes.push(attributes);
   }
   const plan: InstallPlan = { project: observation.project, version: metadata.version, changes };
   if (!dryRun) {
     await mkdir(dirname(target), { recursive: true });
     try { await mkdir(target); }
-    catch (error) { if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new StudioError('FILE_CONFLICT', `Destination appeared: ${observation.directory}`, 4); throw error; }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new ForgeError('FILE_CONFLICT', `Destination appeared: ${observation.directory}`, 4); throw error; }
     try { await applyInstall(plan); }
     catch (error) {
       // Rollback may leave empty directories. Remove only empty directories within our exclusive claim.
@@ -128,7 +128,7 @@ export async function copyPrototypeImport(project: string, source: string, name?
       throw error;
     }
     for (const file of observation.files) if (sha(await readFile(await safePath(observation.project, `${observation.directory}/${file.path}`))) !== file.sha256) {
-      throw new StudioError('FILE_CONFLICT', `Copied bytes changed after the transaction: ${file.path}`, 4);
+      throw new ForgeError('FILE_CONFLICT', `Copied bytes changed after the transaction: ${file.path}`, 4);
     }
   }
   return { ...observation, files: observation.files.map(file => ({ ...file, path: `${observation.directory}/${file.path}` })), plannedChanges: plan.changes.filter(change => change.before !== change.after).map(change => ({ path: change.path, action: change.before === null ? 'create' : 'update' })),
@@ -142,18 +142,18 @@ async function blobHash(project: string, spec: string): Promise<string | null> {
     const child = spawn('git', ['cat-file', 'blob', spec], { cwd: project, shell: false, stdio: ['ignore', 'pipe', 'ignore'] });
     const hash = createHash('sha256'), timer = setTimeout(() => child.kill('SIGKILL'), 60_000);
     child.stdout.on('data', chunk => hash.update(chunk));
-    child.once('error', error => { clearTimeout(timer); reject(new StudioError('DEPENDENCY_MISSING', `Cannot read Git blob: ${error.message}`, 3)); });
-    child.once('close', (code, signal) => { clearTimeout(timer); if (signal) reject(new StudioError('ASSESSMENT_UNAVAILABLE', 'Git blob read was interrupted', 3)); else resolveHash(code === 0 ? hash.digest('hex') : null); });
+    child.once('error', error => { clearTimeout(timer); reject(new ForgeError('DEPENDENCY_MISSING', `Cannot read Git blob: ${error.message}`, 3)); });
+    child.once('close', (code, signal) => { clearTimeout(timer); if (signal) reject(new ForgeError('ASSESSMENT_UNAVAILABLE', 'Git blob read was interrupted', 3)); else resolveHash(code === 0 ? hash.digest('hex') : null); });
   });
 }
 export async function verifyPrototypeBaseline(project: string, name: string, source: string) {
   validName(name);
   const { observation } = await inspection(project, source, name), tag = `refs/tags/baseline/${name}`;
-  if (!observation.gitAvailable) throw new StudioError('DEPENDENCY_MISSING', 'No Git project; no baseline tag can be verified', 3);
+  if (!observation.gitAvailable) throw new ForgeError('DEPENDENCY_MISSING', 'No Git project; no baseline tag can be verified', 3);
   const resolved = await git(observation.project, ['rev-parse', '--verify', `${tag}^{commit}`]);
-  if (resolved.exitCode !== 0) throw new StudioError('DEPENDENCY_MISSING', `Missing baseline tag: baseline/${name}`, 3);
+  if (resolved.exitCode !== 0) throw new ForgeError('DEPENDENCY_MISSING', `Missing baseline tag: baseline/${name}`, 3);
   const commit = resolved.stdout.trim();
-  if (!/^[a-f0-9]{40,64}$/.test(commit)) throw new StudioError('ASSESSMENT_UNAVAILABLE', 'Cannot resolve baseline commit', 3);
+  if (!/^[a-f0-9]{40,64}$/.test(commit)) throw new ForgeError('ASSESSMENT_UNAVAILABLE', 'Cannot resolve baseline commit', 3);
   const files = [];
   for (const file of observation.files) {
     const actual = await blobHash(observation.project, `${commit}:${observation.directory}/${file.path}`);
@@ -163,11 +163,11 @@ export async function verifyPrototypeBaseline(project: string, name: string, sou
 }
 export async function planPrototypeImportRecord(project: string, name: string, source: string) {
   const { observation } = await inspection(project, source, name);
-  if (!observation.accepted) throw new StudioError('IMPORT_REFUSED', observation.reason, 3);
+  if (!observation.accepted) throw new ForgeError('IMPORT_REFUSED', observation.reason, 3);
   const changes: Change[] = [], kept: string[] = [];
   for (const file of observation.files) {
     const path = `${observation.directory}/${file.path}`, bytes = await readFile(await safePath(observation.project, path));
-    if (sha(bytes) !== file.sha256) throw new StudioError('FILE_CONFLICT', `Source and copied file differ: ${path}`, 4);
+    if (sha(bytes) !== file.sha256) throw new ForgeError('FILE_CONFLICT', `Source and copied file differ: ${path}`, 4);
     const before = bytes.toString('base64'); changes.push({ path, before, after: before, encoding: 'base64' });
   }
   const provenance = `${observation.directory}/assets/provenance.yaml`;

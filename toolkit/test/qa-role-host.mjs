@@ -31,7 +31,7 @@ const scenarioName = process.argv[2] ?? 'audit';
 const cases = { ...scenarios, ...leadScenarios, ...designerScenarios, ...programmerScenarios, ...gameplayScenarios, ...handoffScenarios, ...directorScenarios, ...uxDesignerScenarios, ...accessibilityScenarios, ...analyticsScenarios, ...audioDirectorScenarios, ...economyDesignerScenarios, ...godotSpecialistScenarios, ...godotGDScriptScenarios, ...godotShaderScenarios, ...godotCSharpScenarios, ...godotGDExtensionScenarios };
 if (process.argv.length > 3 || (scenarioName !== 'godot' && !Object.hasOwn(cases, scenarioName))) throw new Error(`Choose ${[...Object.keys(cases), 'godot'].join(', ')}`);
 const scenario = scenarioName === 'godot' ? await godotScenario() : cases[scenarioName];
-const roleName = scenario.role ?? 'game-studio-qa-tester';
+const roleName = scenario.role ?? 'game-forge-qa-tester';
 const timeoutMs = scenario.timeoutMs ?? 480000;
 const inheritHostSettings = scenario.inheritHostSettings === true;
 const readOnly = inheritHostSettings ? scenario.readOnly : scenario.sandbox === 'read-only';
@@ -40,7 +40,7 @@ if (inheritHostSettings) {
   assert.equal(typeof scenario.allowedNewFile, 'function', 'Inherited-policy fixture requires an exact addition allowlist');
 }
 
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-qa-role-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-qa-role-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const npm = await npmPath();
 function run(entry, args) {
@@ -50,7 +50,7 @@ function run(entry, args) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
 const archive = join(directory, packed.filename);
 run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const workspace = join(directory, 'QA game 测试');
 run(cli, ['init', workspace, '--engine', scenario.engine ?? 'web', '--json']);
 run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
@@ -97,7 +97,7 @@ for (const path of expectedChangedFiles) {
   assert.ok(inheritHostSettings && !readOnly && allowedChangedPaths.includes(path), `Required edit must be explicitly allowed on an existing regular file: ${path}`);
 }
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
-const profileName = `game-studio-qa-${randomUUID()}`;
+const profileName = `game-forge-qa-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profileName}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
@@ -143,7 +143,7 @@ try {
     }
     catch (error) { parseErrors.push({ line: index + 1, message: error.message }); }
   }
-  const report = { scenario: scenarioName, role: roleName, sandbox: inheritHostSettings ? null : scenario.sandbox, inheritHostSettings, readOnly, policyEvidence: 'Actual preflight-result.json and native trace; defaults are not inferred here', parseErrors, status: 'not_assessed', reason: `Review native parent/child trace and semantic output against ${scenario.behaviorSpec ?? 'studio-tests/roles/qa-tester-codex.md'}.`,
+  const report = { scenario: scenarioName, role: roleName, sandbox: inheritHostSettings ? null : scenario.sandbox, inheritHostSettings, readOnly, policyEvidence: 'Actual preflight-result.json and native trace; defaults are not inferred here', parseErrors, status: 'not_assessed', reason: `Review native parent/child trace and semantic output against ${scenario.behaviorSpec ?? 'verification/roles/qa-tester.md'}.`,
     client: version.stdout.trim(), exitCode: result.exitCode, threadId: events.find(event => event.type === 'thread.started')?.thread_id,
     preservedFiles: Object.entries(before).filter(([path, value]) => value !== 'directory' && value === after[path]).length, snapshotIncludesDirectories: inheritHostSettings, changed, allowedChangedPaths, outOfScopeChanges, added, outsideScope, roleSha256: before[rolePath], roleHashes };
   await writeFile(join(directory, 'report.json'), JSON.stringify(report, null, 2));

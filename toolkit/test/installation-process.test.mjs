@@ -23,12 +23,12 @@ const present = path => access(path).then(() => true, () => false);
 const alive = pid => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
 async function fixture(t, mode) {
-  const root = await mkdtemp(join(tmpdir(), 'game-studio-install-process-'));
-  await mkdir(join(root, '.game-studio'));
+  const root = await mkdtemp(join(tmpdir(), 'game-forge-install-process-'));
+  await mkdir(join(root, '.game-forge'));
   const original = JSON.stringify({ private: true, dependencies: { [metadata.name]: metadata.version } }) + '\n';
-  await writeFile(join(root, '.game-studio/package.json'), original);
+  await writeFile(join(root, '.game-forge/package.json'), original);
   // Restore can reach npm without an archive by using its existing lock.
-  await writeFile(join(root, '.game-studio/package-lock.json'), '{}');
+  await writeFile(join(root, '.game-forge/package-lock.json'), '{}');
   const state = join(root, 'processes.json');
   const hang = `
     const { spawn } = require('node:child_process');
@@ -50,7 +50,7 @@ async function fixture(t, mode) {
   const driver = join(root, 'driver.mjs');
   const operation = mode === 'restore'
     ? `await restoreRuntime(${JSON.stringify(root)}, undefined, false, true)`
-    : `await stageUpgrade({ project:${JSON.stringify(root)}, relativeRoot:'.game-studio/runtimes/test-generation', archiveBytes:Buffer.from('fixture'), version:'0.2.0', offline:true, bundle:{files:new Map()} })`;
+    : `await stageUpgrade({ project:${JSON.stringify(root)}, relativeRoot:'.game-forge/runtimes/test-generation', archiveBytes:Buffer.from('fixture'), version:'0.2.0', offline:true, bundle:{files:new Map()} })`;
   await writeFile(driver, `
     import { restoreRuntime } from ${JSON.stringify(runtimeUrl)};
     import { stageUpgrade } from ${JSON.stringify(upgradeUrl)};
@@ -80,16 +80,16 @@ for (const mode of ['restore', 'stage', 'probe']) {
     assert.equal(result.code, 130, JSON.stringify({result,...f.output()}));
     assert.equal(JSON.parse(f.output().stdout).exitCode, 130);
     await waitFor(() => !alive(f.pids.parent) && !alive(f.pids.child));
-    assert.equal(await readFile(join(f.root,'.game-studio/package.json'),'utf8'), f.original);
-    assert.equal(await present(join(f.root,'.game-studio/install.lock')), false);
-    assert.equal(await present(join(f.root,'.game-studio/runtimes/test-generation')), false);
+    assert.equal(await readFile(join(f.root,'.game-forge/package.json'),'utf8'), f.original);
+    assert.equal(await present(join(f.root,'.game-forge/install.lock')), false);
+    assert.equal(await present(join(f.root,'.game-forge/runtimes/test-generation')), false);
     if (mode !== 'probe') assert.equal(f.pids.ignoreScripts, 'true');
   });
 }
 
 test('installation process runner preserves environment and timeout status', async t => {
   const { runProcess } = await import(processUrl);
-  const root = await mkdtemp(join(tmpdir(), 'game-studio-process-env-'));
+  const root = await mkdtemp(join(tmpdir(), 'game-forge-process-env-'));
   t.after(() => rm(root,{recursive:true,force:true}));
   const env = await runProcess(process.execPath, ['-e','process.stdout.write(process.env.npm_config_ignore_scripts)'],
     {cwd:root, env:{...process.env,npm_config_ignore_scripts:'true'}});

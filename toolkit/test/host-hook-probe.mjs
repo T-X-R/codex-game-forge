@@ -20,8 +20,8 @@ if (positionals.length > 1 || (followup && (!supplied || !/^[a-z0-9-]+$/.test(ca
   throw new Error('Prepare without arguments, or run <fixture> [--case <unique-name> [--subdirectory]] [--keep-profile]');
 }
 if (process.platform === 'win32') throw new Error('This live host fixture currently targets macOS/Linux; offline fixture tests run on Windows too');
-const directory = await realpath(supplied ?? await mkdtemp(join(tmpdir(), 'game-studio-hooks-host-')));
-if (!basename(directory).startsWith('game-studio-hooks-host-')) throw new Error('Expected an isolated hook fixture directory');
+const directory = await realpath(supplied ?? await mkdtemp(join(tmpdir(), 'game-forge-hooks-host-')));
+if (!basename(directory).startsWith('game-forge-hooks-host-')) throw new Error('Expected an isolated hook fixture directory');
 const workspace = join(directory, 'workspace');
 const fileDirectory = followup ? join(workspace, caseName) : workspace;
 const workingDirectory = values.subdirectory ? fileDirectory : workspace;
@@ -30,7 +30,7 @@ const profileName = basename(directory);
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profileName}.config.toml`);
 const common = ['--profile', profileName, '--disable', 'plugins', '--disable', 'apps', '--disable', 'memories',
   '-c', 'skills.include_instructions=false', '--cd', workingDirectory];
-if (process.env.GAME_STUDIO_HOST_MODEL) common.push('--model', process.env.GAME_STUDIO_HOST_MODEL);
+if (process.env.GAME_FORGE_HOST_MODEL) common.push('--model', process.env.GAME_FORGE_HOST_MODEL);
 
 if (!supplied) {
   await mkdir(join(workspace, '.codex'), { recursive: true });
@@ -41,7 +41,7 @@ if (!supplied) {
   const script = join(workspace, '.codex/write-gate.cjs');
   await copyFile(fileURLToPath(new URL('./fixtures/codex/write-gate.cjs', import.meta.url)), script);
   const command = [process.execPath, script, workspace].map(quote).join(' ');
-  const hooks = { description: 'Isolated Game Studio compatibility test: logs events and denies patches naming blocked.txt.', hooks: {
+  const hooks = { description: 'Isolated Game Forge compatibility test: logs events and denies patches naming blocked.txt.', hooks: {
     SessionStart: [{ matcher: 'startup|resume', hooks: [{ type: 'command', command, timeout: 5 }] }],
     PreToolUse: [{ matcher: '^apply_patch$', hooks: [{ type: 'command', command, timeout: 5 }] }],
   } };

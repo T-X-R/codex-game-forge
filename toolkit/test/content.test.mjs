@@ -7,7 +7,7 @@ import { validateSkill, validateRole } from '../dist/content-check.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 test('canonical Skills have Codex metadata and identical packaged bodies', async () => {
-  for (const relative of ['.agents/skills', 'studio/onboarding']) {
+  for (const relative of ['.agents/skills', 'forge/onboarding']) {
     for (const directory of await readdir(join(root, relative))) {
       const path = `${relative}/${directory}/SKILL.md`;
       const text = await readFile(join(root, path), 'utf8');

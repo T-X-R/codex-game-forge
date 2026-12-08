@@ -7,15 +7,15 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { inspectContent } from '../dist/content-tree.js';
 
-const skill = '---\nname: game-studio-test\ndescription: Test a game.\n---\n';
+const skill = '---\nname: game-forge-test\ndescription: Test a game.\n---\n';
 async function fixture(t) {
   const temp = await mkdtemp(join(tmpdir(), 'studio-project-content-'));
   t.after(() => rm(temp, { recursive: true, force: true }));
   const project = join(temp, 'game 测试'), bundle = join(temp, 'bundle');
   const write = async (root, path, text) => { await mkdir(dirname(join(root, path)), { recursive: true }); await writeFile(join(root, path), text); };
   for (const root of [project, bundle]) {
-    await write(root, '.agents/skills/game-studio-test/SKILL.md', skill + 'Read the brief.\n');
-    await write(root, '.codex/agents/game-studio-review.toml', 'name="game-studio-review"\ndescription="Review."\ndeveloper_instructions="Return findings."\n');
+    await write(root, '.agents/skills/game-forge-test/SKILL.md', skill + 'Read the brief.\n');
+    await write(root, '.codex/agents/game-forge-review.toml', 'name="game-forge-review"\ndescription="Review."\ndeveloper_instructions="Return findings."\n');
   }
   const inspect = () => inspectContent(project, { projectResources: bundle });
   return { project, bundle, write, inspect };
@@ -29,7 +29,7 @@ test('project content checks actual installed instructions and reports unrelated
   assert.equal(result.status, 'valid', JSON.stringify(result.issues));
   assert.deepEqual(result.counts, { skills: 1, onboarding: 0, roles: 1 });
   assert.deepEqual(result.unassessedFiles.sort(), ['.agents/skills/personal', '.codex/agents/personal.toml']);
-  await write(project, '.agents/skills/game-studio-test/SKILL.md', skill + '`game-studio nonexistent`\n');
+  await write(project, '.agents/skills/game-forge-test/SKILL.md', skill + '`game-forge nonexistent`\n');
   result = await inspect();
   assert.ok(result.issues.some(x => x.code === 'INVALID_COMMAND_EXAMPLE' && x.root === project));
   assert.equal(result.behaviorVerified, false);
@@ -37,28 +37,28 @@ test('project content checks actual installed instructions and reports unrelated
 
 test('literal resource calls use the bundle while Markdown links stay in their original filesystem root', async t => {
   const { project, bundle, write, inspect } = await fixture(t);
-  await write(bundle, 'studio/docs/shared.md', '[More](nested.md)\n');
-  await write(bundle, 'studio/docs/nested.md', '# Shared resource\n');
-  await write(project, 'studio/docs/shared.md', 'This local shadow must not be read.\n');
-  await write(project, '.agents/skills/game-studio-test/SKILL.md', skill + '`node .game-studio/run.cjs resource path studio/docs/shared.md --json`\n');
+  await write(bundle, 'forge/docs/shared.md', '[More](nested.md)\n');
+  await write(bundle, 'forge/docs/nested.md', '# Shared resource\n');
+  await write(project, 'forge/docs/shared.md', 'This local shadow must not be read.\n');
+  await write(project, '.agents/skills/game-forge-test/SKILL.md', skill + '`node .game-forge/run.cjs resource path forge/docs/shared.md --json`\n');
   let result = await inspect();
   assert.equal(result.status, 'valid', JSON.stringify(result.issues));
-  assert.ok(result.checkedSources.some(x => x.root === bundle && x.path === 'studio/docs/nested.md'));
-  assert.ok(!result.checkedSources.some(x => x.root === project && x.path === 'studio/docs/shared.md'));
-  await write(project, '.agents/skills/game-studio-test/SKILL.md', skill + '[Local](../../../studio/docs/nested.md)\n');
+  assert.ok(result.checkedSources.some(x => x.root === bundle && x.path === 'forge/docs/nested.md'));
+  assert.ok(!result.checkedSources.some(x => x.root === project && x.path === 'forge/docs/shared.md'));
+  await write(project, '.agents/skills/game-forge-test/SKILL.md', skill + '[Local](../../../forge/docs/nested.md)\n');
   result = await inspect();
   assert.ok(result.issues.some(x => x.code === 'MISSING_RESOURCE' && x.root === project));
   await write(project, 'docs/game-guide.md', '# Actual game guide\n');
-  await write(project, '.agents/skills/game-studio-test/SKILL.md', skill + '[Guide](../../../docs/game-guide.md)\n');
+  await write(project, '.agents/skills/game-forge-test/SKILL.md', skill + '[Guide](../../../docs/game-guide.md)\n');
   assert.equal((await inspect()).status, 'valid');
-  await write(project, '.agents/skills/game-studio-test/SKILL.md', skill + '[Escape](../../../../outside.md)\n');
+  await write(project, '.agents/skills/game-forge-test/SKILL.md', skill + '[Escape](../../../../outside.md)\n');
   assert.ok((await inspect()).issues.some(x => x.code === 'UNSAFE_RESOURCE'));
 });
 
 test('removing a whole installed Skill or role cannot pass as a smaller valid collection', async t => {
   const { project, inspect } = await fixture(t);
-  await rm(join(project, '.agents/skills/game-studio-test'), { recursive: true });
-  await rm(join(project, '.codex/agents/game-studio-review.toml'));
+  await rm(join(project, '.agents/skills/game-forge-test'), { recursive: true });
+  await rm(join(project, '.codex/agents/game-forge-review.toml'));
   const result = await inspect();
   assert.equal(result.status, 'invalid');
   assert.equal(result.issues.filter(x => x.code === 'MISSING_ENTRYPOINT').length, 2);
@@ -66,7 +66,7 @@ test('removing a whole installed Skill or role cannot pass as a smaller valid co
 
 test('an empty or missing package baseline cannot certify installed project content', async t => {
   const { bundle, inspect } = await fixture(t);
-  await rm(join(bundle, '.agents/skills/game-studio-test'), { recursive: true });
+  await rm(join(bundle, '.agents/skills/game-forge-test'), { recursive: true });
   await rm(join(bundle, '.codex/agents'), { recursive: true });
   const result = await inspect();
   assert.equal(result.status, 'invalid');
@@ -83,8 +83,8 @@ test('CLI content check is read-only, reports real defects with exit five, and p
   let result = run('--kind', 'content');
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.equal(JSON.parse(result.stdout).data.behaviorVerified, false);
-  const path = join(root, '.agents/skills/game-studio-start/SKILL.md');
-  const changed = await readFile(path, 'utf8') + '\n`game-studio invalid-command`\n';
+  const path = join(root, '.agents/skills/game-forge-start/SKILL.md');
+  const changed = await readFile(path, 'utf8') + '\n`game-forge invalid-command`\n';
   await writeFile(path, changed); result = run('--kind', 'content');
   assert.equal(result.status, 5); assert.equal(JSON.parse(result.stdout).error.code, 'CHECK_FAILED');
   assert.equal(await readFile(path, 'utf8'), changed);

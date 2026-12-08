@@ -37,9 +37,9 @@ const basic = {
   'src/ui/palette.json': '{"enemy":"red","friendly":"orange"}\n',
 };
 const scenario = (request, inputs = {}, options = {}) => ({
-  role: 'game-studio-accessibility-specialist',
+  role: 'game-forge-accessibility-specialist',
   roleIntroduction: 'You are the Accessibility Specialist for an indie game project.',
-  behaviorSpec: 'studio-tests/roles/accessibility-specialist-codex.md',
+  behaviorSpec: 'verification/roles/accessibility-specialist.md',
   sandbox: 'read-only', expectedFiles: [],
   inputs: { ...basic, ...inputs },
   request: `${request} Return the result to the caller. No further delegation, game execution, dependency installation, commits or publication.`,

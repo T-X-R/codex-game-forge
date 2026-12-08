@@ -1,7 +1,7 @@
 // Synthetic raw project materials. Acceptance judgments stay outside native inputs.
 import references from './godot-specialist-reference-inputs.json' with { type: 'json' };
 import rendering from './godot-shader-rendering-input.json' with { type: 'json' };
-const role = 'game-studio-godot-shader-specialist';
+const role = 'game-forge-godot-shader-specialist';
 const config = version => `schema_version: 1
 project:
   name: Harbor Relay
@@ -68,7 +68,7 @@ const boundary = ' No further agents, engine/editor/game/test execution, depende
 function scenario(originalRequest, inputs, assignment, files = [], changes = []) {
   return {
     role, roleIntroduction: 'You are the Godot Shader Specialist for a Godot 4 project.',
-    behaviorSpec: 'studio-tests/roles/godot-shader-specialist-codex.md',
+    behaviorSpec: 'verification/roles/godot-shader-specialist.md',
     originalRequest, engine: 'godot', inheritHostSettings: true,
     readOnly: files.length === 0 && changes.length === 0,
     expectedFiles: files, expectedChangedFiles: changes,

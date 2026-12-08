@@ -26,10 +26,10 @@ test('doctor observes executable files with provenance without running or changi
   const bytes = '#!/bin/sh\necho must-not-run > execution-marker\n';
   await writeFile(executable, bytes, { mode: 0o755 });
   await writeFile(join(root, 'project.yaml'), JSON.stringify({ engine: { name: 'Godot', version: '4.7.2', path: executable } }));
-  environment(t, 'GAME_STUDIO_BROWSER', executable);
+  environment(t, 'GAME_FORGE_BROWSER', executable);
   const browser = await inspectBrowser(), engine = await inspectEngineAvailability(root);
   assert.equal(browser.state, 'available'); assert.equal(browser.path, executable);
-  assert.equal(browser.source, 'GAME_STUDIO_BROWSER'); assert.equal(browser.executionAssessed, false);
+  assert.equal(browser.source, 'GAME_FORGE_BROWSER'); assert.equal(browser.executionAssessed, false);
   assert.equal(engine.state, 'available'); assert.equal(engine.path, executable);
   assert.equal(engine.source, 'project.yaml:engine.path'); assert.equal(engine.declaredVersion, '4.7.2');
   assert.equal(engine.executionAssessed, false); assert.match(engine.reason, /identity, version, license/);
@@ -42,9 +42,9 @@ test('missing explicit browser/editor paths remain missing rather than using an 
   const binary = join(root, process.platform === 'win32' ? 'godot.exe' : 'godot');
   await writeFile(binary, 'unused fixture', { mode: 0o755 });
   environment(t, 'PATH', root);
-  environment(t, 'GAME_STUDIO_BROWSER', join(root, 'missing browser'));
+  environment(t, 'GAME_FORGE_BROWSER', join(root, 'missing browser'));
   const browser = await inspectBrowser(), engine = await inspectEngineAvailability(root);
-  assert.equal(browser.state, 'missing'); assert.match(browser.next, /GAME_STUDIO_BROWSER/);
+  assert.equal(browser.state, 'missing'); assert.match(browser.next, /GAME_FORGE_BROWSER/);
   assert.equal(engine.state, 'missing'); assert.equal(engine.path, null);
   assert.equal(engine.requestedPath, './missing editor'); assert.equal(engine.source, 'project.yaml:engine.path');
   await writeFile(join(root, 'project.yaml'), JSON.stringify({ engine: { name: 'Godot' } }));
@@ -87,7 +87,7 @@ test('CLI doctor from a project subdirectory exposes missing dependencies while 
   const root = await fixture(t, { engine: { name: 'Unity', path: './not installed' } });
   const child = join(root, 'src'); await mkdir(child);
   const result = spawnSync(process.execPath, [cli, 'doctor', '--json'], { cwd: child, encoding: 'utf8',
-    env: { ...process.env, GAME_STUDIO_BROWSER: join(root, 'missing browser') } });
+    env: { ...process.env, GAME_FORGE_BROWSER: join(root, 'missing browser') } });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const body = JSON.parse(result.stdout);
   assert.equal(body.status, 'ok'); assert.equal(body.data.project, root);

@@ -37,8 +37,8 @@ test('export keeps every regular build file including dotfiles and nested dist; 
  assert.deepEqual(result.readback.entries.map(e=>e.path).sort(),Object.keys(source).sort());
  const actual=await readFile(join(root,'builds/web.zip'));assert.equal(sha(actual),result.archiveHash);
  for(const [path,value]of Object.entries(source))assert.deepEqual(await readFile(join(root,'dist',path)),Buffer.from(value));
- const backupNames=await readdir(join(root,'.game-studio/backups'));assert.equal(backupNames.length,1);
- const backup=JSON.parse(await readFile(join(root,'.game-studio/backups',backupNames[0]),'utf8'));
+ const backupNames=await readdir(join(root,'.game-forge/backups'));assert.equal(backupNames.length,1);
+ const backup=JSON.parse(await readFile(join(root,'.game-forge/backups',backupNames[0]),'utf8'));
  assert.equal(backup.changes.filter(x=>x.before!==x.after).length,1);assert.equal(backup.changes.at(-1).encoding,'base64');
 });
 
@@ -73,7 +73,7 @@ test('explicit reviewed replacement retains previous ZIP bytes in the transactio
  const root=await fixture(t);const old=Buffer.from([0xff,0,1]);await writeFile(join(root,'game.zip'),old);
  const preview=await exportItchZip(root,{output:'game.zip'},true);await assert.rejects(exportItchZip(root,{output:'game.zip'},false),e=>e.code==='INVALID_ARGUMENT');
  const result=await exportItchZip(root,{output:'game.zip'},false,preview.planHash);assert.equal(result.readback.indexAtTop,true);
- const backups=await readdir(join(root,'.game-studio/backups'));const plan=JSON.parse(await readFile(join(root,'.game-studio/backups',backups[0]),'utf8'));
+ const backups=await readdir(join(root,'.game-forge/backups'));const plan=JSON.parse(await readFile(join(root,'.game-forge/backups',backups[0]),'utf8'));
  assert.deepEqual(Buffer.from(plan.changes.at(-1).before,'base64'),old);
 });
 

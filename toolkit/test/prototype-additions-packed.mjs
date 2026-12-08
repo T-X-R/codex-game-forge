@@ -42,7 +42,7 @@ export async function exercisePackedPrototypeAdditions(command, entry, project, 
   assert.match(await readFile(join(project, 'src/config.js'), 'utf8'), /data\/config.json/);
 
   let resourceFiles = 0;
-  for (const id of ['.agents/skills/game-studio-prototype', '.agents/skills/game-studio-start', 'studio/docs/prototype-io.md', 'studio/docs/prototype-runtime.md', 'studio/templates/web-growth-support']) {
+  for (const id of ['.agents/skills/game-forge-prototype', '.agents/skills/game-forge-start', 'forge/docs/prototype-io.md', 'forge/docs/prototype-runtime.md', 'forge/templates/web-growth-support']) {
     const installed = run('resource', 'path', id).path;
     if (id.endsWith('.md')) {
       assert.deepEqual(await readFile(installed), await readFile(join(sourceRoot, id))); resourceFiles++; continue;

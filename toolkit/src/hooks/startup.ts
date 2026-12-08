@@ -53,16 +53,6 @@ async function gaps(root: string, settings: Record<string, Setting>, code: Await
   const lines: string[] = [];
   const workflow = settings['modes.workflow']?.value;
   const concept = await present(root, 'design/gdd/game-concept.md') || await present(root, 'design/game-brief.md');
-  const legacy: string[] = [];
-  if (!await present(root, 'project.yaml')) {
-    for (const path of ['production/stage.txt', 'production/review-mode.txt']) if (await present(root, path)) legacy.push(path);
-    // Detection checks only keys the converter migrates; template Required Tests prose is not legacy configuration.
-    for (const path of ['docs/technical-preferences.md', '.claude/docs/technical-preferences.md']) {
-      const text = await readText(await safePath(root, path));
-      if (text && /^\s*-\s+\*\*(Engine|Language|Rendering|Physics|Target Platforms|Primary Input|Gamepad Support|Touch Support|Classes|Variables|Constants|Signals(?:\/Events)?|Files|Scenes(?:\/Prefabs)?|Target Framerate|Frame Budget|Draw Calls|Memory Ceiling|Framework|Minimum Coverage|Additional Specialists|Language\/Code Specialist|Shader Specialist|UI Specialist)\*\*:\s*[^\s\[]/m.test(text)) legacy.push(path);
-    }
-  }
-  if (legacy.length) lines.push(`Legacy configuration without project.yaml: ${legacy.join(', ')}. Use $game-studio-adopt and config migrate --dry-run; no migration ran.`);
   const source = code?.files.filter(path => sourceExtensions.has(extname(path))) ?? [];
   let anySource = source.length > 0;
   let discoveryComplete = code?.complete ?? true;
@@ -72,8 +62,8 @@ async function gaps(root: string, settings: Record<string, Setting>, code: Await
     discoveryComplete &&= scan.complete;
   }
   const configuredRoot = settings['engine.code_root']?.value !== null && settings['engine.code_root']?.value !== undefined;
-  if (settings['modes.workflow'] && !settings['engine.name']?.value && !configuredRoot && !concept && !anySource && !legacy.length && discoveryComplete) {
-    return ['NEW PROJECT: no configured engine, design record or source observed. Use $game-studio-start.', 'For a comprehensive analysis use $game-studio-project-stage-detect.'];
+  if (settings['modes.workflow'] && !settings['engine.name']?.value && !configuredRoot && !concept && !anySource && discoveryComplete) {
+    return ['NEW PROJECT: no configured engine, design record or source observed. Use $game-forge-start.', 'For a comprehensive analysis use $game-forge-project-stage-detect.'];
   }
   if (!discoveryComplete) lines.push('NOT ASSESSED: source discovery is incomplete; absence and Fresh status cannot be established.');
   const docs = workflow !== 'minimal' && workflow !== undefined;
@@ -85,7 +75,7 @@ async function gaps(root: string, settings: Record<string, Setting>, code: Await
     else {
       const top = design.files.filter(path => path.endsWith('.md') && path.split('/').length === 3).length;
       const nested = design.files.filter(path => path.endsWith('.md') && path.split('/').length > 3).length;
-      if (top < 5) lines.push(`GAP: substantial codebase (${source.length} source files) but sparse design docs (${top} top-level files; ${nested} archived/nested not counted). Use $game-studio-reverse-document design ${codeRoot}/<system>.`);
+      if (top < 5) lines.push(`GAP: substantial codebase (${source.length} source files) but sparse design docs (${top} top-level files; ${nested} archived/nested not counted). Use $game-forge-reverse-document design ${codeRoot}/<system>.`);
     }
   }
   // Prototype documentation matters at every workflow tier.
@@ -96,7 +86,7 @@ async function gaps(root: string, settings: Record<string, Setting>, code: Await
       if (!entry.isDirectory()) continue;
       const path = `prototypes/${entry.name}`;
       if (!await present(root, `${path}/README.md`) && !await present(root, `${path}/CONCEPT.md`) && !await present(root, `${path}/brief.md`)) {
-        lines.push(`GAP: undocumented prototype ${path}; no README, CONCEPT or brief. Use $game-studio-reverse-document concept ${path}.`);
+        lines.push(`GAP: undocumented prototype ${path}; no README, CONCEPT or brief. Use $game-forge-reverse-document concept ${path}.`);
       }
     }
   }
@@ -106,7 +96,7 @@ async function gaps(root: string, settings: Record<string, Setting>, code: Await
       const architecture = await files(root, 'docs/architecture');
       const count = architecture.files.filter(path => path.endsWith('.md')).length;
       if (!architecture.complete) lines.push('NOT ASSESSED: architecture document count is incomplete.');
-      else if (count < 3) lines.push(`GAP: core systems have ${count} architecture Markdown documents (presence only). Use $game-studio-architecture-decision or reverse-document architecture.`);
+      else if (count < 3) lines.push(`GAP: core systems have ${count} architecture Markdown documents (presence only). Use $game-forge-architecture-decision or reverse-document architecture.`);
     }
     if (await present(root, `${base}gameplay`, true)) {
       const systems = await readdir(await safePath(root, `${base}gameplay`), { withFileTypes: true });
@@ -116,29 +106,29 @@ async function gaps(root: string, settings: Record<string, Setting>, code: Await
         const path = `${base}gameplay/${entry.name}`, scan = await files(root, path);
         if (!scan.complete) { lines.push(`NOT ASSESSED: gameplay system scan incomplete: ${path}`); continue; }
         if (scan.files.length >= 5 && !await present(root, `design/gdd/${entry.name}-system.md`) && !await present(root, `design/gdd/${entry.name}.md`)) {
-          lines.push(`GAP: gameplay system ${path} (${scan.files.length} files) has no design doc; expected design/gdd/${entry.name}[-system].md. Use $game-studio-reverse-document design ${path}.`);
+          lines.push(`GAP: gameplay system ${path} (${scan.files.length} files) has no design doc; expected design/gdd/${entry.name}[-system].md. Use $game-forge-reverse-document design ${path}.`);
         }
       }
     }
     if (code?.complete && source.length > 100 && !await present(root, 'production/sprints', true) && !await present(root, 'production/milestones', true)) {
-      lines.push(`GAP: ${source.length} source files but no production planning found. Use $game-studio-sprint-plan.`);
+      lines.push(`GAP: ${source.length} source files but no production planning found. Use $game-forge-sprint-plan.`);
     }
     const stage = settings['project.stage']?.value;
     if (code?.complete && source.length > 0 && (stage === 'Concept' || stage === 'Pre-Production')) {
       const stories = await files(root, 'production/epics');
       const count = stories.files.filter(path => /^story-.*\.md$/.test(basename(path))).length;
-      if (count) lines.push(`GAP: project.stage says ${stage}, but ${count}${stories.complete ? '' : '+'} stories and ${source.length} source files exist. Use $game-studio-gate-check for a separate authorized assessment; this hook never changes the stage.`);
+      if (count) lines.push(`GAP: project.stage says ${stage}, but ${count}${stories.complete ? '' : '+'} stories and ${source.length} source files exist. Use $game-forge-gate-check for a separate authorized assessment; this hook never changes the stage.`);
     }
   }
-  lines.push('For a comprehensive analysis use $game-studio-project-stage-detect.');
+  lines.push('For a comprehensive analysis use $game-forge-project-stage-detect.');
   return lines;
 }
 
 export const startupHandler: HookHandler = {
   name: 'startup-context', events: ['SessionStart'],
   async run(_input, root) {
-    const lines = ['=== Codex Game Studio — Session Context ===',
-      'For large design, architecture or recovery documents, use the bundled studio/docs/explicit-read-guidance.md via resource path; this is scoped reading guidance, not automatic interception.'];
+    const lines = ['=== Codex Game Forge — Session Context ===',
+      'For large design, architecture or recovery documents, use the bundled forge/docs/explicit-read-guidance.md via resource path; this is scoped reading guidance, not automatic interception.'];
     const observe = async (label: string, action: () => Promise<void>) => {
       try { await action(); } catch (error) { lines.push(`NOT ASSESSED — ${label}: ${message(error)}`); }
     };
@@ -154,7 +144,7 @@ export const startupHandler: HookHandler = {
       if (stage && mirror && stage !== mirror) lines.push(`Stage sources disagree: project.yaml=${stage} (authoritative), production/stage.txt=${mirror}; no reconciliation performed.`);
       if (settings['engine.name']?.value) {
         const path = `docs/engine-reference/${String(settings['engine.name'].value).toLowerCase()}/VERSION.md`;
-        lines.push(await present(root, path) ? `Engine reference: ${path}; verify against the configured version.` : `NOT ASSESSED — engine reference missing: ${path}. Use $game-studio-setup-engine.`);
+        lines.push(await present(root, path) ? `Engine reference: ${path}; verify against the configured version.` : `NOT ASSESSED — engine reference missing: ${path}. Use $game-forge-setup-engine.`);
       }
     });
     // Recover before potentially larger scans; a truncated later observation must not hide the checkpoint.
@@ -170,7 +160,7 @@ export const startupHandler: HookHandler = {
         const recordedBranch = checkpoint?.match(/^\*\*Branch(?::\*\*|\*\*:)[\t ]*(?:`([^`]+)`|(\S+))/m);
         const branch = recordedBranch?.[1] ?? recordedBranch?.[2];
         if (branch && !branch.startsWith('[') && state.git.state === 'observed' && state.git.branch && branch !== state.git.branch) lines.push(`Checkpoint branch ${branch} differs from current branch ${state.git.branch}; verify applicability before continuing.`);
-        if (state.state === 'legacy' && text) lines.push(`Legacy notes preview (not a validated checkpoint):\n${text.split(/\r?\n/).slice(0, 20).join('\n').slice(0, 3000)}`, 'Use checkpoint show/save to introduce a bounded recovery region while preserving narrative.');
+        if (state.state === 'unstructured' && text) lines.push(`Unstructured notes preview (not a validated checkpoint):\n${text.split(/\r?\n/).slice(0, 20).join('\n').slice(0, 3000)}`, 'Use checkpoint show/save to introduce a bounded recovery region while preserving narrative.');
         if ((text?.split('\n').length ?? 0) > 200) lines.push('Recovery record exceeds 200 lines; use checkpoint show, then checkpoint rotate --expect-hash <observed-hash> --dry-run to preview explicit narrative archival. No rotation ran.');
       }
     });

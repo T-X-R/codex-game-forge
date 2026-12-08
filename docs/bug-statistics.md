@@ -30,8 +30,3 @@ visible. A workflow using a different closure policy can use the original status
 local calendar date. It preserves the source's YYYY-MM-DD shape validation and
 Gregorian day arithmetic, including future and noncalendar reported values, rather
 than claiming strict calendar validation. Missing reported dates produce null ages.
-
-The runtime is portable Node code. The separate maintainer command
-`node toolkit/test/bug-stats-parity.mjs` requires Bash and compares the migrated
-observations against the retained source. It is not a prerequisite for native
-Windows runtime operation or the portable core test suite.

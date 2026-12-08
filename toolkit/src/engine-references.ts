@@ -1,6 +1,6 @@
 import { lstat } from 'node:fs/promises';
 import { enums, parseConfig, type Json } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { canonicalRoot, hash, readText, safePath } from './files.js';
 import type { InstallPlan } from './install.js';
 import { metadata } from './metadata.js';
@@ -50,7 +50,7 @@ function series(value: Json | undefined, engine: string) {
 async function regularText(project: string, relative: string) {
   const path = await safePath(project, relative);
   try {
-    if (!(await lstat(path)).isFile()) throw new StudioError('FILE_CONFLICT', `Expected a regular reference file: ${relative}`, 4);
+    if (!(await lstat(path)).isFile()) throw new ForgeError('FILE_CONFLICT', `Expected a regular reference file: ${relative}`, 4);
   } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   return readText(path);
 }
@@ -59,29 +59,29 @@ async function regularText(project: string, relative: string) {
 export async function planEngineReferences(root: string) {
   const project = await canonicalRoot(root);
   const config = await regularText(project, 'project.yaml');
-  if (config === null) throw new StudioError('INVALID_CONFIG', 'Configure engine.name in project.yaml before copying references');
+  if (config === null) throw new ForgeError('INVALID_CONFIG', 'Configure engine.name in project.yaml before copying references');
   const document = parseConfig(config, 'project.yaml');
   const engine = document.getIn(['engine', 'name']);
   if (typeof engine !== 'string' || !enums['engine.name']!.includes(engine)) {
-    throw new StudioError('INVALID_CONFIG', 'Choose a supported engine.name before copying references');
+    throw new ForgeError('INVALID_CONFIG', 'Choose a supported engine.name before copying references');
   }
   const projectPin = (document.toJS({ maxAliasCount: 50 }).engine?.version ?? null) as Json;
   const name = engine.toLowerCase();
-  const resourcePrefix = `studio/engine-reference/${name}`;
+  const resourcePrefix = `forge/engine-reference/${name}`;
   const targetPrefix = `docs/engine-reference/${name}`;
   const bundled = await resourceFiles(resourcePrefix);
-  if (!Object.hasOwn(bundled, 'VERSION.md')) throw new StudioError('RESOURCE_MISSING', `Missing required ${resourcePrefix}/VERSION.md; nothing copied`, 3);
+  if (!Object.hasOwn(bundled, 'VERSION.md')) throw new ForgeError('RESOURCE_MISSING', `Missing required ${resourcePrefix}/VERSION.md; nothing copied`, 3);
   const templatePin = pin(bundled['VERSION.md']!, engine);
   let present = false;
   try {
     const info = await lstat(await safePath(project, targetPrefix));
-    if (!info.isDirectory()) throw new StudioError('FILE_CONFLICT', `Expected a reference directory: ${targetPrefix}`, 4);
+    if (!info.isDirectory()) throw new ForgeError('FILE_CONFLICT', `Expected a reference directory: ${targetPrefix}`, 4);
     present = true;
   } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   const projectReferencePin = pin(await regularText(project, `${targetPrefix}/VERSION.md`), engine);
   const configuredSeries = series(projectPin, engine), templateSeries = series(templatePin, engine);
   const seriesRelation = configuredSeries && templateSeries ? configuredSeries === templateSeries ? 'same_series' : 'different_series' : 'unknown';
-  const warnings = ['Bundled references are historical upstream snapshots. Copying does not verify engine facts or measure the installed editor.'];
+  const warnings = ['Bundled engine reference notes are not live environment measurements. Copying does not verify engine facts or measure the installed editor.'];
   if (seriesRelation !== 'same_series') warnings.push(`Project pin and bundled reference applicability is ${seriesRelation}; reconcile before declaring setup complete. No project pin is changed.`);
   if (engine === 'Web') warnings.push('The template pin describes bundled Vite only; inspect the actual project bundler and library versions separately.');
   const plan: InstallPlan = { project, version: metadata.version, changes: [] };
@@ -95,8 +95,8 @@ export async function planEngineReferences(root: string) {
   if (!present) {
     const readmePath = 'docs/engine-reference/README.md';
     const before = await regularText(project, readmePath);
-    const after = (await resourceFiles('studio/engine-reference'))['README.md'];
-    if (after === undefined) throw new StudioError('RESOURCE_MISSING', 'Missing bundled engine-reference README', 3);
+    const after = (await resourceFiles('forge/engine-reference'))['README.md'];
+    if (after === undefined) throw new ForgeError('RESOURCE_MISSING', 'Missing bundled engine-reference README', 3);
     files.push({ path: readmePath, state: before === null ? 'create' : before === after ? 'identical' : 'preserved', sourceHash: hash(after), beforeHash: before === null ? null : hash(before) });
     plan.changes.unshift({ path: 'project.yaml', before: config, after: config });
     plan.changes.push({ path: readmePath, before, after: before ?? after });

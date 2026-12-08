@@ -1,8 +1,8 @@
 {
-  "name": "@t-x-r/game-studio",
+  "name": "@t-x-r/game-forge",
   "version": "0.1.0-alpha.2",
   "private": true,
-  "description": "Codex Game Forge \u2014 game development CLI and Skills",
+  "description": "Codex Game Forge — game development CLI and Skills",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -22,7 +22,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc && node build.mjs",
+    "build": "node scripts/clean-build.mjs && tsc && node build.mjs",
     "typecheck": "tsc --noEmit",
     "lint:content": "node scripts/lint-content.mjs",
     "test": "node --test test/*.test.mjs",
@@ -37,7 +37,7 @@
     "@types/node": "24.19.2",
     "typescript": "5.9.3"
   },
-  "gameStudio": {
+  "gameForge": {
     "installationSchema": 1
   }
 }

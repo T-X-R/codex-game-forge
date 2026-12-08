@@ -24,7 +24,7 @@ test('grouped configuration writes form one atomic plan and preserve unrelated s
   const root = await fixture(t, { 'project.yaml': before, 'production/stage.txt': 'Concept\n' });
   const entries = [['engine.version', '4.7'], ['engine.language', 'C#'], ['project.stage', 'Technical Setup']];
   const { plan } = await planConfigSetMany(root, entries);
-  assert.deepEqual(plan.changes.map(change => change.path), ['project.yaml', 'production/stage.txt']);
+  assert.deepEqual(plan.changes.map(change => change.path), ['project.yaml']);
   assert.equal(plan.changes[0].before, before);
   assert.equal(await readFile(join(root, 'project.yaml'), 'utf8'), before);
   await applyInstall(plan);
@@ -33,7 +33,6 @@ test('grouped configuration writes form one atomic plan and preserve unrelated s
   assert.match(after, /# retained/);
   assert.match(after, /name: Custom/);
   assert.equal((await readSettings(root, ['engine.language'])).settings['engine.language'].value, 'C#');
-  assert.equal(await readFile(join(root, 'production/stage.txt'), 'utf8'), 'Technical Setup\n');
   assert.equal((await planConfigSetMany(root, entries)).plan.changes.length, 0);
 });
 
@@ -97,24 +96,6 @@ test('invalid values, unknown keys, unsafe paths and forbidden local settings le
   assert.equal(await readFile(join(root, 'project.yaml'), 'utf8'), '{}\n');
 });
 
-test('stage edits synchronize the mirror and refuse existing disagreement', async t => {
-  const root = await fixture(t, { 'project.yaml': 'project:\n  stage: Concept\n', 'production/stage.txt': 'Concept\n' });
-  const { plan } = await planConfigSet(root, 'project.stage', 'Production');
-  assert.equal(plan.changes.length, 2);
-  await applyInstall(plan);
-  assert.equal(await readFile(join(root, 'production/stage.txt'), 'utf8'), 'Production\n');
-  assert.equal((await readSettings(root, ['project.stage'])).settings['project.stage'].value, 'Production');
-  await writeFile(join(root, 'production/stage.txt'), 'Polish\n');
-  await assert.rejects(planConfigSet(root, 'project.stage', 'Release'), { code: 'FILE_CONFLICT' });
-});
-
-test('concurrent modification aborts before either stage file is written', async t => {
-  const root = await fixture(t, { 'project.yaml': 'project:\n  stage: Concept\n', 'production/stage.txt': 'Concept\n' });
-  const { plan } = await planConfigSet(root, 'project.stage', 'Production');
-  await writeFile(join(root, 'production/stage.txt'), 'Polish\n');
-  await assert.rejects(applyInstall(plan), { code: 'FILE_CONFLICT' });
-  assert.equal(await readFile(join(root, 'project.yaml'), 'utf8'), 'project:\n  stage: Concept\n');
-});
 
 test('malformed YAML, destructive shape changes and alias targets are rejected', async t => {
   for (const yaml of ['modes: [\n', 'modes: 42\n', 'modes:\n  automation: { custom: true }\n',

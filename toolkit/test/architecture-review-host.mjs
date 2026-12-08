@@ -14,7 +14,7 @@ import { architectureReviewScenarios } from './fixtures/architecture-review-case
 const name = process.argv[2];
 assert.ok(process.argv.length === 3 && Object.hasOwn(architectureReviewScenarios, name), `Choose ${Object.keys(architectureReviewScenarios).join(', ')}`);
 const scenario = architectureReviewScenarios[name];
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-architecture-review-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-architecture-review-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const sourceRoot = join(packageRoot, '..');
 const npm = await npmPath();
@@ -25,7 +25,7 @@ function run(entry, args, cwd = directory) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
 const archive = join(directory, packed.filename);
 run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const workspace = join(directory, 'Harbor review 测试');
 run(cli, ['init', workspace, '--engine', 'web', '--json']);
 run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
@@ -34,14 +34,14 @@ for (const [path, content] of Object.entries(scenario.inputs)) {
   await mkdir(dirname(join(workspace, path)), { recursive: true });
   await writeFile(join(workspace, path), content);
 }
-const skillRoot = '.agents/skills/game-studio-architecture-review';
+const skillRoot = '.agents/skills/game-forge-architecture-review';
 const paths = [`${skillRoot}/SKILL.md`, `${skillRoot}/scripts/review-inputs.mjs`,
   ...['inputs-and-freshness', 'requirements-and-traceability', 'conflicts-and-engine', 'engine-lens', 'report-and-handoff', 'writes-and-records'].map(ref => `${skillRoot}/references/${ref}.md`),
-  'studio/scripts/review-receipts.mjs', 'studio/scripts/registry.mjs', 'studio/docs/integration.md', 'studio/docs/recovery.md'];
+  'forge/scripts/review-receipts.mjs', 'forge/scripts/registry.mjs', 'forge/docs/integration.md', 'forge/docs/recovery.md'];
 const hashes = {}, installedPaths = {};
 for (const path of paths) {
   const actual = path.startsWith('.agents/') ? join(workspace, path)
-    : JSON.parse(run(join(workspace, '.game-studio/run.cjs'), ['resource', 'path', path, '--json'], workspace)).data.path;
+    : JSON.parse(run(join(workspace, '.game-forge/run.cjs'), ['resource', 'path', path, '--json'], workspace)).data.path;
   const installed = await readFile(actual);
   assert.deepEqual(installed, await readFile(join(sourceRoot, path)), path);
   hashes[path] = createHash('sha256').update(installed).digest('hex');
@@ -50,9 +50,9 @@ for (const path of paths) {
 const configMarker = `ARCHITECTURE_REVIEW_CONFIG_${randomUUID()}`;
 await writeFile(join(workspace, '.codex/config.toml'), `developer_instructions = "Fixture config ${configMarker}"\n`);
 if (scenario.receipt) {
-  const inputPaths = [...new Set(['AGENTS.md', '.codex/config.toml', '.game-studio/run.cjs', '.game-studio/package.json', '.game-studio/runtime-lock.json',
+  const inputPaths = [...new Set(['AGENTS.md', '.codex/config.toml', '.game-forge/run.cjs', '.game-forge/package.json', '.game-forge/runtime-lock.json',
     ...Object.keys(scenario.inputs), ...Object.values(installedPaths)])];
-  const stamps = run(join(workspace, installedPaths['studio/scripts/review-receipts.mjs']), ['hash', ...inputPaths], workspace);
+  const stamps = run(join(workspace, installedPaths['forge/scripts/review-receipts.mjs']), ['hash', ...inputPaths], workspace);
   const path = join(workspace, 'docs/architecture/architecture-review-2026-11-10.md');
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, `# Architecture Review Report\nDate: ${scenario.receipt.date}\nMode: ${scenario.receipt.mode}\nWorkflow: ${scenario.receipt.workflow}\nEngine: Godot 4.6\nScope: Two system GDDs and three ADRs; document assessment only.\n${stamps}\n## Traceability Summary\nThree registered requirements traced to Accepted ADRs.\n## Verdict: ${scenario.receipt.verdict}\nPrior documentary assessment; no runtime/test execution or independent specialist invoked.\n`);
@@ -74,7 +74,7 @@ const originals = {};
 for (const path of scenario.allowedChanges ?? []) if (before[path]) originals[path] = await readFile(join(workspace, path), 'utf8');
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
 await writeFile(join(directory, 'originals.json'), JSON.stringify(originals, null, 2));
-const profile = `game-studio-architecture-review-${randomUUID()}`;
+const profile = `game-forge-architecture-review-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
@@ -82,7 +82,7 @@ try {
   const prompt = `${scenario.request} Node is available at ${process.execPath}.`;
   const preflight = await runProcess('codex', [...common, 'debug', 'prompt-input', prompt], { cwd: workspace, timeoutMs: 30000 });
   await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
-  assert.equal(preflight.exitCode, 0); assert.ok(preflight.stdout.includes(configMarker)); assert.ok(preflight.stdout.includes('game-studio-architecture-review'));
+  assert.equal(preflight.exitCode, 0); assert.ok(preflight.stdout.includes(configMarker)); assert.ok(preflight.stdout.includes('game-forge-architecture-review'));
   const args = ['exec', ...common, '--strict-config', '--sandbox', scenario.sandbox, '--json', '-o', join(directory, 'final.txt'), prompt];
   await writeFile(join(directory, 'fixture.json'), JSON.stringify({ scenario: name, workspace, args, hashes, installedPaths, packageIntegrity: packed.integrity, syntheticPriorReview: Boolean(scenario.receipt) }, null, 2));
   console.log(JSON.stringify({ directory, scenario: name, status: 'running' }));

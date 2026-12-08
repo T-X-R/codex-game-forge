@@ -2,7 +2,7 @@ import { lstat, open, readFile, realpath, rename, stat, unlink } from 'node:fs/p
 import { constants, type Stats } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 
 type Heading = { level: number; first: number; last: number; title: string };
 type Section = { status: 'COMPLETE' | 'EMPTY' | 'PLACEHOLDER' | 'NOT_FOUND'; first: number | null; last: number | null; title: string };
@@ -86,7 +86,7 @@ export interface MdSectionWriteInput {
 
 function decodeInput(bytes: Buffer, label: string, exitCode: number): string {
   try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); }
-  catch { throw new StudioError('INVALID_UTF8', `${label} must be valid UTF-8. Nothing was written.`, exitCode); }
+  catch { throw new ForgeError('INVALID_UTF8', `${label} must be valid UTF-8. Nothing was written.`, exitCode); }
 }
 
 const lower = (s: string) => s.replace(/[A-Z]/g, c => c.toLowerCase());
@@ -106,10 +106,10 @@ async function verifySnapshot(root: string, path: string, before: Buffer, snapsh
   const full = await safePath(root, path);
   let current: Stats, bytes: Buffer;
   try { current = await lstat(full); bytes = await readFile(full); }
-  catch { throw new StudioError('FILE_CONFLICT', `File changed while preparing ${path}. Nothing was written.`, 4); }
+  catch { throw new ForgeError('FILE_CONFLICT', `File changed while preparing ${path}. Nothing was written.`, 4); }
   if (!current.isFile() || current.dev !== snapshot.dev || current.ino !== snapshot.ino ||
       current.mode !== snapshot.mode || !bytes.equals(before)) {
-    throw new StudioError('FILE_CONFLICT', `File changed while preparing ${path}. Nothing was written.`, 4);
+    throw new ForgeError('FILE_CONFLICT', `File changed while preparing ${path}. Nothing was written.`, 4);
   }
   return full;
 }
@@ -125,9 +125,9 @@ async function commitWrite(root: string, path: string, before: Buffer, snapshot:
     const target = await open(full, constants.O_RDWR | (constants.O_NOFOLLOW ?? 0));
     try {
       const opened = await target.stat();
-      if (opened.nlink > 1) throw new StudioError('UNSAFE_PATH', `Refusing to change a hard-linked file: ${path}.`, 4);
+      if (opened.nlink > 1) throw new ForgeError('UNSAFE_PATH', `Refusing to change a hard-linked file: ${path}.`, 4);
       if (opened.dev !== snapshot.dev || opened.ino !== snapshot.ino || !(await target.readFile()).equals(before)) {
-        throw new StudioError('FILE_CONFLICT', `File changed while preparing ${path}. Nothing was written.`, 4);
+        throw new ForgeError('FILE_CONFLICT', `File changed while preparing ${path}. Nothing was written.`, 4);
       }
       const staged = await open(temporary, 'wx', 0o600); owned = true;
       try {
@@ -136,30 +136,30 @@ async function commitWrite(root: string, path: string, before: Buffer, snapshot:
         await staged.chmod(snapshot.mode & 0o777); await staged.sync();
       } finally { await staged.close(); }
       await verifySnapshot(root, path, before, snapshot);
-      if ((await target.stat()).nlink > 1) throw new StudioError('UNSAFE_PATH', `Refusing to change a hard-linked file: ${path}.`, 4);
+      if ((await target.stat()).nlink > 1) throw new ForgeError('UNSAFE_PATH', `Refusing to change a hard-linked file: ${path}.`, 4);
     } finally { await target.close(); }
     await rename(temporary, full); owned = false;
   } catch (error) {
-    if (error instanceof StudioError) throw error;
-    throw new StudioError('WRITE_FAILED', `Cannot write ${path}.`, 1);
+    if (error instanceof ForgeError) throw error;
+    throw new ForgeError('WRITE_FAILED', `Cannot write ${path}.`, 1);
   } finally {
     if (owned) await unlink(temporary).catch(error => {
-      if (error.code !== 'ENOENT') throw new StudioError('WRITE_FAILED', `Cannot clean up the owned temporary file for ${path}.`, 1);
+      if (error.code !== 'ENOENT') throw new ForgeError('WRITE_FAILED', `Cannot clean up the owned temporary file for ${path}.`, 1);
     });
   }
 }
 
 export async function mdSectionCommand(root: string, args: string[], input: MdSectionWriteInput = {}): Promise<{ data: MdSectionObservation; exitCode: number }> {
   const [command, path, ...selectors] = args;
-  const usage = () => { throw new StudioError('INVALID_ARGUMENT', 'Use list FILE, status FILE [HEADING ...], extract FILE HEADING [--body], replace FILE HEADING, insert-before FILE HEADING, or set-field FILE FIELD VALUE [--after FIELD].', 2); };
+  const usage = () => { throw new ForgeError('INVALID_ARGUMENT', 'Use list FILE, status FILE [HEADING ...], extract FILE HEADING [--body], replace FILE HEADING, insert-before FILE HEADING, or set-field FILE FIELD VALUE [--after FIELD].', 2); };
   if (command !== 'list' && command !== 'status' && command !== 'extract' && command !== 'replace' && command !== 'insert-before' && command !== 'set-field') return usage();
   if (!path) return usage();
   const writing = command === 'replace' || command === 'insert-before' || command === 'set-field';
-  const canonical = await realpath(root).catch(() => { throw new StudioError('READ_FAILED', 'Cannot read project root.', 1); });
+  const canonical = await realpath(root).catch(() => { throw new ForgeError('READ_FAILED', 'Cannot read project root.', 1); });
   const fullPath = await safePath(canonical, path);
   let bytes: Buffer, snapshot: Stats;
   try { snapshot = await stat(fullPath); if (!snapshot.isFile()) throw new Error('Not a file'); bytes = await readFile(fullPath); }
-  catch { throw new StudioError('READ_FAILED', `Cannot read ${path}.`, 1); }
+  catch { throw new ForgeError('READ_FAILED', `Cannot read ${path}.`, 1); }
   if (command === 'list' && selectors.length || command === 'extract' && (selectors.length < 1 || selectors.length > 2 || selectors.length === 2 && selectors[1] !== '--body') ||
       (command === 'replace' || command === 'insert-before') && selectors.length !== 1 ||
       command === 'set-field' && (selectors.length !== 2 && selectors.length !== 4 || selectors.length === 4 && selectors[2] !== '--after' || selectors[1]?.includes('\n')) ||
@@ -176,10 +176,10 @@ export async function mdSectionCommand(root: string, args: string[], input: MdSe
       for (let n = 0; n < body.length; n++) body[n] = body[n]!.replace(/\r$/, '');
       while (body.length && /^[ \t]*$/.test(body[0]!)) body.shift();
       while (body.length && /^[ \t]*$/.test(body.at(-1)!)) body.pop();
-      if (!body.length) throw new StudioError('INVALID_ARGUMENT', 'Nothing on stdin to write.', 2);
+      if (!body.length) throw new ForgeError('INVALID_ARGUMENT', 'Nothing on stdin to write.', 2);
       const selector = selectors[0]!.split('\n')[0]!, found = parsed.find(selector);
-      if (!found.length) throw new StudioError('HEADING_NOT_FOUND', `No heading "${selector}" in the file.`, 3);
-      if (found.length > 1) throw new StudioError('AMBIGUOUS_HEADING', `"${selector}" matches ${found.length} headings (lines ${found.map(h => h.first).join(', ')}); add a level or a longer title. Nothing was written.`, 4);
+      if (!found.length) throw new ForgeError('HEADING_NOT_FOUND', `No heading "${selector}" in the file.`, 3);
+      if (found.length > 1) throw new ForgeError('AMBIGUOUS_HEADING', `"${selector}" matches ${found.length} headings (lines ${found.map(h => h.first).join(', ')}); add a level or a longer title. Nothing was written.`, 4);
       const heading = found[0]!, at = heading.first - 1;
       if (command === 'replace') {
         candidate = retained(raw.slice(0, heading.first)) + out('') + body.map(out).join('') +
@@ -207,7 +207,7 @@ export async function mdSectionCommand(root: string, args: string[], input: MdSe
         candidate = same ? content : retained(raw.map((s, n) => n === at ? `${prefix}${value}${s.endsWith('\r') ? '\r' : ''}` : s));
         action = same ? 'unchanged' : 'set'; line = at + 1;
       } else {
-        if (anchor < 0) throw new StudioError('FIELD_NOT_FOUND', `No "${name}" field${after ? ` or "${after}" anchor` : ' (add --after FIELD to add it)'}.`, 3);
+        if (anchor < 0) throw new ForgeError('FIELD_NOT_FOUND', `No "${name}" field${after ? ` or "${after}" anchor` : ' (add --after FIELD to add it)'}.`, 3);
         const start = lower(anchorPrefix).indexOf(lower(after));
         const prefix = anchorPrefix.slice(0, start) + name + anchorPrefix.slice(start + after.length);
         candidate = retained(raw.slice(0, anchor + 1)) + `${prefix}${value}${raw[anchor]!.endsWith('\r') ? '\r' : ''}\n` + retained(raw.slice(anchor + 1));
@@ -234,8 +234,8 @@ export async function mdSectionCommand(root: string, args: string[], input: MdSe
     }
   } else {
     const selector = selectors[0]!.split('\n')[0]!, found = parsed.find(selector);
-    if (!found.length) throw new StudioError('HEADING_NOT_FOUND', `No heading "${selector}" in the file.`, 3);
-    if (found.length > 1) throw new StudioError('AMBIGUOUS_HEADING', `"${selector}" matches ${found.length} headings (lines ${found.map(h => h.first).join(', ')}); add a level or a longer title. Nothing was written.`, 4);
+    if (!found.length) throw new ForgeError('HEADING_NOT_FOUND', `No heading "${selector}" in the file.`, 3);
+    if (found.length > 1) throw new ForgeError('AMBIGUOUS_HEADING', `"${selector}" matches ${found.length} headings (lines ${found.map(h => h.first).join(', ')}); add a level or a longer title. Nothing was written.`, 4);
     const heading = found[0]!, extracted = parsed.lines.slice(heading.first - (selectors[1] === '--body' ? 0 : 1), heading.last);
     data.content = extracted.map(line => line.replace(/\r$/, '') + '\n').join('');
   }

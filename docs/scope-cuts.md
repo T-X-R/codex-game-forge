@@ -1,15 +1,9 @@
 # Brief cuts and polish
 
-Development builds provide `cut read` and `cut apply`. They are not in the
-published `v0.1.0-alpha.0` archive. The `game-studio-cut` Skill owns proposals,
-evidence interpretation and the person's scope decisions; the CLI observes and
-applies explicit document operations. Neither command removes gameplay code,
-runs a game or decides that a cut improves it.
-
 ## Read the current brief
 
 ```sh
-node .game-studio/run.cjs cut read --today 2026-12-03 --json
+node .game-forge/run.cjs cut read --today 2026-12-03 --json
 ```
 
 The command returns ordered `data.rows` arrays for brief paths, feature numbers
@@ -44,8 +38,8 @@ Create a project-relative JSON transport file, for example `cut-request.json`:
 ```
 
 ```sh
-node .game-studio/run.cjs cut apply --input cut-request.json --dry-run --json
-node .game-studio/run.cjs cut apply --input cut-request.json --expect-plan <planHash> --json
+node .game-forge/run.cjs cut apply --input cut-request.json --dry-run --json
+node .game-forge/run.cjs cut apply --input cut-request.json --expect-plan <planHash> --json
 ```
 
 Review every `preview` before/after and retain its `planHash`. Apply regenerates

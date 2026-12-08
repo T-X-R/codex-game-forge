@@ -38,14 +38,13 @@ test('rigor expands only absent values and local overrides use the explicit whit
   assert.ok(warnings.some(x => x.includes('modes.rigor') && x.includes('ignored')));
 });
 
-test('invalid enum falls through with a warning and legacy mirrors precede rigor', async t => {
+test('invalid enums fall through with warnings to the declared rigor', async t => {
   const root = await fixture(t, {
     'project.yaml': 'modes:\n  rigor: full\n  review_mode: wrong\n',
     'project.local.yaml': 'modes:\n  review_mode: nonsense\n',
-    'production/review-mode.txt': 'lean\n',
   });
   const { settings, warnings } = await readSettings(root);
-  assert.deepEqual(settings['modes.review_mode'], { value: 'lean', source: 'production/review-mode.txt' });
+  assert.deepEqual(settings['modes.review_mode'], { value: 'full', source: 'rigor:full' });
   assert.equal(warnings.filter(x => x.includes('review_mode')).length, 2);
 });
 
@@ -74,42 +73,4 @@ test('system workflow overrides are scoped and invalid values fall back with pro
   assert.ok(invalid.warnings.some(warning => warning.includes('inventory')));
   assert.equal((await readSettings(root, ['modes.workflow'])).settings['modes.workflow'].value, 'standard');
   await assert.rejects(readSettings(root, undefined, { system: '../escape' }), { code: 'INVALID_ARGUMENT' });
-});
-
-test('legacy technical preferences fill absent engine fields without overriding project decisions', async t => {
-  const root = await fixture(t, {
-    'project.yaml': 'engine:\n  version: "5.5"\nspecialists:\n  code: null\n',
-    '.claude/docs/technical-preferences.md': '- **Engine**: Unreal Engine 5.4\n- **Language**: C++\n- **Language/Code Specialist**: unreal-cpp-specialist\n',
-  });
-  const { settings, warnings } = await readSettings(root, ['engine.name', 'engine.version', 'engine.language', 'specialists.code']);
-  assert.equal(settings['engine.name'].value, 'Unreal');
-  assert.equal(settings['engine.version'].value, '5.5');
-  assert.equal(settings['engine.language'].value, 'C++');
-  assert.equal(settings['specialists.code'].value, null);
-  assert.ok(warnings.some(warning => warning.includes('legacy')));
-  await mkdir(join(root, 'docs'));
-  await writeFile(join(root, 'docs/technical-preferences.md'), '- **Engine**: Godot 4.7\n- **Language**: GDScript\n');
-  assert.equal((await readSettings(root, ['engine.name'])).settings['engine.name'].value, 'Godot');
-});
-
-test('legacy placeholder preferences stay unset and invalid inherited property keys are rejected', async t => {
-  const root = await fixture(t, { 'project.yaml': '{}', 'docs/technical-preferences.md': '- **Engine**: [TO BE CONFIGURED]\n- **Language**: [TO BE CONFIGURED]\n' });
-  const { settings } = await readSettings(root, ['engine.name', 'engine.language']);
-  assert.equal(settings['engine.name'].value, null);
-  assert.equal(settings['engine.language'].value, null);
-  await assert.rejects(readSettings(root, ['constructor']), { code: 'INVALID_ARGUMENT' });
-});
-
-test('legacy strict boolean fills per-type settings after valid personal overrides', async t => {
-  const root = await fixture(t, { 'project.yaml': 'testing:\n  strict: true\n',
-    'project.local.yaml': 'testing:\n  strict:\n    config: false\n    logic: typo\n' });
-  const { settings, warnings } = await readSettings(root);
-  assert.deepEqual(settings['testing.strict.integration'], { value: true, source: 'project.yaml:testing.strict' });
-  assert.deepEqual(settings['testing.strict.config'], { value: false, source: 'project.local.yaml' });
-  assert.deepEqual(settings['testing.strict.logic'], { value: true, source: 'project.yaml:testing.strict' });
-  assert.ok(warnings.some(warning => warning.includes('testing.strict.logic')));
-  await writeFile(join(root, 'project.yaml'), 'testing:\n  strict: false\n');
-  assert.equal((await readSettings(root)).settings['testing.strict.ui'].value, false);
-  await writeFile(join(root, 'project.yaml'), 'testing:\n  strict: wrong\n');
-  assert.equal((await readSettings(root)).settings['testing.strict.ui'].value, null);
 });
