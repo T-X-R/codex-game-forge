@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { crc32 } from 'node:zlib';
 import { canonicalRoot, safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { exists } from './project.js';
 import { findBrowser, findHeadlessShell, parseConsole } from './capture.js';
 import { runProcess } from './process.js';
@@ -50,16 +50,16 @@ export async function pageShot(root: string, page: string, output: string, optio
   if (!dimensions || dimensions.slice(1).some(n => !Number.isSafeInteger(Number(n)) || Number(n) < 1 || Number(n) > 16384) ||
       !Number.isSafeInteger(waitMs) || waitMs < 0 || waitMs > 600000 ||
       !Number.isSafeInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 600000) {
-    throw new StudioError('INVALID_ARGUMENT', 'Size must be 1–16384 pixels per axis; wait 0–600000 ms; timeout 1000–600000 ms');
+    throw new ForgeError('INVALID_ARGUMENT', 'Size must be 1–16384 pixels per axis; wait 0–600000 ms; timeout 1000–600000 ms');
   }
   const source = await safePath(project, page), destination = await safePath(project, output);
-  if (!(await exists(source)) || !(await stat(source)).isFile()) throw new StudioError('FILE_MISSING', 'Page must be an existing regular project file', 1);
+  if (!(await exists(source)) || !(await stat(source)).isFile()) throw new ForgeError('FILE_MISSING', 'Page must be an existing regular project file', 1);
   const keptProfile = options.profile ? await safePath(project, options.profile) : null;
   if (keptProfile && (keptProfile === project || inside(keptProfile, source) || inside(keptProfile, destination) || inside(destination, keptProfile))) {
-    throw new StudioError('INVALID_ARGUMENT', 'A kept browser profile must be separate from the page and evidence output');
+    throw new ForgeError('INVALID_ARGUMENT', 'A kept browser profile must be separate from the page and evidence output');
   }
-  if (keptProfile && await exists(keptProfile) && !(await stat(keptProfile)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Profile must be a directory');
-  if (await exists(destination)) throw new StudioError('FILE_CONFLICT', 'Screenshot evidence requires a new output directory', 4);
+  if (keptProfile && await exists(keptProfile) && !(await stat(keptProfile)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Profile must be a directory');
+  if (await exists(destination)) throw new ForgeError('FILE_CONFLICT', 'Screenshot evidence requires a new output directory', 4);
   const browser = await findBrowser(options.browser);
   const url = pathToFileURL(source);
   const query = new URLSearchParams(options.query ?? '');
@@ -71,7 +71,7 @@ export async function pageShot(root: string, page: string, output: string, optio
   if (options.dryRun) return { ...base, status: 'planned', exitCode: 0, attempts: [], console: [], uncaught: [],
     effects: ['Run the original file page in a separate browser profile', 'Preserve screenshot and all attempted browser logs in a new evidence directory'] };
 
-  const temporary = await mkdtemp(join(tmpdir(), 'game-studio-page-shot-'));
+  const temporary = await mkdtemp(join(tmpdir(), 'game-forge-page-shot-'));
   const profile = keptProfile ?? join(temporary, 'profile');
   const evidence: Record<string, Buffer> = {};
   const attempts: { browser: string; timing: 'virtual' | 'real'; args: string[]; exitCode: number; signal: string | null; screenshot: boolean; console: string[]; consoleEntries: { line: string | null; message: string }[]; uncaught: string[] }[] = [];
@@ -89,7 +89,7 @@ export async function pageShot(root: string, page: string, output: string, optio
       let execution;
       try { execution = await runProcess(executable, args, { cwd: project, timeoutMs }); }
       catch (error) {
-        if (!(error instanceof StudioError) || error.code !== 'DEPENDENCY_MISSING') throw error;
+        if (!(error instanceof ForgeError) || error.code !== 'DEPENDENCY_MISSING') throw error;
         execution = { exitCode: 3, signal: null, stdout: '', stderr: error.message };
       }
       const number = attempts.length + 1;
@@ -109,7 +109,7 @@ export async function pageShot(root: string, page: string, output: string, optio
     }
     let last = await shoot(browser, 'virtual');
     // An explicit browser is authoritative; automatic discovery may try an installed shell.
-    if (!png && ![124, 130].includes(last.exitCode) && !options.browser && !process.env.GAME_STUDIO_BROWSER) {
+    if (!png && ![124, 130].includes(last.exitCode) && !options.browser && !process.env.GAME_FORGE_BROWSER) {
       const shell = await findHeadlessShell();
       if (shell && shell !== browser) last = await shoot(shell, 'virtual');
     }

@@ -180,8 +180,8 @@ test('four package manifests preserve all direct pins and complete install paths
         assert.equal(lock.packages['node_modules/' + name].version, version);
     }
     assert.deepEqual(pkg.scripts, { dev: 'vite', build: 'tsc --noEmit && vite build', 'build:single': 'tsc --noEmit && vite build --mode single', test: 'npm run test:unit && npm run test:e2e', 'test:unit': 'vitest run', 'test:e2e': 'npm run build:single && playwright test', smoke: 'npm run build:single && playwright test --grep @boot' });
-    assert.match(content['playwright.config.ts'], /GAME_STUDIO_BROWSER/);
-    assert.doesNotMatch(content['playwright.config.ts'], /\.claude|PAGE_SHOT_BROWSER|spawnSync|webServer/);
+    assert.match(content['playwright.config.ts'], /GAME_FORGE_BROWSER/);
+    assert.doesNotMatch(content['playwright.config.ts'], /spawnSync|webServer/);
     assert.match(content['tests/integration/boot.spec.ts'], /manual=1&seed=7/);
     assert.match(content['tests/integration/boot.spec.ts'], /g\.step\(60\)/);
     assert.match(content['src/hook.ts'], /window\.game = hook/);
@@ -196,7 +196,7 @@ test('BOM-prefixed first ignore rule already exists and complete CRLF rules rema
  await applyInstall(plan);assert.deepEqual(await readFile(join(root,'.gitignore')),Buffer.from(original));
 });
 test('ignore template uses a distributable resource name while target stays .gitignore',async t=>{
- const {resourceFiles}=await import('../dist/resources.js');const resources=await resourceFiles('studio/templates/web-setup');
+ const {resourceFiles}=await import('../dist/resources.js');const resources=await resourceFiles('forge/templates/web-setup');
  assert.equal(typeof resources['.gitignore.tmpl'],'string');assert.equal(Object.hasOwn(resources,'.gitignore'),false);
  const root=await fixture(t);const {plan}=await planEngineScaffold(root,{starter:'none'});
  assert.equal(plan.changes.find(c=>c.path==='.gitignore').after,resources['.gitignore.tmpl']);

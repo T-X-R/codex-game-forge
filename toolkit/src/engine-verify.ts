@@ -1,6 +1,6 @@
 import { stat } from 'node:fs/promises';
 import { readConfig, readSettings } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { canonicalRoot, safePath } from './files.js';
 import { exists } from './project.js';
 import { runProcess } from './process.js';
@@ -31,8 +31,8 @@ export async function verifyEngine(root: string, output: string,
   options: { executable?: string; executableArgs?: string[]; timeoutMs?: number; dryRun?: boolean } = {}) {
   const project = await canonicalRoot(root);
   const timeoutMs = options.timeoutMs ?? 120000;
-  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 600000) throw new StudioError('INVALID_ARGUMENT', 'Timeout must be 100–600000 milliseconds');
-  if (await exists(await safePath(project, output))) throw new StudioError('FILE_CONFLICT', 'Engine evidence requires a new output directory', 4);
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 600000) throw new ForgeError('INVALID_ARGUMENT', 'Timeout must be 100–600000 milliseconds');
+  if (await exists(await safePath(project, output))) throw new ForgeError('FILE_CONFLICT', 'Engine evidence requires a new output directory', 4);
   const { settings, warnings } = await readSettings(project, ['engine.name', 'engine.version', 'engine.language']);
   let selectedExecutable: unknown = options.executable;
   if (selectedExecutable === undefined) {
@@ -42,13 +42,13 @@ export async function verifyEngine(root: string, output: string,
     selectedExecutable = configuredPath ?? 'godot';
   }
   if (typeof selectedExecutable !== 'string' || !selectedExecutable.trim() || /[\0\r\n]/.test(selectedExecutable)) {
-    throw new StudioError('INVALID_ARGUMENT', 'Provide a nonempty single-line engine executable path or name');
+    throw new ForgeError('INVALID_ARGUMENT', 'Provide a nonempty single-line engine executable path or name');
   }
   const executable = selectedExecutable;
   const engine = settings['engine.name']!.value;
   const declaredVersion = settings['engine.version']!.value;
   const expected = typeof declaredVersion === 'string' ? pin(declaredVersion) : null;
-  if (engine === 'Godot' && !expected) throw new StudioError('INVALID_CONFIG', 'Engine verification requires an explicit Godot 4.x version string');
+  if (engine === 'Godot' && !expected) throw new ForgeError('INVALID_CONFIG', 'Engine verification requires an explicit Godot 4.x version string');
   let reason: string | null = engine === 'Godot' ? null : `No import verifier is implemented for ${engine ?? 'an unconfigured engine'}; use its configured build/test command and editor workflow.`;
   if (engine === 'Godot') {
     const path = await safePath(project, 'project.godot');
@@ -67,7 +67,7 @@ export async function verifyEngine(root: string, output: string,
     let execution;
     try { execution = await runProcess(executable, [...(options.executableArgs ?? []), ...args], { cwd: project, timeoutMs }); }
     catch (error) {
-      if (!(error instanceof StudioError) || error.code !== 'DEPENDENCY_MISSING') throw error;
+      if (!(error instanceof ForgeError) || error.code !== 'DEPENDENCY_MISSING') throw error;
       reason = error.message; exitCode = 3;
       execution = { exitCode: null, signal: null, stdout: '', stderr: error.message };
     }

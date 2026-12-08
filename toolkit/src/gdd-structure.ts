@@ -1,5 +1,5 @@
 import { lstat, readdir } from 'node:fs/promises';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { readText, safePath } from './files.js';
 
 const sections = ['Overview', 'Player Fantasy', 'Detailed Rules', 'Formulas', 'Edge Cases',
@@ -7,7 +7,7 @@ const sections = ['Overview', 'Player Fantasy', 'Detailed Rules', 'Formulas', 'E
 const governance = new Set(['game-concept.md', 'systems-index.md', 'game-pillars.md', 'gameplay-tags.md',
   'fixture-swap-ledger.md', 'entity-registry.md', 'sound-bible.md']);
 
-// Preserve the upstream heading-prefix and first-match rules. These are text
+// Use heading-prefix and first-match rules. These are text
 // observations, not Markdown validation or a judgment of design completeness.
 function observe(path: string, text: string) {
   const lines = text.split(/\r?\n/);
@@ -53,12 +53,12 @@ export async function inspectGdd(root: string, selected?: string) {
   for (const path of paths) {
     const absolute = await safePath(root, path);
     try {
-      if (!(await lstat(absolute)).isFile()) throw new StudioError('INVALID_ARGUMENT', `GDD input must be a regular file: ${path}`);
+      if (!(await lstat(absolute)).isFile()) throw new ForgeError('INVALID_ARGUMENT', `GDD input must be a regular file: ${path}`);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
     }
     const text = await readText(absolute);
-    if (text === null) throw new StudioError('ASSESSMENT_INCOMPLETE', `GDD file not found: ${path}`, 3);
+    if (text === null) throw new ForgeError('ASSESSMENT_INCOMPLETE', `GDD file not found: ${path}`, 3);
     files.push(observe(path, text));
   }
   return { project: root, scope: 'gdd-structure', qualityAssessed: false, files,

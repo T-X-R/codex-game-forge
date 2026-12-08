@@ -1,7 +1,7 @@
 import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
 import { extname, relative, resolve, sep } from 'node:path';
 import { readSettings } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { excludedCodeDirectories, resolveEngineRow } from './engine.js';
 import { safePath } from './files.js';
 
@@ -26,7 +26,7 @@ function exclusion(pattern: string) {
     const char = bytes[i]!;
     if (inClass && bytes.startsWith('[:', i)) {
       const end = bytes.indexOf(':]', i + 2), name = bytes.slice(i + 2, end);
-      if (end < 0 || !Object.hasOwn(characterClasses, name)) throw new StudioError('INVALID_ARGUMENT', `Invalid exclusion character class: ${pattern}`);
+      if (end < 0 || !Object.hasOwn(characterClasses, name)) throw new ForgeError('INVALID_ARGUMENT', `Invalid exclusion character class: ${pattern}`);
       regex += characterClasses[name]; i = end + 1; continue;
     }
     if (char === '[') inClass = true;
@@ -34,7 +34,7 @@ function exclusion(pattern: string) {
     regex += char === '*' ? '.*' : char === '?' ? '.' : '\\.+()^$|{}'.includes(char) ? `\\${char}` : char;
   }
   try { return new RegExp(`${regex}$`); }
-  catch { throw new StudioError('INVALID_ARGUMENT', `Invalid exclusion pattern: ${pattern}`); }
+  catch { throw new ForgeError('INVALID_ARGUMENT', `Invalid exclusion pattern: ${pattern}`); }
 }
 function debugCall(line: string, extension: string) {
   const bounded = (pattern: string) => new RegExp(`(^|[^A-Za-z0-9_.])(${pattern})\\(`).exec(line)?.[2];
@@ -55,10 +55,10 @@ function debugCall(line: string, extension: string) {
 /** Read code markers, not release blockers or semantic code quality. */
 export async function readCodeMarkers(project: string, options: Options = {}) {
   const threshold = String(options.long ?? 500), long = Number(threshold);
-  if (!/^[0-9]+$/.test(threshold) || !Number.isSafeInteger(long)) throw new StudioError('INVALID_ARGUMENT', '--long requires a nonnegative safe whole number');
+  if (!/^[0-9]+$/.test(threshold) || !Number.isSafeInteger(long)) throw new ForgeError('INVALID_ARGUMENT', '--long requires a nonnegative safe whole number');
   const exclude = options.exclude ?? [], patterns = exclude.filter(Boolean).map(exclusion);
   const root = await realpath(project);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Marker scan project root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Marker scan project root must be a directory');
   const counts = { scannedFiles: 0, scannedLines: 0, todo: 0, fixme: 0, hack: 0, debug: 0, placeholder: 0, longFiles: 0 };
   const result = { project: root, qualityAssessed: false, assessed: true, reason: null as string | null,
     scope: [] as string[], codeRoot: null as CodeRoot | null, longThreshold: long, exclude, warnings: [] as string[],
@@ -94,7 +94,7 @@ export async function readCodeMarkers(project: string, options: Options = {}) {
     }
   };
   for (const input of paths) {
-    if (!input) throw new StudioError('INVALID_ARGUMENT', 'Marker scan paths must be nonempty');
+    if (!input) throw new ForgeError('INVALID_ARGUMENT', 'Marker scan paths must be nonempty');
     await visit(relative(root, resolve(root, input)).split(sep).join('/'));
   }
   result.files = [...selected].sort(compare).filter(path => !patterns.some(pattern => pattern.test(Buffer.from(path).toString('latin1'))));

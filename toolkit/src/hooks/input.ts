@@ -1,6 +1,6 @@
 import { realpath } from 'node:fs/promises';
 import { isAbsolute, relative, sep } from 'node:path';
-import { StudioError } from '../contract.js';
+import { ForgeError } from '../contract.js';
 import { resolveProject } from '../project.js';
 
 export const hookEvents = ['SessionStart', 'PreToolUse', 'PostToolUse', 'SubagentStart',
@@ -25,7 +25,7 @@ export interface HookInput {
   lastAssistantMessage?: string | null;
 }
 
-const invalid = (message: string): never => { throw new StudioError('INVALID_HOOK_INPUT', message); };
+const invalid = (message: string): never => { throw new ForgeError('INVALID_HOOK_INPUT', message); };
 function object(value: unknown): Record<string, unknown> {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return invalid('Expected a hook JSON object');
   return value as Record<string, unknown>;
@@ -36,11 +36,11 @@ function string(input: Record<string, unknown>, field: string): string {
   return value;
 }
 
-/** Normalize the documented wire format, not Claude tool aliases or transcript contents. */
+/** Normalize the documented wire format, without executing transcript contents. */
 export function normalizeHook(value: unknown): HookInput {
   const input = object(value);
   const event = string(input, 'hook_event_name') as HookEventName;
-  if (!hookEvents.includes(event)) throw new StudioError('UNSUPPORTED_HOOK_EVENT', `Unsupported hook event: ${event}`, 3);
+  if (!hookEvents.includes(event)) throw new ForgeError('UNSUPPORTED_HOOK_EVENT', `Unsupported hook event: ${event}`, 3);
   const result: HookInput = { event, sessionId: string(input, 'session_id'), cwd: string(input, 'cwd') };
   if (!isAbsolute(result.cwd)) return invalid('Hook cwd must be absolute');
   for (const [key, target] of [['turn_id', 'turnId'], ['model', 'model']] as const) {
@@ -104,10 +104,10 @@ export async function bindHookProject(input: HookInput, project: string): Promis
   const cwd = await realpath(input.cwd);
   const path = relative(root, cwd);
   if (isAbsolute(path) || path === '..' || path.startsWith(`..${sep}`)) {
-    throw new StudioError('HOOK_PROJECT_MISMATCH', 'Hook cwd is outside its installed project', 4);
+    throw new ForgeError('HOOK_PROJECT_MISMATCH', 'Hook cwd is outside its installed project', 4);
   }
   if (await resolveProject(undefined, cwd) !== root) {
-    throw new StudioError('HOOK_PROJECT_MISMATCH', 'Hook cwd belongs to a different nested project', 4);
+    throw new ForgeError('HOOK_PROJECT_MISMATCH', 'Hook cwd belongs to a different nested project', 4);
   }
   return root;
 }

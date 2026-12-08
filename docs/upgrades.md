@@ -1,14 +1,8 @@
 # Project toolkit upgrades
 
-The development CLI supports explicit local-archive upgrades. This command is not
-available in the previously published alpha. Use an upgrade-capable CLI, Node.js
-24–26 and npm. The target package must be `@t-x-r/game-studio`, match the requested
-exact version, and declare `gameStudio.installationSchema: 1`. Other installation
-schemas, project schema migrations and downgrades are unsupported.
-
 ```sh
-game-forge upgrade --project ./my-game --to <exact-version> --archive /absolute/path/to/game-studio.tgz --dry-run
-game-forge upgrade --project ./my-game --to <exact-version> --archive /absolute/path/to/game-studio.tgz
+game-forge upgrade --project ./my-game --to <exact-version> --archive /absolute/path/to/game-forge.tgz --dry-run
+game-forge upgrade --project ./my-game --to <exact-version> --archive /absolute/path/to/game-forge.tgz
 ```
 
 Preview reads the archive and current ownership state, lists file changes and
@@ -20,7 +14,7 @@ an already recorded version is a conflict, not an implicit replacement.
 
 Upgrade checks modified owned files, unowned conflicts, paths and archive metadata
 before staging. It installs dependencies with lifecycle scripts disabled in a new
-`.game-studio/runtimes/<id>/` directory. It checks installed package bytes, the npm
+`.game-forge/runtimes/<id>/` directory. It checks installed package bytes, the npm
 lock and a real target CLI `version --json` result before activating anything.
 Add `--offline` to use only the local archive and npm cache; without it, npm may
 fetch dependencies. A staging failure leaves the active installation unchanged.
@@ -39,7 +33,7 @@ or durability against every operating-system power failure.
 
 ## Restore, recovery and removal
 
-Commit `.game-studio/runtime.json`, the project pin, launcher and manifest, and the
+Commit `.game-forge/runtime.json`, the project pin, launcher and manifest, and the
 active generation's `package.json`, `package-lock.json` and `runtime.tgz`. The
 managed ignore block excludes generation `node_modules`. These files let another
 checkout restore the selected generation without the original download location:

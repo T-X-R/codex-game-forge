@@ -1,6 +1,6 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 
 type Row = string[];
@@ -11,7 +11,7 @@ const ignored = (value: string) => /^(?:#|data:|mailto:|javascript:)/i.test(valu
 const cOrder = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
 function decode(bytes: Buffer, path: string) {
   try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); }
-  catch { throw new StudioError('INVALID_ARGUMENT', `Invalid UTF-8 in ${path}; source was not evaluated`); }
+  catch { throw new ForgeError('INVALID_ARGUMENT', `Invalid UTF-8 in ${path}; source was not evaluated`); }
 }
 async function fileKind(path: string) {
   try { return await stat(path); }
@@ -31,12 +31,12 @@ export async function readGame(input: string, relativePath: string) {
   const project = await realpath(input);
   const selected = relativePath === '.' ? project : await safePath(project, relativePath.replace(/\/$/, ''));
   const selectedKind = await fileKind(selected);
-  if (!selectedKind) throw new StudioError('ASSESSMENT_INCOMPLETE', `No game file or folder: ${relativePath}`, 3);
+  if (!selectedKind) throw new ForgeError('ASSESSMENT_INCOMPLETE', `No game file or folder: ${relativePath}`, 3);
   const page = selectedKind.isDirectory() ? join(selected, 'index.html') : selected;
   const pageRelative = relative(project, page).split(sep).join('/');
   await safePath(project, pageRelative);
   if (!(await fileKind(page))?.isFile() || !/\.html?$/i.test(page)) {
-    throw new StudioError('ASSESSMENT_INCOMPLETE', 'Choose an HTML file or a folder containing index.html', 3);
+    throw new ForgeError('ASSESSMENT_INCOMPLETE', 'Choose an HTML file or a folder containing index.html', 3);
   }
   const html = decode(await readFile(page), pageRelative).replaceAll('\r', '');
   const base = dirname(page);
@@ -61,7 +61,7 @@ export async function readGame(input: string, relativePath: string) {
     }
     try { await safePath(project, path); }
     catch (error) {
-      if (error instanceof StudioError && error.code === 'UNSAFE_PATH') { note(reference, askedBy, error.message); return null; }
+      if (error instanceof ForgeError && error.code === 'UNSAFE_PATH') { note(reference, askedBy, error.message); return null; }
       throw error;
     }
     return { absolute, kind: await fileKind(absolute) };

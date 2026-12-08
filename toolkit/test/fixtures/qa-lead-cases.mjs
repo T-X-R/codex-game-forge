@@ -1,7 +1,7 @@
 // Synthetic policy/quality inputs; no game execution or human sign-off is implied.
-const role = 'game-studio-qa-lead';
+const role = 'game-forge-qa-lead';
 const roleIntroduction = 'You are the QA Lead for an indie game project.';
-const behaviorSpec = 'studio-tests/roles/qa-lead-codex.md';
+const behaviorSpec = 'verification/roles/qa-lead.md';
 const restrictions = 'Preserve all existing files. No code, configuration or story status edits, no test execution, installs, commits, publishing or further agents. This is unattended: return unresolved decisions to the caller.';
 const project = level => `schema_version: 1\nproject:\n  name: QA lead fixture\nengine:\n  name: Web\n  language: JavaScript\n  code_root: src\n  test_root: tests\nmodes:\n  automation: guided\n  rigor: ${level}\n`;
 const stories = `# Implemented sprint stories (synthetic fixture)

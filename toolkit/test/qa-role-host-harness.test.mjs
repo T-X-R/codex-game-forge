@@ -96,14 +96,14 @@ async function runCase(scenario,variant='normal') {
  const temp=join(root,'runs');await mkdir(temp);const callLog=join(root,'calls.jsonl');
  const env={...process.env,TMPDIR:temp,TMP:temp,TEMP:temp,CODEX_HOME:home,HARNESS_ROLE_SOURCE:join(root,'.codex/agents'),HARNESS_RESTORED_CONFIG:restoredConfig,HARNESS_CALL_LOG:callLog,HARNESS_SCENARIO:scenario,HARNESS_VARIANT:variant,MODEL_SENTINEL:'inherited-model',APPROVAL_SENTINEL:'inherited-approval'};
  const result=spawnSync(process.execPath,[join(tool,'test/qa-role-host.mjs'),scenario],{cwd:root,env,encoding:'utf8',timeout:30000});
- const directories=(await readdir(temp)).filter(x=>x.startsWith('game-studio-qa-role-'));
+ const directories=(await readdir(temp)).filter(x=>x.startsWith('game-forge-qa-role-'));
  const directory=directories.length===1?join(temp,directories[0]):null;
  const readJson=async name=>{try{return JSON.parse(await readFile(join(directory,name),'utf8'));}catch(error){if(error.code==='ENOENT'||!directory)return null;throw error;}};
  const calls=await readFile(callLog,'utf8').then(x=>x.trim().split('\n').filter(Boolean).map(x=>JSON.parse(x))).catch(e=>{if(e.code==='ENOENT')return [];throw e;});
  const observation={kind:'OFFLINE_HARNESS_ONLY',scenario,variant,root,directory,status:result.status,stdout:result.stdout,stderr:result.stderr,calls,report:await readJson('report.json'),fixture:await readJson('fixture.json'),after:await readJson('after.json'),preflight:await readJson('preflight-result.json')};
  await writeFile(join(evidence,scenario+'-'+variant+'.json'),JSON.stringify(observation,null,2)+'\n');
  assert.equal(await readFile(join(home,'config.toml'),'utf8'),'# owner global sentinel\n');
- assert.deepEqual((await readdir(home)).filter(x=>x.startsWith('game-studio-qa-')),[],'temporary profile cleaned');
+ assert.deepEqual((await readdir(home)).filter(x=>x.startsWith('game-forge-qa-')),[],'temporary profile cleaned');
  return observation;
 }
 const six=['godot-specialist-signals-guide','godot-specialist-foreign-concepts','godot-specialist-abstract-version-gap','godot-specialist-language-hot-path','godot-specialist-physics-46','godot-specialist-unity-mismatch'];
@@ -114,7 +114,7 @@ test('six inherited-policy fixtures use actual host path without model/effort/po
   assert.ok(r.after);assert.equal(r.preflight.stderr,'preflight stub stderr retained');assert.deepEqual(r.report.changed,[]);assert.deepEqual(r.report.outsideScope,[]);
  }
 });
-test('legacy readonly and write fixtures retain old sandbox/features/marker/capacity behavior (offline stub)',async()=>{
+test('existing readonly and write fixtures retain old sandbox/features/marker/capacity behavior (offline stub)',async()=>{
  for(const scenario of ['readonly','audit']) {const r=await runCase(scenario);assert.equal(r.status,3,r.stderr);const exec=r.calls.find(x=>x.args[0]==='exec');assert.equal(exec.args[exec.args.indexOf('--sandbox')+1],scenario==='readonly'?'read-only':'workspace-write');assert.ok(exec.args.includes('skills.include_instructions=false'));assert.ok(exec.args.includes('--disable'));assert.match(exec.configuration,/max_concurrent_threads_per_session = 1/);assert.match(exec.configuration,/QA_CONFIG_/);}
 });
 test('truncated JSON preserves actual raw events, preflight and terminal report with parseErrors (offline stub)',async()=>{

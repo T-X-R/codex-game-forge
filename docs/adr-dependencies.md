@@ -3,11 +3,11 @@
 From an attached workspace:
 
 ```sh
-node .game-studio/run.cjs check --kind adr-deps --json
-node .game-studio/run.cjs check docs/architecture --kind adr-deps --json
+node .game-forge/run.cjs check --kind adr-deps --json
+node .game-forge/run.cjs check docs/architecture --kind adr-deps --json
 ```
 
-The portable migration of `.claude/scripts/adr-dep-graph.sh` reads top-level
+The Forge ADR dependency reader reads top-level
 `adr-*.md` files in the selected project-relative directory, defaulting to
 `docs/architecture`. It extracts references from `**Depends On**` rows under
 `## ADR Dependencies`, normalizes IDs to lowercase and deduplicates edges.

@@ -1,7 +1,7 @@
 import { lstat, readdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { readSettings } from '../config.js';
-import { StudioError } from '../contract.js';
+import { ForgeError } from '../contract.js';
 import { canonicalRoot, hash, readText, safePath } from '../files.js';
 import { applyInstall, type Change, type InstallPlan } from '../install.js';
 import { metadata } from '../metadata.js';
@@ -16,14 +16,14 @@ const clean = (text: string) => text.replace(/[\x00-\x1f\x7f]/g, ' ').replaceAll
 const reason = (error: unknown) => error instanceof Error ? error.message : String(error);
 function identifier(value: string, label: string) {
   if (typeof value !== 'string' || !value.trim() || value.includes('\0') || value.length > 4096) {
-    throw new StudioError('INVALID_ARGUMENT', `${label} must be a nonempty bounded identity`);
+    throw new ForgeError('INVALID_ARGUMENT', `${label} must be a nonempty bounded identity`);
   }
 }
 async function boundedRead(root: string, path: string, limit = 4 * 1024 * 1024) {
   const absolute = await safePath(root, path);
   try {
     const info = await lstat(absolute);
-    if (!info.isFile() || info.size > limit) throw new StudioError('ASSESSMENT_INCOMPLETE', `Not a bounded regular file: ${path}`, 3);
+    if (!info.isFile() || info.size > limit) throw new ForgeError('ASSESSMENT_INCOMPLETE', `Not a bounded regular file: ${path}`, 3);
   } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error; }
   return readText(absolute);
 }
@@ -32,7 +32,7 @@ function parsed(text: string, path: string): Record<string, unknown> {
     const value: unknown = JSON.parse(text);
     if (value === null || typeof value !== 'object' || Array.isArray(value)) throw new Error('Expected object');
     return value as Record<string, unknown>;
-  } catch { throw new StudioError('FILE_CONFLICT', `Malformed lifecycle record: ${path}`, 4); }
+  } catch { throw new ForgeError('FILE_CONFLICT', `Malformed lifecycle record: ${path}`, 4); }
 }
 async function replace(root: string, path: string, after: string): Promise<Change> {
   return { path, before: await boundedRead(root, path), after };
@@ -49,7 +49,7 @@ async function transact<T>(root: string, prepare: () => Promise<{ changes: Chang
     const plan: InstallPlan = { project: root, version: metadata.version, changes };
     try { await applyInstall(plan); return result; }
     catch (error) {
-      if (!(error instanceof StudioError) || !['INSTALL_LOCKED', 'FILE_CONFLICT'].includes(error.code) || attempt >= 7) throw error;
+      if (!(error instanceof ForgeError) || !['INSTALL_LOCKED', 'FILE_CONFLICT'].includes(error.code) || attempt >= 7) throw error;
       // A live concurrent writer can finish; a journal requiring recovery is never auto-cleared.
       await new Promise(resolve => setTimeout(resolve, 25 * (attempt + 1)));
     }
@@ -62,13 +62,13 @@ async function sessionEvents(root: string, sessionId: string) {
   try { names = await readdir(await safePath(root, `${logs}/events`)); }
   catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []; throw error; }
   const selected = names.filter(name => name.startsWith(sessionPrefix(sessionId)) && name.endsWith('.json'));
-  if (selected.length > 10000) throw new StudioError('ASSESSMENT_INCOMPLETE', 'Session event count exceeds the bounded audit scan', 3);
+  if (selected.length > 10000) throw new ForgeError('ASSESSMENT_INCOMPLETE', 'Session event count exceeds the bounded audit scan', 3);
   return Promise.all(selected.map(async name => {
     const path = `${logs}/events/${name}`, text = await boundedRead(root, path, 128 * 1024);
-    if (text === null) throw new StudioError('FILE_CONFLICT', `Lifecycle event disappeared: ${path}`, 4);
+    if (text === null) throw new ForgeError('FILE_CONFLICT', `Lifecycle event disappeared: ${path}`, 4);
     const event = parsed(text, path);
     if (event.schemaVersion !== 1 || event.type !== 'hook.lifecycle' || event.sessionId !== sessionId) {
-      throw new StudioError('FILE_CONFLICT', `Invalid lifecycle identity: ${path}`, 4);
+      throw new ForgeError('FILE_CONFLICT', `Invalid lifecycle identity: ${path}`, 4);
     }
     return event;
   }));
@@ -77,7 +77,7 @@ async function sessionEvents(root: string, sessionId: string) {
 /** An explicit coordinator contract; never infer expected output from a transcript or completion prose. */
 export async function registerAgentArtifact(rootInput: string, input: { sessionId: string; agentId: string; path: string }) {
   identifier(input.sessionId, 'sessionId'); identifier(input.agentId, 'agentId');
-  if (/[\[\]<>\{\}]/.test(input.path)) throw new StudioError('INVALID_ARGUMENT', 'Artifact contract must name a concrete path, not a placeholder');
+  if (/[\[\]<>\{\}]/.test(input.path)) throw new ForgeError('INVALID_ARGUMENT', 'Artifact contract must name a concrete path, not a placeholder');
   const root = await canonicalRoot(rootInput);
   await safePath(root, input.path);
   const path = contractPath(input.sessionId, input.agentId);
@@ -85,7 +85,7 @@ export async function registerAgentArtifact(rootInput: string, input: { sessionI
     const before = await boundedRead(root, path, 128 * 1024);
     const existing = before === null ? null : parsed(before, path);
     if (existing && (existing.schemaVersion !== 1 || existing.sessionId !== input.sessionId || existing.agentId !== input.agentId || existing.path !== input.path)) {
-      throw new StudioError('FILE_CONFLICT', 'Agent output contract already exists with different identity or path', 4);
+      throw new ForgeError('FILE_CONFLICT', 'Agent output contract already exists with different identity or path', 4);
     }
     const late = (await sessionEvents(root, input.sessionId)).some(event => event.event === 'SubagentStop' && event.agentId === input.agentId);
     return { changes: before === null ? [{ path, before: null, after: JSON.stringify({ schemaVersion: 1,
@@ -100,7 +100,7 @@ async function artifact(root: string, input: HookInput): Promise<HookFeedback> {
   if (text === null) return { warning: `Artifact check NOT ASSESSED for ${clean(input.agentType!)} (${clean(input.agentId!)}): no explicit output contract registered; absence of a contract is not success.` };
   const value = parsed(text, path);
   if (value.schemaVersion !== 1 || value.sessionId !== input.sessionId || value.agentId !== input.agentId || typeof value.path !== 'string') {
-    throw new StudioError('FILE_CONFLICT', `Invalid agent output contract: ${path}`, 4);
+    throw new ForgeError('FILE_CONFLICT', `Invalid agent output contract: ${path}`, 4);
   }
   const absolute = await safePath(root, value.path);
   try {
@@ -126,7 +126,7 @@ function spawnReport(sessionId: string, events: Record<string, unknown>[]) {
   const starts = new Map<string, string>();
   for (const event of events) if (event.event === 'SubagentStart' && typeof event.agentId === 'string' && typeof event.agentType === 'string') {
     const previous = starts.get(event.agentId);
-    if (previous && previous !== event.agentType) throw new StudioError('FILE_CONFLICT', 'One agent identity has conflicting role observations', 4);
+    if (previous && previous !== event.agentType) throw new ForgeError('FILE_CONFLICT', 'One agent identity has conflicting role observations', 4);
     starts.set(event.agentId, event.agentType);
   }
   const roles = new Map<string, number>();
@@ -135,7 +135,7 @@ function spawnReport(sessionId: string, events: Record<string, unknown>[]) {
     [...roles].sort(([a], [b]) => a.localeCompare(b)).map(([role, count]) => `| ${clean(role)} | ${count} |`).join('\n') +
     '\n\nToken usage and monetary cost: NOT ASSESSED. A spawn count does not measure either.\n' +
     'Counts cover recorded starts in this session only; absent hooks cannot prove no other agents ran.\n' +
-    'For fewer reviews, deliberately change rigor or review mode with game-studio-project-settings; this observation changes no setting.\n';
+    'For fewer reviews, deliberately change rigor or review mode with game-forge-project-settings; this observation changes no setting.\n';
 }
 
 export const lifecycleHandler: HookHandler = {
@@ -169,7 +169,7 @@ export const lifecycleHandler: HookHandler = {
       if (before !== null) {
         const previous = parsed(before, path);
         if (previous.schemaVersion !== 1 || previous.eventId !== eventId || previous.sessionId !== input.sessionId || previous.agentType !== record.agentType) {
-          throw new StudioError('FILE_CONFLICT', `Conflicting lifecycle event identity: ${path}`, 4);
+          throw new ForgeError('FILE_CONFLICT', `Conflicting lifecycle event identity: ${path}`, 4);
         }
         return { changes: [], result: { duplicate: true } };
       }
@@ -185,7 +185,7 @@ export const lifecycleHandler: HookHandler = {
         if (state !== null && stateHash) {
           const archivePath = `${logs}/state-archives/${stateHash}.md`;
           const archived = await boundedRead(root, archivePath);
-          if (archived !== null && archived !== state) throw new StudioError('FILE_CONFLICT', `State archive hash mismatch: ${archivePath}`, 4);
+          if (archived !== null && archived !== state) throw new ForgeError('FILE_CONFLICT', `State archive hash mismatch: ${archivePath}`, 4);
           if (archived === null) {
             changes.push({ path: archivePath, before: null, after: state });
             addition += `## Archived Session State: ${record.recordedAt}\nSession: ${clean(input.sessionId)}\n\n${state}\n---\n\n`;

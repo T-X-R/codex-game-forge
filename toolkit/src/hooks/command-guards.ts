@@ -278,7 +278,7 @@ export async function checkCommandGuards(input: HookInput, project: string): Pro
           : ['Overview', 'Detailed', 'Edge Cases', 'Dependencies', 'Acceptance Criteria'];
         const row = await resolveEngineRow(project, settings) as { code_root: { value: string | null; state: string; reason?: string } };
         const code = ['available', 'missing'].includes(row.code_root.state) ? row.code_root.value : null;
-        if (!code && [...selected.keys()].some(path => sourceExtension.test(path))) warnings.push(`NOT_ASSESSED: Source files are committed but no valid code root is resolved (${row.code_root.reason ?? 'engine unset or ambiguous'}). Hardcoded-value and TODO-owner scans did not run. Use $game-studio-setup-engine or fix engine.code_root.`);
+        if (!code && [...selected.keys()].some(path => sourceExtension.test(path))) warnings.push(`NOT_ASSESSED: Source files are committed but no valid code root is resolved (${row.code_root.reason ?? 'engine unset or ambiguous'}). Hardcoded-value and TODO-owner scans did not run. Use $game-forge-setup-engine or fix engine.code_root.`);
         for (const [path, bytes] of content) {
           let body: string;
           try { body = utf8(bytes); } catch { warnings.push(`NOT_ASSESSED: ${path} is not UTF-8 text; advisory scans did not run.`); continue; }

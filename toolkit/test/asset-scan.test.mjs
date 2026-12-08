@@ -39,7 +39,7 @@ async function godot(t) {
   await write('src/main.gd', 'load("res://assets/art/good.png")\nload("res://assets/missing.png")\nvar dir = "res://assets/vfx/"\nvar built = "res://assets/art/%s.png"\n# res://assets/audio/sound.wav.\n');
   await write('scenes/level.tscn', 'path="res://assets/art/good.png"\npath="res://assets/missing.png"\n');
   await write('.godot/ignored.gd', 'load("res://assets/art/Bad-Name.PNG")\n');
-  await write('.game-studio/ignored.gd', 'load("res://assets/art/Bad-Name.PNG")\n');
+  await write('.game-forge/ignored.gd', 'load("res://assets/art/Bad-Name.PNG")\n');
   return data;
 }
 const check = (result, name) => result.checks.find(row => row.name === name);

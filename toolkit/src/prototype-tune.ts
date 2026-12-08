@@ -1,6 +1,6 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { basename } from 'node:path';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { hash, safePath } from './files.js';
 import { applyInstall, describePlan, type InstallPlan } from './install.js';
 import { metadata } from './metadata.js';
@@ -10,7 +10,7 @@ import { resourcePath } from './resources.js';
 type Row = string[];
 type Literal = { start: number; end: number; value?: string | number | boolean | null; fields?: Map<string, Literal>; items?: Literal[] };
 const number = /^[-+]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)$/;
-function invalid(message: string): never { throw new StudioError('INVALID_ARGUMENT', message); }
+function invalid(message: string): never { throw new ForgeError('INVALID_ARGUMENT', message); }
 function day(value?: unknown) {
   const on = value ?? new Date().toISOString().slice(0, 10);
   if (typeof on !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(on) || !Number.isFinite(Date.parse(on)) || new Date(on).toISOString().slice(0, 10) !== on) invalid('today requires a real ISO date');
@@ -20,7 +20,7 @@ async function text(project: string, path: string) {
   try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await readFile(await safePath(project, path))); }
   catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
-    if (error instanceof TypeError) throw new StudioError('ASSESSMENT_INCOMPLETE', `Invalid UTF-8: ${path}; nothing rewritten`, 3);
+    if (error instanceof TypeError) throw new ForgeError('ASSESSMENT_INCOMPLETE', `Invalid UTF-8: ${path}; nothing rewritten`, 3);
     throw error;
   }
 }
@@ -78,7 +78,7 @@ export function configLiteral(source: string, json: boolean): Literal {
     if (c === '"' || (!json && c === "'")) return { start, value: string(), end: i };
     const token = /^(?:[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|true\b|false\b|null\b)/.exec(source.slice(i))?.[0];
     if (!token) throw new Error('Only literal numbers, strings, booleans, null, arrays and objects are supported');
-    if (/^[-+]?0[0-9]/.test(token)) throw new Error('Legacy leading-zero numeric syntax is not supported');
+    if (/^[-+]?0[0-9]/.test(token)) throw new Error('Leading-zero numeric syntax is not supported');
     i += token.length;
     const parsed = token === 'null' ? null : token === 'true' ? true : token === 'false' ? false : Number(token);
     if (typeof parsed === 'number' && !Number.isFinite(parsed)) throw new Error('Nonfinite number');
@@ -109,7 +109,7 @@ async function load(projectInput: string, folder: string) {
   const relative = (file: string) => folder === '.' ? file : `${folder}/${file}`;
   let configPath = relative('config.js'), source = await text(project, configPath), grown = false;
   if (source === null) { configPath = relative('data/config.json'); source = await text(project, configPath); grown = true; }
-  if (source === null) throw new StudioError('ASSESSMENT_INCOMPLETE', 'No config.js or data/config.json in the selected game', 3);
+  if (source === null) throw new ForgeError('ASSESSMENT_INCOMPLETE', 'No config.js or data/config.json in the selected game', 3);
   return { project, folder, name: basename(base), relative, configPath, source, grown, logPath: relative(grown ? 'design/feel-log.md' : 'feel-log.md') };
 }
 export async function readPrototypeTune(project: string, folder: string) {
@@ -207,7 +207,7 @@ export async function planPrototypeTune(projectInput: string, folder: string, in
 }
 function expected(hashValue: string, expectedValue?: string) {
   if (!expectedValue || !/^[a-f0-9]{64}$/.test(expectedValue)) invalid('Preview with --dry-run, then apply with --expect-plan <planHash>');
-  if (expectedValue !== hashValue) throw new StudioError('FILE_CONFLICT', 'Tune inputs changed since preview; review a new plan', 4);
+  if (expectedValue !== hashValue) throw new ForgeError('FILE_CONFLICT', 'Tune inputs changed since preview; review a new plan', 4);
 }
 export async function applyPrototypeTune(projectInput: string, folder: string, inputPath: string, dryRun: boolean, expectPlan?: string) {
   const project = await realpath(projectInput), content = await text(project, inputPath);
@@ -226,14 +226,14 @@ export async function addPrototypeTune(projectInput: string, name: string, dryRu
   let present = false;
   try {
     const info = await stat(await safePath(project, target));
-    if (!info.isFile()) throw new StudioError('FILE_CONFLICT', `Panel destination is not a regular file: ${target}`, 4);
+    if (!info.isFile()) throw new ForgeError('FILE_CONFLICT', `Panel destination is not a regular file: ${target}`, 4);
     present = true;
   } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   const plan: InstallPlan = { project, version: metadata.version, changes: [] };
   let config: string | null = null;
   if (!present) {
     config = await text(project, `${folder}/config.js`);
-    const template = await readFile(await resourcePath('.agents/skills/game-studio-prototype/references/templates/tune.js'), 'utf8');
+    const template = await readFile(await resourcePath('.agents/skills/game-forge-prototype/references/templates/tune.js'), 'utf8');
     const question = /^\/\/ Question: (.*)$/m.exec(config ?? '')?.[1]?.replace(/[\r\n\u2028\u2029]/g, ' ') || '(not set)';
     const after = template.replace(/@QUESTION@|@DATE@/g, token => token === '@QUESTION@' ? question : day());
     plan.changes.push({ path: target, before: null, after });

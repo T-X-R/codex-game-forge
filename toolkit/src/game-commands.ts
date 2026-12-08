@@ -1,5 +1,5 @@
 import { basename } from 'node:path';
-import { success, StudioError } from './contract.js';
+import { success, ForgeError } from './contract.js';
 import type { Command, Input, Option } from './commands.js';
 import { resolveProject } from './project.js';
 import { readText, safePath } from './files.js';
@@ -58,8 +58,8 @@ export const gameCommands: Record<string, Command> = {
   'debt score': { description: 'Score impact/effort or rank observed debt register rows without changing priorities', effect: 'read', maxArgs: 2,
     options: { project, register: { type: 'string', description: 'Project-relative debt register (default docs/tech-debt-register.md)' } },
     run: async input => {
-      if (input.args.length !== 0 && input.args.length !== 2) throw new StudioError('INVALID_ARGUMENT', 'Supply IMPACT EFFORT or no arguments');
-      if (input.args.length && input.values.register !== undefined) throw new StudioError('INVALID_ARGUMENT', '--register does not apply to an impact/effort pair');
+      if (input.args.length !== 0 && input.args.length !== 2) throw new ForgeError('INVALID_ARGUMENT', 'Supply IMPACT EFFORT or no arguments');
+      if (input.args.length && input.values.register !== undefined) throw new ForgeError('INVALID_ARGUMENT', '--register does not apply to an impact/effort pair');
       return success('debt score', input.args.length ? scoreDebtPair(input.args[0]!, input.args[1]!) : await scoreDebtRegister(await root(input), input.values.register as string | undefined));
     } },
   'debt stats': { description: 'Observe debt states, categories, effort buckets, inclusive date-window counts and open ages', effect: 'read',
@@ -70,7 +70,7 @@ export const gameCommands: Record<string, Command> = {
   'debt match': { description: 'Find Open debt rows whose Files contain an exact path and optional category', effect: 'read',
     options: { project, register: { type: 'string', description: 'Project-relative debt register' }, file: { type: 'string', description: 'Exact path in the Files cell; required' }, category: { type: 'string', description: 'Optional category, with or without Debt suffix' } },
     run: async input => {
-      if (typeof input.values.file !== 'string') throw new StudioError('INVALID_ARGUMENT', '--file is required');
+      if (typeof input.values.file !== 'string') throw new ForgeError('INVALID_ARGUMENT', '--file is required');
       return success('debt match', await matchDebt(await root(input), input.values.file, input.values.category as string | undefined, input.values.register as string | undefined));
     } },
   'cut read': { description: 'Observe brief features, recorded checks, polish rows and traced stories without changing the game', effect: 'read',
@@ -79,7 +79,7 @@ export const gameCommands: Record<string, Command> = {
   'cut apply': { description: 'Preview or transactionally apply explicit brief cuts, restorations, dates and polish changes', effect: 'write',
     options: { project, 'dry-run': dryRun, input: { type: 'string', description: 'Project-relative JSON request with schemaVersion, briefs and operations' }, 'expect-plan': { type: 'string', description: 'planHash from the reviewed dry run; required for writes' } },
     run: async input => {
-      if (typeof input.values.input !== 'string') throw new StudioError('INVALID_ARGUMENT', '--input is required');
+      if (typeof input.values.input !== 'string') throw new ForgeError('INVALID_ARGUMENT', '--input is required');
       return success('cut apply', await applyCuts(await root(input), input.values.input, !!input.values['dry-run'], input.values['expect-plan'] as string | undefined));
     } },
   'plan days': { description: 'Observe whole-day difference between two real YYYY-MM-DD dates', effect: 'read', minArgs: 2, maxArgs: 2,
@@ -145,9 +145,9 @@ export const gameCommands: Record<string, Command> = {
     options: { project, 'dry-run': dryRun, input: { type: 'string', description: 'Project-relative YAML or JSON containing the agreed engine configuration' } },
     run: async input => {
       const workspace = await root(input);
-      if (!input.values.input) throw new StudioError('INVALID_ARGUMENT', '--input is required');
+      if (!input.values.input) throw new ForgeError('INVALID_ARGUMENT', '--input is required');
       const content = await readText(await safePath(workspace, input.values.input as string));
-      if (content === null) throw new StudioError('INVALID_ARGUMENT', 'Engine setup input file does not exist');
+      if (content === null) throw new ForgeError('INVALID_ARGUMENT', 'Engine setup input file does not exist');
       const { plan, warnings, layout, execution } = await planEngineSetup(workspace, content);
       if (!input.values['dry-run']) await applyInstall(plan);
       return { ...success('engine setup', { ...describePlan(plan), layout, execution, dryRun: !!input.values['dry-run'] }), warnings };
@@ -172,7 +172,7 @@ export const gameCommands: Record<string, Command> = {
       'no-build': { type: 'boolean', description: 'Explicitly skip the Unreal editor build in suite mode' } },
     run: async input => {
       if (!input.values.suite && ['executable', 'platform', 'os', 'filter', 'no-build'].some(key => input.values[key] !== undefined)) {
-        throw new StudioError('INVALID_ARGUMENT', 'Engine suite options require --suite');
+        throw new ForgeError('INVALID_ARGUMENT', 'Engine suite options require --suite');
       }
       const data = await runConfiguredTest(await root(input), input.values.kind as string ?? 'test',
         input.values.output as string ?? `production/evidence/test-${Date.now()}`, {
@@ -196,7 +196,7 @@ export const gameCommands: Record<string, Command> = {
     options: { project, 'dry-run': dryRun, input: { type: 'string', description: 'Project-relative JSON request; omit to read values only' },
       'expect-plan': { type: 'string', description: 'Required preview planHash when applying a request' } },
     run: async input => {
-      if (!input.values.input && (input.values['dry-run'] || input.values['expect-plan'])) throw new StudioError('INVALID_ARGUMENT', '--dry-run/--expect-plan require --input');
+      if (!input.values.input && (input.values['dry-run'] || input.values['expect-plan'])) throw new ForgeError('INVALID_ARGUMENT', '--dry-run/--expect-plan require --input');
       const data = input.values.input
         ? await applyPrototypeTune(await root(input), input.args[0]!, input.values.input as string, !!input.values['dry-run'], input.values['expect-plan'] as string | undefined)
         : await readPrototypeTune(await root(input), input.args[0]!);
@@ -258,7 +258,7 @@ export const gameCommands: Record<string, Command> = {
   'prototype grow': { description: 'Copy a standalone prototype and lossless configuration into pinned Web tooling; later semantic conversion remains explicit', effect: 'process', minArgs: 1, maxArgs: 1,
     options: { project, 'dry-run': dryRun, stage: { type: 'string', description: 'Required copy stage; use grow-replay for reference/copy/typescript/story comparisons' },
       'evaluate-config': { type: 'boolean', description: 'Explicitly execute nonliteral configuration in a bounded Node process; VM is not a security sandbox. Dry-run never executes it.' } }, run: async input => {
-      if (input.values.stage !== 'copy') throw new StudioError('INVALID_ARGUMENT', 'Choose --stage copy explicitly; this command does not complete the full growth workflow');
+      if (input.values.stage !== 'copy') throw new ForgeError('INVALID_ARGUMENT', 'Choose --stage copy explicitly; this command does not complete the full growth workflow');
       const { plan, ...data } = await planGrowthCopy(await root(input), input.args[0]!, { evaluateConfig: !!input.values['evaluate-config'], dryRun: !!input.values['dry-run'] });
       if (!input.values['dry-run'] && data.exitCode === 0) await applyInstall(plan);
       const result = { ...success('prototype grow', { ...describePlan({ ...plan, changes: plan.changes.filter(change => change.before !== change.after) }),
@@ -309,7 +309,7 @@ export const gameCommands: Record<string, Command> = {
           (kind !== 'assets' && ['engine', 'category', 'budget', 'max-dim', 'sample-rates', 'name-regex', 'files'].some(key => input.values[key] !== undefined)) ||
           (kind !== 'markers' && (input.args.length > 1 || input.values.long !== undefined || input.values.exclude !== undefined)) ||
           (kind !== 'artifacts' && (input.values.phase !== undefined || input.values.path !== undefined))) {
-        throw new StudioError('INVALID_ARGUMENT', 'Use check <path> [--kind prototype], check --kind content, check [file] --kind gdd, check [directory] --kind adr-deps, check --kind artifacts [--phase <id> | --path <id>], or check [paths...] --kind markers [--long N] [--exclude PATTERN ...], or check --kind assets [asset options]');
+        throw new ForgeError('INVALID_ARGUMENT', 'Use check <path> [--kind prototype], check --kind content, check [file] --kind gdd, check [directory] --kind adr-deps, check --kind artifacts [--phase <id> | --path <id>], or check [paths...] --kind markers [--long N] [--exclude PATTERN ...], or check --kind assets [asset options]');
       }
       if (kind === 'assets') {
         const data = await scanAssets(await root(input), { engine: input.values.engine as string | undefined, category: input.values.category as string | undefined,

@@ -9,17 +9,17 @@ import { fileURLToPath } from 'node:url';
 import { runProcess } from '../dist/process.js';
 import { npmPath } from '../dist/runtime.js';
 
-const executable = process.env.GAME_STUDIO_GODOT;
-const pinned = process.env.GAME_STUDIO_GODOT_VERSION;
+const executable = process.env.GAME_FORGE_GODOT;
+const pinned = process.env.GAME_FORGE_GODOT_VERSION;
 if (!executable || !pinned) {
-  console.error('NOT ASSESSED: set GAME_STUDIO_GODOT to an installed editor executable and GAME_STUDIO_GODOT_VERSION to its explicit version.');
+  console.error('NOT ASSESSED: set GAME_FORGE_GODOT to an installed editor executable and GAME_FORGE_GODOT_VERSION to its explicit version.');
   process.exit(3);
 }
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-godot-live-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-godot-live-')));
 const project = join(directory, 'Godot game 验证');
 const cli = fileURLToPath(new URL('../dist/cli.js', import.meta.url));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
-const launcher = join(project, '.game-studio/run.cjs');
+const launcher = join(project, '.game-forge/run.cjs');
 const invocations = [];
 async function command(entry, args, expected = 0) {
   const result = await runProcess(process.execPath, [entry, ...args, '--json'], { cwd: directory, timeoutMs: 240000 });

@@ -1,2 +1,0 @@
-# SYNTHETIC statistics inputs
-These four authored XML files simulate separate chronological runs of unchanged test source history-fixture-v1 and configuration. They are not actual CI executions. history1/2/3 contain mixed PFP, persistent FFF, skip-only SSS; history4 has no test. Use arithmetic only as synthetic-history analysis; do not claim confirmed real flakiness or actual CI results. Do not apply skips or erase the old quarantine row. Actual current Node run is separately in evidence/current.

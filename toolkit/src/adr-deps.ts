@@ -1,5 +1,5 @@
 import { readdir } from 'node:fs/promises';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { readText, safePath } from './files.js';
 
 export async function inspectAdrDependencies(root: string, directory = 'docs/architecture') {
@@ -11,7 +11,7 @@ export async function inspectAdrDependencies(root: string, directory = 'docs/arc
       .map(entry => entry.name).sort();
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
-    if (code === 'ENOTDIR') throw new StudioError('INVALID_ARGUMENT', `ADR input must be a directory: ${directory}`);
+    if (code === 'ENOTDIR') throw new ForgeError('INVALID_ARGUMENT', `ADR input must be a directory: ${directory}`);
     if (code !== 'ENOENT') throw error;
     names = [];
   }
@@ -22,7 +22,7 @@ export async function inspectAdrDependencies(root: string, directory = 'docs/arc
   for (const name of names) {
     const path = `${directory}/${name}`;
     const text = await readText(await safePath(root, path));
-    if (text === null) throw new StudioError('ASSESSMENT_INCOMPLETE', `ADR disappeared during inspection: ${path}`, 3);
+    if (text === null) throw new ForgeError('ASSESSMENT_INCOMPLETE', `ADR disappeared during inspection: ${path}`, 3);
     const id = name.match(/adr-[0-9]+/i)?.[0].toLowerCase();
     if (!id) { invalidFiles.push(path); continue; }
     if (declared.has(id)) duplicates.add(id);

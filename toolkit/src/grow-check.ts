@@ -5,7 +5,7 @@ import { parseConfig, readSettings } from './config.js';
 import { prototypeName } from './prototype.js';
 import { exists } from './project.js';
 import { runProcess } from './process.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { isMap } from 'yaml';
 
 interface Check { id: string; status: 'pass' | 'blocked' | 'not_assessed'; reason: string; paths: string[] }
@@ -47,7 +47,7 @@ export async function inspectGrowth(input: string, name: string) {
       const child = `${path}/${entry.name}`;
       await safePath(project, child);
       if (entry.isDirectory()) await inspectCode(child);
-      else if (!entry.isFile() || !(entry.name === '.gitkeep' || ['src/AGENTS.md', 'src/CLAUDE.md', 'src/README.md'].includes(child))) conflicts.push(child);
+      else if (!entry.isFile() || !(entry.name === '.gitkeep' || ['src/AGENTS.md', 'src/README.md'].includes(child))) conflicts.push(child);
     }
   }
   await inspectCode('src');
@@ -60,7 +60,7 @@ export async function inspectGrowth(input: string, name: string) {
     async function run(...args: string[]) {
       const result = await runProcess('git', ['--no-optional-locks', '--literal-pathspecs', '-c', 'core.fsmonitor=false',
         '-c', 'status.relativePaths=true', '-c', 'log.showSignature=false', ...args], { cwd: project, timeoutMs: 15_000 });
-      if (result.exitCode !== 0) throw new StudioError('GIT_INSPECTION_FAILED', `Git inspection failed (${result.exitCode}): ${result.stderr.trim()}`, 3);
+      if (result.exitCode !== 0) throw new ForgeError('GIT_INSPECTION_FAILED', `Git inspection failed (${result.exitCode}): ${result.stderr.trim()}`, 3);
       return result.stdout;
     }
     try {
@@ -84,7 +84,7 @@ export async function inspectGrowth(input: string, name: string) {
       const tags = (await run('tag', '--list', 'grown/*', `one-shot/${name}`)).trim().split('\n').filter(Boolean);
       git.grownTags = tags.filter(tag => tag.startsWith('grown/'));
       if ((await run('rev-parse', '--is-inside-work-tree')).trim() !== 'true') {
-        throw new StudioError('GIT_INSPECTION_FAILED', 'Growth requires a working tree, not a bare repository.', 3);
+        throw new ForgeError('GIT_INSPECTION_FAILED', 'Growth requires a working tree, not a bare repository.', 3);
       }
       // An unborn repository has no source commit; status still blocks untracked game files.
       if ((await run('rev-parse', '--revs-only', 'HEAD')).trim()) {
@@ -93,7 +93,7 @@ export async function inspectGrowth(input: string, name: string) {
       if (tags.includes(`one-shot/${name}`)) git.prototypeTag = (await run('rev-parse', '--verify', `refs/tags/one-shot/${name}^{commit}`)).trim();
       git.state = 'available';
     } catch (error) {
-      if (!(error instanceof StudioError)) throw error;
+      if (!(error instanceof ForgeError)) throw error;
       checks.push({ id: 'git', status: 'not_assessed', reason: error.message, paths: [] });
     }
   } else {

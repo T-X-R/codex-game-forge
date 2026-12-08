@@ -2,9 +2,8 @@ import { lstat, readdir, readFile } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
 import { parse as parseToml } from 'smol-toml';
 import { canonicalRoot, safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { validateSkill, validateRole } from './content-check.js';
-export { observeCompatibility } from './instruction-compat.js';
 
 export interface Unassessed { path: string; reason: string }
 export interface InstructionFile { path: string; text: string }
@@ -12,12 +11,12 @@ export interface ObservationScope { role?: string; skill?: string }
 export const byteOrder = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
 export const linesOf = (text: string) => text.replaceAll('\r\n', '\n').split('\n').slice(0, text.endsWith('\n') ? -1 : undefined);
 export function selector(value?: string) {
-  if (value !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(value)) throw new StudioError('INVALID_ARGUMENT', 'Select one concrete folder/role name or all');
+  if (value !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(value)) throw new ForgeError('INVALID_ARGUMENT', 'Select one concrete folder/role name or all');
   return value === 'all' ? undefined : value;
 }
 export function scopeOptions(options: ObservationScope) {
   const role = selector(options.role), skill = selector(options.skill);
-  if (role && skill) throw new StudioError('INVALID_ARGUMENT', 'Select a role or a Skill, not both');
+  if (role && skill) throw new ForgeError('INVALID_ARGUMENT', 'Select a role or a Skill, not both');
   return { role, skill };
 }
 /** Public project files only, without following symlinks. Every failed read is retained. */
@@ -98,7 +97,6 @@ export function fencedLines(lines: string[]) {
     return !!fence;
   });
 }
-const fieldList = (value: unknown): string[] => Array.isArray(value) ? value.map(String) : typeof value === 'string' ? value.replace(/^\[|\]$/g, '').split(/,(?![^()]*\))/).map(item => item.trim().replace(/^["']|["']$/g, '')).filter(Boolean) : [];
 const occurrence = (text: string, word: string) => text.split(word).length - 1;
 const words = ['PASS', 'FAIL', 'CONCERNS', 'APPROVED', 'BLOCKED', 'COMPLETE', 'READY', 'COMPLIANT', 'NON-COMPLIANT', 'PROCEED', 'PIVOT', 'KILL', 'GO', 'NO-GO', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
 const wordCount = (text: string, word: string) => [...text.matchAll(new RegExp(`(?<![A-Za-z0-9_-])${word}(?![A-Za-z0-9_-])`, 'g'))].length;
@@ -142,14 +140,12 @@ export async function observeSkillInstructions(rootInput: string, options: { ski
       structure: { phaseCount: h2.filter(heading => /^Phase [0-9]|^[0-9]+\./.test(heading)).length, h2Distinct: h2.length, h2Total: headings.length, headings },
       verdictWords, assessmentWords: ['review', 'audit', 'check', 'gate', 'ready', 'readiness', 'validate', 'assess'].filter(word => wordCount(String(metadata.fields.description ?? '').toLowerCase(), word)),
       authorizationMarkers: { mayIWrite: occurrence(lower, 'may i write'), beforeWriting: occurrence(lower, 'before writing'), approval: occurrence(lower, 'approval'),
-        askWriteLines: linesOf(lower).filter(line => /(^|[^a-z])ask/.test(line) && /(^|[^a-z])writ/.test(line)).length,
-        legacyWriteTools: ['Write', 'Edit'].filter(tool => wordCount(String(metadata.fields['allowed-tools'] ?? ''), tool)) },
+        askWriteLines: linesOf(lower).filter(line => /(^|[^a-z])ask/.test(line) && /(^|[^a-z])writ/.test(line)).length },
       handoff: { entrypointLastSection: entryLastSection || null, entrypointSkills: namedSkills(entryLast, [...trees.skills.keys()]),
         allSkills: [...new Set(locations.flatMap(item => item.skills))].sort(byteOrder), locations,
         allNextPhrases: nextCount(bodyText), entrypointLastNextPhrases: nextCount(entryLast) },
-      context: { legacyFork: metadata.fields.context === 'fork', nativeRoles: 'Inherited host settings; semantic context fit not assessed' },
-      arguments: { legacyHint: metadata.fields['argument-hint'] ?? null, headings: argHeadings,
-        positionalSubstitutions: [...bodyText.matchAll(/\$ARGUMENTS\b|(?<![\w$\\])\$\d\b/g)].length } });
+      context: { nativeRoles: 'Inherited host settings; semantic context fit not assessed' },
+      arguments: { headings: argHeadings } });
   }
   return { project: root, scope: selected ? { skill: selected } : { all: true }, discovered: names.length, checked: skills.length, skills,
     method: 'Native metadata and whole-Skill Markdown observations; seven semantic scores remain with the Skill reviewer.', ...reader.report() };
@@ -184,34 +180,8 @@ export async function observeAgentInstructions(rootInput: string, options: Obser
     for (const [index, line] of linesOf(body).entries()) if (asksUser.test(line) && !noTool.test(line)) {
       notes.push({ kind: 'asks-user', line: opening ? start + index + 1 + (opening[1] === '' ? 1 : 0) : start + 1, detail: line.trim().slice(0, 120) });
     }
-    for (const key of ['tools', 'disallowedTools', 'memory', 'skills', 'model', 'effort', 'maxTurns']) if (Object.hasOwn(fields, key)) {
-      notes.push({ kind: 'host-setting', detail: `${key} is present; this toolkit's native role profile does not grant Claude semantics to it.` });
-    }
-    const tools = fieldList(fields.tools), disallowed = fieldList(fields.disallowedTools), named = fieldList(fields.skills);
-    const declaredSkills = [];
-    for (const skill of named) {
-      const folder = trees.skills.get(skill), entry = folder ? await reader.read(`${folder}/SKILL.md`) : null;
-      const legacyDisabled = entry ? skillMetadata(entry.text, skill).fields['disable-model-invocation'] === true : null;
-      let allowImplicitInvocation: boolean | null = null;
-      if (folder) {
-        const policy = await reader.read(`${folder}/agents/openai.yaml`, false);
-        if (policy) try {
-          const document = parseDocument(policy.text, { uniqueKeys: true });
-          if (document.errors.length) throw new Error('Invalid YAML');
-          const value = document.toJS({ maxAliasCount: 20 });
-          if (typeof value?.policy?.allow_implicit_invocation === 'boolean') allowImplicitInvocation = value.policy.allow_implicit_invocation;
-        } catch { reader.note(policy.path, 'Skill invocation metadata could not be parsed'); }
-      }
-      declaredSkills.push({ name: skill, exists: !!entry, legacyDisabled, allowImplicitInvocation, automaticallyPreloaded: false });
-      if (!entry || legacyDisabled || allowImplicitInvocation === false) notes.push({ kind: 'declared-skill', detail: `${skill}: ${!entry ? 'missing entrypoint' : legacyDisabled ? 'legacy disable-model-invocation is true' : 'allow_implicit_invocation is false'}; the role skills field does not auto-preload native Skills.` });
-    }
-    const legacyMetadata = { tools, typedAgents: tools.filter(value => /^Agent\s*\(/.test(value)), disallowed,
-      scopedDisallowed: disallowed.filter(value => value.includes('(')), memory: fields.memory ?? null,
-      memoryToolsNotListed: fields.memory && tools.length ? ['Read', 'Write', 'Edit'].filter(value => !tools.includes(value)) : [],
-      declaredSkills, model: fields.model ?? null, effort: fields.effort ?? null, maxTurns: fields.maxTurns ?? null,
-      effectiveToolGrantsAssessed: false };
     records.push({ name, path, state, description: typeof fields.description === 'string' ? fields.description : '',
-      keys: Object.keys(fields), legacyMetadata, inheritedModelAndPermissions: !['model', 'tools', 'disallowedTools', 'sandbox_mode', 'approval_policy'].some(key => Object.hasOwn(fields, key)), notes });
+      keys: Object.keys(fields), inheritedModelAndPermissions: !['model', 'tools', 'disallowedTools', 'sandbox_mode', 'approval_policy'].some(key => Object.hasOwn(fields, key)), notes });
   }
   const population = records.length, commonLimit = Math.max(2, Math.trunc(population * 0.25)), frequencies = new Map<string, number>();
   const sets = new Map(records.map(record => [record.name, descriptionWords(record.description)]));
@@ -249,5 +219,5 @@ export async function observeAgentInstructions(rootInput: string, options: Obser
     roles: selected.skill ? [] : records.filter(record => !selected.role || record.name === selected.role), delegations,
     overlap: { threshold: 0.12, commonShare: 0.25, commonLimit, commonWords, population, pairs: selected.skill ? [] : pairs,
       assessed: !selected.skill, reason: selected.skill ? 'Skill-only selection does not request overlap output; population was read for role identification.' : null },
-    method: 'Exact source stopword/distinctive-word Jaccard; markers are counts, not semantic brief or routing grades.', ...reader.report() };
+    method: 'Distinctive-word/distinctive-word Jaccard; markers are counts, not semantic brief or routing grades.', ...reader.report() };
 }

@@ -1,8 +1,0 @@
-{
-  "author": "native game-studio-release-manager",
-  "path": "production/releases/go-no-go-1.0.1-rc1.md",
-  "sha256": "f81757bd1322189d333b48cfa6c87dce816d5d88d829adbebc995e30007ee639",
-  "observedVerdict": "NO-GO",
-  "override": null,
-  "deliveryChoice": "STOP/HOLD before Phase6"
-}

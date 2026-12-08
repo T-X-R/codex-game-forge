@@ -3,9 +3,9 @@
 From an attached project, use its pinned runtime:
 
 ```sh
-node .game-studio/run.cjs check --kind artifacts --json
-node .game-studio/run.cjs check --kind artifacts --phase technical-setup --json
-node .game-studio/run.cjs check --kind artifacts --path minimal --json
+node .game-forge/run.cjs check --kind artifacts --json
+node .game-forge/run.cjs check --kind artifacts --phase technical-setup --json
+node .game-forge/run.cjs check --kind artifacts --path minimal --json
 ```
 
 The default examines all seven phase groups (49 steps). `--phase` selects one
@@ -14,7 +14,7 @@ selectors are mutually exclusive, require a known nonempty ID, and are accepted
 only with `--kind artifacts`. Use `--project` to select a workspace; artifact
 checks do not take a positional file argument.
 
-The catalog is `studio/docs/workflow-catalog.yaml` in the running package, never
+The catalog is `forge/docs/workflow-catalog.yaml` in the running package, never
 a same-named file in the game workspace. It preserves all upstream groups,
 steps, required/repeatable flags, artifact alternatives, patterns, thresholds
 and fallback notes. Skill references use Codex names; engine preferences use

@@ -1,45 +1,27 @@
 # Codex Game Forge
 
-This repository contains the Codex Game Forge CLI-and-Skills toolkit. The
-implementation and historical migration evidence are recorded in
-`tasks/plan.md`, `tasks/todo.md`, and `docs/implementation-status.md`.
+This is an independent game-development toolkit for Codex desktop and Codex CLI.
+The product contract and current work are in `tasks/plan.md` and `tasks/todo.md`.
 
-Follow the owner-approved execution order in the plan: complete all implementation
-with focused development checks, pass the integrated core suite, then close relevant
-coverage gaps. Track implementation readiness separately from final acceptance.
-Do not block independent migration on exhaustive per-role/engine testing or repeat
-unchanged evidence reviews. Fix defects affecting the current feature as discovered;
-preserve original capabilities and honest test results. Acceptance checkpoints are
-not serial development dependencies. A planning-only update does not resume a
-paused development goal.
+Work on the toolkit under `toolkit/`; root `src/` is reserved for games created
+from the template. Canonical Skills live in `.agents/skills`, role profiles in
+`.codex/agents`, shared resources in `forge/`, and native workflow specifications
+in `verification/`. Do not edit generated `toolkit/dist` or `toolkit/resources`.
+Preserve required copyright and third-party license notices.
 
-Use the test trigger table in plan section 10. Once relevant focused checks pass,
-return to implementation; broaden testing only for an affected behavior, failure
-or required evidence gap. Batch content/resource checks and avoid repeating the
-full package lifecycle for each instruction-only addition. Planning documentation
-changes need consistency review, not runtime regression tests.
-Reserve the full regression run for Phase B after implementation readiness; do
-not run it separately for each batch or duplicate it to close A-READY. Keep
-candidate delivery, canonical implementation and behavioral acceptance distinct.
+Use Node.js 24–26. Install dependencies with
+`npm --prefix toolkit ci --ignore-scripts`. Run `build`, `typecheck`,
+`lint:content`, `test` and `test:pack` with `npm --prefix toolkit run <script>`.
+Use affected checks during development, then run core and package verification
+once the implementation is integrated. Documentation-only changes need content
+and link checks. Browser/engine checks require actual available tools; missing
+or skipped execution is never a pass.
 
-For toolkit development, work under `toolkit/`; the root `src/` belongs to games
-created from the template. Canonical Codex Skills live in `.agents/skills` and
-shared package resources in `studio/`. Do not edit generated `toolkit/dist` or
-`toolkit/resources`. The `.claude` tree is retained migration input and is not
-part of the Codex runtime archive. Preserve upstream copyright and license notices. This repository starts with an independent Git history.
+Confirm the goal and consequential choices, then continue within the authorized
+scope. Keep changes focused, preserve user files and test observable behavior,
+including failure and dry-run paths. Keep implementation, automated verification,
+native host observations and human play acceptance distinct. Do not infer a
+completed game from a starter, screenshot or replay.
 
-Use Node.js 24–26. Install maintainer dependencies with
-`npm --prefix toolkit ci --ignore-scripts`, then run `build`, `typecheck`, `test`,
-and `test:pack` through `npm --prefix toolkit run <script>`. `test:browser` needs
-an installed Chromium-family browser and uses an isolated temporary profile.
-Do not call a skipped or unavailable browser/engine/host test a pass.
-
-Confirm the goal and consequential decisions, then execute and verify within
-the agreed scope. Reuse user authorization; ordinary file writes do not need
-repeated permission prompts. Keep changes focused and test observable behavior.
-Surface actual ambiguity before implementing a conflicting interpretation.
-
-For game work in a template checkout, attach the toolkit and restore its archive
-as described in README. Follow the relevant installed `game-studio-*` Skill.
-Do not treat the fixed-step starter as a completed game or infer human play
-acceptance from static checks, screenshots, or deterministic replay alone.
+For a game in a template checkout, attach the toolkit and restore its archive
+as documented in README, then follow the relevant installed game-forge Skill.

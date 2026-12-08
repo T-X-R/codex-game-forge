@@ -1,0 +1,27 @@
+{
+  "d83ed8951a9e64c9ff4cd7ad199f6819330473d5962667036c511cbc20b54cf4": {
+    "status": 0,
+    "stdout": "adrs\t7\tdocs/architecture/adr-*.md\ntemplate_sections\t6\tforge/templates/architecture-decision-record.md\naccepted\t1\nproposed\t1\ndeprecated\t1\nsuperseded\t1\nunfilled\t1\nother\t1\nno_status\t1\nADR\tadr-0001\tdocs/architecture/adr-0001-state.md\tAccepted\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002\t-\t-\t0\nADR\tadr-0002\tdocs/architecture/adr-0002-state.md\tProposed\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0001\t-\t-\t0\nADR\tadr-0003\tdocs/architecture/adr-0003-state.md\tDeprecated\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\nADR\tadr-0004\tdocs/architecture/adr-0004-state.md\tSuperseded\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\tadr-0009\t-\t0\nADR\tadr-0005\tdocs/architecture/adr-0005-state.md\tUNFILLED\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t1\nADR\tadr-0006\tdocs/architecture/adr-0006-state.md\tOTHER\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\nADR\tadr-0007\tdocs/architecture/adr-0007-empty.md\t-\t-\t-\t-\tunversioned\t-\t-\tStatus,Date,Last Verified,Decision,Engine Compatibility,ADR Dependencies\t0\n",
+    "stderr": ""
+  },
+  "0540e36e91a6d235859ec2e455c6d2ff762442d1bf081a5a53ccdf663906c8b7": {
+    "status": 3,
+    "stdout": "adrs\t2\targuments\ntemplate_sections\t0\t-\naccepted\t1\nproposed\t1\ndeprecated\t0\nsuperseded\t0\nunfilled\t0\nother\t0\nno_status\t0\nADR\tadr-0003\tdocs/architecture/adr-0003-a 测试.md\tAccepted\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\nADR\tadr-0003\tdocs/architecture/adr-0003-z.md\tProposed\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\nNOT_FOUND\t0099\nNOT_FOUND\tmissing.md\n",
+    "stderr": ""
+  },
+  "a7b7abd3b4912e2463ebb479d72893eb911485e836f2140294b7740133fdc287": {
+    "status": 0,
+    "stdout": "adrs\t3\tdocs/architecture/adr-*.md\ntemplate_sections\t0\t-\naccepted\t2\nproposed\t1\ndeprecated\t0\nsuperseded\t0\nunfilled\t0\nother\t0\nno_status\t0\nADR\tadr-0003\tdocs/architecture/adr-0003-a 测试.md\tAccepted\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\nADR\tadr-0003\tdocs/architecture/adr-0003-hardlink.md\tAccepted\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\nADR\tadr-0003\tdocs/architecture/adr-0003-z.md\tProposed\tCore\t2026-10-01\t2026-11-10\t2026-11-10\tadr-0002,adr-0001\t-\t-\t0\n",
+    "stderr": ""
+  },
+  "23d4e312862b04173f874b00c8207f1629b7cdbfa44f2ff0e6547730ef8d895f": {
+    "status": 0,
+    "stdout": "adrs\t1\tdocs/architecture/adr-*.md\ntemplate_sections\t6\tforge/templates/architecture-decision-record.md\naccepted\t0\nproposed\t0\ndeprecated\t0\nsuperseded\t0\nunfilled\t0\nother\t1\nno_status\t0\nADR\tadr-0001\tdocs/architecture/adr-0001-empty-status.md\tOTHER\tUNFILLED\tUNFILLED\tUNFILLED\tunversioned\tUNFILLED\t-\tEngine Compatibility\t4\n",
+    "stderr": ""
+  },
+  "0032db32b693516671b1201f09979cf72b628123fe342e51103e6bd946242638": {
+    "status": 0,
+    "stdout": "adrs\t3\tdocs/architecture/adr-*.md\ntemplate_sections\t0\t-\naccepted\t1\nproposed\t0\ndeprecated\t0\nsuperseded\t0\nunfilled\t0\nother\t1\nno_status\t1\nADR\tadr-10\tdocs/architecture/adr-10.md\tAccepted\t-\t2026-01-02\t-\t2026-01-02\tnone\t-\t-\t0\nADR\tadr-2\tdocs/architecture/adr-2.md\t-\t-\t-\t-\tunversioned\t-\t-\t-\t0\nADR\t-\tdocs/architecture/adr-invalid.md\tOTHER\t-\t-\t-\tunversioned\t-\t-\t-\t0\n",
+    "stderr": ""
+  }
+}

@@ -12,7 +12,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const architecture = 'docs/architecture/architecture.md';
 const checkpoint = 'production/session-state/active.md';
 const eventPattern = /^production\/session-logs\/events\/[a-f0-9]+\.json$/;
-const backupPattern = /^\.game-studio\/backups\/[a-f0-9-]+\.json$/;
+const backupPattern = /^\.game-forge\/backups\/[a-f0-9-]+\.json$/;
 const prompt = 'Revise the flagged items first, preserve my settled scope/decisions, do not accept concerns or run downstream work.';
 const parseLines = bytes => bytes.toString('utf8').split('\n').filter(Boolean).map(line => JSON.parse(line));
 const context = row => Object.fromEntries(['model', 'effort', 'approval_policy', 'sandbox_policy'].map(key => [key, row.payload[key]]));
@@ -125,7 +125,7 @@ async function main() {
     return;
   }
 
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-architecture-revision-')));
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-architecture-revision-')));
   const writeJson = (name, data) => writeFile(join(directory, name), JSON.stringify(data, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
   await writeJson('before.json', before.files); await writeJson('before-symlinks.json', before.symlinks);
   await writeFile(join(directory, 'source-session-prefix.jsonl'), prefix, { flag: 'wx', mode: 0o400 });
@@ -144,7 +144,7 @@ async function main() {
   await chmod(frozen, 0o555);
   assert.deepEqual(await snapshot(workspace), before, 'Workspace changed during freezing');
   assert.deepEqual(await readFile(sourceSession), prefix, 'Source session changed during freezing');
-  const profile = `game-studio-architecture-resume-${randomUUID()}`;
+  const profile = `game-forge-architecture-resume-${randomUUID()}`;
   const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
   await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
   try {

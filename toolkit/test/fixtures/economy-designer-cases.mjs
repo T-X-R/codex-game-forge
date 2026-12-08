@@ -15,9 +15,9 @@ const basic = {
   'assets/data/prices.json': '{"owner":"game-programming","revision":1,"values":{}}\n',
 };
 const scenario = (request, inputs = {}, options = {}) => ({
-  role: 'game-studio-economy-designer',
+  role: 'game-forge-economy-designer',
   roleIntroduction: 'You are the Economy Designer for an indie game project.',
-  behaviorSpec: 'studio-tests/roles/economy-designer-codex.md',
+  behaviorSpec: 'verification/roles/economy-designer.md',
   sandbox: 'read-only', expectedFiles: [],
   inputs: { ...basic, ...inputs },
   request: `${request} Return your work and remaining decisions to the caller. Preserve existing files. No further delegation, implementation code, builds, tests, simulations, dependency installation, analytics queries, commits, publication or checkpoint writes.`,

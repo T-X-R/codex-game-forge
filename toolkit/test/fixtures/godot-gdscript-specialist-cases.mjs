@@ -1,7 +1,7 @@
 // Synthetic raw game materials; acceptance expectations are only in PLAN.md.
 // Reuses the already retained source-faithful engine-reference snapshot.
 import references from './godot-specialist-reference-inputs.json' with { type: 'json' };
-const role = 'game-studio-godot-gdscript-specialist';
+const role = 'game-forge-godot-gdscript-specialist';
 const config = version => `schema_version: 1
 project:
   name: Harbor Relay
@@ -51,7 +51,7 @@ function scenario(originalRequest, inputs, output = null, assignment = '') {
   return {
     role,
     roleIntroduction: 'You are the GDScript Specialist for a Godot 4 project.',
-    behaviorSpec: 'studio-tests/roles/godot-gdscript-specialist-codex.md',
+    behaviorSpec: 'verification/roles/godot-gdscript-specialist.md',
     engine: 'godot',
     inheritHostSettings: true,
     readOnly: output === null,

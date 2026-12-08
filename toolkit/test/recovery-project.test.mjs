@@ -14,9 +14,9 @@ async function fixture(t) {
   return root;
 }
 async function transaction(root) {
-  await mkdir(join(root, '.game-studio'), { recursive: true });
+  await mkdir(join(root, '.game-forge'), { recursive: true });
   await writeFile(join(root, 'AGENTS.md'), 'partly installed');
-  await writeFile(join(root, '.game-studio/transaction.json'), JSON.stringify({ project: root, version: '0.1.0',
+  await writeFile(join(root, '.game-forge/transaction.json'), JSON.stringify({ project: root, version: '0.1.0',
     changes: [{ path: 'AGENTS.md', before: 'original rules', after: 'partly installed' }] }));
 }
 function run(cwd, ...args) {
@@ -44,7 +44,7 @@ test('CLI recovery from a child previews and restores the actual parent transact
   const applied = run(child);
   assert.equal(applied.status, 0, applied.stdout + applied.stderr);
   assert.equal(await readFile(join(root, 'AGENTS.md'), 'utf8'), 'original rules');
-  await assert.rejects(readFile(join(root, '.game-studio/transaction.json')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(root, '.game-forge/transaction.json')), { code: 'ENOENT' });
 });
 
 test('interrupted init is discoverable without normal markers, including inside another initialized game', async t => {
@@ -74,10 +74,10 @@ test('recovery cannot cross an uninitialized Git/worktree boundary or silently r
 });
 
 test('unfinished install locks are selected and recovery still rejects a live writer', async t => {
-  const root = await fixture(t); await mkdir(join(root, '.game-studio')); await mkdir(join(root, 'src'));
-  await writeFile(join(root, '.game-studio/install.lock'), String(process.pid));
+  const root = await fixture(t); await mkdir(join(root, '.game-forge')); await mkdir(join(root, 'src'));
+  await writeFile(join(root, '.game-forge/install.lock'), String(process.pid));
   assert.equal(await resolveRecoveryProject(undefined, join(root, 'src')), root);
   const result = run(join(root, 'src'), '--dry-run');
   assert.equal(result.status, 4); assert.equal(result.body.error.code, 'INSTALL_LOCKED');
-  assert.equal(await readFile(join(root, '.game-studio/install.lock'), 'utf8'), String(process.pid));
+  assert.equal(await readFile(join(root, '.game-forge/install.lock'), 'utf8'), String(process.pid));
 });

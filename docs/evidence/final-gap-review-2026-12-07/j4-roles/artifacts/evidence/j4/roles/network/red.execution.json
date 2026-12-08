@@ -1,9 +1,0 @@
-{
-  "executable": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
-  "args": [
-    "--test",
-    "tests/j4/authority.test.mjs"
-  ],
-  "exitCode": 1,
-  "signal": null
-}

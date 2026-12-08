@@ -2,7 +2,7 @@ import { access, lstat, stat, readFile, readdir, unlink, writeFile } from 'node:
 import { constants } from 'node:fs';
 import { basename, delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { readConfig, readSettings } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { hash, readText, safePath } from './files.js';
 import { runProcess } from './process.js';
 import { npmPath } from './runtime.js';
@@ -78,15 +78,15 @@ async function declaredResults(root: string, command: string): Promise<string | 
     if (['echo', 'printf', 'write-output', 'write-host'].includes(leaf(item.words[0]?.value ?? ''))) continue;
     const target = value.includes('=') ? { value: value.slice(value.indexOf('=') + 1), dynamic: word.dynamic } : item.words[i + 1];
     if (!target || target.dynamic || item.uncertain || item.environment || item.directories.length || parsed.unassessed.length) {
-      throw new StudioError('UNASSESSED_RESULTS_PATH', 'Unity result path is dynamic or its command directory/context is uncertain', 3);
+      throw new ForgeError('UNASSESSED_RESULTS_PATH', 'Unity result path is dynamic or its command directory/context is uncertain', 3);
     }
     const local = isAbsolute(target.value) ? relative(root, target.value).split(sep).join('/') : target.value.replace(/^\.\//, '');
-    if (/^(?:\.game-studio|\.codex|\.agents|\.git)(?:\/|$)/.test(local)) {
-      throw new StudioError('UNASSESSED_RESULTS_PATH', 'Unity results must be a declared project output outside integration state', 3);
+    if (/^(?:\.game-forge|\.codex|\.agents|\.git)(?:\/|$)/.test(local)) {
+      throw new ForgeError('UNASSESSED_RESULTS_PATH', 'Unity results must be a declared project output outside integration state', 3);
     }
     await safePath(root, local); found.push(local);
   }
-  if (found.length > 1) throw new StudioError('UNASSESSED_RESULTS_PATH', 'Multiple Unity result paths require separate suite invocations', 3);
+  if (found.length > 1) throw new ForgeError('UNASSESSED_RESULTS_PATH', 'Multiple Unity result paths require separate suite invocations', 3);
   return found[0] ?? null;
 }
 
@@ -96,14 +96,14 @@ export async function runEngineSuite(project: string, output: string, selected: 
   const { settings, warnings: settingWarnings } = await readSettings(project, ['engine.name', 'engine.test_root']);
   const engine = settings['engine.name']?.value as TestEngine | null;
   const timeoutMs = options.timeoutMs ?? (engine === 'Unreal' ? 1800000 : 900000);
-  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 1800000) throw new StudioError('INVALID_ARGUMENT', 'Timeout must be 100–1800000 milliseconds');
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 1800000) throw new ForgeError('INVALID_ARGUMENT', 'Timeout must be 100–1800000 milliseconds');
   const platform = options.platform ?? 'editmode', os = options.os ?? (process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : 'linux');
-  if (!['editmode', 'playmode'].includes(platform)) throw new StudioError('INVALID_ARGUMENT', 'Suite platform must be editmode or playmode');
-  if (!['windows', 'linux', 'macos'].includes(os)) throw new StudioError('INVALID_ARGUMENT', 'Suite OS must be windows, linux or macos');
-  if (options.executable !== undefined && (!options.executable.trim() || /[\0\r\n]/.test(options.executable))) throw new StudioError('INVALID_ARGUMENT', 'Executable must be a nonempty single-line path/name');
-  if (options.filter !== undefined && (!options.filter.trim() || /[\0\r\n]/.test(options.filter))) throw new StudioError('INVALID_ARGUMENT', 'Filter must be nonempty and single-line');
+  if (!['editmode', 'playmode'].includes(platform)) throw new ForgeError('INVALID_ARGUMENT', 'Suite platform must be editmode or playmode');
+  if (!['windows', 'linux', 'macos'].includes(os)) throw new ForgeError('INVALID_ARGUMENT', 'Suite OS must be windows, linux or macos');
+  if (options.executable !== undefined && (!options.executable.trim() || /[\0\r\n]/.test(options.executable))) throw new ForgeError('INVALID_ARGUMENT', 'Executable must be a nonempty single-line path/name');
+  if (options.filter !== undefined && (!options.filter.trim() || /[\0\r\n]/.test(options.filter))) throw new ForgeError('INVALID_ARGUMENT', 'Filter must be nonempty and single-line');
   await safePath(project, output);
-  try { await lstat(await safePath(project, output)); throw new StudioError('FILE_CONFLICT', 'Test evidence requires a new output directory', 4); }
+  try { await lstat(await safePath(project, output)); throw new ForgeError('FILE_CONFLICT', 'Test evidence requires a new output directory', 4); }
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   const config = await readConfig(await safePath(project, 'project.yaml'));
   const warnings = [...settingWarnings], prechecks: { name: string; present: boolean; reason?: string }[] = [];
@@ -192,7 +192,7 @@ export async function runEngineSuite(project: string, output: string, selected: 
       const testRoot = typeof settings['engine.test_root']?.value === 'string' ? settings['engine.test_root'].value.replace(/\/$/, '') : 'tests';
       const filter = options.filter;
       if (filter && !filter.startsWith('@') && ![`${testRoot}/unit`, `${testRoot}/integration`].some(base => filter === base || filter.startsWith(`${base}/`))) {
-        throw new StudioError('INVALID_ARGUMENT', `Web suite filter must be under ${testRoot}/unit or ${testRoot}/integration, or be an @tag`);
+        throw new ForgeError('INVALID_ARGUMENT', `Web suite filter must be under ${testRoot}/unit or ${testRoot}/integration, or be an @tag`);
       }
       let npm: string | null = null;
       try { npm = await npmPath(); } catch (error) { block('runner-unavailable', detail(error)); }
@@ -207,7 +207,7 @@ export async function runEngineSuite(project: string, output: string, selected: 
         catch (error) { browser = { path: null, source: 'installed browser discovery', reason: detail(error) }; }
       }
     } else {
-      if (options.filter) throw new StudioError('INVALID_ARGUMENT', 'Web filters require npm test with Vitest test:unit and Playwright test:e2e scripts');
+      if (options.filter) throw new ForgeError('INVALID_ARGUMENT', 'Web filters require npm test with Vitest test:unit and Playwright test:e2e scripts');
       const inspected = identifyWebRunners(command ?? '', scripts);
       warnings.push(...inspected.uncertainties.map(message => `Runner discovery incomplete: ${message}`));
       if (inspected.scripts.includes('test') && (!scripts.test?.trim() || scripts.test.includes('no test specified'))) block('web:no-test-script', 'package.json has no usable test script (missing or npm placeholder)');

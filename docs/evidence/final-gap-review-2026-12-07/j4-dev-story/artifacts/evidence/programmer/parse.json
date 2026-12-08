@@ -1,8 +1,0 @@
-{
-  "command": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node --check src/damage.js",
-  "chunk_id": "85b220",
-  "wall_time_seconds": 0.000001958,
-  "exit_code": 0,
-  "original_token_count": 0,
-  "output": ""
-}

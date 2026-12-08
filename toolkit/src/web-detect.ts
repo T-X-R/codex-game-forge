@@ -1,7 +1,7 @@
 import { lstat, open, realpath, opendir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { constants } from 'node:fs';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 const managers = ['npm', 'pnpm', 'yarn', 'bun'];
 const lockNames = [['package-lock.json', 'npm'], ['npm-shrinkwrap.json', 'npm'], ['pnpm-lock.yaml', 'pnpm'], ['yarn.lock', 'yarn'], ['bun.lock', 'bun'], ['bun.lockb', 'bun']];
@@ -18,7 +18,7 @@ type Row = string[];
 type Mapping = Record<string, unknown>;
 function mapping(value: unknown, label: string): Mapping {
   if (!value || typeof value !== 'object' || Array.isArray(value))
-    throw new StudioError('INVALID_CONFIG', `${label} must be an object`, 1);
+    throw new ForgeError('INVALID_CONFIG', `${label} must be an object`, 1);
   return value as Mapping;
 }
 function strings(value: unknown, label: string): Record<string, string> {
@@ -27,7 +27,7 @@ function strings(value: unknown, label: string): Record<string, string> {
   const result = mapping(value, label);
   for (const [key, item] of Object.entries(result))
     if (typeof item !== 'string')
-      throw new StudioError('INVALID_CONFIG', `${label}.${key} must be a string`, 1);
+      throw new ForgeError('INVALID_CONFIG', `${label}.${key} must be a string`, 1);
   return result as Record<string, string>;
 }
 async function info(root: string, path: string) {
@@ -46,13 +46,13 @@ async function text(root: string, path: string): Promise<string | null> {
   if (found === null)
     return null;
   if (!found.isFile())
-    throw new StudioError('READ_FAILED', `${path} is not a regular file`, 1);
+    throw new ForgeError('READ_FAILED', `${path} is not a regular file`, 1);
   if (found.size > maxFileBytes)
-    throw new StudioError('READ_LIMIT', `${path} exceeds ${maxFileBytes} bytes`, 1);
+    throw new ForgeError('READ_LIMIT', `${path} exceeds ${maxFileBytes} bytes`, 1);
   const handle = await open(await safePath(root, path), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
   try {
     if (!(await handle.stat()).isFile())
-      throw new StudioError('READ_FAILED', `${path} is not a regular file`, 1);
+      throw new ForgeError('READ_FAILED', `${path} is not a regular file`, 1);
     const buffer = Buffer.alloc(maxFileBytes + 1);
     let length = 0;
     while (length < buffer.length) {
@@ -62,12 +62,12 @@ async function text(root: string, path: string): Promise<string | null> {
       length += read.bytesRead;
     }
     if (length > maxFileBytes)
-      throw new StudioError('READ_LIMIT', `${path} exceeds ${maxFileBytes} bytes`, 1);
+      throw new ForgeError('READ_LIMIT', `${path} exceeds ${maxFileBytes} bytes`, 1);
     try {
       return new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, length));
     }
     catch {
-      throw new StudioError('INVALID_CONFIG', `${path} is not valid UTF-8`, 1);
+      throw new ForgeError('INVALID_CONFIG', `${path} is not valid UTF-8`, 1);
     }
   }
   finally {
@@ -82,7 +82,7 @@ async function json(root: string, path: string): Promise<Mapping | null> {
     return mapping(JSON.parse(content), path);
   }
   catch (error) {
-    throw new StudioError('INVALID_CONFIG', `${path}: ${error instanceof Error ? error.message : 'invalid JSON'}`, 1);
+    throw new ForgeError('INVALID_CONFIG', `${path}: ${error instanceof Error ? error.message : 'invalid JSON'}`, 1);
   }
 }
 function words(value: string): string[] { return value.replace(/[/&;|()'"\s]+/g, ' ').trim().split(' ').filter(Boolean); }
@@ -104,7 +104,7 @@ function expandedScript(scripts: Record<string, string>, value: string): string 
   }
   return result;
 }
-const excludedDirectories = new Set(['node_modules', '.git', 'dist', 'dist-single', 'build', '.claude', 'coverage', '.cache', 'production', 'docs', 'design', '.agents', '.codex', '.game-studio', 'toolkit', 'studio', 'studio-tests', '.next', '.nuxt', 'out']);
+const excludedDirectories = new Set(['node_modules', '.git', 'dist', 'dist-single', 'build', 'coverage', '.cache', 'production', 'docs', 'design', '.agents', '.codex', '.game-forge', 'toolkit', 'forge', 'verification', '.next', '.nuxt', 'out']);
 const limits = { entries: 20000, depth: 32, fileBytes: maxFileBytes, sourceBytes: 16 * maxFileBytes };
 const comparePaths = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
 const isTest = (path: string) => /(?:^|\/)[^/]*\.(?:test|spec)\.[a-z]+$/.test(path) || /(?:^|\/)__tests__\//.test(path);
@@ -187,7 +187,7 @@ async function scanFiles(root: string, diagnostics: Diagnostic[]) {
         hookPath = path;
     }
     catch (error) {
-      issue(error instanceof StudioError ? error.code : 'SCAN_READ', path, error instanceof Error ? error.message : 'Cannot read source');
+      issue(error instanceof ForgeError ? error.code : 'SCAN_READ', path, error instanceof Error ? error.message : 'Cannot read source');
     }
   }
   if (!complete && !testRoot.path)
@@ -200,7 +200,7 @@ export async function detectWeb(project: string, options: {
   packageManager?: string;
 } = {}) {
   if (options.packageManager !== undefined && !managers.includes(options.packageManager))
-    throw new StudioError('INVALID_ARGUMENT', '--pm must be npm, pnpm, yarn or bun', 2);
+    throw new ForgeError('INVALID_ARGUMENT', '--pm must be npm, pnpm, yarn or bun', 2);
   let root: string;
   try {
     root = await realpath(project);
@@ -208,7 +208,7 @@ export async function detectWeb(project: string, options: {
       throw new Error('not a directory');
   }
   catch (error) {
-    throw new StudioError('READ_FAILED', `Cannot read project root: ${error instanceof Error ? error.message : project}`, 1);
+    throw new ForgeError('READ_FAILED', `Cannot read project root: ${error instanceof Error ? error.message : project}`, 1);
   }
   const rows: Row[] = [], diagnostics: Diagnostic[] = [];
   const pkg = await json(root, 'package.json');
@@ -229,7 +229,7 @@ export async function detectWeb(project: string, options: {
       rows.push(['lockfile', path!, manager!]);
     }
   if (pkg.packageManager !== undefined && typeof pkg.packageManager !== 'string')
-    throw new StudioError('INVALID_CONFIG', 'packageManager must be a string', 1);
+    throw new ForgeError('INVALID_CONFIG', 'packageManager must be a string', 1);
   const declaredManager = typeof pkg.packageManager === 'string' ? pkg.packageManager : '';
   const declaredName = declaredManager.split('@')[0]!, lockedManagers = [...new Set(lockfiles.map(file => file.manager))];
   const packageManager = { name: options.packageManager ?? (managers.includes(declaredName) ? declaredName : lockedManagers.length === 1 ? lockedManagers[0]! : lockedManagers.length ? '?' : 'npm'),
@@ -306,7 +306,7 @@ export async function detectWeb(project: string, options: {
       installed = await json(root, installedPath);
     }
     catch (error) {
-      diagnostics.push({ code: error instanceof StudioError ? error.code : 'READ_FAILED', path: installedPath, message: error instanceof Error ? error.message : 'Could not inspect installed version' });
+      diagnostics.push({ code: error instanceof ForgeError ? error.code : 'READ_FAILED', path: installedPath, message: error instanceof Error ? error.message : 'Could not inspect installed version' });
     }
   const resolved = typeof installed?.version === 'string' && exactVersion.test(installed.version) ? installed.version : null;
   if (installed && !resolved)

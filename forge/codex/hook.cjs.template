@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+const { spawnSync } = require('node:child_process');
+const path = require('node:path');
+const event = process.argv[2];
+const events = ['SessionStart', 'PreToolUse', 'PostToolUse', 'SubagentStart', 'SubagentStop', 'PreCompact', 'Stop'];
+
+function fail(message) {
+  const reason = `Game Forge hook NOT ASSESSED: ${message}`;
+  if (event === 'PreToolUse') {
+    // Explicit JSON denial avoids relying on shell propagation of exit 2.
+    process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event,
+      permissionDecision: 'deny', permissionDecisionReason: reason } }) + '\n');
+  } else {
+    process.stdout.write(JSON.stringify({ systemMessage: reason }) + '\n');
+    process.exitCode = 1; // Never exit 2 here: Stop would request another turn.
+  }
+}
+
+(async () => {
+  if (!events.includes(event) || process.argv.length !== 3) throw new Error('Expected one supported event');
+  const chunks = [];
+  let bytes = 0;
+  // Host timeout bounds absent stdin; bytes are bounded before buffering.
+  for await (const chunk of process.stdin) {
+    bytes += chunk.length;
+    if (bytes > 1024 * 1024) throw new Error('Input exceeds 1 MiB');
+    chunks.push(chunk);
+  }
+  const input = Buffer.concat(chunks);
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const child = spawnSync(process.execPath, [path.join(__dirname, 'run.cjs'), 'hooks', 'dispatch', event,
+      '--project', path.dirname(__dirname), '--json'], { input, encoding: 'utf8', timeout: 30000,
+      maxBuffer: 2 * 1024 * 1024, cwd: path.dirname(__dirname) });
+    if (child.error || child.signal) throw new Error(`Pinned hook process failed: ${child.error?.message || child.signal}`);
+    let reply;
+    try { reply = JSON.parse(child.stdout); } catch { throw new Error('Pinned hook returned malformed output'); }
+    if (reply?.error?.code === 'INSTALL_LOCKED' && attempt < 7) {
+      await new Promise(resolve => setTimeout(resolve, 25 * (attempt + 1)));
+      continue;
+    }
+    if (child.status !== 0 || reply?.status !== 'ok' || reply?.command !== 'hooks dispatch' ||
+        !reply.data || !reply.data.output || typeof reply.data.output !== 'object' || Array.isArray(reply.data.output)) {
+      throw new Error(reply?.error?.message || 'Pinned hook did not return an assessed response');
+    }
+    process.stdout.write(JSON.stringify(reply.data.output) + '\n');
+    return;
+  }
+})().catch(error => fail(error.message));

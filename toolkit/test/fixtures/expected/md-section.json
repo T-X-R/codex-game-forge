@@ -1,0 +1,1142 @@
+{
+  "6540ee00fcbfe50db1401d4bdd3caf6516effe0453a2013c3bac4acd6508974c": {
+    "status": 0,
+    "stdout": "headings\t6\n1\t1\t12\tParent\n2\t3\t6\t1. **Overview** <!-- fill -->\n3\t5\t6\tChild\n2\t7\t8\t2) __RULES__\n2\t9\t10\tsave_slot\n2\t11\t12\tÉTAT\n",
+    "stderr": ""
+  },
+  "00847874aa7b4201f2dbd9fefac72867793a480ce4433506111420d8fade0d6a": {
+    "status": 0,
+    "stdout": "sections\t6\ncomplete\t6\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-12\tParent\nCOMPLETE\t3-6\t1. **Overview** <!-- fill -->\nCOMPLETE\t5-6\tChild\nCOMPLETE\t7-8\t2) __RULES__\nCOMPLETE\t9-10\tsave_slot\nCOMPLETE\t11-12\tÉTAT\n",
+    "stderr": ""
+  },
+  "d70acf880b0d3c780fc3d09a617261a2480e6557b34b5449d31bdff81ea60580": {
+    "status": 0,
+    "stdout": "## 1. **Overview** <!-- fill --> ###\nbody\n### Child\nchild\n",
+    "stderr": ""
+  },
+  "3bc06eb21a0bc19269e28a40147f3643bcb37bfdca46b643e81e0af2449a12e2": {
+    "status": 0,
+    "stdout": "end\n",
+    "stderr": ""
+  },
+  "d397730f1a5ce65ac4949aa60c45591f1d62ffc9e56a9545a88a79a6424a1a78": {
+    "status": 0,
+    "stdout": "## save_slot\nx\n",
+    "stderr": ""
+  },
+  "9758c95e3ef29d5143911f746b0eeb30ad997a7924a19ce86dd3d8cc79ea4182": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t2\nCOMPLETE\t11-12\tÉTAT\nNOT_FOUND\t-\tétat\nNOT_FOUND\t-\tsave slot\n",
+    "stderr": ""
+  },
+  "6bd6da1011ee6fea4c8d975ec7652365cdd95c552b4d7d9d63990556ec97b0f1": {
+    "status": 0,
+    "stdout": "headings\t8\n1\t1\t30\tRoot\n2\t10\t11\tSpan `<!--`\n2\t12\t18\tEmpty\n3\t17\t18\tEmpty child\n2\t19\t23\tFence only\n2\t24\t25\tPlaceholder\n2\t26\t28\tUnclosed span `<!--\n2\t29\t30\tVisible\n",
+    "stderr": ""
+  },
+  "8921391ff1192bc197a9b6152f71db5e6804929c5e9e96621a6df7243e72ab7e": {
+    "status": 0,
+    "stdout": "sections\t8\ncomplete\t3\nempty\t3\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-30\tRoot\nCOMPLETE\t10-11\tSpan `<!--`\nEMPTY\t12-18\tEmpty\nEMPTY\t17-18\tEmpty child\nCOMPLETE\t19-23\tFence only\nPLACEHOLDER\t24-25\tPlaceholder\nEMPTY\t26-28\tUnclosed span `<!--\nCOMPLETE\t29-30\tVisible\n",
+    "stderr": ""
+  },
+  "fb0e6e035e4fea54b1c624b3df93c92300fb17e600c7593be10c59d49951d3c8": {
+    "status": 0,
+    "stdout": "## Empty\n<!-- [TBD] -->\n---\n***\n___\n### Empty child\n\n",
+    "stderr": ""
+  },
+  "3ca776c49abaddccd74c380e60820d37ef5690a61d73ae415240edee9378dfdd": {
+    "status": 0,
+    "stdout": "## Visible\nvalue\n",
+    "stderr": ""
+  },
+  "5d06cc6cba2d02090249e89e1b836b6f39250181b1d189ad15bd32285dbf9c33": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t1\nNOT_FOUND\t-\tHidden\nCOMPLETE\t10-11\tSpan `<!--`\n",
+    "stderr": ""
+  },
+  "80b10eb3477870ff857252e4ca7ed8f990dfd31ccb22a67cb86195172e9c2492": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t4\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t1-5\tRepeat\nCOMPLETE\t3-4\tRepeat\nNOT_FOUND\t-\tmissing\nCOMPLETE\t1-5\tRepeat\nCOMPLETE\t3-4\tRepeat\n",
+    "stderr": ""
+  },
+  "b9c164872a6dc6997f9ea824927042473dc968ae122b16557e24a70b5cb7b8e8": {
+    "status": 4,
+    "stdout": "",
+    "stderr": "md-section: \"repeat\" matches 2 headings (lines 1, 3); add a level (\"## repeat\") or a longer title. Nothing was written.\n"
+  },
+  "a160e7ee3eaa098abf5a57f7a206830a2217e2271239aa307d1a82d226648e0e": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"missing\" in the file\n"
+  },
+  "2c7725be94ff047795591e810e91d712091bb08def22369382e1d1a12a8327bc": {
+    "status": 0,
+    "stdout": "# Repeat\na\n## Repeat\nb\n## Other\n",
+    "stderr": ""
+  },
+  "bee4f9194d75581626d3fd46746cf41a80036e00470155b7dec0da2168b334a8": {
+    "status": 0,
+    "stdout": "## Repeat\nb\n",
+    "stderr": ""
+  },
+  "1cb2a6d73c49058a563e8521d06bf486751a45f02238a1ac64dbd4cc7453bfd3": {
+    "status": 0,
+    "stdout": "headings\t\n",
+    "stderr": ""
+  },
+  "1ef55eca9e8e06aa186b69efaf7ce088d20288a19528d2c7141c3764082a02f2": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t0\n",
+    "stderr": ""
+  },
+  "8aada777c770a7a48c7025f2da0d221124dac8228af13c87fc162e831e2fdf80": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t0\n",
+    "stderr": ""
+  },
+  "1cba4f77556c2a1ff75e7a2a4d0805aecd7b72df3cde97ab3cb7bb287bf7c0fc": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"Allowed\" in the file\n"
+  },
+  "cd40f89bc3052bd85c37210d5350bba8afe371a7e5c17ea917e957dc61a20b00": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"Tabbed\" in the file\n"
+  },
+  "ff80310097e486b4d18bcf6a67ac9d089ac0b2db41eb9648ec0cc7fd07f73d66": {
+    "status": 0,
+    "stdout": "headings\t\n",
+    "stderr": ""
+  },
+  "a1f600c24aef4625694398cb6c79ece3acf64dc79da26443047dc896f95a1ac6": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t0\n",
+    "stderr": ""
+  },
+  "f2ab9800b2858e782355501c04294471a0c7bfa22cac7072109f3fbd4ae15e2a": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t0\n",
+    "stderr": ""
+  },
+  "2d3c3c6ec179bfcd64e3e5e91d6db6edff3cc83c326de341cd6f7d48e114682c": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"Allowed\" in the file\n"
+  },
+  "ab174a475185230facfc5175d04555ca655f63897d1ceb438904c41e39b5b6c3": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"Tabbed\" in the file\n"
+  },
+  "79ff107ab61948724bed7db33510720721f085f0fe5a981efeeebef1fb1835f1": {
+    "status": 0,
+    "stdout": "headings\t1\n2\t1\t1\t\n",
+    "stderr": ""
+  },
+  "9df59c28228310506b0860656b7986cb23c3a7088813c6f6ed58ae1b0d1b4dfc": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t0\nempty\t1\nplaceholder\t0\nnot_found\t0\nEMPTY\t1-1\t\n",
+    "stderr": ""
+  },
+  "fbc2b569219c269b44a54f4fd3bdc1fbbf58dc95c7a0ba2c5f27af67758cd91f": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t0\n",
+    "stderr": ""
+  },
+  "f9bf957a7b8cc71c97d65bf65e129d98013d6f7c70d7814de56038f2f122d0a9": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"Allowed\" in the file\n"
+  },
+  "0f21339945e339155e4cd957b4acaa0ad9a5a5f2bc14d19258eeecda60bd7124": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"Tabbed\" in the file\n"
+  },
+  "470c7e5e8261d3b2a1c67b78a16315f58d0e973c78f81e3d41980695c08fb11b": {
+    "status": 0,
+    "stdout": "headings\t2\n2\t1\t5\tAllowed\n2\t6\t7\tTabbed\n",
+    "stderr": ""
+  },
+  "2ca1298a5e64b7a3d3eecdfac1a6db66c64de73a900289cc1de14f766369cdba": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-5\tAllowed\nCOMPLETE\t6-7\tTabbed\n",
+    "stderr": ""
+  },
+  "46c502039114e13b252babf1d14d89b85d98074e52a61edf71adb866de376fe5": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t0\n",
+    "stderr": ""
+  },
+  "6a29a55487af4a6e01066ee64550bdcae8757bed0f88fa3485978cb6b8f8d95f": {
+    "status": 0,
+    "stdout": "text\n    ## Indented\n####### Seven\n##not heading\n",
+    "stderr": ""
+  },
+  "1b08f661b5f24ae0f93bdfc5ad24b059262463af1d0cbf8463b9a45a7d960cc9": {
+    "status": 0,
+    "stdout": "##\tTabbed\nlast\n",
+    "stderr": ""
+  },
+  "770f78389f2b1585c3d544de3c63f31fd1c10b2b0615d8476fa4e0250f376615": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t2\t25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "be157b2bcb536c7f918bd4f5204d07c1fc447190a2fcb5ac82a650059533d927": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nCOMPLETE\t2-25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "a436253b5b094c974ee460f7823ba5a56e084bc4e9fcdf1f5000b75f4c6b9ff0": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "6b064494c6b98c458c561f0b06aa90d9a7aabe464ef80988ff265ac6fb0aea57": {
+    "status": 0,
+    "stdout": "## Unclosed `<!--\n##\tTabbed\t###\n<!--\n~~~~\n## __Section__\n``` <!-- ignored\n<!--\n***\n_TODO original\n## Unclosed `<!--\nTODO original\ntext\n    ## Indented\n [TBD]\n***\n## Span ``x ` <!-- y``\n##\tTabbed\t###\n```js\n### Child\n`<!--` literal\nTODO original\n## Span ``x ` <!-- y``\n````\n<!--\n",
+    "stderr": ""
+  },
+  "a227a662c33037d6bf7ec153151bda7137b91545e3025192f2f79623483cba6f": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t4\t25\t01. **Section**\n",
+    "stderr": ""
+  },
+  "80c1537dee4e0a6b6bb5a14b364d68d97a3d92d87b65c7cc5cc753263f108082": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t4-25\t01. **Section**\n",
+    "stderr": ""
+  },
+  "4997eb76c61af955614ec621bb954937af604eb895ed59dda553cdc850498885": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t4-25\t01. **Section**\nCOMPLETE\t4-25\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "6894515087f70e1dfcb5f8c4cce621917b5b20728897474a977731e00a5445b5": {
+    "status": 0,
+    "stdout": "***\nTODO original\n## 01. **Section** ###\n``` <!-- ignored\n---\n``` <!-- ignored\n<!-- closed -->\n_TODO original\n~~~\n`` unmatched ` <!-- comment\n [TBD]\n## __Section__\nTODO original\n_TODO original\n## 01. **Section** ###\n## Span ``x ` <!-- y``\n___\n## Unclosed `<!--\n`<!--` literal\n##\tTabbed\t###\n## SECTION\n## 01. **Section** ###\n``` <!-- ignored\n## 2) save_slot\n",
+    "stderr": ""
+  },
+  "5d4c1dc15767195c53b29b6069bebe9c38594361f152497986cc1b92ea5271e2": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t2\t17\tSECTION\n2\t18\t25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "b87dc92502a19db7f7dd8eaa1104ba1a7a3675ea5977276ca3a7b515f64899d8": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t1\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t2-17\tSECTION\nPLACEHOLDER\t18-25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "9fd817af6a1d1f7de27d57408ab748f21176c357f5864babea1e6c7f5c83b632": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t2-17\tSECTION\nCOMPLETE\t2-17\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "601ca9e6f94c1fe93fde0a639aa9cc6e1762aaf72317fe72fd525afdc43808f1": {
+    "status": 0,
+    "stdout": "## SECTION\n```js\n [TBD]\nTODO original\n## Unclosed `<!--\n`<!--` literal\n***\n    ## Indented\n# Tail\n### Child\n~~~~\n`` unmatched ` <!-- comment\n~~~~\n\n [TBD]\n````\n## 2) save_slot\n[To be designed]\nprefix <!-- hidden --> suffix\n    ## Indented\n<!--\n`<!--` literal\n\nTODO original\n",
+    "stderr": ""
+  },
+  "4310637ff23a6f57c5bdd8bfb29a2f191c3cac8c18164e977a5cf65363899d6e": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t2\t2\tSECTION\n2\t3\t25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "4e8956f69eff0ddea219bd29dbbf6aa3f09c650e85248ae12af56471c02935e4": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t0\nempty\t1\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t2-2\tSECTION\nPLACEHOLDER\t3-25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "7a9f3b177b21a210c962003a3825b10f2ef352d0e94c4920b067c928e0e2343c": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t2\nplaceholder\t0\nnot_found\t1\nEMPTY\t2-2\tSECTION\nEMPTY\t2-2\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "7b3b51f60c8126d82fbf15be1bb430d771dfd457653aa8d09965d5e08922d8f9": {
+    "status": 0,
+    "stdout": "## SECTION\n##\tTabbed\t###\n_TODO original\n    ## Indented\n~~~~\n    ## Indented\n`<!--` literal\n<!--\n[To be designed]\n`<!--` literal\n___\n### Child\n## SECTION\n##\tTabbed\t###\n`<!--` literal\n##\tTabbed\t###\n [TBD]\n## ÉTAT\n## __Section__\ntext\n### Child\n# Tail\ntext\n[To be designed]\n",
+    "stderr": ""
+  },
+  "78209843a476bef464f0083452870a1531dac49f13c9f197eb0f9bdc8fade5ab": {
+    "status": 0,
+    "stdout": "headings\t6\n1\t1\t25\tRoot\n2\t4\t10\tUnclosed `<!--\n2\t11\t16\tÉTAT\n2\t17\t19\tSpan ``x ` <!-- y``\n2\t20\t25\t01. **Section**\n3\t23\t25\tChild\n",
+    "stderr": ""
+  },
+  "f6943479c8683e41a5f7995e5f7882a24efdd1d37301c031f334d78b5dfddefe": {
+    "status": 0,
+    "stdout": "sections\t6\ncomplete\t2\nempty\t0\nplaceholder\t4\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t4-10\tUnclosed `<!--\nPLACEHOLDER\t11-16\tÉTAT\nPLACEHOLDER\t17-19\tSpan ``x ` <!-- y``\nPLACEHOLDER\t20-25\t01. **Section**\nCOMPLETE\t23-25\tChild\n",
+    "stderr": ""
+  },
+  "396c7a1b6197a14007cce60343b4a69fed7ed3017c5e49dbdb7ec51bb0a6b511": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t1\nPLACEHOLDER\t20-25\t01. **Section**\nPLACEHOLDER\t20-25\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "d4d0b11c7ecba7762ef8eee302cfa797e8cfde268bb44ff04d14ac851222b605": {
+    "status": 0,
+    "stdout": " [TBD]\nTODO original\n## Unclosed `<!--\n````\n[To be designed]\n````\nprefix <!-- hidden --> suffix\n`<!--` literal\nprefix <!-- hidden --> suffix\n## ÉTAT\nTODO original\n***\ntext\n    ## Indented\n<!-- closed -->\n## Span ``x ` <!-- y``\ntext\n_TODO original\n## 01. **Section** ###\n [TBD]\n***\n### Child\n~~~\n_TODO original\n",
+    "stderr": ""
+  },
+  "b4d57b49adf29a0dfb29a091c3d21a8a400256a4e31ec1e50964e144eb13984d": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "ad85ca57d9953261dccb5dbeefd02c747a1263dddd079d2034772c1e3e33d45d": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "79a486526485bb49a886d1a890b08ee72f4484681007f06b55927ae2fe90d71e": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "51415248fff188137fba6cc6d5cd3fd9f664a8a75289805dea53c6a7e68eac42": {
+    "status": 0,
+    "stdout": "***\n<!-- closed -->\n***\n___\n```js\n<!-- closed -->\n___\n_TODO original\n_TODO original\n***\n```js\n## Span ``x ` <!-- y``\n## ÉTAT\n```js\n````\n`` unmatched ` <!-- comment\n## 2) save_slot\n````\n## 01. **Section** ###\n~~~\n``` <!-- ignored\n## Unclosed `<!--\n## 01. **Section** ###\n---\n",
+    "stderr": ""
+  },
+  "3de99d09ead395f8e607fee4e0b2cf2e3e4219a6b54a3fb5cfd87ed206a412f8": {
+    "status": 0,
+    "stdout": "headings\t6\n1\t1\t19\tRoot\n2\t2\t16\t01. **Section**\n2\t17\t17\t__Section__\n2\t18\t19\tUnclosed `<!--\n1\t20\t25\tTail\n2\t22\t25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "355f88cd74de96da0e75076ca0025b07c7fc7978730cbdc4f5d1b9bf67920e05": {
+    "status": 0,
+    "stdout": "sections\t6\ncomplete\t4\nempty\t2\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-19\tRoot\nCOMPLETE\t2-16\t01. **Section**\nEMPTY\t17-17\t__Section__\nEMPTY\t18-19\tUnclosed `<!--\nCOMPLETE\t20-25\tTail\nCOMPLETE\t22-25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "5527b293690800c1f0128813c3a0e012e739b10e04190ef87adbcf1986d59c62": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t2\nempty\t2\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t2-16\t01. **Section**\nEMPTY\t17-17\t__Section__\nCOMPLETE\t2-16\t01. **Section**\nEMPTY\t17-17\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "81f3f392cfc54666750d1b05eef5c6236ad04136307f3db2d50766acac39c97e": {
+    "status": 0,
+    "stdout": "## 01. **Section** ###\n~~~~\nTODO original\nTODO original\n```js\ntext\n[To be designed]\n## 2) save_slot\n***\n## __Section__\n-->\n~~~~\n-->\nprefix <!-- hidden --> suffix\n***\n## __Section__\n## Unclosed `<!--\n-->\n",
+    "stderr": ""
+  },
+  "f04ca1cc3dd0ce21b61663d6b9a81cd2981f16ef2fa543d018936f723a66f125": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "2b98060c1461b3ce19f7c884444e698d73912552109edbbd1d37f38ac054bbbe": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "70eb1175e8dde427ff2c9c2a250652a8006ffb6c49fed318fcace4b3ee8750a1": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "9b058ab5d7244ddcb5c3e710db634944f91142797a5aa5b361942cd757d6b405": {
+    "status": 0,
+    "stdout": "<!--\n##\tTabbed\t###\n<!-- closed -->\n<!--\n***\n## Unclosed `<!--\n```js\n## ÉTAT\nTODO original\n## 2) save_slot\n~~~\n<!-- closed -->\n-->\n    ## Indented\n___\n<!-- closed -->\n## Unclosed `<!--\n___\n___\n~~~~\n`<!--` literal\n\n\n## 01. **Section** ###\n",
+    "stderr": ""
+  },
+  "684807974d1089f6445bc467b188bf2f335aa900e4b698cc658db717d440d9a0": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t2\t25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "78383d2b2743e18fbb6865dbf5824e063640733744fae8cd6bfc2afc333417b8": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nCOMPLETE\t2-25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "ea3c569a88a3c46c006b34f5e73a6d4266cf0edaaa43331163495d3ba70076b0": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "c1b20304b11f1347408bdba9b7ae810d0cb00dbed73ec5385a02a0ebeeb0e3ab": {
+    "status": 0,
+    "stdout": "## Unclosed `<!--\n\n## 01. **Section** ###\n## 01. **Section** ###\n````\n## SECTION\ntext\n````\n``` <!-- ignored\n# Tail\n___\n___\nTODO original\n## Unclosed `<!--\n~~~\n~~~\n~~~~\n##\tTabbed\t###\n-->\n``` <!-- ignored\n## ÉTAT\n    ## Indented\n## Unclosed `<!--\n<!-- closed -->\n",
+    "stderr": ""
+  },
+  "9dac652378bced42a0670f0b4fd7943e55d62f3aa411d016d5f58cf4cc86b01f": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t2\t2\t2) save_slot\n2\t3\t25\t__Section__\n",
+    "stderr": ""
+  },
+  "c90f31b3239eb3991d7463b1e2bbbf683cacf22bcaafc84de1f6a5b26d7f04d3": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t0\nempty\t1\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t2-2\t2) save_slot\nPLACEHOLDER\t3-25\t__Section__\n",
+    "stderr": ""
+  },
+  "e50cd1e6664219a2e759ace31548d401115ed5f64cc26096a96779b9189dac6e": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t1\nPLACEHOLDER\t3-25\t__Section__\nPLACEHOLDER\t3-25\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "c06d12fe9103dd6fe5da577cc0c096ad8c6dbd3e89009f7be473b0cd277018c1": {
+    "status": 0,
+    "stdout": "## 2) save_slot\n## __Section__\n_TODO original\nprefix <!-- hidden --> suffix\n~~~~\n# Tail\n___\n`` unmatched ` <!-- comment\n<!--\n## Span ``x ` <!-- y``\n`` unmatched ` <!-- comment\n-->\n````\n## 2) save_slot\n## __Section__\n\n## Span ``x ` <!-- y``\n##\tTabbed\t###\n~~~~\n [TBD]\n [TBD]\n\n``` <!-- ignored\n~~~~\n",
+    "stderr": ""
+  },
+  "bd78e364ea916fd5fc8bb3290ec9467f5e46627055d0530348edc6386c72c64e": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t10\t25\tSECTION\n",
+    "stderr": ""
+  },
+  "3ff10bb04ca05174b1673f5b28d0772c3d59aa3387fcd54a69dcd92958ae7adb": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t10-25\tSECTION\n",
+    "stderr": ""
+  },
+  "b9ac53fef2e7bf4e8466f8d855b06a59ec85862c2d733e7498329d2cac377bcc": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t10-25\tSECTION\nCOMPLETE\t10-25\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "9b0cb7db44dbbc42ab3adadf831a2bc5fda06f626a8aeb8e58f5596fb716014b": {
+    "status": 0,
+    "stdout": "```js\n## Unclosed `<!--\n````\n[To be designed]\ntext\n___\n\n    ## Indented\n## SECTION\n```js\nprefix <!-- hidden --> suffix\n## SECTION\n-->\n`` unmatched ` <!-- comment\n## ÉTAT\n[To be designed]\n## SECTION\n [TBD]\n`<!--` literal\n`<!--` literal\n---\n<!--\n~~~\n-->\n",
+    "stderr": ""
+  },
+  "360233adfedd56a03659fb6b678da5ee076576311053c25ca67a2c603e8d4c72": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "e7a7c23245ef347d09d490e5cc909c7d874d83ff10e123f9b8a3a67a201ac928": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "f84868577e6f8174f06e27e2e49a1c655009f9ac05a582074990e60dbf0768a5": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "603a6e3cd80f5db1bf4264cf999f71ecd959af1c2b8ea7924f696d79d6b647e8": {
+    "status": 0,
+    "stdout": "`` unmatched ` <!-- comment\n    ## Indented\n````\n### Child\n### Child\n## Span ``x ` <!-- y``\n## 2) save_slot\n`<!--` literal\ntext\n~~~\n`` unmatched ` <!-- comment\n---\n---\n# Tail\nTODO original\n# Tail\n [TBD]\n\n````\n___\n [TBD]\n````\n# Tail\n## SECTION\n",
+    "stderr": ""
+  },
+  "b35b8a2ac0487714a0c5b89b7a773b82aeb995acd46050a438a8ebfcd05517ca": {
+    "status": 0,
+    "stdout": "headings\t4\n1\t1\t4\tRoot\n2\t2\t3\tÉTAT\n2\t4\t4\tSpan ``x ` <!-- y``\n1\t5\t25\tTail\n",
+    "stderr": ""
+  },
+  "e30936d86234bd53284fbbc62b4658d29b63b6c14ae755cb2c6672ee68b46c73": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t0\nempty\t3\nplaceholder\t1\nnot_found\t0\nEMPTY\t1-4\tRoot\nEMPTY\t2-3\tÉTAT\nEMPTY\t4-4\tSpan ``x ` <!-- y``\nPLACEHOLDER\t5-25\tTail\n",
+    "stderr": ""
+  },
+  "240bf9bf586373cf390a0a73f4fd17c12ab750d509fb23fecbb22e84dc39c64d": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "21d9d902af329cd4583a9589c30f657958e51d17390622e5e9e7a5365198f88c": {
+    "status": 0,
+    "stdout": "## ÉTAT\n\n## Span ``x ` <!-- y``\n",
+    "stderr": ""
+  },
+  "23ca8c36854941bf062b630142048c02465982f01664da2398434617773a2635": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t2\t25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "7b3a949efe590b06e85b728bf93a10defbc648623b14681ae94328bfb42f8a27": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nPLACEHOLDER\t2-25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "44b3dd4129ef31249e296ea8c3395b3eb05219ed9fc5757ca4fcc7c7187b8a09": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "7835c7382ec234ca0f84341a7b1663c4c4abf40c47be8858bfeb2fe60aa3efb5": {
+    "status": 0,
+    "stdout": "## 2) save_slot\n~~~\n## Unclosed `<!--\n<!-- closed -->\ntext\n~~~~\n`` unmatched ` <!-- comment\n [TBD]\n## SECTION\n_TODO original\n## 01. **Section** ###\n`` unmatched ` <!-- comment\n## Unclosed `<!--\nTODO original\n# Tail\n`<!--` literal\n___\n    ## Indented\n***\n## Unclosed `<!--\n---\nTODO original\n## 01. **Section** ###\n~~~~\n",
+    "stderr": ""
+  },
+  "baf3318807c6e56c0a312c727b27d31866c0814c0fcbe93af7837ba85d44b0a6": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t3\t10\tUnclosed `<!--\n2\t11\t25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "9cf42121aea21967d46f3d19efb5e8a7af7871db44f521e0e4cbde34dea52512": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t1\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nPLACEHOLDER\t3-10\tUnclosed `<!--\nCOMPLETE\t11-25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "339549e1421136d06ff86351af3859d01a7e2e30181708ad68ff238a78e632e6": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "667e4fb371d2c102bb055793b787dfbf45ca29b017107acf46c6d8991afd9228": {
+    "status": 0,
+    "stdout": "[To be designed]\n## Unclosed `<!--\n_TODO original\n### Child\nTODO original\n_TODO original\nTODO original\n<!--\n<!-- closed -->\n## 2) save_slot\n`<!--` literal\n``` <!-- ignored\nprefix <!-- hidden --> suffix\nTODO original\n___\n# Tail\n## SECTION\n### Child\n\n## ÉTAT\n\n<!--\n    ## Indented\n___\n",
+    "stderr": ""
+  },
+  "ab1c204382a2f2c62ab5969fdfc71b80757d9382b14dd52824b3195e1093fbc2": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t24\tRoot\n2\t2\t24\tTabbed ###\n",
+    "stderr": ""
+  },
+  "48b57b23ddba6888c7dc46a14b7b39bf5e372ae62c742395f270f996ea7cedf9": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-24\tRoot\nCOMPLETE\t2-24\tTabbed ###\n",
+    "stderr": ""
+  },
+  "96e0e6e050d1ae2dbda896d0a5f2cde31f694cbfa83feb3305a0ff10a820f005": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "7cd2a29afe223522d27316ea21ac9e7911b6fecaa954cea791d9620f47a1eca9": {
+    "status": 0,
+    "stdout": "##\tTabbed\t###\n``` <!-- ignored\n~~~\n## Span ``x ` <!-- y``\n_TODO original\n___\n`` unmatched ` <!-- comment\n## 01. **Section** ###\n`<!--` literal\nprefix <!-- hidden --> suffix\n`` unmatched ` <!-- comment\n\n_TODO original\n### Child\n## ÉTAT\n`` unmatched ` <!-- comment\n# Tail\n## ÉTAT\nTODO original\n`` unmatched ` <!-- comment\n~~~~\n~~~~\n---\n",
+    "stderr": ""
+  },
+  "f189cec87fcbc3769fc1928af5f769365bdbe55d05f7bc0960048ecca1ced03b": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t2\t19\t01. **Section**\n2\t20\t25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "23a8f1f714134136278b66a7405753c91278eefb9d744515be2417135e02a97a": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t1\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nPLACEHOLDER\t2-19\t01. **Section**\nCOMPLETE\t20-25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "0e21099b210f88109b34db86e86ce3b8d093c655c62743d39ff2e2effc9d771a": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t1\nPLACEHOLDER\t2-19\t01. **Section**\nPLACEHOLDER\t2-19\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "9035092fb75590175bae821bc558e8a9fba94992b90d0dc939491fdb825d57a5": {
+    "status": 0,
+    "stdout": "## 01. **Section** ###\n<!--\n## Unclosed `<!--\n___\n<!-- closed -->\nTODO original\n```js\n-->\n~~~~\nprefix <!-- hidden --> suffix\n``` <!-- ignored\n    ## Indented\n~~~\n``` <!-- ignored\n~~~~\n-->\n<!--\n````\n##\tTabbed\t###\n<!--\n## Unclosed `<!--\n## 01. **Section** ###\n~~~~\n_TODO original\n",
+    "stderr": ""
+  },
+  "54df5de8b9a53f8b0d2300a5042083c85fb3f5b6adb1e72ff13b3c4856d4c04b": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "fb4fd21c85c6539757f6601ddbbc87b74aa1ffa84aacfa4a20355d5119cab952": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "26f062dda09e13c6d1514aaf2b9b9181d24e98964de13a98e9e644113318bc51": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "00e9b0a4c4f3bfd76b7b4a3b9724e7cb03ed8d4a8b7381b48e2bd97a96b3bee8": {
+    "status": 0,
+    "stdout": "<!--\n## SECTION\n***\n<!-- closed -->\n```js\n~~~\n---\n`` unmatched ` <!-- comment\n# Tail\n## Span ``x ` <!-- y``\n```js\n    ## Indented\n_TODO original\n`` unmatched ` <!-- comment\n~~~\n___\n~~~\n## 2) save_slot\n````\n````\n\n## SECTION\nTODO original\n```js\n",
+    "stderr": ""
+  },
+  "48a4276acf50918d8fe29af420be147a0de6dccb94c563d0cced8927d25a4965": {
+    "status": 0,
+    "stdout": "headings\t4\n1\t1\t4\tRoot\n1\t5\t25\tTail\n2\t7\t8\tTabbed ###\n2\t9\t25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "8586534a81dbdcef01fdf6428dc55924d2caee1ea4d089bdf4e024da0aefc6e5": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t3\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-4\tRoot\nCOMPLETE\t5-25\tTail\nCOMPLETE\t7-8\tTabbed ###\nCOMPLETE\t9-25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "282b5bf7dcd6f9050820195379966c2e85436bc1eb3f8c1e35adbcb7fd90d3d7": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "bd46c13a0ad8dbb06a5a2a948f2fba4f34a71be2a83050f4d5f9f64190514e8b": {
+    "status": 0,
+    "stdout": "    ## Indented\nTODO original\n\n",
+    "stderr": ""
+  },
+  "7458d83f4246c653e9c5e9e115315815d3b7ee2d61ad2a6ad95e9d3ea9e05fea": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t2\tRoot\n1\t3\t25\tTail\n2\t5\t25\t01. **Section**\n",
+    "stderr": ""
+  },
+  "796ba1ac4b40c32fb9e06abe4d9963b65eab98c623b22a00b3b23b409ff0ea43": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t1\nempty\t1\nplaceholder\t1\nnot_found\t0\nEMPTY\t1-2\tRoot\nPLACEHOLDER\t3-25\tTail\nCOMPLETE\t5-25\t01. **Section**\n",
+    "stderr": ""
+  },
+  "f0ca36114e7a373e7212aaaa1c9eb1ffa44baf761ec2f9ee3b043d87f6ba5924": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t5-25\t01. **Section**\nCOMPLETE\t5-25\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "41ae4a42beea7932b5d3c9264a35ca822d4de1d3f8b806264fe15ba7aecf1bed": {
+    "status": 0,
+    "stdout": "<!-- closed -->\n",
+    "stderr": ""
+  },
+  "2173cf6791f3a910ec06617f5e14c21a1ebf0916a8e13faa4145ef8acc8bcd22": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "862debe0c114768537e95cfb8a9c09a25c77260e2a3e01dc69c61a0c4dbde45c": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t0\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "874af6995532c902da09cf689dc6f338e8c06675e7d131df6d55566d3e14f7ba": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "38bbc798ccdbcb612006283d043cfb0f39aad8bf947635df9ed0af74a28c94b8": {
+    "status": 0,
+    "stdout": "_TODO original\n~~~\n___\n## 2) save_slot\n````\n## Span ``x ` <!-- y``\n~~~\n-->\n`` unmatched ` <!-- comment\n```js\n***\n~~~~\n~~~~\nTODO original\n## ÉTAT\n## 2) save_slot\n## ÉTAT\n[To be designed]\n## Unclosed `<!--\n## Unclosed `<!--\n[To be designed]\n##\tTabbed\t###\n [TBD]\n## SECTION\n",
+    "stderr": ""
+  },
+  "d4388c693f4cb00c0620efbd5d88f246397282ec3ba5cb0e1c5a4f748e8dc64e": {
+    "status": 0,
+    "stdout": "headings\t7\n1\t1\t25\tRoot\n3\t10\t10\tChild\n2\t11\t12\t01. **Section**\n2\t13\t13\t__Section__\n2\t14\t18\tUnclosed `<!--\n2\t19\t19\tSECTION\n2\t20\t25\tÉTAT\n",
+    "stderr": ""
+  },
+  "ff60c4e80a1a0feaaa0ead710f0120c2c61581e87300af98c8880201fe76c66a": {
+    "status": 0,
+    "stdout": "sections\t7\ncomplete\t2\nempty\t3\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t10-10\tChild\nCOMPLETE\t11-12\t01. **Section**\nEMPTY\t13-13\t__Section__\nCOMPLETE\t14-18\tUnclosed `<!--\nEMPTY\t19-19\tSECTION\nPLACEHOLDER\t20-25\tÉTAT\n",
+    "stderr": ""
+  },
+  "7914bf49e840c3788f91cd27f0a60a8cda3ceee8b811129b2e154c6d00b8d419": {
+    "status": 0,
+    "stdout": "sections\t6\ncomplete\t2\nempty\t4\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t11-12\t01. **Section**\nEMPTY\t13-13\t__Section__\nEMPTY\t19-19\tSECTION\nCOMPLETE\t11-12\t01. **Section**\nEMPTY\t13-13\t__Section__\nEMPTY\t19-19\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "3f4fb5a5e9383ed82f1e90e3e1c8828979b0fdf6d9f91e061e213d6f8dbcdda8": {
+    "status": 0,
+    "stdout": "``` <!-- ignored\n`` unmatched ` <!-- comment\n## Span ``x ` <!-- y``\n### Child\n [TBD]\n [TBD]\n~~~\n````\n### Child\n## 01. **Section** ###\n    ## Indented\n## __Section__\n## Unclosed `<!--\n-->\n`` unmatched ` <!-- comment\n-->\n___\n## SECTION\n## ÉTAT\n[To be designed]\n<!--\n## ÉTAT\n [TBD]\n## __Section__\n",
+    "stderr": ""
+  },
+  "51551259c045e5fb5a7ea1d2193db2127f47ce1e483f854b66aecda8133417f6": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t20\t25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "2cf40b723be0c7cccf6bdd49574febf776ade133f2c80b74dcc3299b3f2b4d6f": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t1\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nEMPTY\t20-25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "8dcc02043a29d10dcdba5cb4384adab9a16d7463c5edbf99b5ec9771de629e1c": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "18f20a51bfb0bb80462b2781b3cd1dc803bc06e609b492a5cd87c4f421fa81b0": {
+    "status": 0,
+    "stdout": "~~~\nTODO original\n<!-- closed -->\n`<!--` literal\n\n***\n<!--\n [TBD]\n~~~\ntext\n`` unmatched ` <!-- comment\n<!--\n [TBD]\ntext\n\n    ## Indented\n## Unclosed `<!--\n-->\n## Unclosed `<!--\n [TBD]\n## Span ``x ` <!-- y``\n[To be designed]\n##\tTabbed\t###\n# Tail\n",
+    "stderr": ""
+  },
+  "9cb00c335a4afdb3b007ecce26a9df6a7a910dd83ff854461417d622467d5b44": {
+    "status": 0,
+    "stdout": "headings\t6\n1\t1\t25\tRoot\n2\t2\t2\tSpan ``x ` <!-- y``\n2\t3\t3\tSECTION\n2\t4\t4\tSpan ``x ` <!-- y``\n2\t5\t8\tSECTION\n2\t9\t25\tÉTAT\n",
+    "stderr": ""
+  },
+  "49a086b661649905ecbd665ed331d875f9c97ba5fbeb7ba89f2872b90cec9b13": {
+    "status": 0,
+    "stdout": "sections\t6\ncomplete\t3\nempty\t3\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nEMPTY\t2-2\tSpan ``x ` <!-- y``\nEMPTY\t3-3\tSECTION\nEMPTY\t4-4\tSpan ``x ` <!-- y``\nCOMPLETE\t5-8\tSECTION\nCOMPLETE\t9-25\tÉTAT\n",
+    "stderr": ""
+  },
+  "f8d22b4fec93e7984e5a570721b502b4dff5105eaeacd3e86679214315c703e5": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t2\nempty\t2\nplaceholder\t0\nnot_found\t1\nEMPTY\t3-3\tSECTION\nCOMPLETE\t5-8\tSECTION\nEMPTY\t3-3\tSECTION\nCOMPLETE\t5-8\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "bc85a6cc95defd6fc61bd34d19e57b35b76414848a3b8869a9db3fe00e598c39": {
+    "status": 0,
+    "stdout": "## Span ``x ` <!-- y``\n## SECTION\n## Span ``x ` <!-- y``\n## SECTION\n    ## Indented\nprefix <!-- hidden --> suffix\n\n## ÉTAT\n~~~\n##\tTabbed\t###\n```js\n<!-- closed -->\n---\n## Unclosed `<!--\n## Span ``x ` <!-- y``\n-->\ntext\n-->\n##\tTabbed\t###\nTODO original\n```js\n## 2) save_slot\n<!-- closed -->\n``` <!-- ignored\n",
+    "stderr": ""
+  },
+  "40dc87479acac2d07f93ab261c0ac4f438654d56b41ab1de79b50a758cc0885a": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t8\t25\tSECTION\n",
+    "stderr": ""
+  },
+  "b89e86496274bf0fa10206921f35ed75d851488019d5b3e1c4a2557fefbfb633": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t8-25\tSECTION\n",
+    "stderr": ""
+  },
+  "f76e3af3cd761fb0eb1fc1b598ec7abb2211ff9106533feafddf5e019eadbed9": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t8-25\tSECTION\nCOMPLETE\t8-25\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "b2428ab5376988ae7542829ed415ce6027736979ed4ce0efee92c487a89a3b4c": {
+    "status": 0,
+    "stdout": "---\nprefix <!-- hidden --> suffix\n-->\n___\nTODO original\nprefix <!-- hidden --> suffix\n## SECTION\ntext\n```js\n-->\n    ## Indented\n\n<!-- closed -->\n````\n<!--\n``` <!-- ignored\n``` <!-- ignored\n-->\n```js\n### Child\n [TBD]\n## Unclosed `<!--\n```js\n## 2) save_slot\n",
+    "stderr": ""
+  },
+  "a1ba6784156d8b42455ee90095145361b8bb18746f896521a6907c8bfc59e240": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t3\t25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "200f4e99b78ffbbffda8271502a4d681e46320c480caedae1d91891c9c2b35b1": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nPLACEHOLDER\t3-25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "34d6e7ca2521731b5bee88fdb21b67b1aa7ff57e67e02579c7db49e2bb4d599d": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "36ec33ae232c1d273e9a37172ab0ffef73ac3f1e248468d6bed5dc949c2ab433": {
+    "status": 0,
+    "stdout": "`<!--` literal\n##\tTabbed\t###\n~~~\n***\n\n---\n##\tTabbed\t###\n---\n## SECTION\ntext\n<!-- closed -->\n# Tail\n[To be designed]\n`<!--` literal\n## Unclosed `<!--\n````\n~~~\n_TODO original\n<!-- closed -->\nprefix <!-- hidden --> suffix\n<!-- closed -->\n___\n[To be designed]\n`<!--` literal\n",
+    "stderr": ""
+  },
+  "b7edbf3926b0acf9dd79e76b5873946281d43d6808713be2cb541cfefd1bf233": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t2\t2\t01. **Section**\n2\t3\t25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "6d7c1a4af3028bf982507838d354c3acff0afbf8c3148987f0e1fc509e87f9fe": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t0\nempty\t1\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t2-2\t01. **Section**\nPLACEHOLDER\t3-25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "f488442b6bfbb992aa32bcd5ae7382c050d1cd5e1a6b1f401f9c362bed4425c9": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t2\nplaceholder\t0\nnot_found\t1\nEMPTY\t2-2\t01. **Section**\nEMPTY\t2-2\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "bdcb96f5e48dc5531318172dc90a7aa186515b7e8f34ca96893dbced55d2e7c2": {
+    "status": 0,
+    "stdout": "## 01. **Section** ###\n## 2) save_slot\n---\n_TODO original\ntext\n~~~\n<!--\n [TBD]\n_TODO original\n`` unmatched ` <!-- comment\n## 2) save_slot\nTODO original\n## ÉTAT\n```js\n[To be designed]\n## ÉTAT\n [TBD]\n## Span ``x ` <!-- y``\n## 2) save_slot\n## Unclosed `<!--\n***\nprefix <!-- hidden --> suffix\n```js\n## 01. **Section** ###\n",
+    "stderr": ""
+  },
+  "01a476e4cab12f22379f83b714d1a43d8cf04a76b72ef664660619292f0130e5": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t2\t2\t01. **Section**\n2\t3\t25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "bd32fcc3ce84fd493eb9bd2aef9fecb4869bfad8cf11e305dcd261433b4cf230": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t2\nempty\t1\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nEMPTY\t2-2\t01. **Section**\nCOMPLETE\t3-25\tTabbed ###\n",
+    "stderr": ""
+  },
+  "4284f4e4847a8a90206ce7f69683c4a110001cf8adda5b52b31a82fb81c91b5c": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t2\nplaceholder\t0\nnot_found\t1\nEMPTY\t2-2\t01. **Section**\nEMPTY\t2-2\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "9c74b74c1f781eb0048a25eee9bf41174aeb67d7da604f3815abe910a7ae0cc5": {
+    "status": 0,
+    "stdout": "## 01. **Section** ###\n##\tTabbed\t###\n```js\n---\n## ÉTAT\n<!--\n## Span ``x ` <!-- y``\n---\n [TBD]\n## 2) save_slot\n## ÉTAT\nTODO original\n## Unclosed `<!--\n## 01. **Section** ###\n## Span ``x ` <!-- y``\n***\n## __Section__\n___\n##\tTabbed\t###\n## 2) save_slot\n##\tTabbed\t###\n***\n***\n`<!--` literal\n",
+    "stderr": ""
+  },
+  "afd340172134d37d9ff9a70e53440ccf82810cd1f29b1c129ed0df03dbbbec07": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t1\tRoot\n1\t2\t25\tTail\n",
+    "stderr": ""
+  },
+  "449e0398540708eeb387999f1405a07d04d61afa1aebb70bfe6e38d6ec67dda1": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t1\nplaceholder\t1\nnot_found\t0\nEMPTY\t1-1\tRoot\nPLACEHOLDER\t2-25\tTail\n",
+    "stderr": ""
+  },
+  "6e36fa08ce028c8f2bc4ed300e73dd22a5afc7d1de4ce0e23fe88cfd35bb2112": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "b74bd4b23b5e2938ddae5eed3a52f21bfa80d17e3d385e13b2114b7516eaa1dc": {
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "a77717c8bc296e7a7616ecc340971ccdb4408f144e6c5dadf58dff0c59351f2e": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "73ca5cef073fd5c5a7a48bbe243c88121a5e394f9ad232283de31a7ea0603078": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "452727056d1074fb4ec983e95dd39ae4ef069ae84e37be5c4f3c9f3680cd9427": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "1c74889e64f2ef2622f645e3c03c9c607df59c49126e2fe96e7d547979202a22": {
+    "status": 0,
+    "stdout": "````\n##\tTabbed\t###\n```js\n## 01. **Section** ###\n## 2) save_slot\n [TBD]\n```js\ntext\n_TODO original\n``` <!-- ignored\n## 01. **Section** ###\nTODO original\n## ÉTAT\n## Unclosed `<!--\ntext\n##\tTabbed\t###\n## 2) save_slot\n# Tail\ntext\n [TBD]\n[To be designed]\n`<!--` literal\n[To be designed]\n___\n",
+    "stderr": ""
+  },
+  "9dc4df4878fbab198891a1f9237b10cf7ee938886e5770db1c98c9b2f2895b42": {
+    "status": 0,
+    "stdout": "headings\t4\n1\t1\t25\tRoot\n2\t12\t20\tUnclosed `<!--\n2\t21\t22\tSpan ``x ` <!-- y``\n2\t23\t25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "814c020f268cb099c79519872c00d3d94f501226cece777a0a05f62d06d215f6": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t0\nempty\t2\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nPLACEHOLDER\t12-20\tUnclosed `<!--\nEMPTY\t21-22\tSpan ``x ` <!-- y``\nEMPTY\t23-25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "bcf78ba97f009d9567adca12459aeb7cb9e657452dcbd8cac6aaeb2fc3ed61ec": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "90bad9ce984728459e4669771f783693dbd0cfbffef4de41e71556edf0ab9991": {
+    "status": 0,
+    "stdout": "\n<!--\n\n\n# Tail\n_TODO original\n## Span ``x ` <!-- y``\n## ÉTAT\n***\n<!-- closed -->\n## Unclosed `<!--\n    ## Indented\n`` unmatched ` <!-- comment\n## 2) save_slot\n### Child\n_TODO original\n### Child\n##\tTabbed\t###\n-->\n## Span ``x ` <!-- y``\n***\n## Unclosed `<!--\n`<!--` literal\n## Span ``x ` <!-- y``\n",
+    "stderr": ""
+  },
+  "beae4aff7468e0ea5302b0f5333e6eee96a2c5d1844b9ec342a2b09a951e6f3a": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t1\tRoot\n1\t2\t25\tTail\n",
+    "stderr": ""
+  },
+  "3920fec67819f4e537c011a5ef4b964f035f12d25b7ecd46ddb09fe03ee17062": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t1\nplaceholder\t0\nnot_found\t0\nEMPTY\t1-1\tRoot\nCOMPLETE\t2-25\tTail\n",
+    "stderr": ""
+  },
+  "e9154adaab1582b132f53bf2b9437248bd4dddae27abb33d0f8cd694b399ec99": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "e50a7ec618f3fb29b4034432336e8c93aef2506ae4c1110fc123d95d054af4bc": {
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "ae39228e432644bd6dcebbe1b8bc310bc23cc3775d8b8e4d0363c8a2cf83dc4b": {
+    "status": 0,
+    "stdout": "headings\t7\n1\t1\t2\tRoot\n2\t2\t2\tSECTION\n1\t3\t25\tTail\n2\t6\t7\t2) save_slot\n3\t7\t7\tChild\n2\t8\t8\tÉTAT\n2\t9\t25\t__Section__\n",
+    "stderr": ""
+  },
+  "cab20aa3ed625decd2026d5bdfb98524f50e74c006191b48e5117371e5d2c993": {
+    "status": 0,
+    "stdout": "sections\t7\ncomplete\t2\nempty\t5\nplaceholder\t0\nnot_found\t0\nEMPTY\t1-2\tRoot\nEMPTY\t2-2\tSECTION\nCOMPLETE\t3-25\tTail\nEMPTY\t6-7\t2) save_slot\nEMPTY\t7-7\tChild\nEMPTY\t8-8\tÉTAT\nCOMPLETE\t9-25\t__Section__\n",
+    "stderr": ""
+  },
+  "845c61d3735ce152623d1d3b1153926aed0972eba8a53ca660d85bfb699faed8": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t2\nempty\t2\nplaceholder\t0\nnot_found\t1\nEMPTY\t2-2\tSECTION\nCOMPLETE\t9-25\t__Section__\nEMPTY\t2-2\tSECTION\nCOMPLETE\t9-25\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "3e0b3054222251309cc543c0ee1ffa3fdf9e8e69805e62f8c54bec687814877f": {
+    "status": 0,
+    "stdout": "## SECTION\n",
+    "stderr": ""
+  },
+  "b4f5be2a3425222994384ddacc276545fca00f291116e7c470f44f9f2c979d67": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t10\tRoot\n1\t11\t25\tTail\n",
+    "stderr": ""
+  },
+  "f033aa6542c0ebd82f36de1ed76910b9889510ea0d91988bdb091416c9cc14c4": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-10\tRoot\nPLACEHOLDER\t11-25\tTail\n",
+    "stderr": ""
+  },
+  "0d89ec35868ee874929a5d8cb3dae667af8ac648689076b3a6120eb11acbfd78": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "338bade7d44f1df773a10a236dd756a826372f3cd283286e02b5ca61c7766161": {
+    "status": 0,
+    "stdout": "[To be designed]\n [TBD]\ntext\nprefix <!-- hidden --> suffix\ntext\n\n___\n-->\n___\n",
+    "stderr": ""
+  },
+  "a44cb8ce46aadb6cd4a06366c7a8d3141b6a56c763fa4a86b6582649d971ce47": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t8\t25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "371352752a5373ec2b9358df34c3117a0175c4985d7f61c7ffebfe151fc46d37": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t8-25\tUnclosed `<!--\n",
+    "stderr": ""
+  },
+  "4fa7cc66e65e6a8757e6188e52e3482a8a2a2ba86f5ce209f5fa439e5f1317a2": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "15f7c366b84afc7e47fab2b852d71ec62bc279d699dd097455bf42625a1c4155": {
+    "status": 0,
+    "stdout": " [TBD]\n<!--\n***\n-->\n<!--\nprefix <!-- hidden --> suffix\n## Unclosed `<!--\n````\ntext\n~~~\n[To be designed]\n<!--\n`<!--` literal\n [TBD]\n_TODO original\n_TODO original\n``` <!-- ignored\n`` unmatched ` <!-- comment\n##\tTabbed\t###\n```js\n````\n`<!--` literal\nprefix <!-- hidden --> suffix\n<!--\n",
+    "stderr": ""
+  },
+  "3c5a896f649acdb0297da8b98573ae3394523b5a957b4d3eb8f3b9669db36193": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "a81015ff3dbd18d40a59cbe5fa5881d5e9f4418b717ed82d82211e68969c8017": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "0b21714de2953640d7ea6c624fb9b037c896864b393353f602aa9c0678f9c331": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "e4d1ccb4feb2db40630504dcce342a7e3c0a2f3d686c0c00bf3bea62a555f5f2": {
+    "status": 0,
+    "stdout": "    ## Indented\n___\n````\n---\n_TODO original\n## ÉTAT\n```js\n```js\n## 2) save_slot\n## Unclosed `<!--\n##\tTabbed\t###\n<!--\n [TBD]\n## 01. **Section** ###\n~~~\n```js\n***\n`` unmatched ` <!-- comment\n## 2) save_slot\ntext\n## __Section__\n`` unmatched ` <!-- comment\n<!-- closed -->\n## Unclosed `<!--\n",
+    "stderr": ""
+  },
+  "50b0d5b900599b73f3f1ba8e41cdb8c42717e277a0edd28c1e0d7327b680d2ba": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t3\t4\t__Section__\n2\t5\t25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "ee275238e1eb5db25a1ef9d5f46ff9d495f512f4934d3a770c993c71824f720a": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t1\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nPLACEHOLDER\t3-4\t__Section__\nCOMPLETE\t5-25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "104e474da363bcc6b864c75ddae9d371a3cae163add141bfe9a77497e9ed0d69": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t1\nPLACEHOLDER\t3-4\t__Section__\nPLACEHOLDER\t3-4\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "5657f0948d16478ed698e13239b8eb2bc3a2a86f3c27fbc9f9c4998f4a50f884": {
+    "status": 0,
+    "stdout": " [TBD]\n## __Section__\n_TODO original\n## 2) save_slot\n~~~~\n### Child\n### Child\n## 01. **Section** ###\n-->\n## Unclosed `<!--\ntext\n## ÉTAT\n`` unmatched ` <!-- comment\n## Span ``x ` <!-- y``\n``` <!-- ignored\n___\n# Tail\n### Child\nprefix <!-- hidden --> suffix\n-->\nTODO original\n``` <!-- ignored\n~~~\n~~~~\n",
+    "stderr": ""
+  },
+  "d7c11d0f9fe3892b97f5c6d0c6c584d2d4298577f09631f5f99307ee6e1a2299": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "6d5ced8ac0a866a10a9523a246d059c253bcd420a40d5228f4bcec34f673830a": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t1\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "915a467b4d15179ea90cef3cfeeab1a11c0bc6f14fe31cebc60a4aa465c629e4": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "49d645e46358712ae1691d45d83c83613d61a2962f2361d7122cab4f5b34da59": {
+    "status": 0,
+    "stdout": "___\n`` unmatched ` <!-- comment\n\n## SECTION\n# Tail\n<!--\n##\tTabbed\t###\n### Child\n## 2) save_slot\n<!-- closed -->\n~~~~\n[To be designed]\n## 2) save_slot\n`` unmatched ` <!-- comment\n~~~~\n<!--\n~~~\n<!--\n<!--\n [TBD]\n## __Section__\n## ÉTAT\n<!-- closed -->\nTODO original\n",
+    "stderr": ""
+  },
+  "7666a385a5c2a8ce2e4903de0e5d54153114c206a842d8491ac43395e8b017ad": {
+    "status": 0,
+    "stdout": "headings\t4\n1\t1\t25\tRoot\n2\t2\t2\tÉTAT\n2\t3\t3\t2) save_slot\n2\t4\t25\t__Section__\n",
+    "stderr": ""
+  },
+  "c3a1203fed09db6db0ef8a50612db90c66950858d9d1d408351b03ed6872fd31": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t2\nempty\t2\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nEMPTY\t2-2\tÉTAT\nEMPTY\t3-3\t2) save_slot\nCOMPLETE\t4-25\t__Section__\n",
+    "stderr": ""
+  },
+  "51b536be76c49336cc44a18d4065bffdb38b18288ab7ff1a13c4358ce40625b7": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t4-25\t__Section__\nCOMPLETE\t4-25\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "72f3e1fc07119496a58fd6282e01bd8d3f23c87acb404108daa625fe8f2ffca8": {
+    "status": 0,
+    "stdout": "## ÉTAT\n## 2) save_slot\n## __Section__\n    ## Indented\n`` unmatched ` <!-- comment\n## ÉTAT\n<!--\n```js\n## 2) save_slot\n## 2) save_slot\n``` <!-- ignored\n## Unclosed `<!--\n## Span ``x ` <!-- y``\nprefix <!-- hidden --> suffix\n<!--\n<!-- closed -->\n~~~\n# Tail\n<!--\n## __Section__\n***\n---\n## __Section__\n`<!--` literal\n",
+    "stderr": ""
+  },
+  "ba0727c3c9695328240f59789b8f7ad6a58ecb9f3133646dfd5ac7a10dd798b0": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t23\tRoot\n1\t24\t25\tTail\n",
+    "stderr": ""
+  },
+  "c1f0482c85aebca68e1c8f45e5a27cbbf7e9ce6fca25e25853cd11507cccdc07": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t1\nempty\t1\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-23\tRoot\nEMPTY\t24-25\tTail\n",
+    "stderr": ""
+  },
+  "18d0a1d92e9e43384321691dd7b3eaf7122593b6fea7815ac4357dfe8708aaca": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "d6484c2cd4787fd1f917b6aaf2dd1c136e5b7fd89fbd8dfc42cec04d2c61bc2e": {
+    "status": 0,
+    "stdout": "``` <!-- ignored\n~~~\n---\nTODO original\n~~~~\n-->\n```js\n<!-- closed -->\n`` unmatched ` <!-- comment\n [TBD]\n## 2) save_slot\nprefix <!-- hidden --> suffix\n---\n-->\n## Unclosed `<!--\n# Tail\n---\n```js\n## SECTION\n## __Section__\n````\n    ## Indented\n",
+    "stderr": ""
+  },
+  "eef04435914db7089ebf446ce78da0b4873eb11b2df82c944cbfd8fd1552bdf7": {
+    "status": 0,
+    "stdout": "headings\t6\n1\t1\t25\tRoot\n2\t4\t5\tSpan ``x ` <!-- y``\n2\t6\t9\t01. **Section**\n3\t7\t9\tChild\n2\t10\t13\tUnclosed `<!--\n2\t14\t25\tÉTAT\n",
+    "stderr": ""
+  },
+  "5223d4d7a7df91bbde6cb3b5d19a097d8dfc3f66d2dad067387d17db07f14cd9": {
+    "status": 0,
+    "stdout": "sections\t6\ncomplete\t3\nempty\t2\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t4-5\tSpan ``x ` <!-- y``\nCOMPLETE\t6-9\t01. **Section**\nCOMPLETE\t7-9\tChild\nEMPTY\t10-13\tUnclosed `<!--\nCOMPLETE\t14-25\tÉTAT\n",
+    "stderr": ""
+  },
+  "9c2bc97c75a27e68f99c21d01f5906c03c9f6da1d31a2caf33a6c09f2e596a94": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t6-9\t01. **Section**\nCOMPLETE\t6-9\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "961153b458623eea75bc95e51c131e80eff532e75c81d05906d7d79b2f9d125e": {
+    "status": 0,
+    "stdout": "prefix <!-- hidden --> suffix\n_TODO original\n## Span ``x ` <!-- y``\n<!-- closed -->\n## 01. **Section** ###\n### Child\n````\n````\n## Unclosed `<!--\n<!--\n## Unclosed `<!--\n<!-- closed -->\n## ÉTAT\n~~~\n## Span ``x ` <!-- y``\n## __Section__\n```js\n`` unmatched ` <!-- comment\n---\n# Tail\n<!--\n### Child\n [TBD]\n## SECTION\n",
+    "stderr": ""
+  },
+  "93b816a8b79b3eee6512396a343a1befed222f986c8a3566e1c592b4bea785fe": {
+    "status": 0,
+    "stdout": "headings\t5\n1\t1\t25\tRoot\n3\t4\t6\tChild\n2\t7\t12\tUnclosed `<!--\n2\t13\t15\t2) save_slot\n2\t16\t25\t01. **Section**\n",
+    "stderr": ""
+  },
+  "3ee52fb139861069efdab84fcc67fde28e08d2dcb8cabf6ac4ed436cdc5910b0": {
+    "status": 0,
+    "stdout": "sections\t5\ncomplete\t2\nempty\t0\nplaceholder\t3\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nCOMPLETE\t4-6\tChild\nPLACEHOLDER\t7-12\tUnclosed `<!--\nCOMPLETE\t13-15\t2) save_slot\nPLACEHOLDER\t16-25\t01. **Section**\n",
+    "stderr": ""
+  },
+  "b8f36672e0171d1734ca83274ea567bf97f3524a73f8c527e93d8b3447c9b98a": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t0\nplaceholder\t2\nnot_found\t1\nPLACEHOLDER\t16-25\t01. **Section**\nPLACEHOLDER\t16-25\t01. **Section**\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "46ea8d095ddeffaebe83adb152481fd59ba06cc4171beac26a2ae8a7698df01f": {
+    "status": 0,
+    "stdout": " [TBD]\n[To be designed]\n### Child\nprefix <!-- hidden --> suffix\ntext\n## Unclosed `<!--\n\n_TODO original\n_TODO original\n## Unclosed `<!--\nprefix <!-- hidden --> suffix\n## 2) save_slot\n---\n-->\n## 01. **Section** ###\n[To be designed]\nprefix <!-- hidden --> suffix\n``` <!-- ignored\n## Span ``x ` <!-- y``\n# Tail\n## Unclosed `<!--\n## Unclosed `<!--\n`<!--` literal\n~~~\n",
+    "stderr": ""
+  },
+  "2aa117b7695cbae5abf2d83b6556a9bb76168cc73ad4411d8e9e1fc2b0f119a7": {
+    "status": 0,
+    "stdout": "headings\t4\n1\t1\t25\tRoot\n2\t4\t4\tTabbed ###\n2\t5\t6\t2) save_slot\n2\t7\t25\t__Section__\n",
+    "stderr": ""
+  },
+  "1f3ce5fed035b1c39d364d21a936b06eb0ee57c498aa43d80891d2235f54abbd": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t1\nempty\t1\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t4-4\tTabbed ###\nPLACEHOLDER\t5-6\t2) save_slot\nCOMPLETE\t7-25\t__Section__\n",
+    "stderr": ""
+  },
+  "f3d6615f61d70a5e03cd9bdccd4eb48287653f39a853fc89e39e0858bac2bab8": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t7-25\t__Section__\nCOMPLETE\t7-25\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "3b7f0841c9449961c9679c2fce4becb122781622ea449c23395a9455aa1a4096": {
+    "status": 0,
+    "stdout": "<!-- closed -->\n___\n##\tTabbed\t###\n## 2) save_slot\nTODO original\n## __Section__\n````\n`<!--` literal\n***\n## Unclosed `<!--\n## ÉTAT\n`` unmatched ` <!-- comment\n`` unmatched ` <!-- comment\n`` unmatched ` <!-- comment\n~~~\n\n### Child\n### Child\n## ÉTAT\n## 01. **Section** ###\n***\n`` unmatched ` <!-- comment\n## Span ``x ` <!-- y``\n## 2) save_slot\n",
+    "stderr": ""
+  },
+  "533828ce8cc226ee243023cb467319b92023eac671aa724e008e8598bd35c7ab": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t25\tRoot\n2\t3\t4\t__Section__\n2\t5\t25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "1d5e694e74068de7ef2dfe818a18e57f4d850e720e1cd43a39e61293013aab8e": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t0\nempty\t1\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\nEMPTY\t3-4\t__Section__\nPLACEHOLDER\t5-25\t2) save_slot\n",
+    "stderr": ""
+  },
+  "7b747f4a969edc772137266ab99772d7e492de920f4608c55a2b510439932d81": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t0\nempty\t2\nplaceholder\t0\nnot_found\t1\nEMPTY\t3-4\t__Section__\nEMPTY\t3-4\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "2b81421b0dd944cd607249ebb176eb7911e6c464ac5a58b9e4e6a197a848ff7f": {
+    "status": 0,
+    "stdout": "text\n## __Section__\n___\n## 2) save_slot\nTODO original\n-->\nTODO original\n`` unmatched ` <!-- comment\n***\n<!--\n## 01. **Section** ###\n[To be designed]\n# Tail\n## Span ``x ` <!-- y``\n___\n### Child\n# Tail\ntext\n##\tTabbed\t###\n<!-- closed -->\n-->\n---\n<!--\n~~~\n",
+    "stderr": ""
+  },
+  "76f3c1a5061a76aa923d34b555ee2c5aff1e54eead1799a53a7ff6e2aaa5a23f": {
+    "status": 0,
+    "stdout": "headings\t1\n1\t1\t25\tRoot\n",
+    "stderr": ""
+  },
+  "69f28406f7e4f281cf887fa7a6db1675c35eda2de5ab706935b49da07681761b": {
+    "status": 0,
+    "stdout": "sections\t1\ncomplete\t0\nempty\t0\nplaceholder\t1\nnot_found\t0\nPLACEHOLDER\t1-25\tRoot\n",
+    "stderr": ""
+  },
+  "ed99c2b1570497666744599643a472648f400e247d7eb9c7345db966326b9c1b": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "7ab75a6879729b7e2997dd586ad18c7265187fb44ea4e2560f9dab0c53ec151b": {
+    "status": 0,
+    "stdout": "`` unmatched ` <!-- comment\n`<!--` literal\n### Child\n***\n`` unmatched ` <!-- comment\n## 01. **Section** ###\n---\n<!-- closed -->\n_TODO original\n~~~~\n## ÉTAT\nprefix <!-- hidden --> suffix\n## Unclosed `<!--\n## SECTION\n```js\n## __Section__\n## __Section__\n## Span ``x ` <!-- y``\n<!-- closed -->\n``` <!-- ignored\n\n## ÉTAT\n~~~\n_TODO original\n",
+    "stderr": ""
+  },
+  "705f390a0d650eacd67dede50b42d275b1b0b93f2cb684907e83b66ae374f6f4": {
+    "status": 0,
+    "stdout": "headings\t12\n1\t1\t18\tRoot\n2\t3\t3\tSpan ``x ` <!-- y``\n2\t4\t4\tSpan ``x ` <!-- y``\n2\t5\t7\t2) save_slot\n2\t8\t12\t__Section__\n2\t13\t14\t__Section__\n2\t15\t15\tÉTAT\n2\t16\t17\tSpan ``x ` <!-- y``\n2\t18\t18\tÉTAT\n1\t19\t23\tTail\n2\t21\t23\t2) save_slot\n1\t24\t25\tTail\n",
+    "stderr": ""
+  },
+  "fc2994e10973f6e87933c55d989bdaa85082c8434f28e423bb763f7595d7ea5f": {
+    "status": 0,
+    "stdout": "sections\t12\ncomplete\t5\nempty\t5\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-18\tRoot\nEMPTY\t3-3\tSpan ``x ` <!-- y``\nEMPTY\t4-4\tSpan ``x ` <!-- y``\nCOMPLETE\t5-7\t2) save_slot\nCOMPLETE\t8-12\t__Section__\nPLACEHOLDER\t13-14\t__Section__\nEMPTY\t15-15\tÉTAT\nEMPTY\t16-17\tSpan ``x ` <!-- y``\nEMPTY\t18-18\tÉTAT\nCOMPLETE\t19-23\tTail\nCOMPLETE\t21-23\t2) save_slot\nCOMPLETE\t24-25\tTail\n",
+    "stderr": ""
+  },
+  "3920908ea0726583700850992bbed676dd87a68a370095e4c5c21c941ece2dae": {
+    "status": 0,
+    "stdout": "sections\t4\ncomplete\t2\nempty\t0\nplaceholder\t2\nnot_found\t1\nCOMPLETE\t8-12\t__Section__\nPLACEHOLDER\t13-14\t__Section__\nCOMPLETE\t8-12\t__Section__\nPLACEHOLDER\t13-14\t__Section__\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "fa3017825c96222db6177fa4b0b9d82a0766f62de167b4e03d637d6e317b65b7": {
+    "status": 0,
+    "stdout": "[To be designed]\n## Span ``x ` <!-- y``\n## Span ``x ` <!-- y``\n## 2) save_slot\n`<!--` literal\n-->\n## __Section__\ntext\n`` unmatched ` <!-- comment\n`` unmatched ` <!-- comment\n<!-- closed -->\n## __Section__\n [TBD]\n## ÉTAT\n## Span ``x ` <!-- y``\n___\n## ÉTAT\n",
+    "stderr": ""
+  },
+  "eccec90abf11f50e527ec6569187a74e8f652ae23ab34cc4157ac322fb9fa234": {
+    "status": 0,
+    "stdout": "headings\t2\n1\t1\t25\tRoot\n2\t5\t25\tSECTION\n",
+    "stderr": ""
+  },
+  "d5d9eb5df7548625a7d56a628284fa5458231a5896b82dda444e43c9cd10d524": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t0\nCOMPLETE\t1-25\tRoot\nCOMPLETE\t5-25\tSECTION\n",
+    "stderr": ""
+  },
+  "7873cbaf67382edec4e99fbd678c1347fb2e65d0ea0cb258687b8f1be0cd5cb2": {
+    "status": 0,
+    "stdout": "sections\t2\ncomplete\t2\nempty\t0\nplaceholder\t0\nnot_found\t1\nCOMPLETE\t5-25\tSECTION\nCOMPLETE\t5-25\tSECTION\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "595f67ebc46ecfda4e10c4645461e1b9ed050e3e3399dc6c592ba7404dcd0cdc": {
+    "status": 0,
+    "stdout": "***\n<!-- closed -->\n___\n## SECTION\n`` unmatched ` <!-- comment\n## 2) save_slot\n``` <!-- ignored\n<!-- closed -->\n## SECTION\n### Child\n### Child\nprefix <!-- hidden --> suffix\n-->\nTODO original\nprefix <!-- hidden --> suffix\n# Tail\n~~~~\n`` unmatched ` <!-- comment\n<!--\n___\n_TODO original\n## Span ``x ` <!-- y``\n---\n [TBD]\n",
+    "stderr": ""
+  },
+  "c5ad4624b1096b15b72c73ff2394f59d62c4f1225f122c19275371355e20b7cd": {
+    "status": 0,
+    "stdout": "headings\t3\n1\t1\t5\tRoot\n1\t6\t25\tTail\n2\t14\t25\tÉTAT\n",
+    "stderr": ""
+  },
+  "5e3807d12cc97ebd3e6236ca8d359053818d55065925255376a90d985de28e83": {
+    "status": 0,
+    "stdout": "sections\t3\ncomplete\t1\nempty\t0\nplaceholder\t2\nnot_found\t0\nPLACEHOLDER\t1-5\tRoot\nPLACEHOLDER\t6-25\tTail\nCOMPLETE\t14-25\tÉTAT\n",
+    "stderr": ""
+  },
+  "c35440faeba3252b2101824fa0057d30cc843575d96817831b67217bb7e4127b": {
+    "status": 0,
+    "stdout": "sections\t0\ncomplete\t0\nempty\t0\nplaceholder\t0\nnot_found\t3\nNOT_FOUND\t-\tsection\nNOT_FOUND\t-\t## Section\nNOT_FOUND\t-\tmissing\n",
+    "stderr": ""
+  },
+  "90e6dcd8b4c0111aab54bd1b377ab031c0537c9a4713f8b558ae3b34300c41e4": {
+    "status": 0,
+    "stdout": "___\n[To be designed]\n`<!--` literal\n___\n",
+    "stderr": ""
+  }
+}

@@ -1,13 +1,13 @@
 import { readdir, stat } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { readText, safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { readRegistry, registryPaths, type RegistryName, type RegistryEntry, type RegistryDiagnostic } from './registry-reader.js';
 
 const names = Object.keys(registryPaths) as RegistryName[];
 const trPattern = 'TR-[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]+';
 const validSlug = (text = '') => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text);
-function usage(message: string): never { throw new StudioError('INVALID_ARGUMENT', message, 2); }
+function usage(message: string): never { throw new ForgeError('INVALID_ARGUMENT', message, 2); }
 function registryName(value?: string): RegistryName {
   if (!names.includes(value as RegistryName)) usage(`Unknown registry: ${value}`);
   return value as RegistryName;
@@ -30,7 +30,7 @@ async function files(root: string, directory: string, recursive = false): Promis
   const result: string[] = [];
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
     const path = `${directory}/${entry.name}`;
-    if (entry.isSymbolicLink()) throw new StudioError('UNSAFE_PATH', `Registry input cannot be a symbolic link: ${path}`, 4);
+    if (entry.isSymbolicLink()) throw new ForgeError('UNSAFE_PATH', `Registry input cannot be a symbolic link: ${path}`, 4);
     if (entry.isFile()) result.push(path);
     else if (recursive && entry.isDirectory()) result.push(...await files(root, path, true));
   }
@@ -41,7 +41,7 @@ async function citations(root: string) {
   const refs: { registry: RegistryName; name: string; how: string; path: string; line: number }[] = [];
   for (const path of paths) {
     const text = await readText(await safePath(root, path));
-    if (text === null) throw new StudioError('ASSESSMENT_INCOMPLETE', `Story disappeared: ${path}`, 3);
+    if (text === null) throw new ForgeError('ASSESSMENT_INCOMPLETE', `Story disappeared: ${path}`, 3);
     for (const [index, line] of text.split(/\r?\n/).entries()) for (const match of line.matchAll(new RegExp(`(?<![A-Za-z0-9-])${trPattern}(?![A-Za-z0-9])`, 'g'))) refs.push({ registry: 'tr', name: match[0], how: 'cited', path, line: index + 1 });
   }
   return { paths, refs };
@@ -143,7 +143,7 @@ export async function registryCommand(root: string, args: string[], cwd = proces
         try { await stat(await safePath(root, ref.path)); }
         catch (error) {
           const code = (error as NodeJS.ErrnoException).code;
-          if (code !== 'ENOENT' && !(error instanceof StudioError && error.code === 'UNSAFE_PATH')) throw error;
+          if (code !== 'ENOENT' && !(error instanceof ForgeError && error.code === 'UNSAFE_PATH')) throw error;
           diagnostics.push({ code: code === 'ENOENT' ? 'PATH_MISSING' : 'PATH_UNSAFE', registry: entry.registry, name: entry.name, path: ref.path, line: ref.line, field: ref.how, message: code === 'ENOENT' ? 'Referenced file or directory is absent.' : 'Reference escapes the project or uses a symbolic link.' });
         }
       }

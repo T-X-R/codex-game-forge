@@ -23,18 +23,18 @@ export async function exercisePackedHooks(project, launcher, command) {
   assert.equal(doctor.hooks.execution, 'not_assessed');
   assert.equal(doctor.hooks.events.length, 7);
   assert.equal(doctor.instructionDiagnostics.loadVerified, false);
-  assert.ok(doctor.instructionDiagnostics.sources.some(source => source.path === '.agents/skills/game-studio-start/SKILL.md' && source.state === 'available'));
-  for (const subcommand of ['skill', 'agents', 'compat']) {
-    const data = command(launcher, 'instruction', subcommand, '--skill', 'game-studio-start', '--project', project).data;
+  assert.ok(doctor.instructionDiagnostics.sources.some(source => source.path === '.agents/skills/game-forge-start/SKILL.md' && source.state === 'available'));
+  for (const subcommand of ['skill', 'agents']) {
+    const data = command(launcher, 'instruction', subcommand, '--skill', 'game-forge-start', '--project', project).data;
     assert.equal(data.qualityAssessed, false);
     assert.equal(data.behaviorVerified, false);
     assert.ok(data.filesRead > 0);
-    assert.ok(data.readFiles.some(file => file.path === '.agents/skills/game-studio-start/SKILL.md'));
+    assert.ok(data.readFiles.some(file => file.path === '.agents/skills/game-forge-start/SKILL.md'));
   }
-  assert.throws(() => command(launcher, 'instruction', 'agents', '--skill', 'all', '--role', 'game-studio-qa-tester', '--project', project),
+  assert.throws(() => command(launcher, 'instruction', 'agents', '--skill', 'all', '--role', 'game-forge-qa-tester', '--project', project),
     error => error.status === 2 && JSON.parse(error.stdout).error.code === 'INVALID_ARGUMENT');
   const event = (hook_event_name, extra = {}) => JSON.parse(execFileSync(process.execPath,
-    [join(project, '.game-studio/hook.cjs'), hook_event_name], { cwd: project, encoding: 'utf8', timeout: 45000,
+    [join(project, '.game-forge/hook.cjs'), hook_event_name], { cwd: project, encoding: 'utf8', timeout: 45000,
       input: JSON.stringify({ hook_event_name, cwd: project, session_id: 'packed-fixture-session', ...extra }) }));
   const start = event('SessionStart', { source: 'startup' });
   assert.match(start.hookSpecificOutput.additionalContext, /Session Context/);
@@ -55,7 +55,7 @@ export async function exercisePackedHooks(project, launcher, command) {
     tool_response: 'Success. Updated the following files:\nA assets/data/hook-fixture.json\n' });
   assert.match(post.hookSpecificOutput.additionalContext, /FORMAT/);
   command(launcher, 'agent', 'expect', 'production/qa/hook-missing.md', '--session-id', 'packed-fixture-session', '--agent-id', 'fixture-child', '--project', project);
-  const child = { agent_id: 'fixture-child', agent_type: 'game-studio-qa-tester' };
+  const child = { agent_id: 'fixture-child', agent_type: 'game-forge-qa-tester' };
   event('SubagentStart', child);
   assert.match(event('SubagentStop', { ...child, stop_hook_active: false }).systemMessage, /missing|unfinished/i);
   const active = await readFile(join(project, 'production/session-state/active.md'));

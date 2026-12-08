@@ -1,7 +1,7 @@
 import { lstat, mkdir, open, readFile, readdir } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { parseConfig, readSettings } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { resolveEngineRow } from './engine.js';
 import { canonicalRoot, hash, safePath } from './files.js';
 import { resourcePath } from './resources.js';
@@ -21,17 +21,17 @@ async function info(path: string) {
 async function text(root: string, relative: string): Promise<string | null> {
   const path = await safePath(root, relative), stat = await info(path);
   if (!stat) return null;
-  if (!stat.isFile() || stat.size > 1024 * 1024) throw new StudioError('INVALID_INPUT', `Expected a regular file of at most 1 MiB: ${relative}`, 4);
+  if (!stat.isFile() || stat.size > 1024 * 1024) throw new ForgeError('INVALID_INPUT', `Expected a regular file of at most 1 MiB: ${relative}`, 4);
   return readFile(path, 'utf8');
 }
 function json(raw: string | null, path: string): Record<string, unknown> {
   if (raw === null) return {};
   try { const value: unknown = JSON.parse(raw); if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(); return value as Record<string, unknown>; }
-  catch { throw new StudioError('INVALID_INPUT', `Expected a JSON object: ${path}`); }
+  catch { throw new ForgeError('INVALID_INPUT', `Expected a JSON object: ${path}`); }
 }
 function record(value: unknown): Record<string, unknown> { return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}; }
 function safeName(value: string | undefined, name: string, prefix = false) {
-  if (value !== undefined && !(prefix ? /^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\.?$/ : /^[A-Za-z0-9_]+$/).test(value)) throw new StudioError('INVALID_ARGUMENT', `Invalid ${name}`);
+  if (value !== undefined && !(prefix ? /^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\.?$/ : /^[A-Za-z0-9_]+$/).test(value)) throw new ForgeError('INVALID_ARGUMENT', `Invalid ${name}`);
 }
 const quoted = (value: string) => JSON.stringify(value);
 const pending = (message: string) => `echo ${quoted(message)} >&2; exit 1`;
@@ -43,32 +43,31 @@ const browserStep = `      - name: Locate installed browser
             if candidate="$(command -v "$executable")" && [ -x "$candidate" ]; then browser="$candidate"; break; fi
           done
           if [ -z "$browser" ]; then echo "No installed Chromium-family browser; provision one explicitly" >&2; exit 1; fi
-          printf 'GAME_STUDIO_BROWSER=%s\\n' "$browser" >> "$GITHUB_ENV"
+          printf 'GAME_FORGE_BROWSER=%s\\n' "$browser" >> "$GITHUB_ENV"
 
 `;
 
 /** Fill missing test infrastructure only. No installer ownership, processes, network or quality verdict. */
 export async function scaffoldTests(rootInput: string, engineInput: string, options: TestScaffoldOptions = {}) {
   const engine = engines.find(x => x.toLowerCase() === engineInput.toLowerCase());
-  if (!engine || options.dryRun && options.list) throw new StudioError('INVALID_ARGUMENT', 'Choose godot|unity|unreal|web and at most one of --dry-run or --list');
-  if (engine !== 'Unreal' && [options.module, options.projectName, options.testPrefix].some(x => x !== undefined)) throw new StudioError('INVALID_ARGUMENT', 'Module, project name and test prefix apply only to Unreal');
+  if (!engine || options.dryRun && options.list) throw new ForgeError('INVALID_ARGUMENT', 'Choose godot|unity|unreal|web and at most one of --dry-run or --list');
+  if (engine !== 'Unreal' && [options.module, options.projectName, options.testPrefix].some(x => x !== undefined)) throw new ForgeError('INVALID_ARGUMENT', 'Module, project name and test prefix apply only to Unreal');
   safeName(options.module, 'module'); safeName(options.projectName, 'project name'); safeName(options.testPrefix, 'test prefix', true);
   const today = new Date(); const date = options.date ?? `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new StudioError('INVALID_ARGUMENT', 'Date must be YYYY-MM-DD');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new ForgeError('INVALID_ARGUMENT', 'Date must be YYYY-MM-DD');
   const project = await canonicalRoot(rootInput);
-  if (!(await info(project))?.isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Project root must be an existing directory');
+  if (!(await info(project))?.isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Project root must be an existing directory');
   const configText = await text(project, 'project.yaml');
   const config = configText === null ? null : parseConfig(configText, 'project.yaml');
   const configured = config?.getIn(['engine','name']);
   const normalizedPrimary = typeof configured==='string' && /^UE5$/i.test(configured) ? 'Unreal' : configured;
-  if (configured!==undefined && configured!==null && configured!=='' && !engines.includes(normalizedPrimary as string)) throw new StudioError('INVALID_CONFIG','Invalid project.yaml engine.name; resolve it explicitly rather than ignoring it');
+  if (configured!==undefined && configured!==null && configured!=='' && !engines.includes(normalizedPrimary as string)) throw new ForgeError('INVALID_CONFIG','Invalid project.yaml engine.name; resolve it explicitly rather than ignoring it');
   // Guard the existing settings reader's optional inputs before it reads them.
   await text(project,'project.local.yaml');
-  if (await text(project,'docs/technical-preferences.md')===null) await text(project,'.claude/docs/technical-preferences.md');
   for (const path of ['production/review-mode.txt','production/stage.txt']) await text(project,path);
   const effective = await readSettings(project,['engine.name','engine.version','engine.code_root','engine.test_root']);
   const settings = effective.settings;
-  if (settings['engine.name']!.value!==null && settings['engine.name']!.value!==engine) throw new StudioError('INVALID_CONFIG','Engine argument conflicts with effective engine.name');
+  if (settings['engine.name']!.value!==null && settings['engine.name']!.value!==engine) throw new ForgeError('INVALID_CONFIG','Engine argument conflicts with effective engine.name');
   const engineSelection = settings['engine.name']!.value===null ? {value:engine,source:'argument',projectValue:configured??null} : {...settings['engine.name']!,projectValue:configured??null};
   settings['engine.name'] = {value:engine,source:engineSelection.source};
   const rawVersion = settings['engine.version']!.value;
@@ -83,7 +82,7 @@ export async function scaffoldTests(rootInput: string, engineInput: string, opti
     const modules = Array.isArray(descriptor.Modules) ? descriptor.Modules.map(record).filter(x => typeof x.Name === 'string' && /^[A-Za-z0-9_]+$/.test(x.Name) && x.Type === 'Runtime').map(x => x.Name as string) : [];
     const configuredRoot = settings['engine.test_root']!.value;
     const rootModule = typeof configuredRoot === 'string' ? /^Source\/([A-Za-z0-9_]+)\/Private\//.exec(configuredRoot)?.[1] : undefined;
-    if (module && rootModule && module !== rootModule) throw new StudioError('INVALID_ARGUMENT','Module conflicts with engine.test_root');
+    if (module && rootModule && module !== rootModule) throw new ForgeError('INVALID_ARGUMENT','Module conflicts with engine.test_root');
     module ??= rootModule ?? (modules.length === 1 ? modules[0] : undefined);
     if (module && configuredRoot === null) settings['engine.test_root'] = { value:`Source/${module}/Private/Tests`,source:options.module ? '--module' : 'actual project module' };
     if (!prefix) {
@@ -104,13 +103,13 @@ export async function scaffoldTests(rootInput: string, engineInput: string, opti
   }
   const row = await resolveEngineRow(project, settings, {allowMissing:true}) as { test_root: {value:string | null;state:string;reason?:string} };
   let testRoot = row.test_root.value;
-  if (row.test_root.state === 'invalid') throw new StudioError('INVALID_CONFIG', row.test_root.reason ?? 'Invalid test root');
+  if (row.test_root.state === 'invalid') throw new ForgeError('INVALID_CONFIG', row.test_root.reason ?? 'Invalid test root');
   if (engine === 'Unreal' && row.test_root.state === 'not_assessed') testRoot = 'Source/<Module>/Private/Tests';
-  if (!testRoot) throw new StudioError('INVALID_CONFIG','Set engine.test_root before scaffolding');
-  if (testRoot !== 'Source/<Module>/Private/Tests' && !/^[A-Za-z0-9_ .\/-]+$/.test(testRoot)) throw new StudioError('INVALID_CONFIG','Test root contains unsupported documentation or shell characters');
-  if (testRoot === '.') throw new StudioError('INVALID_CONFIG','Choose a test subdirectory, not the whole project');
-  if (engine === 'Unity' && !/^(Assets|Packages)\/.+/.test(testRoot)) throw new StudioError('INVALID_CONFIG','Unity test root must be inside Assets or Packages');
-  if (engine === 'Unreal' && testRoot !== 'Source/<Module>/Private/Tests' && !/^Source\/[A-Za-z0-9_]+\/Private\/.+/.test(testRoot)) throw new StudioError('INVALID_CONFIG','Unreal test root must be inside an actual Source module Private directory');
+  if (!testRoot) throw new ForgeError('INVALID_CONFIG','Set engine.test_root before scaffolding');
+  if (testRoot !== 'Source/<Module>/Private/Tests' && !/^[A-Za-z0-9_ .\/-]+$/.test(testRoot)) throw new ForgeError('INVALID_CONFIG','Test root contains unsupported documentation or shell characters');
+  if (testRoot === '.') throw new ForgeError('INVALID_CONFIG','Choose a test subdirectory, not the whole project');
+  if (engine === 'Unity' && !/^(Assets|Packages)\/.+/.test(testRoot)) throw new ForgeError('INVALID_CONFIG','Unity test root must be inside Assets or Packages');
+  if (engine === 'Unreal' && testRoot !== 'Source/<Module>/Private/Tests' && !/^Source\/[A-Za-z0-9_]+\/Private\/.+/.test(testRoot)) throw new ForgeError('INVALID_CONFIG','Unreal test root must be inside an actual Source module Private directory');
   const files: Row[] = [], needs: Need[] = [];
   const need = (id:string, path:string, message:string) => { if (!needs.some(x=>x.id===id && x.path===path)) needs.push({id,path,message}); };
   const tokens: Record<string,string> = { ENGINE: version ? `${engine} ${version}` : `${engine} [version]`, DATE:date, MODULE:module??'<Module>', TESTROOT:testRoot,
@@ -132,7 +131,7 @@ export async function scaffoldTests(rootInput: string, engineInput: string, opti
     tokens.WEB_COMMANDS = ['build','test','smoke'].map(k=>commands?.[k]?.command ? `${commands[k]!.command} # ${k}: ${commands[k]!.source}` : `# ${k}: no resolved command; configure this first`).join('\n');
     const scripts = record(pkg.scripts);
     for (const key of ['test:unit','test:e2e']) if (typeof scripts[key]==='string' && pm && pm!=='?') tokens.WEB_COMMANDS += `\n${pm} run ${key}`;
-    tokens.WEB_RUNTIME = playwright ? 'Playwright uses GAME_STUDIO_BROWSER when explicitly set, otherwise its installed Chromium. Resolve an actual executable before running browser tests; missing browsers are not a pass. Provisioning a browser is a separate authorized action. The generated config does not start a server or select a URL: preserve the project test fixtures and their actual build/URL contract.' : 'Preserve the actual runner and its configuration. Browser coverage remains a separate requirement; choose and configure it with the owner instead of silently replacing the existing test runner.';
+    tokens.WEB_RUNTIME = playwright ? 'Playwright uses GAME_FORGE_BROWSER when explicitly set, otherwise its installed Chromium. Resolve an actual executable before running browser tests; missing browsers are not a pass. Provisioning a browser is a separate authorized action. The generated config does not start a server or select a URL: preserve the project test fixtures and their actual build/URL contract.' : 'Preserve the actual runner and its configuration. Browser coverage remains a separate requirement; choose and configure it with the owner instead of silently replacing the existing test runner.';
     if (typeof scripts['build:single']==='string') tokens.WEB_RUNTIME += '\nThe project declares build:single. When its actual fixtures target dist-single/index.html and window.game, run that build before those browser tests; do not infer this contract for other projects.';
     tokens.WEB_BUILD_STEP = commands?.build?.command ? `      - name: Build\n        run: ${quoted(commands.build.command)}\n\n` : '';
     tokens.WEB_BROWSER_STEP = playwright ? browserStep : '';
@@ -193,9 +192,9 @@ export async function scaffoldTests(rootInput: string, engineInput: string, opti
       if (target.skip) { files.push({path:target.path,state:'SKIPPED',reason:target.skip}); continue; }
       let content = '';
       if (target.template || target.canonical) {
-        const id = target.canonical ? 'studio/templates/web-growth/playwright.config.ts' : `studio/templates/test-scaffold/${target.template}`;
+        const id = target.canonical ? 'forge/templates/web-growth/playwright.config.ts' : `forge/templates/test-scaffold/${target.template}`;
         try { content = await readFile(await resourcePath(id),'utf8'); }
-        catch (error) { if (error instanceof StudioError && error.code==='RESOURCE_MISSING') { files.push({path:target.path,state:'SKIPPED',reason:error.message}); need('template_resource',target.path,`Restore the installed resource ${id}; do not invent its contents`); continue; } throw error; }
+        catch (error) { if (error instanceof ForgeError && error.code==='RESOURCE_MISSING') { files.push({path:target.path,state:'SKIPPED',reason:error.message}); need('template_resource',target.path,`Restore the installed resource ${id}; do not invent its contents`); continue; } throw error; }
         if (target.canonical) { if (testRoot!=='tests') content = content.replace("testDir: 'tests/integration'", `testDir: ${quoted(`${testRoot}/integration`)}`); }
         else content = content.replace(/@([A-Z_]+)@/g,(whole,key:string)=>tokens[key]??whole);
         if (target.template === 'godot-placeholder.txt') {

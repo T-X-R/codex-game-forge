@@ -3,7 +3,7 @@ import { constants } from 'node:fs';
 import { delimiter, dirname, join, resolve, relative, isAbsolute, sep } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { exists } from './project.js';
 import { resourcePath } from './resources.js';
@@ -37,7 +37,7 @@ export async function findHeadlessShell(): Promise<string | null> {
   return null;
 }
 
-export async function findBrowser(explicit = process.env.GAME_STUDIO_BROWSER): Promise<string> {
+export async function findBrowser(explicit = process.env.GAME_FORGE_BROWSER): Promise<string> {
   const names = (name: string) => process.platform === 'win32' && !name.toLowerCase().endsWith('.exe') ? [name, `${name}.exe`] : [name];
   const candidates = explicit ? /[/\\]/.test(explicit) ? [resolve(explicit)]
     : (process.env.PATH ?? '').split(delimiter).flatMap(path => names(explicit).map(name => join(path, name))) : [
@@ -48,7 +48,7 @@ export async function findBrowser(explicit = process.env.GAME_STUDIO_BROWSER): P
   ];
   for (const candidate of candidates) if (await executable(candidate)) return resolve(candidate);
   if (!explicit) { const shell = await findHeadlessShell(); if (shell) return shell; }
-  throw new StudioError('DEPENDENCY_MISSING', 'Configure --browser or GAME_STUDIO_BROWSER with an installed Chromium-family executable', 3);
+  throw new ForgeError('DEPENDENCY_MISSING', 'Configure --browser or GAME_FORGE_BROWSER with an installed Chromium-family executable', 3);
 }
 
 export function parseConsole(stderr: string) {
@@ -60,31 +60,31 @@ export function parseConsole(stderr: string) {
 
 export async function capturePrototype(project: string, folder: string, output: string,
   options: { browser?: string; log?: string; seed?: number; timeoutMs?: number; hookless?: boolean; dryRun?: boolean; stopSteps?: number; quietFromStep?: number; traceFromStep?: number; browserArgs?: string[]; bot?: 'end' | 'lose'; botSource?: string; press?: string; capSeconds?: number; audioSeconds?: number; profile?: string; size?: string; cold?: boolean; previous?: string } = {}) {
-  if (options.bot !== undefined && !['end', 'lose'].includes(options.bot) || options.bot && options.log !== undefined || options.botSource !== undefined && !options.bot) throw new StudioError('INVALID_ARGUMENT', 'Use either log or bot end/lose; botSource requires bot');
+  if (options.bot !== undefined && !['end', 'lose'].includes(options.bot) || options.bot && options.log !== undefined || options.botSource !== undefined && !options.bot) throw new ForgeError('INVALID_ARGUMENT', 'Use either log or bot end/lose; botSource requires bot');
   const browser = await findBrowser(options.browser);
   const seed = options.seed ?? 1;
   const timeoutMs = options.timeoutMs ?? 60_000;
   if (!Number.isSafeInteger(seed) || seed < 1 || !Number.isSafeInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 600_000) {
-    throw new StudioError('INVALID_ARGUMENT', 'Seed must be a positive integer; timeout must be 1000–600000 ms');
+    throw new ForgeError('INVALID_ARGUMENT', 'Seed must be a positive integer; timeout must be 1000–600000 ms');
   }
-  if (options.stopSteps !== undefined && (!Number.isSafeInteger(options.stopSteps) || options.stopSteps < 1)) throw new StudioError('INVALID_ARGUMENT', 'stopSteps must be a positive integer');
+  if (options.stopSteps !== undefined && (!Number.isSafeInteger(options.stopSteps) || options.stopSteps < 1)) throw new ForgeError('INVALID_ARGUMENT', 'stopSteps must be a positive integer');
   for (const [key, value] of Object.entries({ quietFromStep: options.quietFromStep, traceFromStep: options.traceFromStep })) {
-    if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) throw new StudioError('INVALID_ARGUMENT', `${key} must be a nonnegative integer`);
+    if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) throw new ForgeError('INVALID_ARGUMENT', `${key} must be a nonnegative integer`);
   }
-  if (options.press !== undefined && (options.quietFromStep === undefined || !/^([A-Za-z0-9]+|click:[0-9]+,[0-9]+|click:text=\S+)$/.test(options.press))) throw new StudioError('INVALID_ARGUMENT', 'press requires quietFromStep and one key or click token');
-  if (options.capSeconds !== undefined && (!Number.isFinite(options.capSeconds) || options.capSeconds <= 0)) throw new StudioError('INVALID_ARGUMENT', 'capSeconds must be a positive finite number');
+  if (options.press !== undefined && (options.quietFromStep === undefined || !/^([A-Za-z0-9]+|click:[0-9]+,[0-9]+|click:text=\S+)$/.test(options.press))) throw new ForgeError('INVALID_ARGUMENT', 'press requires quietFromStep and one key or click token');
+  if (options.capSeconds !== undefined && (!Number.isFinite(options.capSeconds) || options.capSeconds <= 0)) throw new ForgeError('INVALID_ARGUMENT', 'capSeconds must be a positive finite number');
   const requestedAudio = options.audioSeconds ?? 0, audioSeconds = Math.min(120, requestedAudio);
-  if (!Number.isSafeInteger(requestedAudio) || requestedAudio < 0) throw new StudioError('INVALID_ARGUMENT', 'audioSeconds must be a nonnegative integer');
-  if (options.previous !== undefined && !options.cold) throw new StudioError('INVALID_ARGUMENT', 'previous screenshot requires cold mode');
+  if (!Number.isSafeInteger(requestedAudio) || requestedAudio < 0) throw new ForgeError('INVALID_ARGUMENT', 'audioSeconds must be a nonnegative integer');
+  if (options.previous !== undefined && !options.cold) throw new ForgeError('INVALID_ARGUMENT', 'previous screenshot requires cold mode');
   const size = options.size ?? '1280x720', dimensions = /^(\d+)x(\d+)$/.exec(size);
-  if (!dimensions || dimensions.slice(1).some(value => !Number.isSafeInteger(Number(value)) || Number(value) < 1 || Number(value) > 16384)) throw new StudioError('INVALID_ARGUMENT', 'size must have 1–16384 pixels per axis');
+  if (!dimensions || dimensions.slice(1).some(value => !Number.isSafeInteger(Number(value)) || Number(value) < 1 || Number(value) > 16384)) throw new ForgeError('INVALID_ARGUMENT', 'size must have 1–16384 pixels per axis');
   const source = await safePath(project, folder);
   const destination = await safePath(project, output);
-  if (await exists(destination)) throw new StudioError('FILE_CONFLICT', 'Capture output must be a new evidence directory', 4);
+  if (await exists(destination)) throw new ForgeError('FILE_CONFLICT', 'Capture output must be a new evidence directory', 4);
   const keptProfile = options.profile !== undefined ? await safePath(project, options.profile) : null;
   const contains = (parent: string, child: string) => { const path = relative(parent, child); return !path || (!isAbsolute(path) && path.split(sep)[0] !== '..'); };
-  if (keptProfile && [source, destination].some(path => contains(keptProfile, path) || contains(path, keptProfile))) throw new StudioError('INVALID_ARGUMENT', 'Kept profile must be separate from game source and capture evidence');
-  if (keptProfile && await exists(keptProfile) && !(await stat(keptProfile)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Kept profile must be a directory');
+  if (keptProfile && [source, destination].some(path => contains(keptProfile, path) || contains(path, keptProfile))) throw new ForgeError('INVALID_ARGUMENT', 'Kept profile must be separate from game source and capture evidence');
+  if (keptProfile && await exists(keptProfile) && !(await stat(keptProfile)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Kept profile must be a directory');
   const previousPath = options.previous !== undefined ? await safePath(project, options.previous) : null;
   const details = { seed, log: options.bot ? null : options.log ?? 'wait:1', bot: options.bot ?? null,
     botSource: options.botSource ?? (options.bot ? `${folder}/bot.js` : null), hookless: !!options.hookless,
@@ -96,22 +96,22 @@ export async function capturePrototype(project: string, folder: string, output: 
   if (options.dryRun) return { exitCode: 0, project, source, output, browser, ...details, warnings, temporaryGameCopy: true };
   const previous = previousPath && await exists(previousPath) ? await readFile(previousPath) : null;
   const files = await readImportFiles(source);
-  if (!files['index.html']) throw new StudioError('DEPENDENCY_MISSING', 'Capture requires index.html', 3);
-  const driver = await readFile(await resourcePath('studio/scripts/one-shot-driver.js'), 'utf8');
+  if (!files['index.html']) throw new ForgeError('DEPENDENCY_MISSING', 'Capture requires index.html', 3);
+  const driver = await readFile(await resourcePath('forge/scripts/one-shot-driver.js'), 'utf8');
   const html = files['index.html']!.toString('utf8');
-  if (/importmap/i.test(html)) throw new StudioError('ASSESSMENT_UNAVAILABLE', 'Served module/import-map games cannot be replayed from this file-page runner', 3);
-  if (!/<script\b/i.test(html)) throw new StudioError('ASSESSMENT_UNAVAILABLE', 'Replay requires a script-bearing HTML game', 3);
+  if (/importmap/i.test(html)) throw new ForgeError('ASSESSMENT_UNAVAILABLE', 'Served module/import-map games cannot be replayed from this file-page runner', 3);
+  if (!/<script\b/i.test(html)) throw new ForgeError('ASSESSMENT_UNAVAILABLE', 'Replay requires a script-bearing HTML game', 3);
   let botScript = '';
   if (options.bot) {
     const botPath = options.botSource ?? `${folder}/bot.js`;
-    if (!botPath.endsWith('.js')) throw new StudioError('INVALID_ARGUMENT', 'botSource must be a project JavaScript file');
-    if (Object.hasOwn(files, '__studio_check_bot.js')) throw new StudioError('FILE_CONFLICT', 'Temporary bot name collides with a game file', 4);
-    try { files['__studio_check_bot.js'] = await readFile(await safePath(project, botPath)); }
-    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new StudioError('ASSESSMENT_UNAVAILABLE', `No bot.js source: ${botPath}`, 3); throw error; }
-    botScript = '<script src="__studio_check_bot.js"></script>\n';
+    if (!botPath.endsWith('.js')) throw new ForgeError('INVALID_ARGUMENT', 'botSource must be a project JavaScript file');
+    if (Object.hasOwn(files, '__forge_check_bot.js')) throw new ForgeError('FILE_CONFLICT', 'Temporary bot name collides with a game file', 4);
+    try { files['__forge_check_bot.js'] = await readFile(await safePath(project, botPath)); }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new ForgeError('ASSESSMENT_UNAVAILABLE', `No bot.js source: ${botPath}`, 3); throw error; }
+    botScript = '<script src="__forge_check_bot.js"></script>\n';
   }
   files['index.html'] = Buffer.from(html.replace(/<script\b/i, () => `<script>\n${driver}\n</script>\n${botScript}<script`));
-  const temporary = await mkdtemp(join(tmpdir(), 'game-studio-capture-'));
+  const temporary = await mkdtemp(join(tmpdir(), 'game-forge-capture-'));
   try {
     const profile = keptProfile ?? join(temporary, 'profile');
     await mkdir(profile, { recursive: true });

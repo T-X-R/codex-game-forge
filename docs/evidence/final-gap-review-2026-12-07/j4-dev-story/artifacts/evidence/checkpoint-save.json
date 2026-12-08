@@ -1,8 +1,0 @@
-{
-  "command": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node .game-studio/run.cjs checkpoint save --input evidence/j4/dev-story/checkpoint-draft-j4-damage.md --expect-hash d7b57903b1efb31e9c7748f0a966389f956495e839989f9eeb1f9fb5065ecc1c",
-  "chunk_id": "c755d9",
-  "wall_time_seconds": 0.012266333,
-  "exit_code": 0,
-  "original_token_count": 237,
-  "output": "{\n  \"schemaVersion\": 1,\n  \"command\": \"checkpoint save\",\n  \"status\": \"ok\",\n  \"data\": {\n    \"project\": \"/private/tmp/game-studio-c-j4-5pv7izvt/Game\",\n    \"version\": \"0.1.0-alpha.0\",\n    \"changes\": [\n      {\n        \"path\": \"production/session-state/active.md\",\n        \"action\": \"update\",\n        \"beforeHash\": \"d7b57903b1efb31e9c7748f0a966389f956495e839989f9eeb1f9fb5065ecc1c\",\n        \"afterHash\": \"83cb6b159c0f98e7c560cbc1ec53ef5654b1e3d4340805a821414a0c19fbc913\"\n      },\n      {\n        \"path\": \"production/session-logs/events/9e91af871ec90c939f6ee28eac23cf90d8f0d4a602e1ec0dd145aac4d8178c32.json\",\n        \"action\": \"create\",\n        \"beforeHash\": null,\n        \"afterHash\": \"09c7eb12a37789df4f36fd03f4b38e980b747591a3d269d3bf39c780ce70b260\"\n      }\n    ],\n    \"duplicate\": false,\n    \"eventId\": \"9e91af871ec90c939f6ee28eac23cf90d8f0d4a602e1ec0dd145aac4d8178c32\",\n    \"dryRun\": false\n  },\n  \"artifacts\": [],\n  \"warnings\": [],\n  \"error\": null\n}\n"
-}

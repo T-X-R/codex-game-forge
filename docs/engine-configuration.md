@@ -26,7 +26,7 @@ engine:
   rendering: Compatibility
   physics: Godot Physics 2D
 specialists:
-  code: game-studio-godot-gdscript-specialist
+  code: game-forge-godot-gdscript-specialist
   additional: []
 naming:
   variables: snake_case
@@ -67,10 +67,7 @@ are reported as `missing`; setup does not create them. `engine inspect` continue
 to flag a missing explicit root as invalid for execution until it exists.
 
 The preference document mirrors engine identity, executable path, language, rendering, physics,
-specialists and naming. If only the legacy `.claude/docs/technical-preferences.md`
-exists, setup copies its content into the canonical document and updates the
-known labels. It preserves the legacy source and custom notes; review retained
-notes for obsolete instructions. Duplicate known labels produce a conflict.
+specialists and naming. Existing project documents remain user-owned context.
 The configuration and mirror remain user-owned. If either changes after planning,
 the transaction refuses to overwrite it, even when that document's planned bytes
 are unchanged. Repeating the same setup is a no-op.
@@ -83,15 +80,15 @@ its report. Full engine acceptance remains separate work in the migration plan.
 
 ## Project scaffolding
 
-For an existing Web project, resolve `studio/scripts/web-detect.mjs` with
-`game-forge resource path studio/scripts/web-detect.mjs --json`, then invoke the
+For an existing Web project, resolve `forge/scripts/web-detect.mjs` with
+`game-forge resource path forge/scripts/web-detect.mjs --json`, then invoke the
 returned `data.path` with Node and `--project <game-directory>`. It reports the
 project's own package manager, scripts, roots, toolchain and version provenance.
 Use `--pm npm|pnpm|yarn|bun` only after choosing between conflicting managers.
 The helper reads files; it does not install dependencies, run scripts, change
 configuration or certify a game. Inspect diagnostics and `scan.complete` before
 concluding that a capability is absent. See the
-[full helper contract](../studio-tests/helpers/web-detect-codex.md).
+[full helper contract](../verification/helpers/web-detect.md).
 
 `game-forge engine scaffold --dry-run --json` previews project creation from
 the existing `project.yaml`; omit `--dry-run` to apply it. This separate command

@@ -25,27 +25,27 @@ test('stable project-owned reference pointer survives engine change and detach p
 });
 for(const where of ['inside','outside']) test(`edited-owned AGENTS ${where} managed block is rejected without changing ownership`,async t=>{
  const root=await fixture(t); await applyInstall(await planAttach(root));
- const manifest=await readFile(join(root,'.game-studio/install.json'),'utf8');
- let text=await readFile(join(root,'AGENTS.md'),'utf8'); text=where==='inside'?text.replace('## Codex Game Studio','## My custom workflow'):text+'\nMy outside rule\n';
+ const manifest=await readFile(join(root,'.game-forge/install.json'),'utf8');
+ let text=await readFile(join(root,'AGENTS.md'),'utf8'); text=where==='inside'?text.replace('## Codex Game Forge','## My custom workflow'):text+'\nMy outside rule\n';
  await writeFile(join(root,'AGENTS.md'),text);
  await assert.rejects(planAttach(root),{code:'FILE_CONFLICT'});
  assert.equal(await readFile(join(root,'AGENTS.md'),'utf8'),text);
- assert.equal(await readFile(join(root,'.game-studio/install.json'),'utf8'),manifest);
+ assert.equal(await readFile(join(root,'.game-forge/install.json'),'utf8'),manifest);
 });
 test('malformed managed markers are rejected without rewrite',async t=>{
- const root=await fixture(t); const content='# My instructions\n<!-- game-studio:start -->\n'; await writeFile(join(root,'AGENTS.md'),content);
+ const root=await fixture(t); const content='# My instructions\n<!-- game-forge:start -->\n'; await writeFile(join(root,'AGENTS.md'),content);
  await assert.rejects(planAttach(root),{code:'FILE_CONFLICT'}); assert.equal(await readFile(join(root,'AGENTS.md'),'utf8'),content);
 });
 
 test('unchanged previously owned integration can update through normal installer hash checks',async t=>{
  const root=await fixture(t);
- const old='# Local rules\n\n<!-- game-studio:start -->\n## Codex Game Studio\nOld installed pointer.\n<!-- game-studio:end -->\n';
+ const old='# Local rules\n\n<!-- game-forge:start -->\n## Codex Game Forge\nOld installed pointer.\n<!-- game-forge:end -->\n';
  // A real old ownership record, created by the installer; never rewrite its hash.
  await applyInstall(await planInstall(root,{'AGENTS.md':old},'0.1.0-alpha.0'));
- const manifest=JSON.parse(await readFile(join(root,'.game-studio/install.json'),'utf8'));
+ const manifest=JSON.parse(await readFile(join(root,'.game-forge/install.json'),'utf8'));
  const planned=await planAttach(root); const change=planned.changes.find(c=>c.path==='AGENTS.md');
  assert.equal(change.before,old); assert.match(change.after,/docs\/engine-reference\/<engine>\/VERSION\.md/);
- await applyInstall(planned); const next=JSON.parse(await readFile(join(root,'.game-studio/install.json'),'utf8'));
+ await applyInstall(planned); const next=JSON.parse(await readFile(join(root,'.game-forge/install.json'),'utf8'));
  assert.equal(next.files['AGENTS.md'].original,manifest.files['AGENTS.md'].original);
  assert.ok((await readFile(join(root,'AGENTS.md'),'utf8')).startsWith('# Local rules\n'));
 });

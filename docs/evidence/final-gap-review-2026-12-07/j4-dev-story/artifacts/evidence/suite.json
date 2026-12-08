@@ -1,8 +1,0 @@
-{
-  "command": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node --test tests/*.test.mjs",
-  "chunk_id": "71086b",
-  "wall_time_seconds": 0.000002917,
-  "exit_code": 0,
-  "original_token_count": 96,
-  "output": "✔ normal damage (0.325583ms)\n✔ overkill clamps (0.048041ms)\n✔ zero damage (0.041667ms)\n✔ zero uses configured increment (0.311375ms)\n✔ ordinary input adds configured increment (0.048375ms)\n✔ upper valid input reaches exact safe integer bound (0.044917ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 34.640791\n"
-}

@@ -56,9 +56,9 @@ jobs:
         with:
           name: web-growth-evidence
           path: |
-            ${{ runner.temp }}/game-studio-growth-live-*/summary.json
-            ${{ runner.temp }}/game-studio-growth-live-*/commands.json
-            ${{ runner.temp }}/game-studio-growth-live-*/Web game */production/evidence/**
+            ${{ runner.temp }}/game-forge-growth-live-*/summary.json
+            ${{ runner.temp }}/game-forge-growth-live-*/commands.json
+            ${{ runner.temp }}/game-forge-growth-live-*/Web game */production/evidence/**
           retention-days: 14
   godot:
     strategy:
@@ -114,7 +114,7 @@ jobs:
           npm pack ./toolkit --ignore-scripts --pack-destination "$package_dir" --json > "$package_dir/pack.json"
           archive_name="$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))[0].filename)' "$package_dir/pack.json")"
           npm install --prefix "$package_dir/installed runtime" --ignore-scripts --no-audit --no-fund "$package_dir/$archive_name"
-          node toolkit/test/godot-parse-smoke.mjs --executable "$GODOT_EXE" --runtime "$package_dir/installed runtime/node_modules/@t-x-r/game-studio" --output "$RUNNER_TEMP/godot-parse-evidence"
+          node toolkit/test/godot-parse-smoke.mjs --executable "$GODOT_EXE" --runtime "$package_dir/installed runtime/node_modules/@t-x-r/game-forge" --output "$RUNNER_TEMP/godot-parse-evidence"
       - name: Preserve Godot evidence
         if: always()
         uses: actions/upload-artifact@v4

@@ -51,18 +51,18 @@ test('unsafe, outside and symlink paths remain unassessed even with a claimed su
 });
 
 test('Skill references and entrypoint receive actual targeted validators, not fabricated skill-test execution',async t=>{
- const name='game-studio-example',base='.agents/skills/'+name;
+ const name='game-forge-example',base='.agents/skills/'+name;
  const body=`---\nname: ${name}\ndescription: Test.\n---\n# Instructions\nUse the workflow.\n`;
  const root=await fixture(t,{[base+'/SKILL.md']:body,[base+'/references/guide.md']:'Use $ARGUMENTS.'});
  const command=patch(...add(base+'/references/guide.md','Use $ARGUMENTS.'));
  const result=await observePostOperation(root,event(root,command,success('A '+base+'/references/guide.md')));
- assert.ok(result.observations.some(o=>o.code==='LEGACY_RUNTIME'));assert.ok(result.observations.some(o=>o.code==='SKILL_CHANGED'));assert.equal(result.skillTestsExecuted,false);
+assert.ok(result.observations.some(o=>o.code==='SKILL_CHANGED'));assert.equal(result.skillTestsExecuted,false);
  assert.match(result.observations.find(o=>o.code==='SKILL_CHANGED').message,/referenced files and behavioral cases were not tested/);
 });
 
 test('deleted and non-toolkit Skills still notify without declaring canonical metadata compliance',async t=>{
  const root=await fixture(t,{});
- for(const name of ['game-studio-deleted','custom']){
+ for(const name of ['game-forge-deleted','custom']){
   const path='.agents/skills/'+name+'/SKILL.md';
   const result=await observePostOperation(root,event(root,patch('*** Delete File: '+path),success('D '+path)));
   assert.ok(result.observations.some(o=>o.code==='SKILL_CHANGED'));assert.ok(result.observations.some(o=>o.code==='NOT_ASSESSED'));

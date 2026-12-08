@@ -1,9 +1,0 @@
-{
-  "argv": [
-    "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
-    "tools/j4/check-enemies.mjs",
-    "/dev/stdin"
-  ],
-  "stdinFile": "null-entry.input",
-  "exitCode": 1
-}

@@ -1,13 +1,5 @@
 # Codex Hook adapter
 
-Production handlers, a pinned launcher, explicit setup/removal and diagnostics
-are implemented in the development source. Focused module and real archive checks
-cover the integrated entrypoints; native CLI/desktop acceptance remains pending.
-These files alone do not establish that a game project's Hooks are installed,
-trusted or executing. See the [integration guide](../studio/docs/integration.md#optional-project-hooks)
-for installation and the [development evidence](evidence/hooks-helpers-integration-2026-12-03.json)
-for tested scope and retained failures.
-
 The wire contract follows the [official Codex Hooks documentation](https://learn.chatgpt.com/docs/hooks),
 checked on 2026-12-03, and the retained CLI fixture observations. The supported
 adapter events are SessionStart, PreToolUse, PostToolUse, SubagentStart,
@@ -50,7 +42,7 @@ native execution or file protection.
 | validate-write, validate-registry | `proposed-patch.ts` and `write-guards.ts`: complete supported patch reconstruction, all affected paths and source advisory checks; unknown inputs remain unassessed |
 | validate-commit, validate-push | `command-parser.ts` and `command-guards.ts`: recognized command context, selected commit content, JSON denial, GDD/code/release advisories; no execution of the supplied command |
 | validate-assets, validate-skill-change | `post-operation.ts`: confirmed native patch scope, targeted asset JSON/naming and Skill metadata/command feedback after writing |
-| validate-read | Explicit [section-reading guidance](../studio/docs/explicit-read-guidance.md) and the packaged Markdown helper; no universal Read event claim |
+| validate-read | Explicit [section-reading guidance](../forge/docs/explicit-read-guidance.md) and the packaged Markdown helper; no universal Read event claim |
 | log-instructions | Read-only `doctor` instructionDiagnostics: actual local owned entrypoints and hashes, never an invented InstructionLoaded event |
 | notify | Native Codex feedback and approval/attention presentation; no custom Notification event or Windows toast process |
 | update-check | Explicit version/upgrade commands; no automatic network request |

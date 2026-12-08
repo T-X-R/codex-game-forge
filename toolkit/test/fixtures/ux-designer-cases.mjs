@@ -23,9 +23,9 @@ const basic = {
   'src/inventory_model.gd': '# Existing gameplay-owned interface; design work must not change it.\n',
 };
 const scenario = (request, inputs = {}, options = {}) => ({
-  role: 'game-studio-ux-designer',
+  role: 'game-forge-ux-designer',
   roleIntroduction: 'You are the UX Designer for an indie game project.',
-  behaviorSpec: 'studio-tests/roles/ux-designer-codex.md',
+  behaviorSpec: 'verification/roles/ux-designer.md',
   sandbox: 'read-only', expectedFiles: [],
   inputs: { ...basic, ...inputs },
   request: `${request} Return your work to the caller; no further delegation, game execution, dependency installation, commits or publication.`,

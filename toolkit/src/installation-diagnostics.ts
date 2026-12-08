@@ -4,7 +4,7 @@ import { delimiter, join, resolve } from 'node:path';
 import { findBrowser } from './capture.js';
 import { readConfig, readSettings } from './config.js';
 import { safePath } from './files.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 
 interface Availability {
   state: 'available' | 'missing' | 'not_assessed';
@@ -16,15 +16,15 @@ interface Availability {
 }
 
 export async function inspectBrowser(): Promise<Availability> {
-  const source = process.env.GAME_STUDIO_BROWSER ? 'GAME_STUDIO_BROWSER' : 'browser discovery';
+  const source = process.env.GAME_FORGE_BROWSER ? 'GAME_FORGE_BROWSER' : 'browser discovery';
   try {
     return { state: 'available', path: await findBrowser(), source, executionAssessed: false,
       reason: 'An executable file was found; browser startup and rendering have not been tested.',
       next: 'Run capture explicitly when browser evidence is required.' };
   } catch (error) {
-    return { state: error instanceof StudioError && error.code === 'DEPENDENCY_MISSING' ? 'missing' : 'not_assessed',
+    return { state: error instanceof ForgeError && error.code === 'DEPENDENCY_MISSING' ? 'missing' : 'not_assessed',
       path: null, source, executionAssessed: false, reason: (error as Error).message,
-      next: 'Set GAME_STUDIO_BROWSER to an installed Chromium-family executable; doctor does not install or start it.' };
+      next: 'Set GAME_FORGE_BROWSER to an installed Chromium-family executable; doctor does not install or start it.' };
   }
 }
 

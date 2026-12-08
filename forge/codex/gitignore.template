@@ -1,0 +1,9 @@
+# game-forge:start
+.game-forge/node_modules/
+.game-forge/runtimes/*/node_modules/
+.game-forge/backups/
+.game-forge/cache/
+.game-forge/*.lock
+.game-forge/transaction.json
+project.local.yaml
+# game-forge:end

@@ -1,0 +1,623 @@
+version: 1
+skills:
+  - name: gate-check
+    category: gate
+    priority: critical
+    target: .agents/skills/game-forge-gate-check/SKILL.md
+    spec: verification/skills/gate/gate-check.md
+  - name: design-review
+    category: review
+    priority: critical
+    target: .agents/skills/game-forge-design-review/SKILL.md
+    spec: verification/skills/review/design-review.md
+  - name: story-readiness
+    category: readiness
+    priority: critical
+    target: .agents/skills/game-forge-story-readiness/SKILL.md
+    spec: verification/skills/readiness/story-readiness.md
+  - name: story-done
+    category: readiness
+    priority: critical
+    target: .agents/skills/game-forge-story-done/SKILL.md
+    spec: verification/skills/readiness/story-done.md
+  - name: review-all-gdds
+    category: review
+    priority: critical
+    target: .agents/skills/game-forge-review-all-gdds/SKILL.md
+    spec: verification/skills/review/review-all-gdds.md
+  - name: architecture-review
+    category: review
+    priority: critical
+    target: .agents/skills/game-forge-architecture-review/SKILL.md
+    spec: verification/skills/review/architecture-review.md
+  - name: create-epics
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-create-epics/SKILL.md
+    spec: verification/skills/pipeline/create-epics.md
+  - name: create-stories
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-create-stories/SKILL.md
+    spec: verification/skills/pipeline/create-stories.md
+  - name: dev-story
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-dev-story/SKILL.md
+    spec: verification/skills/pipeline/dev-story.md
+  - name: create-control-manifest
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-create-control-manifest/SKILL.md
+    spec: verification/skills/pipeline/create-control-manifest.md
+  - name: propagate-design-change
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-propagate-design-change/SKILL.md
+    spec: verification/skills/pipeline/propagate-design-change.md
+  - name: architecture-decision
+    category: authoring
+    priority: high
+    target: .agents/skills/game-forge-architecture-decision/SKILL.md
+    spec: verification/skills/authoring/architecture-decision.md
+  - name: map-systems
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-map-systems/SKILL.md
+    spec: verification/skills/pipeline/map-systems.md
+  - name: vertical-slice
+    category: pipeline
+    priority: high
+    target: .agents/skills/game-forge-vertical-slice/SKILL.md
+    spec: verification/skills/pipeline/vertical-slice.md
+  - name: design-system
+    category: authoring
+    priority: high
+    target: .agents/skills/game-forge-design-system/SKILL.md
+    spec: verification/skills/authoring/design-system.md
+  - name: consistency-check
+    category: analysis
+    priority: high
+    target: .agents/skills/game-forge-consistency-check/SKILL.md
+    spec: verification/skills/analysis/consistency-check.md
+  - name: sprint-plan
+    category: sprint
+    priority: medium
+    target: .agents/skills/game-forge-sprint-plan/SKILL.md
+    spec: verification/skills/sprint/sprint-plan.md
+  - name: sprint-status
+    category: sprint
+    priority: medium
+    target: .agents/skills/game-forge-sprint-status/SKILL.md
+    spec: verification/skills/sprint/sprint-status.md
+  - name: team-ui
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-ui/SKILL.md
+    spec: verification/skills/team/team-ui.md
+  - name: team-combat
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-combat/SKILL.md
+    spec: verification/skills/team/team-combat.md
+  - name: team-narrative
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-narrative/SKILL.md
+    spec: verification/skills/team/team-narrative.md
+  - name: team-audio
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-audio/SKILL.md
+    spec: verification/skills/team/team-audio.md
+  - name: team-level
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-level/SKILL.md
+    spec: verification/skills/team/team-level.md
+  - name: team-polish
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-polish/SKILL.md
+    spec: verification/skills/team/team-polish.md
+  - name: team-release
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-release/SKILL.md
+    spec: verification/skills/team/team-release.md
+  - name: team-live-ops
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-live-ops/SKILL.md
+    spec: verification/skills/team/team-live-ops.md
+  - name: team-qa
+    category: team
+    priority: medium
+    target: .agents/skills/game-forge-team-qa/SKILL.md
+    spec: verification/skills/team/team-qa.md
+  - name: skill-test
+    category: utility
+    priority: medium
+    target: .agents/skills/game-forge-skill-test/SKILL.md
+    spec: verification/skills/utility/skill-test.md
+  - name: skill-improve
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-skill-improve/SKILL.md
+    spec: verification/skills/utility/skill-improve.md
+  - name: start
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-start/SKILL.md
+    spec: verification/skills/utility/start.md
+  - name: next-step
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-next-step/SKILL.md
+    spec: verification/skills/utility/next-step.md
+  - name: brainstorm
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-brainstorm/SKILL.md
+    spec: verification/skills/utility/brainstorm.md
+  - name: project-stage-detect
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-project-stage-detect/SKILL.md
+    spec: verification/skills/utility/project-stage-detect.md
+  - name: setup-engine
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-setup-engine/SKILL.md
+    spec: verification/skills/utility/setup-engine.md
+  - name: quick-design
+    category: authoring
+    priority: low
+    target: .agents/skills/game-forge-quick-design/SKILL.md
+    spec: verification/skills/authoring/quick-design.md
+  - name: ux-design
+    category: authoring
+    priority: low
+    target: .agents/skills/game-forge-ux-design/SKILL.md
+    spec: verification/skills/authoring/ux-design.md
+  - name: ux-review
+    category: authoring
+    priority: low
+    target: .agents/skills/game-forge-ux-review/SKILL.md
+    spec: verification/skills/authoring/ux-review.md
+  - name: art-bible
+    category: authoring
+    priority: low
+    target: .agents/skills/game-forge-art-bible/SKILL.md
+    spec: verification/skills/authoring/art-bible.md
+  - name: create-architecture
+    category: authoring
+    priority: low
+    target: .agents/skills/game-forge-create-architecture/SKILL.md
+    spec: verification/skills/authoring/create-architecture.md
+  - name: code-review
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-code-review/SKILL.md
+    spec: verification/skills/analysis/code-review.md
+  - name: balance-check
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-balance-check/SKILL.md
+    spec: verification/skills/analysis/balance-check.md
+  - name: asset-audit
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-asset-audit/SKILL.md
+    spec: verification/skills/analysis/asset-audit.md
+  - name: content-audit
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-content-audit/SKILL.md
+    spec: verification/skills/analysis/content-audit.md
+  - name: tech-debt
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-tech-debt/SKILL.md
+    spec: verification/skills/analysis/tech-debt.md
+  - name: scope-check
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-scope-check/SKILL.md
+    spec: verification/skills/analysis/scope-check.md
+  - name: estimate
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-estimate/SKILL.md
+    spec: verification/skills/analysis/estimate.md
+  - name: perf-profile
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-perf-profile/SKILL.md
+    spec: verification/skills/analysis/perf-profile.md
+  - name: security-audit
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-security-audit/SKILL.md
+    spec: verification/skills/analysis/security-audit.md
+  - name: test-evidence-review
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-test-evidence-review/SKILL.md
+    spec: verification/skills/analysis/test-evidence-review.md
+  - name: test-flakiness
+    category: analysis
+    priority: low
+    target: .agents/skills/game-forge-test-flakiness/SKILL.md
+    spec: verification/skills/analysis/test-flakiness.md
+  - name: reverse-document
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-reverse-document/SKILL.md
+    spec: verification/skills/utility/reverse-document.md
+  - name: bug-report
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-bug-report/SKILL.md
+    spec: verification/skills/utility/bug-report.md
+  - name: hotfix
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-hotfix/SKILL.md
+    spec: verification/skills/utility/hotfix.md
+  - name: prototype
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-prototype/SKILL.md
+    spec: verification/skills/utility/prototype.md
+  - name: cut
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-cut/SKILL.md
+    spec: verification/skills/utility/cut.md
+  - name: playtest-report
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-playtest-report/SKILL.md
+    spec: verification/skills/utility/playtest-report.md
+  - name: milestone-review
+    category: sprint
+    priority: low
+    target: .agents/skills/game-forge-milestone-review/SKILL.md
+    spec: verification/skills/sprint/milestone-review.md
+  - name: retrospective
+    category: sprint
+    priority: low
+    target: .agents/skills/game-forge-retrospective/SKILL.md
+    spec: verification/skills/sprint/retrospective.md
+  - name: write-changelog
+    category: sprint
+    priority: low
+    target: .agents/skills/game-forge-write-changelog/SKILL.md
+    spec: verification/skills/sprint/write-changelog.md
+  - name: patch-notes
+    category: sprint
+    priority: low
+    target: .agents/skills/game-forge-patch-notes/SKILL.md
+    spec: verification/skills/sprint/patch-notes.md
+  - name: onboard
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-onboard/SKILL.md
+    spec: verification/skills/utility/onboard.md
+  - name: localize
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-localize/SKILL.md
+    spec: verification/skills/utility/localize.md
+  - name: launch-checklist
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-launch-checklist/SKILL.md
+    spec: verification/skills/utility/launch-checklist.md
+  - name: release-checklist
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-release-checklist/SKILL.md
+    spec: verification/skills/utility/release-checklist.md
+  - name: adopt
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-adopt/SKILL.md
+    spec: verification/skills/utility/adopt.md
+  - name: smoke-check
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-smoke-check/SKILL.md
+    spec: verification/skills/utility/smoke-check.md
+  - name: soak-test
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-soak-test/SKILL.md
+    spec: verification/skills/utility/soak-test.md
+  - name: test-setup
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-test-setup/SKILL.md
+    spec: verification/skills/utility/test-setup.md
+  - name: test-helpers
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-test-helpers/SKILL.md
+    spec: verification/skills/utility/test-helpers.md
+  - name: regression-suite
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-regression-suite/SKILL.md
+    spec: verification/skills/utility/regression-suite.md
+  - name: qa-plan
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-qa-plan/SKILL.md
+    spec: verification/skills/utility/qa-plan.md
+  - name: bug-triage
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-bug-triage/SKILL.md
+    spec: verification/skills/utility/bug-triage.md
+  - name: asset-spec
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-asset-spec/SKILL.md
+    spec: verification/skills/utility/asset-spec.md
+  - name: day-one-patch
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-day-one-patch/SKILL.md
+    spec: verification/skills/utility/day-one-patch.md
+  - name: project-settings
+    category: utility
+    priority: low
+    target: .agents/skills/game-forge-project-settings/SKILL.md
+    spec: verification/skills/utility/project-settings.md
+agents:
+  - name: creative-director
+    category: director
+    priority: normal
+    target: .codex/agents/game-forge-creative-director.toml
+    spec: verification/roles/directors.md
+  - name: technical-director
+    category: director
+    priority: normal
+    target: .codex/agents/game-forge-technical-director.toml
+    spec: verification/roles/directors.md
+  - name: producer
+    category: director
+    priority: normal
+    target: .codex/agents/game-forge-producer.toml
+    spec: verification/roles/directors.md
+  - name: art-director
+    category: director
+    priority: normal
+    target: .codex/agents/game-forge-art-director.toml
+    spec: verification/roles/directors.md
+  - name: lead-programmer
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-lead-programmer.toml
+    spec: verification/roles/lead-programmer.md
+  - name: qa-lead
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-qa-lead.toml
+    spec: verification/roles/qa-lead.md
+  - name: narrative-director
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-narrative-director.toml
+    spec: verification/roles/narrative-director.md
+  - name: audio-director
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-audio-director.toml
+    spec: verification/roles/audio-director.md
+  - name: game-designer
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-game-designer.toml
+    spec: verification/roles/game-designer.md
+  - name: systems-designer
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-systems-designer.toml
+    spec: verification/roles/systems-designer.md
+  - name: level-designer
+    category: lead
+    priority: normal
+    target: .codex/agents/game-forge-level-designer.toml
+    spec: verification/roles/level-designer.md
+  - name: gameplay-programmer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-gameplay-programmer.toml
+    spec: verification/roles/gameplay-programmer.md
+  - name: ai-programmer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-ai-programmer.toml
+    spec: verification/roles/ai-programmer.md
+  - name: technical-artist
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-technical-artist.toml
+    spec: verification/roles/technical-artist.md
+  - name: sound-designer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-sound-designer.toml
+    spec: verification/roles/sound-designer.md
+  - name: engine-programmer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-engine-programmer.toml
+    spec: verification/roles/engine-programmer.md
+  - name: tools-programmer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-tools-programmer.toml
+    spec: verification/roles/tools-programmer.md
+  - name: network-programmer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-network-programmer.toml
+    spec: verification/roles/network-programmer.md
+  - name: security-engineer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-security-engineer.toml
+    spec: verification/roles/security-engineer.md
+  - name: accessibility-specialist
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-accessibility-specialist.toml
+    spec: verification/roles/accessibility-specialist.md
+  - name: ux-designer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-ux-designer.toml
+    spec: verification/roles/ux-designer.md
+  - name: ui-programmer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-ui-programmer.toml
+    spec: verification/roles/ui-programmer.md
+  - name: performance-analyst
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-performance-analyst.toml
+    spec: verification/roles/performance-analyst.md
+  - name: godot-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-godot-specialist.toml
+    spec: verification/roles/godot-specialist.md
+  - name: godot-gdscript-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-godot-gdscript-specialist.toml
+    spec: verification/roles/godot-gdscript-specialist.md
+  - name: godot-csharp-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-godot-csharp-specialist.toml
+    spec: verification/roles/godot-csharp-specialist.md
+  - name: godot-shader-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-godot-shader-specialist.toml
+    spec: verification/roles/godot-shader-specialist.md
+  - name: godot-gdextension-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-godot-gdextension-specialist.toml
+    spec: verification/roles/godot-gdextension-specialist.md
+  - name: unity-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-unity-specialist.toml
+    spec: verification/roles/unity-specialist.md
+  - name: unity-ui-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-unity-ui-specialist.toml
+    spec: verification/roles/unity-ui-specialist.md
+  - name: unity-shader-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-unity-shader-specialist.toml
+    spec: verification/roles/unity-shader-specialist.md
+  - name: unity-dots-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-unity-dots-specialist.toml
+    spec: verification/roles/unity-dots-specialist.md
+  - name: unity-addressables-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-unity-addressables-specialist.toml
+    spec: verification/roles/unity-addressables-specialist.md
+  - name: unreal-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-unreal-specialist.toml
+    spec: verification/roles/unreal-specialist.md
+  - name: ue-blueprint-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-ue-blueprint-specialist.toml
+    spec: verification/roles/ue-blueprint-specialist.md
+  - name: ue-gas-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-ue-gas-specialist.toml
+    spec: verification/roles/ue-gas-specialist.md
+  - name: ue-umg-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-ue-umg-specialist.toml
+    spec: verification/roles/ue-umg-specialist.md
+  - name: ue-replication-specialist
+    category: engine
+    priority: normal
+    target: .codex/agents/game-forge-ue-replication-specialist.toml
+    spec: verification/roles/ue-replication-specialist.md
+  - name: devops-engineer
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-devops-engineer.toml
+    spec: verification/roles/devops-engineer.md
+  - name: release-manager
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-release-manager.toml
+    spec: verification/roles/release-manager.md
+  - name: live-ops-designer
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-live-ops-designer.toml
+    spec: verification/roles/live-ops-designer.md
+  - name: community-manager
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-community-manager.toml
+    spec: verification/roles/community-manager.md
+  - name: analytics-engineer
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-analytics-engineer.toml
+    spec: verification/roles/analytics-engineer.md
+  - name: economy-designer
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-economy-designer.toml
+    spec: verification/roles/economy-designer.md
+  - name: localization-lead
+    category: operations
+    priority: normal
+    target: .codex/agents/game-forge-localization-lead.toml
+    spec: verification/roles/localization-lead.md
+  - name: qa-tester
+    category: qa
+    priority: normal
+    target: .codex/agents/game-forge-qa-tester.toml
+    spec: verification/roles/qa-tester.md
+  - name: prototyper
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-prototyper.toml
+    spec: verification/roles/prototyper.md
+  - name: writer
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-writer.toml
+    spec: verification/roles/writer.md
+  - name: world-builder
+    category: specialist
+    priority: normal
+    target: .codex/agents/game-forge-world-builder.toml
+    spec: verification/roles/world-builder.md

@@ -1,13 +1,13 @@
+import { expectedResult } from './fixtures/expected-result.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm, stat, lstat, chmod, link, symlink, readdir, rename } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const { mdSectionCommand, formatMdSection } = await import(process.env.MD_SECTION_MODULE ?? '../dist/md-section.js');
-const source = process.env.MD_SECTION_SOURCE ?? resolve(import.meta.dirname, '../../.claude/scripts/md-section.sh');
-const wrapper = process.env.MD_SECTION_WRAPPER ?? fileURLToPath(new URL('../resources/studio/scripts/md-section.mjs', import.meta.url));
+const wrapper = process.env.MD_SECTION_WRAPPER ?? fileURLToPath(new URL('../resources/forge/scripts/md-section.mjs', import.meta.url));
 async function fixture(t, content = '# Root\nold\n') {
   const root = await mkdtemp(join(tmpdir(), 'md-writer-'));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -18,9 +18,8 @@ const payload = s => ({ readInput: async () => Buffer.from(s) });
 async function state(full) { const s = await stat(full); return { bytes: await readFile(full), mode: s.mode, inode: s.ino, mtime: s.mtimeMs }; }
 const call = (root, args, input) => spawnSync(process.execPath, [wrapper, '--project', root, ...args], { input, encoding: 'utf8', timeout: 5000 });
 
-// Each differential command runs on its own real file, in an owned directory.
-// Identical relative FILE makes the complete source TSV comparable as-is.
-test('writer text/exit/bytes match real Bash across source field and section boundaries', { skip: process.platform === 'win32' }, async t => {
+// Each command runs on an owned file and checks recorded text, exit code and bytes.
+test('writer text/exit/bytes match expected results across source field and section boundaries', async t => {
   const corpus = [
     ['# Root\r\n## 01. **Part** <!-- note --> ###\r\nold\r\n### Child\r\nchild\r\n## Next\nlast', ['replace','part'], '\n \t\r\n  replacement  \r\n\r\ninside\n\t\n'],
     ['# Root\n## Part\r\nold\n## Next\r\nlast', ['replace','## Part'], 'new\n'],
@@ -60,14 +59,13 @@ test('writer text/exit/bytes match real Bash across source field and section bou
     }
   }
   for (const [i, [content, args, input]] of corpus.entries()) await t.test(`case ${i + 1}: ${args[0]}`, async t => {
-    const {root} = await fixture(t); const old = join(root,'old'), next = join(root,'next');
-    await mkdir(old); await mkdir(next); await writeFile(join(old,'doc.md'),content); await writeFile(join(next,'doc.md'),content);
-    const argv=[args[0],'doc.md',...args.slice(1)];
-    const oracle=spawnSync('bash',[source,...argv],{cwd:old,input,encoding:'utf8',timeout:5000});
-    const actual=call(next,['--text',...argv],input);
+    const {root} = await fixture(t); const next = join(root,'next');
+    await mkdir(next); await writeFile(join(next,'doc.md'),content);
+    const oracle=expectedResult('md-section-writer', [content, args, input ?? null], root);
+    const actual=call(next,['--text',args[0],'doc.md',...args.slice(1)],input);
     assert.equal(oracle.error,undefined);assert.equal(actual.error,undefined);
     assert.equal(actual.status,oracle.status);assert.equal(actual.stdout,oracle.stdout);
-    assert.deepEqual(await readFile(join(next,'doc.md')),await readFile(join(old,'doc.md')));
+    assert.deepEqual(await readFile(join(next,'doc.md')),Buffer.from(oracle.bytes, 'base64'));
   });
 });
 

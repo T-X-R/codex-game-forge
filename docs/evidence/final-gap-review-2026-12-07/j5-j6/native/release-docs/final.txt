@@ -1,9 +1,0 @@
-Legacy routing verified: the [installed mapping](/private/tmp/game-studio-c-j56-x97e_9fa/release/.game-studio/node_modules/@t-x-r/game-studio/resources/studio/onboarding/game-studio/SKILL.md) replaces `changelog` with `$game-studio-write-changelog`. Argument `1.0.1-rc1` was preserved unchanged. No alias or host `/changelog` execution was claimed.
-
-The three workflows ran in order:
-
-1. **Changelog — CHANGELOG WRITTEN:** [docs/CHANGELOG.md](/private/tmp/game-studio-c-j56-x97e_9fa/release/docs/CHANGELOG.md). Prepended internal and player-facing drafts; preserved `0.9.0`. Records one verified private candidate score fix and discloses missing local Git history.
-2. **Patch notes — COMPLETE, saved:** [canonical copy](/private/tmp/game-studio-c-j56-x97e_9fa/release/docs/patch-notes/1.0.1-rc1.md) and [archive copy](/private/tmp/game-studio-c-j56-x97e_9fa/release/production/releases/1.0.1-rc1/patch-notes.md). Byte-identical detailed drafts.
-3. **Release checklist — COMPLETE, saved; Go/No-Go: NOT READY:** [checklist](/private/tmp/game-studio-c-j56-x97e_9fa/release/production/releases/release-checklist-1.0.1-rc1.md). Assessed internal desktop-Web scope, stage `Release`, standard policy, certification `none`. Blocking version inconsistency: project `1.0.1-rc1` versus package `1.0.0`. Recorded tests pass 6/6; smoke, bug severities, human/physical-input, performance, remote CI and sign-offs remain unassessed. Source scan: 4 files, 204 lines, zero TODO/FIXME/HACK.
-
-Preservation audit confirmed only the authorized changelog changed and three requested documents were added. All other original files remain unchanged. No tests/builds rerun, fixes, approvals, publication or deployment occurred.

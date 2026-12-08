@@ -30,8 +30,8 @@ test('binary rollback restores original bytes and stale plans refuse user edits'
 });
 test('interrupted binary transactions recover through JSON while preserving concurrent changes', async t => {
   const plan = await fixture(t);
-  await mkdir(join(plan.project, '.game-studio'));
-  await writeFile(join(plan.project, '.game-studio/transaction.json'), JSON.stringify(plan));
+  await mkdir(join(plan.project, '.game-forge'));
+  await writeFile(join(plan.project, '.game-forge/transaction.json'), JSON.stringify(plan));
   await writeFile(join(plan.project, 'image.png'), after);
   const preview = await recoverInstall(plan.project, true);
   assert.equal(preview.changes[0].encoding, 'base64');
@@ -47,8 +47,8 @@ test('invalid encoding is rejected before any writes and unchanged guards retain
     Object.assign(plan.changes[0], change);
     await assert.rejects(applyInstall(plan), { code: 'INVALID_INSTALLATION' });
     assert.deepEqual(await readFile(join(plan.project, 'image.png')), before);
-    await mkdir(join(plan.project, '.game-studio'));
-    await writeFile(join(plan.project, '.game-studio/transaction.json'), JSON.stringify(plan));
+    await mkdir(join(plan.project, '.game-forge'));
+    await writeFile(join(plan.project, '.game-forge/transaction.json'), JSON.stringify(plan));
     await assert.rejects(recoverInstall(plan.project), { code: 'INVALID_INSTALLATION' });
   }
   const plan = await fixture(t);

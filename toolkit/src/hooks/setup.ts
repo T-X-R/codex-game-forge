@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { StudioError } from '../contract.js';
+import { ForgeError } from '../contract.js';
 import { canonicalRoot, hash, readText, safePath } from '../files.js';
 import { loadManifest, planInstall } from '../install.js';
 import { metadata } from '../metadata.js';
@@ -9,8 +9,8 @@ import { inspectRuntime } from '../runtime.js';
 import { hookEvents, type HookEventName } from './input.js';
 
 const configPath = '.codex/hooks.json';
-const launcherPath = '.game-studio/hook.cjs';
-const marker = 'Codex Game Studio: ';
+const launcherPath = '.game-forge/hook.cjs';
+const marker = 'Codex Game Forge: ';
 const quote = (text: string) => `'${text.replaceAll("'", "'\\''")}'`;
 const psQuote = (text: string) => `'${text.replaceAll("'", "''")}'`;
 function object(value: unknown): value is Record<string, unknown> {
@@ -20,11 +20,11 @@ function object(value: unknown): value is Record<string, unknown> {
 function configuration(text: string | null) {
   let value: unknown;
   try { value = text === null ? { hooks: {} } : JSON.parse(text); }
-  catch { throw new StudioError('INVALID_HOOK_CONFIG', 'Existing .codex/hooks.json is not valid JSON; it was not changed', 4); }
-  if (!object(value) || !object(value.hooks)) throw new StudioError('INVALID_HOOK_CONFIG', 'Expected a hooks object in .codex/hooks.json', 4);
+  catch { throw new ForgeError('INVALID_HOOK_CONFIG', 'Existing .codex/hooks.json is not valid JSON; it was not changed', 4); }
+  if (!object(value) || !object(value.hooks)) throw new ForgeError('INVALID_HOOK_CONFIG', 'Expected a hooks object in .codex/hooks.json', 4);
   for (const [event, groups] of Object.entries(value.hooks)) {
     if (!Array.isArray(groups) || groups.some(group => !object(group) || !Array.isArray(group.hooks))) {
-      throw new StudioError('INVALID_HOOK_CONFIG', `Invalid matcher groups for ${event}`, 4);
+      throw new ForgeError('INVALID_HOOK_CONFIG', `Invalid matcher groups for ${event}`, 4);
     }
   }
   return value as Record<string, unknown> & { hooks: Record<string, Record<string, unknown>[]> };
@@ -56,25 +56,25 @@ export async function planHooksSetup(project: string, remove = false) {
     return planInstall(root, {}, manifest.version || metadata.version, {}, retire);
   }
   const runtime = await inspectRuntime(root);
-  if (runtime.state !== 'ready') throw new StudioError('RUNTIME_UNAVAILABLE', 'Restore the pinned project runtime before configuring hooks', 3);
-  if (runtime.expectedVersion !== metadata.version) throw new StudioError('UNSUPPORTED_MIGRATION', 'Configure hooks with the matching pinned toolkit version', 4);
+  if (runtime.state !== 'ready') throw new ForgeError('RUNTIME_UNAVAILABLE', 'Restore the pinned project runtime before configuring hooks', 3);
+  if (runtime.expectedVersion !== metadata.version) throw new ForgeError('UNSUPPORTED_VERSION', 'Configure hooks with the matching pinned toolkit version', 4);
   const before = await readText(await safePath(root, configPath));
   const document = configuration(before);
   const owned = manifest.files[configPath];
   if (owned && (before === null || hash(before) !== owned.hash)) {
-    throw new StudioError('FILE_CONFLICT', 'Managed hooks configuration changed; preserve and reconcile it before setup or removal', 4);
+    throw new ForgeError('FILE_CONFLICT', 'Managed hooks configuration changed; preserve and reconcile it before setup or removal', 4);
   }
   // Only our recorded unchanged document authorizes replacement of our previous groups.
   for (const [event, added] of Object.entries(groups(root))) {
     const current = document.hooks[event] ?? [];
     const ours = (group: Record<string, unknown>) => Array.isArray(group.hooks) && group.hooks.some(
       handler => object(handler) && typeof handler.statusMessage === 'string' && handler.statusMessage.startsWith(marker));
-    if (!owned && current.some(ours)) throw new StudioError('FILE_CONFLICT', 'Unowned Game Studio hook entries already exist; setup will not claim or duplicate them', 4);
+    if (!owned && current.some(ours)) throw new ForgeError('FILE_CONFLICT', 'Unowned Game Forge hook entries already exist; setup will not claim or duplicate them', 4);
     document.hooks[event] = [...(owned ? current.filter(group => !ours(group)) : current), ...added];
   }
   return planInstall(root, {
     [configPath]: `${JSON.stringify(document, null, 2)}\n`,
-    [launcherPath]: await readFile(await resourcePath('studio/codex/hook.cjs.template'), 'utf8'),
+    [launcherPath]: await readFile(await resourcePath('forge/codex/hook.cjs.template'), 'utf8'),
   }, metadata.version, before === null ? {} : { [configPath]: before });
 }
 

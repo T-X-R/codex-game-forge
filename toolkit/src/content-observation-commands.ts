@@ -1,6 +1,6 @@
 import { readFile, stat } from 'node:fs/promises';
 import type { Command, Option } from './commands.js';
-import { success, StudioError } from './contract.js';
+import { success, ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { resolveProject } from './project.js';
 import { readPlannedContent, scanContentFiles, contentBand, summarizeContentGap } from './content-count.js';
@@ -11,21 +11,21 @@ async function inputText(root: string, input: string) {
   const limit = 8 * 1024 * 1024;
   let bytes: Buffer;
   if (input === '-') {
-    if (process.stdin.isTTY) throw new StudioError('INVALID_ARGUMENT', 'Pipe the requested input text on stdin');
+    if (process.stdin.isTTY) throw new ForgeError('INVALID_ARGUMENT', 'Pipe the requested input text on stdin');
     const chunks: Buffer[] = []; let size = 0;
     for await (const chunk of process.stdin) {
       size += chunk.length;
-      if (size > limit) throw new StudioError('INVALID_ARGUMENT', 'Input exceeds 8 MiB');
+      if (size > limit) throw new ForgeError('INVALID_ARGUMENT', 'Input exceeds 8 MiB');
       chunks.push(Buffer.from(chunk));
     }
     bytes = Buffer.concat(chunks);
   } else {
     const path = await safePath(root, input), info = await stat(path);
-    if (!info.isFile() || info.size > limit) throw new StudioError('INVALID_ARGUMENT', 'Input must be a regular UTF-8 file of at most 8 MiB');
+    if (!info.isFile() || info.size > limit) throw new ForgeError('INVALID_ARGUMENT', 'Input must be a regular UTF-8 file of at most 8 MiB');
     bytes = await readFile(path);
   }
   try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
-  catch { throw new StudioError('INVALID_ARGUMENT', 'Input must be valid UTF-8'); }
+  catch { throw new ForgeError('INVALID_ARGUMENT', 'Input must be valid UTF-8'); }
 }
 function observation<T extends { exitCode: number; warnings?: string[] }>(command: string, data: T) {
   const result = { ...success(command, data), warnings: data.warnings ?? [] };
@@ -56,7 +56,7 @@ export const contentCommands: Record<string, Command> = {
     description: 'Summarize ordered system/type/specified/found TSV with excluded rows and signed totals', effect: 'read',
     options: { project, input: { type: 'string', description: 'Project-relative TSV file, or - for explicit stdin' } },
     run: async ({ values }) => {
-      if (!values.input) throw new StudioError('INVALID_ARGUMENT', '--input is required');
+      if (!values.input) throw new ForgeError('INVALID_ARGUMENT', '--input is required');
       const root = await resolveProject(values.project as string | undefined);
       return observation('content gap', summarizeContentGap(await inputText(root, values.input as string)));
     },

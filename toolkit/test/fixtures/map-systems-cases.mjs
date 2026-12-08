@@ -50,10 +50,10 @@ Foundation: Content. Core: Validation depends on Content; Round State depends on
 ## Recommended Design Order
 | Order | System | Priority | Layer | Agent(s) | Est. Effort |
 |---|---|---|---|---|---|
-| 1 | Content | MVP | Foundation | game-studio-game-designer | S |
-| 2 | Validation | MVP | Core | game-studio-game-designer | M |
-| 3 | Round State | MVP | Core | game-studio-game-designer | M |
-| 4 | Presentation | MVP | Presentation | game-studio-game-designer | S |
+| 1 | Content | MVP | Foundation | game-forge-game-designer | S |
+| 2 | Validation | MVP | Core | game-forge-game-designer | M |
+| 3 | Round State | MVP | Core | game-forge-game-designer | M |
+| 4 | Presentation | MVP | Presentation | game-forge-game-designer | S |
 ## Circular Dependencies
 None in the approved graph.
 ## High-Risk Systems

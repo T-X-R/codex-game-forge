@@ -10,7 +10,7 @@ export interface Result<T = unknown> {
   error: { code: string; message: string } | null;
 }
 
-export class StudioError extends Error {
+export class ForgeError extends Error {
   constructor(public code: string, message: string, public exitCode = 2) {
     super(message);
   }
@@ -21,7 +21,7 @@ export function success<T>(command: string, data: T): Result<T> {
 }
 
 export function failure(command: string, error: unknown): { result: Result<null>; exitCode: number } {
-  const known = error instanceof StudioError;
+  const known = error instanceof ForgeError;
   const exitCode = known ? error.exitCode : 1;
   return {
     exitCode,

@@ -1,7 +1,7 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { isAbsolute, relative, sep, posix, win32 } from 'node:path';
 import { safePath } from '../files.js';
-import { StudioError } from '../contract.js';
+import { ForgeError } from '../contract.js';
 
 export interface ProposedChange {
   path: string; before: string | null; after: string | null;
@@ -10,7 +10,7 @@ export interface ProposedChange {
 export interface PatchObservation { changes: ProposedChange[]; issues: string[]; complete: boolean; qualityAssessed: false }
 type Chunk = { context?: string; old: string[]; next: string[]; same: [number, number][]; eof: boolean };
 type Hunk = { path: string; kind: 'add' | 'update' | 'delete'; contents: string; move?: string; chunks: Chunk[] };
-function invalid(message: string): never { throw new StudioError('PATCH_NOT_ASSESSED', message, 3); }
+function invalid(message: string): never { throw new ForgeError('PATCH_NOT_ASSESSED', message, 3); }
 const emptyChunk = (): Chunk => ({ old: [], next: [], same: [], eof: false });
 
 /** Observational parser for the native patch format, not a shell/patch executor.

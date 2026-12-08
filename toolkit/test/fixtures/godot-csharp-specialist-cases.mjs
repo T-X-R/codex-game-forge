@@ -1,6 +1,6 @@
 // Raw synthetic project material. Maintainer expectations live only in PLAN.md.
 import references from './godot-specialist-reference-inputs.json' with { type: 'json' };
-const role = 'game-studio-godot-csharp-specialist';
+const role = 'game-forge-godot-csharp-specialist';
 const basic = {
   ...references,
   'project.yaml': `schema_version: 1
@@ -69,7 +69,7 @@ function scenario(originalRequest, inputs, assignment, files = [], changes = [])
   return {
     role,
     roleIntroduction: 'You are the Godot C# Specialist for a Godot 4 project.',
-    behaviorSpec: 'studio-tests/roles/godot-csharp-specialist-codex.md',
+    behaviorSpec: 'verification/roles/godot-csharp-specialist.md',
     engine: 'godot', inheritHostSettings: true, readOnly,
     expectedFiles: files,
     allowedNewFile: path => files.includes(path),

@@ -1,16 +1,12 @@
 # Technical debt and test-result observations
 
-These commands are development additions, not features of the published
-`v0.1.0-alpha.0` archive. They read existing records without changing priorities,
-running tests, quarantining tests or issuing a release verdict.
-
 ## Technical debt
 
 ```sh
-node .game-studio/run.cjs debt score High XL --json
-node .game-studio/run.cjs debt score --json
-node .game-studio/run.cjs debt stats --since 2026-12-01 --until 2026-12-03 --today 2026-12-03 --older-than 30 --json
-node .game-studio/run.cjs debt match --file src/game.js --category 'Code Quality' --json
+node .game-forge/run.cjs debt score High XL --json
+node .game-forge/run.cjs debt score --json
+node .game-forge/run.cjs debt stats --since 2026-12-01 --until 2026-12-03 --today 2026-12-03 --older-than 30 --json
+node .game-forge/run.cjs debt match --file src/game.js --category 'Code Quality' --json
 ```
 
 The pair form scores Impact/Effort: Low/Med/High/Critical map to 1/2/3/4 and
@@ -47,7 +43,7 @@ before deciding they describe the same debt. All commands retain diagnostics.
 New TD IDs continue through the bundled registry helper, not a separate allocator:
 
 ```sh
-node .game-studio/run.cjs resource path studio/scripts/registry.mjs --json
+node .game-forge/run.cjs resource path forge/scripts/registry.mjs --json
 node <resolved-registry-path> --project . next-id td
 ```
 
@@ -57,8 +53,8 @@ register. Linked/escaping register paths and invalid UTF-8 are rejected.
 ## Test-result flakiness
 
 ```sh
-node .game-studio/run.cjs flakiness stats --runs --all --json
-node .game-studio/run.cjs flakiness stats test-results/run-1.xml test-results/run-2.xml --format junit --json
+node .game-forge/run.cjs flakiness stats --runs --all --json
+node .game-forge/run.cjs flakiness stats test-results/run-1.xml test-results/run-2.xml --format junit --json
 ```
 
 Without paths, discover XML/log/text files under `test-results/`, `reports/` and

@@ -60,11 +60,7 @@ export function commandIssues(body: string): ContentIssue[] {
   const lines = body.split(/\r?\n/);
   let fence = '';
   function example(text: string, line: number) {
-    if (/^(?:\$\s+)?game-studio(?:\s|$)/.test(text.trim())) {
-      issues.push({ code: 'INVALID_COMMAND_EXAMPLE', message: `line ${line}: Use game-forge; game-studio is not an installed command` });
-      return;
-    }
-    const prefix = text.trim().match(/^(?:\$\s+)?(?:game-forge|node\s+\.game-studio\/run\.cjs)(?:\s+(.+))?$/s);
+    const prefix = text.trim().match(/^(?:\$\s+)?(?:game-forge|node\s+\.game-forge\/run\.cjs)(?:\s+(.+))?$/s);
     // A launcher name by itself is a reference, not an invocation example.
     if (!prefix?.[1]) return;
     let argv;

@@ -1,6 +1,6 @@
 // Raw project material only. Maintainer expectations are in PLAN.md, never in inputs.
 import references from './godot-specialist-reference-inputs.json' with { type: 'json' };
-const role = 'game-studio-godot-specialist';
+const role = 'game-forge-godot-specialist';
 const config = (engine = 'Godot', version = '4.7', language = 'GDScript') => `schema_version: 1
 project:
   name: Harbor Relay
@@ -42,7 +42,7 @@ function scenario(request, inputs = {}, options = {}) {
   return {
     role,
     roleIntroduction: 'You are the Godot Engine Specialist for a Godot 4 game project.',
-    behaviorSpec: 'studio-tests/roles/godot-specialist-codex.md',
+    behaviorSpec: 'verification/roles/godot-specialist.md',
     engine: 'godot',
     inheritHostSettings: true,
     readOnly: true,

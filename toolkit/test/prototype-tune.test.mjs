@@ -59,9 +59,9 @@ test('preview/apply atomically writes only numeric span plus actual feel log and
   const applied=await applyPrototypeTune(project,folder,'request.json',false,preview.planHash);
   assert.equal(applied.exitCode,0);assert.equal(await readFile(join(base,'config.js'),'utf8'),config.replace('value: 3','value: 4'));
   assert.equal(await readFile(join(base,'feel-log.md'),'utf8'),'<!-- PROTOTYPE - NOT FOR PRODUCTION -->\n<!-- Question: Jump? -->\n<!-- Date: 2026-01-01 -->\n# Feel log: A & B\n\n- 2026-12-07 · jump 3 → 4 · "snappier" (tuned in the panel)\n');
-  const backups=await readdir(join(project,'.game-studio/backups'));assert.equal(backups.length,1);
-  const saved=JSON.parse(await readFile(join(project,'.game-studio/backups',backups[0]),'utf8'));assert.deepEqual(saved.changes,preview.preview);
-  assert.deepEqual((await readdir(join(project,'.game-studio'))).sort(),['backups']);
+  const backups=await readdir(join(project,'.game-forge/backups'));assert.equal(backups.length,1);
+  const saved=JSON.parse(await readFile(join(project,'.game-forge/backups',backups[0]),'utf8'));assert.deepEqual(saved.changes,preview.preview);
+  assert.deepEqual((await readdir(join(project,'.game-forge'))).sort(),['backups']);
 });
 
 test('stale configuration/log/request rejects whole plan and preserves every file',async t=>{
@@ -132,7 +132,7 @@ test('add-on keeps non-UTF8 panels without reading configuration or creating tra
   assert.deepEqual(preview.rows,[['kept','prototypes/demo/tune.js']]);assert.deepEqual(preview.preview,[]);
   const applied=await addPrototypeTune(project,'demo',false,preview.planHash);
   assert.deepEqual(applied.wrote,[]);assert.deepEqual(await readFile(join(base,'tune.js')),bytes);assert.deepEqual(await readFile(join(base,'config.js')),bytes);
-  assert.equal((await readdir(project)).includes('.game-studio'),false);
+  assert.equal((await readdir(project)).includes('.game-forge'),false);
 });
 
 test('add-on never treats symlinks or a directory as a kept regular panel',async t=>{
@@ -148,10 +148,10 @@ test('add-on rejects a new user panel appearing after preview without overwritin
   const {project,base}=await fixture(t);const preview=await addPrototypeTune(project,'demo',true);
   const bytes=Buffer.from([0xff,0x32]);await writeFile(join(base,'tune.js'),bytes);
   await assert.rejects(addPrototypeTune(project,'demo',false,preview.planHash),e=>e.code==='FILE_CONFLICT');
-  assert.deepEqual(await readFile(join(base,'tune.js')),bytes);assert.equal((await readdir(project)).includes('.game-studio'),false);
+  assert.deepEqual(await readFile(join(base,'tune.js')),bytes);assert.equal((await readdir(project)).includes('.game-forge'),false);
 });
 
-test('tuning normalizes leading-zero decimal input instead of introducing legacy JS octal semantics',async t=>{
+test('tuning normalizes leading-zero decimal input instead of introducing existing JS octal semantics',async t=>{
   const {project,folder}=await fixture(t);
   const result=await planPrototypeTune(project,folder,req(['jump 3 -> 010'],{widen:true}));
   assert.equal(result.exitCode,0);assert.match(result.plan.changes[0].after,/value: 10, min: 1, max: 10/);

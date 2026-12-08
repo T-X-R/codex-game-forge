@@ -1,9 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseDocument } from 'yaml';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { exists } from './project.js';
-import { readLegacyPreferences } from './legacy-config.js';
 import { derivedDependencies, deriveSetting } from './config-derived.js';
 
 export type Json = null | string | number | boolean | Json[] | { [key: string]: Json };
@@ -73,7 +72,7 @@ export function parseConfig(content: string, path: string) {
     if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error('Expected a mapping at the document root');
     return document;
   } catch (error) {
-    throw new StudioError('INVALID_CONFIG', `${path}: ${error instanceof Error ? error.message : 'invalid YAML'}`);
+    throw new ForgeError('INVALID_CONFIG', `${path}: ${error instanceof Error ? error.message : 'invalid YAML'}`);
   }
 }
 
@@ -91,23 +90,16 @@ export async function readSettings(root: string, requested?: string[], options: 
 }> {
   for (const key of requested ?? []) {
     if (!/^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/.test(key) || key.split('.').some(part => ['__proto__', 'prototype', 'constructor'].includes(part))) {
-      throw new StudioError('INVALID_ARGUMENT', `Invalid configuration key: ${key}`);
+      throw new ForgeError('INVALID_ARGUMENT', `Invalid configuration key: ${key}`);
     }
   }
-  if (options.system !== undefined && !/^[a-zA-Z0-9_-]+$/.test(options.system)) throw new StudioError('INVALID_ARGUMENT', 'System must be a single identifier');
+  if (options.system !== undefined && !/^[a-zA-Z0-9_-]+$/.test(options.system)) throw new ForgeError('INVALID_ARGUMENT', 'System must be a single identifier');
   const rawProject = await readConfig(join(root, 'project.yaml'));
   const project = flatten(rawProject);
   const local = flatten(await readConfig(join(root, 'project.local.yaml')));
   const warnings: string[] = [];
-  const preferences = await readLegacyPreferences(root);
-  warnings.push(...preferences.warnings ?? []);
   for (const key of Object.keys(local)) {
     if (!localKeys.has(key) && key !== 'schema_version' && !key.startsWith('framework.')) warnings.push(`${key} in project.local.yaml is not locally overridable; ignored`);
-  }
-  const legacy: ObjectValue = {};
-  const mirrors: Record<string, string> = { 'modes.review_mode': 'production/review-mode.txt', 'project.stage': 'production/stage.txt' };
-  for (const [key, path] of Object.entries(mirrors)) {
-    if (await exists(join(root, path))) legacy[key] = (await readFile(join(root, path), 'utf8')).trim();
   }
   function valid(key: string, value: Json | undefined, source: string): value is Exclude<Json, null> {
     if (value === undefined || value === null || value === '') return false;
@@ -119,7 +111,7 @@ export async function readSettings(root: string, requested?: string[], options: 
   const rigor = valid('modes.rigor', project['modes.rigor'], 'project.yaml') ? String(project['modes.rigor']) : 'minimal';
   const derived = Object.fromEntries(rigorKeys.map((key, i) => [key, rigorValues[rigor]![i]!])) as ObjectValue;
   const settings: Record<string, Setting> = {};
-  const wanted = new Set(requested ?? [...Object.keys(enums), ...Object.keys(defaults), ...Object.keys(project), ...Object.keys(local), ...Object.keys(preferences.values), ...localKeys]);
+  const wanted = new Set(requested ?? [...Object.keys(enums), ...Object.keys(defaults), ...Object.keys(project), ...Object.keys(local), ...localKeys]);
   const keys = new Set(wanted);
   for (const key of wanted) if (Object.hasOwn(derivedDependencies, key)) for (const dependency of derivedDependencies[key]!) keys.add(dependency);
   for (const key of keys) {
@@ -128,30 +120,19 @@ export async function readSettings(root: string, requested?: string[], options: 
     const candidates: [Json | undefined, string][] = [
       [key === 'modes.workflow' && systemKey ? project[systemKey] : undefined, `project.yaml:${systemKey}`],
       [localKeys.has(key) ? local[key] : undefined, 'project.local.yaml'], [project[key], 'project.yaml'],
-      [key.startsWith('testing.strict.') && localKeys.has(key) ? project['testing.strict'] : undefined, 'project.yaml:testing.strict'],
-      [legacy[key], mirrors[key] ?? 'legacy'],
-      [key.startsWith('specialists.') && Object.hasOwn(rawProject, 'specialists') ? undefined : preferences.values[key], preferences.source],
       [derived[key], `rigor:${rigor}`], [defaults[key], 'default'],
     ];
-    const normalized = candidates.map(([value, source]) => {
-      if (key === 'engine.name' && typeof value === 'string' && /^UE5$/i.test(value)) {
-        warnings.push(`Normalized legacy UE5 to Unreal from ${source}; source file is unchanged`);
-        return ['Unreal', source] as const;
-      }
-      return [value, source] as const;
-    });
-    const selected = normalized.find(([value, source]) => valid(key, value, source));
+    const selected = candidates.find(([value, source]) => valid(key, value, source));
     settings[key] = selected ? { value: selected[0]!, source: selected[1] } : { value: null, source: 'unset' };
-    if (selected?.[1] === '.claude/docs/technical-preferences.md') warnings.push('Using legacy technical preferences; migrate the project-owned record to docs/technical-preferences.md');
   }
-  for (const key of wanted) if (Object.hasOwn(derivedDependencies, key)) settings[key] = await deriveSetting(key, settings, root, { project: rawProject, preferences });
+  for (const key of wanted) if (Object.hasOwn(derivedDependencies, key)) settings[key] = await deriveSetting(key, settings, root, { project: rawProject });
   for (const key of Object.keys(settings)) if (!wanted.has(key)) delete settings[key];
   const annotations: Record<string, SettingAnnotation> = {};
   for (const key of wanted) {
     annotations[key] = { locallyOverridable: localKeys.has(key), reserved: reservedKeys.has(key),
       projectValue: project[key] ?? null, localValue: local[key] ?? null };
     if (reservedKeys.has(key) && settings[key]!.value !== null) {
-      warnings.push(`${key} is reserved upstream; storing it does not implement enforcement`);
+      warnings.push(`${key} is reserved; storing it does not implement enforcement`);
     }
   }
   return { settings, annotations, warnings: [...new Set(warnings)] };

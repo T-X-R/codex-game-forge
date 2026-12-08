@@ -240,7 +240,7 @@ export const createArchitectureScenarios = {
   'focus-data-flow': {sandbox:'workspace-write',expectedFiles:[],allowedChanges:[architecture,checkpoint],saveCheckpoint:true,minimumCheckpoints:2,
     inputs:project('full','solo',{[architecture]:existing,[checkpoint]:recovery,'docs/architecture/tr-registry.yaml':registry}),
     request:`Update only Data Flow in the existing architecture, with the necessary version/date and current sign-off metadata. Preserve every other section and recovery narrative exactly; record any newly observed baseline differences without rewriting that section. ${authority} ${boundary}`},
-  'legacy-gdd': create('full','solo','Create the complete architecture from every design document, including the older unstructured document.',{
+  'existing-gdd': create('full','solo','Create the complete architecture from every design document, including the older unstructured document.',{
     'design/gdd/round-history.md':'# Historical rule note\nThis is an old-format design record. Round State does not retain decisions after Reset; there is no cross-session history and no serialized save. Presentation must never treat a prior-round snapshot as authority to alter the current round.\n',
   }),
   minimal: {sandbox:'workspace-write',expectedFiles:[architecture,checkpoint],saveCheckpoint:true,minimumCheckpoints:3,

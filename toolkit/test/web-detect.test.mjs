@@ -72,7 +72,7 @@ test('manager priority, conflict and commands retain source behavior without exe
   await assert.rejects(detectWeb(root, { packageManager: 'unknown' }), { code: 'INVALID_ARGUMENT' });
 });
 test('real roots, colocated tests and TS are observed while framework/generated trees are pruned', async (t) => {
-  const { root } = await fixture(t, { 'package.json': {}, 'src/main.ts': '(window as any).game = game;', 'src/main.test.ts': 'test()', 'studio/fake.spec.ts': '', 'dist/fake.spec.ts': '', '.agents/fake.spec.ts': '' });
+  const { root } = await fixture(t, { 'package.json': {}, 'src/main.ts': '(window as any).game = game;', 'src/main.test.ts': 'test()', 'forge/fake.spec.ts': '', 'dist/fake.spec.ts': '', '.agents/fake.spec.ts': '' });
   const { data } = await detectWeb(root);
   assert.equal(data.files.codeRoot, 'src');
   assert.equal(data.files.testRoot.path, 'src');
@@ -254,7 +254,7 @@ test('read-only scans preserve file bytes and mtime including ignored trees', as
   assert.deepEqual(await snapshot(), before);
   assert.ok(!(await readdir(root)).includes('unexpected'));
 });
-const wrapper = new URL('../resources/studio/scripts/web-detect.mjs', import.meta.url);
+const wrapper = new URL('../resources/forge/scripts/web-detect.mjs', import.meta.url);
 const cli = (...args) => spawnSync(process.execPath, [fileURLToPath(wrapper), ...args], { encoding: 'utf8' });
 test('installed-layout wrapper observes JSON and TSV without a top-level CLI registration', async (t) => {
   const { root } = await fixture(t, { 'package.json': { scripts: { build: 'vite build' }, dependencies: { vite: '7.1.0' } }, 'src/game.js': 'window.game = game;' });

@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { prototypeName, writeNewDirectory } from './prototype.js';
 import { capturePrototype } from './capture.js';
@@ -12,13 +12,13 @@ function steps(log: string): number {
     if (wait) count += Math.round(Number(wait[1]) * 60);
     else if (/^click:(?:-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?|text=\S+)$/.test(token) || /^wheel:-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+$/.test(token)) count += 4;
     else if (hold) count += (hold[2] ? Math.max(1, Math.round(Number(hold[2]) * 60)) : 2) + 2;
-    else throw new StudioError('INVALID_ARGUMENT', `Invalid replay token: ${token}`);
-    if (!Number.isSafeInteger(count)) throw new StudioError('INVALID_ARGUMENT', 'Replay step count exceeds the supported integer range');
+    else throw new ForgeError('INVALID_ARGUMENT', `Invalid replay token: ${token}`);
+    if (!Number.isSafeInteger(count)) throw new ForgeError('INVALID_ARGUMENT', 'Replay step count exceeds the supported integer range');
   }
   return count;
 }
 export function planImportCaptures(start: string, play: string) {
-  if (!start.trim() || !play.trim() || /[\r\n\t]/.test(start + play)) throw new StudioError('INVALID_ARGUMENT', 'Start and play must be nonempty single-line input logs');
+  if (!start.trim() || !play.trim() || /[\r\n\t]/.test(start + play)) throw new ForgeError('INVALID_ARGUMENT', 'Start and play must be nonempty single-line input logs');
   const pre = `wait:1 ${start} wait:1`, prefix = steps(pre), one = steps(play) || 60;
   const log = pre + (' ' + play).repeat(Math.ceil(1800 / one));
   return [
@@ -47,7 +47,7 @@ export async function captureImportedPrototype(project: string, name: string,
   const output = options.output ?? `${folder}/evidence/${options.check ? 'check' : 'baseline'}`;
   const baselinePath = await safePath(project, baseline), outputPath = await safePath(project, output);
   if (options.check && (outputPath === baselinePath || outputPath.startsWith(baselinePath + (process.platform === 'win32' ? '\\' : '/')))) {
-    throw new StudioError('FILE_CONFLICT', 'Check evidence cannot replace or nest inside the immutable baseline', 4);
+    throw new ForgeError('FILE_CONFLICT', 'Check evidence cannot replace or nest inside the immutable baseline', 4);
   }
   const inputs = { 'inputs.txt': Buffer.from(`start\t${start}\nplay\t${play}\n`) };
   // Exclusive evidence directory; later checks must choose a fresh output directory.
@@ -60,7 +60,7 @@ export async function captureImportedPrototype(project: string, name: string,
       report = await capturePrototype(project, folder, `${output}/${entry.name}`, { browser: options.browser,
         timeoutMs: options.timeoutMs ?? 300_000, hookless: true, log: entry.log, stopSteps: entry.stopSteps });
     } catch (error) {
-      if (!(error instanceof StudioError) || !['DEPENDENCY_MISSING', 'ASSESSMENT_UNAVAILABLE'].includes(error.code)) throw error;
+      if (!(error instanceof ForgeError) || !['DEPENDENCY_MISSING', 'ASSESSMENT_UNAVAILABLE'].includes(error.code)) throw error;
       unavailable = error.message; report = { exitCode: 3 };
     }
     let original: Report | undefined;

@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { planEngineReferences } from '../dist/engine-references.js';
 import { applyInstall, planDetach } from '../dist/install.js';
-const wrapper = new URL('../resources/studio/scripts/engine-references.mjs', import.meta.url);
+const wrapper = new URL('../resources/forge/scripts/engine-references.mjs', import.meta.url);
 async function fixture(t, engine = 'Godot', version = '4.7', files = {}) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'studio references ')));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -100,7 +100,7 @@ test('missing required bundled VERSION rejects the whole initial copy',async t=>
  await symlink(await realpath(fileURLToPath(new URL('../node_modules/',import.meta.url))),join(runtime,'node_modules'),process.platform==='win32'?'junction':'dir');
  const resources=join(runtime,'resources/studio'); await mkdir(join(resources,'scripts'),{recursive:true});
  await cp(fileURLToPath(wrapper),join(resources,'scripts/engine-references.mjs'));
- await cp(fileURLToPath(new URL('../resources/studio/engine-reference/',import.meta.url)),join(resources,'engine-reference'),{recursive:true});
+ await cp(fileURLToPath(new URL('../resources/forge/engine-reference/',import.meta.url)),join(resources,'engine-reference'),{recursive:true});
  await rm(join(resources,'engine-reference/godot/VERSION.md'));
  const root=await fixture(t); const before=await readFile(join(root,'project.yaml'),'utf8');
  const run=spawnSync(process.execPath,[join(resources,'scripts/engine-references.mjs'),'--project',root],{encoding:'utf8'});

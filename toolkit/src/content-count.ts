@@ -1,6 +1,6 @@
 import { lstat, readdir, realpath } from 'node:fs/promises';
 import { posix } from 'node:path';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { readRegistry, type RegistryObservation } from './registry-reader.js';
 import { readSettings } from './config.js';
@@ -12,7 +12,7 @@ type ContentType = typeof types[number];
 const folders: Record<ContentType, string[]> = { levels: ['levels', 'areas', 'maps', 'worlds', 'stages'], characters: ['enemies', 'characters', 'npcs'],
   items: ['items', 'equipment', 'loot'], abilities: ['abilities', 'skills', 'spells'], dialogue: ['.dialogue', '.csv', '.ink'], quests: ['quests', 'missions', 'objectives'] };
 function whole(text: string) {
-  if (!/^[0-9]+$/.test(text)) throw new StudioError('INVALID_ARGUMENT', 'Content counts must be nonnegative whole numbers');
+  if (!/^[0-9]+$/.test(text)) throw new ForgeError('INVALID_ARGUMENT', 'Content counts must be nonnegative whole numbers');
   return BigInt(text);
 }
 function percent(numerator: bigint, denominator: bigint): string | null {
@@ -47,7 +47,7 @@ export function summarizeContentGap(input: string) {
 }
 export async function readPlannedContent(project: string) {
   const root = await realpath(project);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Content registry root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Content registry root must be a directory');
   let registry: RegistryObservation | { registry: 'entities'; path: string; state: 'unavailable'; entries: []; diagnostics: []; reason: string };
   try { registry = await readRegistry(root, 'entities'); }
   catch (error) { registry = { registry: 'entities', path: 'design/registry/entities.yaml', state: 'unavailable', entries: [], diagnostics: [], reason: error instanceof Error ? error.message : String(error) }; }
@@ -76,11 +76,11 @@ export async function readPlannedContent(project: string) {
 interface RootObservation { value: string | null; state: string; source: string; reason?: string }
 export async function scanContentFiles(project: string, options: { engine?: string; files?: boolean } = {}) {
   const root = await realpath(project);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Content scan root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Content scan root must be a directory');
   const { settings, warnings } = await readSettings(root, ['engine.name', 'engine.code_root', 'engine.test_root']);
   if (options.engine !== undefined) {
     const key = options.engine.toLowerCase(), name = key.startsWith('unreal') ? 'Unreal' : { godot: 'Godot', unity: 'Unity', web: 'Web' }[key];
-    if (!name) throw new StudioError('INVALID_ARGUMENT', 'Engine requires godot, unity, unreal or web');
+    if (!name) throw new ForgeError('INVALID_ARGUMENT', 'Engine requires godot, unity, unreal or web');
     settings['engine.name'] = { value: name, source: 'flag' };
   }
   const layout = await resolveEngineRow(root, settings) as unknown as { engine: { value: string | null; source: string }; code_root: RootObservation; asset_root: RootObservation };

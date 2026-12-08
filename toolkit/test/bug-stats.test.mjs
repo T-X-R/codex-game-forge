@@ -60,4 +60,3 @@ test('empty input is a zero-bug observation; invalid dates and escaping paths ca
   await symlink(join(root, 'production/qa/bugs'), join(root, 'linked'), process.platform === 'win32' ? 'junction' : 'dir');
   await assert.rejects(readBugStats(root, ['linked'], today), { code: 'UNSAFE_PATH' });
 });
-

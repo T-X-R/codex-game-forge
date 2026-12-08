@@ -22,7 +22,7 @@ numeric sprint, **not newest modification time**. Multiple files representing th
 same selected number are an explicit conflict (exit 4); no match is not assessed
 (exit 3). This does not change sprint-status's newest-modified default selection.
 
-`plan progress` reads `production/sprint-status.yaml` and reports source-compatible
+`plan progress` reads `production/sprint-status.yaml` and reports structured
 line observations: sprint/dates, day counts, status counts, must-have counts,
 rounded time/done percentages, their gap, matched band, time left and update age.
 Its parser deliberately follows the old helper's line and field-overwrite rules;
@@ -37,6 +37,6 @@ operations return `qualityAssessed: false`; none changes plans, evaluates story
 quality, calculates velocity or proves completed work. Linked input paths are
 subject to the toolkit's normal path protections.
 
-Portable unit/CLI tests live in `toolkit/test/plan-math.test.mjs`. The optional
-`node toolkit/test/plan-math-parity.mjs` compares all four operations with the
-retained Bash source. Bash parity is separate from the portable core suite.
+Portable unit/CLI tests live in `toolkit/test/plan-math.test.mjs`. Historical
+upstream comparison results remain in the acceptance evidence; the retired Bash
+implementation and its comparison command are no longer required.

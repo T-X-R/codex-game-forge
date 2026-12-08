@@ -1,5 +1,5 @@
 import { metadata } from './metadata.js';
-import { success, StudioError, type Result } from './contract.js';
+import { success, ForgeError, type Result } from './contract.js';
 import { resolveProject } from './project.js';
 import { readSettings } from './config.js';
 import { setupCommands } from './setup-commands.js';
@@ -9,7 +9,6 @@ import { applyInstall, describePlan } from './install.js';
 import { planCheckpointSave, showCheckpoint } from './checkpoint.js';
 import { readText, safePath } from './files.js';
 import { resolve } from 'node:path';
-import { planConfigMigration } from './config-migrate.js';
 import { readHookInput } from './hooks/input.js';
 import { dispatchHook } from './hooks/dispatch.js';
 import { startupHandler } from './hooks/startup.js';
@@ -17,7 +16,7 @@ import { lifecycleHandler, registerAgentArtifact } from './hooks/lifecycle.js';
 import { writeGuardHandler } from './hooks/write-guards.js';
 import { commandGuards } from './hooks/command-guards.js';
 import { postOperationHandler } from './hooks/post-operation.js';
-import { observeSkillInstructions, observeAgentInstructions, observeCompatibility } from './instruction-observations.js';
+import { observeSkillInstructions, observeAgentInstructions } from './instruction-observations.js';
 import { planCheckpointHistory, readCheckpointText } from './checkpoint-history.js';
 import { contentCommands } from './content-observation-commands.js';
 import { planConfigInit } from './config-init.js';
@@ -65,16 +64,8 @@ export const commands: Record<string, Command> = {
   'instruction agents': {
     description: 'Observe role metadata, delegation briefs and distinctive-word overlap', effect: 'read', options: instructionOptions,
     run: async ({ values }) => {
-      if (values.role && values.skill) throw new StudioError('INVALID_ARGUMENT', 'Select --role or --skill, not both');
+      if (values.role && values.skill) throw new ForgeError('INVALID_ARGUMENT', 'Select --role or --skill, not both');
       return success('instruction agents', await observeAgentInstructions(await resolveProject(values.project as string | undefined),
-        { role: values.role as string | undefined, skill: values.skill as string | undefined }));
-    },
-  },
-  'instruction compat': {
-    description: 'Inventory public instruction features and locations without asserting host support', effect: 'read', options: instructionOptions,
-    run: async ({ values }) => {
-      if (values.role && values.skill) throw new StudioError('INVALID_ARGUMENT', 'Select --role or --skill, not both');
-      return success('instruction compat', await observeCompatibility(await resolveProject(values.project as string | undefined),
         { role: values.role as string | undefined, skill: values.skill as string | undefined }));
     },
   },
@@ -83,7 +74,7 @@ export const commands: Record<string, Command> = {
     options: { project: { type: 'string', description: 'Installed game workspace' } },
     run: async ({ args, values }) => {
       const input = await readHookInput(process.stdin);
-      if (input.event !== args[0]) throw new StudioError('INVALID_HOOK_INPUT', 'Input event differs from the configured handler event');
+      if (input.event !== args[0]) throw new ForgeError('INVALID_HOOK_INPUT', 'Input event differs from the configured handler event');
       const root = await resolveProject(values.project as string | undefined);
       const output = await dispatchHook(input, root, [startupHandler, commandGuards, writeGuardHandler, postOperationHandler, lifecycleHandler]);
       return success('hooks dispatch', { output });
@@ -95,26 +86,11 @@ export const commands: Record<string, Command> = {
       'session-id': { type: 'string', description: 'Actual parent session identity' },
       'agent-id': { type: 'string', description: 'Actual child identity returned by the host' } },
     run: async ({ args, values }) => {
-      if (!values['session-id'] || !values['agent-id']) throw new StudioError('INVALID_ARGUMENT', 'Both --session-id and --agent-id are required');
+      if (!values['session-id'] || !values['agent-id']) throw new ForgeError('INVALID_ARGUMENT', 'Both --session-id and --agent-id are required');
       const data = await registerAgentArtifact(await resolveProject(values.project as string | undefined), {
         sessionId: values['session-id'] as string, agentId: values['agent-id'] as string, path: args[0]!,
       });
       return { ...success('agent expect', data), warnings: data.warning ? [data.warning] : [] };
-    },
-  },
-  'config migrate': {
-    description: 'Convert legacy settings atomically, or separately retire verified legacy stage/review files', effect: 'write',
-    options: { project: { type: 'string', description: 'Legacy or attached project directory (default current directory)' },
-      'dry-run': { type: 'boolean', description: 'Preview conversion or finalization without writing files' },
-      finalize: { type: 'boolean', description: 'Remove only preserved legacy stage/review files after report review' } },
-    run: async ({ values }) => {
-      const result = await planConfigMigration(resolve(values.project as string ?? '.'), { finalize: !!values.finalize });
-      const { plan, warnings, ...data } = result;
-      if (!values['dry-run']) await applyInstall(plan);
-      const changes = plan.changes.filter(change => change.before !== change.after);
-      return { ...success('config migrate', { ...data, ...describePlan({ ...plan, changes }),
-        readGuards: plan.changes.filter(change => change.before === change.after).map(change => change.path),
-        dryRun: !!values['dry-run'] }), warnings };
     },
   },
   'checkpoint show': {
@@ -134,9 +110,9 @@ export const commands: Record<string, Command> = {
       'dry-run': { type: 'boolean', description: 'Describe changes without writing files' } },
     run: async ({ values }) => {
       const root = await resolveProject(values.project as string | undefined);
-      if (!values.input) throw new StudioError('INVALID_ARGUMENT', '--input is required');
+      if (!values.input) throw new ForgeError('INVALID_ARGUMENT', '--input is required');
       const input = await readText(await safePath(root, values.input as string));
-      if (input === null) throw new StudioError('INVALID_ARGUMENT', 'Checkpoint input file does not exist');
+      if (input === null) throw new ForgeError('INVALID_ARGUMENT', 'Checkpoint input file does not exist');
       const { plan, warnings, duplicate, eventId } = await planCheckpointSave(root, input,
         values['expect-hash'] as string | undefined, values['event-id'] as string | undefined);
       if (!values['dry-run']) await applyInstall(plan);
@@ -151,9 +127,9 @@ export const commands: Record<string, Command> = {
       'dry-run': { type: 'boolean', description: 'Preview without writing' } },
     run: async ({ values }) => {
       const root = await resolveProject(values.project as string | undefined);
-      if (!values.input) throw new StudioError('INVALID_ARGUMENT', '--input is required');
+      if (!values.input) throw new ForgeError('INVALID_ARGUMENT', '--input is required');
       const input = await readCheckpointText(root, values.input as string);
-      if (input === null) throw new StudioError('INVALID_ARGUMENT', 'Narrative input file does not exist');
+      if (input === null) throw new ForgeError('INVALID_ARGUMENT', 'Narrative input file does not exist');
       const { plan, warnings, ...data } = await planCheckpointHistory(root, 'append', { input,
         expectedHash: values['expect-hash'] as string | undefined, eventId: values['event-id'] as string | undefined });
       if (!values['dry-run']) await applyInstall(plan);
@@ -174,7 +150,7 @@ export const commands: Record<string, Command> = {
     },
   },
   'config set': {
-    description: 'Write one project setting and synchronize the stage mirror when applicable', effect: 'write', minArgs: 2, maxArgs: 2,
+    description: 'Write one project or personal setting', effect: 'write', minArgs: 2, maxArgs: 2,
     options: { project: { type: 'string', description: 'Game workspace directory' },
       local: { type: 'boolean', description: 'Write an allowed personal override to project.local.yaml' },
       'dry-run': { type: 'boolean', description: 'Describe changes without writing files' } },
@@ -213,7 +189,7 @@ export const commands: Record<string, Command> = {
     run: ({ args }) => {
       const name = args.join(' ');
       const command = commands[name];
-      if (!Object.hasOwn(commands, name) || !command) throw new StudioError('INVALID_ARGUMENT', `Unknown command: ${name}`);
+      if (!Object.hasOwn(commands, name) || !command) throw new ForgeError('INVALID_ARGUMENT', `Unknown command: ${name}`);
       return success('schema', { name, description: command.description, effect: command.effect,
         minArgs: command.minArgs ?? 0, maxArgs: command.maxArgs ?? 0,
         options: { ...commonOptions, ...command.options } });

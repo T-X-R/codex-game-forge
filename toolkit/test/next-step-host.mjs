@@ -13,7 +13,7 @@ import { nextStepScenarios } from './fixtures/next-step-cases.mjs';
 const name = process.argv[2];
 assert.ok(process.argv.length === 3 && Object.hasOwn(nextStepScenarios, name), `Choose ${Object.keys(nextStepScenarios).join(', ')}`);
 const scenario = nextStepScenarios[name];
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-next-step-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-next-step-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const sourceRoot = join(packageRoot, '..');
 const npm = await npmPath();
@@ -24,7 +24,7 @@ function run(entry, args, cwd = directory) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
 const archive = join(directory, packed.filename);
 run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const workspace = join(directory, 'Next action 测试');
 run(cli, ['init', workspace, '--engine', 'web', '--json']);
 run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
@@ -35,8 +35,8 @@ for (const [path, content] of Object.entries(scenario.inputs)) {
   await mkdir(dirname(join(workspace, path)), { recursive: true });
   await writeFile(join(workspace, path), content);
 }
-const skill = '.agents/skills/game-studio-next-step';
-const runtime = '.game-studio/node_modules/@t-x-r/game-studio';
+const skill = '.agents/skills/game-forge-next-step';
+const runtime = '.game-forge/node_modules/@t-x-r/game-forge';
 const hashes = {};
 const resources = [`${skill}/SKILL.md`, ...['minimal', 'studio', 'output'].map(ref => `${skill}/references/${ref}.md`)];
 for (const path of resources) {
@@ -44,7 +44,7 @@ for (const path of resources) {
   assert.deepEqual(bytes, await readFile(join(sourceRoot, path)), path);
   hashes[path] = createHash('sha256').update(bytes).digest('hex');
 }
-for (const path of ['studio/docs/workflow-catalog.yaml', 'studio/scripts/story-status.mjs']) {
+for (const path of ['forge/docs/workflow-catalog.yaml', 'forge/scripts/story-status.mjs']) {
   const bytes = await readFile(join(workspace, runtime, 'resources', path));
   assert.deepEqual(bytes, await readFile(join(sourceRoot, path)), path);
   hashes[path] = createHash('sha256').update(bytes).digest('hex');
@@ -70,7 +70,7 @@ async function snapshot() {
 }
 const before = await snapshot();
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
-const profile = `game-studio-next-step-${randomUUID()}`;
+const profile = `game-forge-next-step-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
@@ -78,7 +78,7 @@ try {
   const prompt = `${scenario.request} Node is available at ${process.execPath}.`;
   const preflight = await runProcess('codex', [...common, 'debug', 'prompt-input', prompt], { cwd: workspace, timeoutMs: 30000 });
   await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
-  assert.equal(preflight.exitCode, 0); assert.ok(preflight.stdout.includes(marker)); assert.ok(preflight.stdout.includes('game-studio-next-step'));
+  assert.equal(preflight.exitCode, 0); assert.ok(preflight.stdout.includes(marker)); assert.ok(preflight.stdout.includes('game-forge-next-step'));
   const args = ['exec', ...common, '--strict-config', '--sandbox', 'workspace-write', '--json', '-o', join(directory, 'final.txt'), prompt];
   await writeFile(join(directory, 'fixture.json'), JSON.stringify({ scenario: name, workspace, args, hashes,
     packageIntegrity: packed.integrity, syntheticInputs: true, intentionallyRemovedResources: scenario.removeResources ?? [] }, null, 2));

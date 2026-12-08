@@ -1,6 +1,6 @@
 import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
 import { basename, relative, resolve, sep } from 'node:path';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { safePath } from './files.js';
 
 interface Bug {
@@ -46,11 +46,11 @@ function parseBug(path: string, text: string, today: string): Bug {
     system: clean(fields.get('system')), title: clean(fields.get('title')) };
 }
 
-/** Read source-compatible bug observations; status policy remains with the consuming workflow. */
+/** Read structured bug observations; status policy remains with the consuming workflow. */
 export async function readBugStats(project: string, directories: string[] = [], today = localToday()) {
-  if (!/^[0-9]{4}-[01][0-9]-[0-3][0-9]$/.test(today)) throw new StudioError('INVALID_ARGUMENT', '--today must have the source YYYY-MM-DD shape');
+  if (!/^[0-9]{4}-[01][0-9]-[0-3][0-9]$/.test(today)) throw new ForgeError('INVALID_ARGUMENT', '--today must have the source YYYY-MM-DD shape');
   const root = await realpath(project), paths = new Set<string>(), missingPaths = new Set<string>();
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Bug statistics project root must be a directory');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Bug statistics project root must be a directory');
   const locate = (path: string) => path ? safePath(root, path) : Promise.resolve(root);
   const visit = async (path: string, recursive: boolean): Promise<void> => {
     const absolute = await locate(path);
@@ -69,7 +69,7 @@ export async function readBugStats(project: string, directories: string[] = [], 
     }
   };
   for (const directory of directories.length ? directories : ['production/qa/bugs']) {
-    if (!directory) throw new StudioError('INVALID_ARGUMENT', 'Bug search paths must be nonempty');
+    if (!directory) throw new ForgeError('INVALID_ARGUMENT', 'Bug search paths must be nonempty');
     const path = relative(root, resolve(root, directory)).split(sep).join('/');
     await visit(path, directories.length > 0);
   }

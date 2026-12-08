@@ -117,7 +117,7 @@ test('missing, empty, invalid UTF-8 and unsafe registers remain distinct and nev
   await assert.rejects(scoreDebtRegister(root, 'linked.md'), { code: 'UNSAFE_PATH' });
   await writeFile(join(root, 'docs/tech-debt-register.md'), Buffer.from([0xff]));
   await assert.rejects(scoreDebtRegister(root), { code: 'INVALID_ARGUMENT' });
-  assert.ok(!(await readdir(root)).includes('.game-studio'));
+  assert.ok(!(await readdir(root)).includes('.game-forge'));
 });
 
 test('debt CLI exposes real read contracts and rejects incomplete pairs and irrelevant register scope', async t => {

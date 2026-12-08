@@ -77,7 +77,7 @@ test('browser discovery resolves explicit PATH names and installed headless-shel
 
 test('installed-layout wrapper validates options, resolves browser and previews without execution', async t => {
   const { root } = await fixture(t);
-  const wrapper = fileURLToPath(new URL('../resources/studio/scripts/page-shot.mjs', import.meta.url));
+  const wrapper = fileURLToPath(new URL('../resources/forge/scripts/page-shot.mjs', import.meta.url));
   const run = args => spawnSync(process.execPath, [wrapper, ...args], { encoding: 'utf8' });
   assert.equal(run(['--which', '--browser', process.execPath]).stdout.trim(), process.execPath);
   const args = ['--project', root, 'build/index.html', 'evidence', '--browser', process.execPath, '--dry-run'];
@@ -136,7 +136,7 @@ test('automatic Windows PATH discovery includes executable suffixes without requ
   const { root } = await fixture(t);
   await writeFile(join(root, 'msedge.exe'), '', { mode: 0o755 });
   const module = new URL('../dist/capture.js', import.meta.url).href;
-  const isolated = ['PATH', 'PLAYWRIGHT_BROWSERS_PATH', 'GAME_STUDIO_BROWSER', 'PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'];
+  const isolated = ['PATH', 'PLAYWRIGHT_BROWSERS_PATH', 'GAME_FORGE_BROWSER', 'PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'];
   const script = `Object.defineProperty(process, 'platform', { value: 'win32' });
     const isolated = ${JSON.stringify(isolated)};
     const before = Object.fromEntries(isolated.map(key => [key, !!process.env[key]]));

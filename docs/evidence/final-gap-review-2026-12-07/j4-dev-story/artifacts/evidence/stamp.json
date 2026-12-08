@@ -1,8 +1,0 @@
-{
-  "command": "/Users/tori/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node .game-studio/node_modules/@t-x-r/game-studio/resources/studio/scripts/review-receipts.mjs hash src/damage.js",
-  "chunk_id": "e3ca2b",
-  "wall_time_seconds": 0.000002375,
-  "exit_code": 0,
-  "original_token_count": 28,
-  "output": "Reviewed-Content-Hash: src/damage.js sha256:bc1dde79b64d11177e1665a07f5507d08ae89684709cfbe0c7da785a2c41932c\n"
-}

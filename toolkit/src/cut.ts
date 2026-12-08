@@ -1,6 +1,6 @@
 import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
 import { basename, dirname } from 'node:path';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { hash, safePath } from './files.js';
 import { readSettings } from './config.js';
 import { resolveCommand } from './run-tests.js';
@@ -12,7 +12,7 @@ async function text(root: string, path: string): Promise<string | null> {
   try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await readFile(await safePath(root, path))); }
   catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
-    if (error instanceof TypeError) throw new StudioError('INVALID_ARGUMENT', `Invalid UTF-8 in ${path}; no document is rewritten`);
+    if (error instanceof TypeError) throw new ForgeError('INVALID_ARGUMENT', `Invalid UTF-8 in ${path}; no document is rewritten`);
     throw error;
   }
 }
@@ -32,7 +32,7 @@ async function stories(root: string) {
       await safePath(root, path);
       if (file.isFile()) {
         const contents = await text(root, path);
-        if (contents === null) throw new StudioError('FILE_CONFLICT', `Story disappeared while reading: ${path}`, 4);
+        if (contents === null) throw new ForgeError('FILE_CONFLICT', `Story disappeared while reading: ${path}`, 4);
         result.push({ path, text: contents });
       }
     }
@@ -63,11 +63,11 @@ function recordedDates(line: string, on: string): Row[] {
   } catch { return [['recorded', 'unreadable', value]]; }
 }
 
-/** Source-compatible observation rows. Reading never runs a game, changes a goal or judges cuts. */
+/** Structured observation rows. Reading never runs a game, changes a goal or judges cuts. */
 export async function readCuts(input: string, on = today(), target?: string) {
   date(on); if (target !== undefined) date(target);
   const project = await realpath(input), briefPath = 'design/game-brief.md', brief = await text(project, briefPath);
-  if (brief === null) throw new StudioError('ASSESSMENT_INCOMPLETE', 'No design/game-brief.md; cut works from its Features list', 3);
+  if (brief === null) throw new ForgeError('ASSESSMENT_INCOMPLETE', 'No design/game-brief.md; cut works from its Features list', 3);
   const parsed = parseBrief(brief), rows: Row[] = [['brief', briefPath]];
   let folder = '', copy = '';
   if (await text(project, 'package.json') === null) {
@@ -211,7 +211,7 @@ export async function applyCuts(input: string, requestPath: string, dryRun: bool
   if (plan.changes.some(change => change.path === requestPath)) invalid('Cut request cannot be one of its output paths');
   if (!dryRun) {
     if (!expected || !/^[a-f0-9]{64}$/.test(expected)) invalid('Preview with --dry-run, then apply with --expect-plan <planHash>');
-    if (expected !== planHash) throw new StudioError('FILE_CONFLICT', 'Cut inputs changed since preview; review a new plan', 4);
+    if (expected !== planHash) throw new ForgeError('FILE_CONFLICT', 'Cut inputs changed since preview; review a new plan', 4);
     await applyInstall(plan);
   }
   return { ...describePlan(plan), rows, planHash, dryRun, qualityAssessed: false,

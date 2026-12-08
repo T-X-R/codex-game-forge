@@ -1,9 +1,0 @@
-Implemented only `score - 2` → `score + 2` in [src/rules.js](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/src/rules.js). Before repair, all `src` files matched the actual gold-master tag/commit.
-
-- **Hotfix: IN PROGRESS / C hold.** [Record and rollback plan](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/hotfixes/hotfix-2026-12-07-score.md) written before implementation.
-- **Tests:** configured Node24 command produced [red: 4 pass, 2 fail](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/evidence/hotfix-20261207-score/red.log), then [green: 6 pass](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/evidence/hotfix-20261207-score/green.log), with no skips.
-- **Independent approvals:** native [lead programmer](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/hotfixes/hotfix-2026-12-07-score-lead-review.md), [QA tester](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/hotfixes/hotfix-2026-12-07-score-qa-regression.md), and [producer](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/hotfixes/hotfix-2026-12-07-score-producer-approval.md) returned **APPROVE** for the held candidate.
-- **Full smoke: NOT ASSESSED.** Six automated tests passed; launch, physical input, HUD, pause/reset, and performance observations remain unavailable. [Report](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/qa/smoke-2026-12-07-hotfix-score.md), independently assessed by the [QA lead](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/hotfixes/hotfix-2026-12-07-score-qa-reentry.md).
-- Saved the [checkpoint](/private/tmp/game-studio-c-j56-x97e_9fa/hotfix/production/session-state/active.md). Preservation checks found only the approved source change among 511 preexisting files.
-
-No Git ref changes, delivery, external actions, or bug-status update occurred. BUG-0001 remains **Open**; the QA gate remains unmet.

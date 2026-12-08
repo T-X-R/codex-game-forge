@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { expectedResult } from './fixtures/expected-result.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, copyFile, stat } from 'node:fs/promises';
@@ -6,15 +8,14 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const { mdSectionCommand, formatMdSection } = await import(process.env.MD_SECTION_MODULE ?? '../dist/md-section.js');
-const source = process.env.MD_SECTION_SOURCE ?? resolve(import.meta.dirname, '../../.claude/scripts/md-section.sh');
-const wrapperSource = process.env.MD_SECTION_WRAPPER ?? resolve(import.meta.dirname, '../../studio/scripts/md-section.mjs');
+const wrapperSource = process.env.MD_SECTION_WRAPPER ?? resolve(import.meta.dirname, '../../forge/scripts/md-section.mjs');
 async function fixture(t, content = '') {
   const root = await mkdtemp(join(tmpdir(), 'studio-md-section-')); t.after(() => rm(root, { recursive: true, force: true }));
   const path = 'document with spaces.md'; await writeFile(join(root, path), content); return { root, path };
 }
 async function parity(t, root, path, args) {
-  return t.test(args.join(' '), { skip: process.platform === 'win32' }, async () => {
-    const old = spawnSync('bash', [source, args[0], join(root, path), ...args.slice(1)], { encoding: 'utf8' });
+  return t.test(args.join(' '), async () => {
+    const old = expectedResult('md-section', [readFileSync(join(root, path), 'utf8'), args], root);
     assert.equal(old.error, undefined);
     try { const r = await mdSectionCommand(root, [args[0], path, ...args.slice(1)]); assert.equal(r.exitCode, old.status); assert.equal(formatMdSection(r.data), old.stdout); }
     catch (e) { if (e.code && e.exitCode) { assert.equal(e.exitCode, old.status); assert.equal(old.stdout, ''); } else throw e; }
@@ -46,7 +47,7 @@ test('duplicate matches expand status rows while extraction refuses ambiguity; m
   await assert.rejects(mdSectionCommand(root, ['extract', path, 'missing']), e => e.exitCode === 3);
   for (const args of [['status','repeat','missing','repeat'], ['extract','repeat'], ['extract','missing'], ['extract','# Repeat'], ['extract','## repeat']]) await parity(t, root, path, args);
 });
-test('CRLF, absent final newline, empty files and exact heading boundaries match Bash without writes', async t => {
+test('CRLF, absent final newline, empty files and exact heading boundaries match expected results without writes', async t => {
   for (const content of ['', 'plain', '##\r\n', '   ## Allowed\r\ntext\r\n    ## Indented\r\n####### Seven\r\n##not heading\r\n##\tTabbed\r\nlast']) {
     const { root, path } = await fixture(t, content); const before = await stat(join(root, path));
     for (const args of [['list'], ['status'], ['status',''], ['extract','Allowed','--body'], ['extract','Tabbed']]) await parity(t, root, path, args);
@@ -86,7 +87,7 @@ test('thin bundled resource returns JSON observations, source text and exact exi
   const built=dirname(fileURLToPath(new URL(process.env.MD_SECTION_MODULE ?? '../dist/md-section.js',import.meta.url)));
   await writeFile(join(root,'package.json'),'{"type":"module"}'); await mkdir(join(root,'dist'));
   for(const f of ['md-section.js','files.js','contract.js']) await copyFile(join(built,f),join(root,'dist',f));
-  await mkdir(join(root,'resources/studio/scripts'),{recursive:true}); const wrapper=join(root,'resources/studio/scripts/md-section.mjs'); await copyFile(wrapperSource,wrapper);
+  await mkdir(join(root,'resources/forge/scripts'),{recursive:true}); const wrapper=join(root,'resources/forge/scripts/md-section.mjs'); await copyFile(wrapperSource,wrapper);
   const call=args=>spawnSync(process.execPath,[wrapper,...args],{encoding:'utf8'});
   let r=call(['--project',root,'status',path]); assert.equal(r.status,0); assert.equal(JSON.parse(r.stdout).qualityAssessed,false); assert.equal(JSON.parse(r.stdout).sections[1].status,'PLACEHOLDER');
   r=call(['--project',root,'extract',path,'Status','--body','--text']); assert.equal(r.status,0); assert.equal(r.stdout,'[TBD]\n');
@@ -97,7 +98,7 @@ test('thin bundled resource returns JSON observations, source text and exact exi
   for(const args of [[], ['list',path], ['--project',root,'replace',path,'Status'], ['--project',root,'--project',root,'list',path], ['--unknown','--help']]) assert.equal(call(args).status,2);
   assert.equal(call(['--help']).status,0); assert.equal(await readFile(join(root,path),'utf8'),'# Root\n## Status\n[TBD]\n');
 });
-test('mixed parser inputs preserve exact Bash text across comment, span and fence transitions', { skip: process.platform === 'win32' }, async t => {
+test('mixed parser inputs preserve recorded text across comment, span and fence transitions', async t => {
   const blocks = ['## 01. **Section** ###', '### Child', '## __Section__', '# Tail', '    ## Indented', '##\tTabbed\t###', '<!--', '-->', '<!-- closed -->', 'prefix <!-- hidden --> suffix', 'TODO original', '_TODO original', ' [TBD]', '[To be designed]', '```js', '````', '~~~', '~~~~', '``` <!-- ignored', '## Span ``x ` <!-- y``', '## Unclosed `<!--', '`<!--` literal', '`` unmatched ` <!-- comment', '---', '***', '___', '', 'text', '## 2) save_slot', '## SECTION', '## ÉTAT'];
   const { root, path } = await fixture(t); let seed = 59060;
   for (let i = 0; i < 48; i++) {
@@ -105,7 +106,7 @@ test('mixed parser inputs preserve exact Bash text across comment, span and fenc
     for (let n = 0; n < 24; n++) { seed = (seed * 1664525 + 1013904223) >>> 0; lines.push(blocks[seed % blocks.length]); }
     const content = lines.join(i % 2 ? '\r\n' : '\n') + (i % 3 ? '\n' : ''); await writeFile(join(root,path),content);
     for (const args of [['list'], ['status'], ['status','section','## Section','missing'], ['extract','Root','--body']]) {
-      const old = spawnSync('bash',[source,args[0],join(root,path),...args.slice(1)],{encoding:'utf8'}); assert.equal(old.error,undefined);
+      const old = expectedResult('md-section', [content, args], root); assert.equal(old.error,undefined);
       const result = await mdSectionCommand(root,[args[0],path,...args.slice(1)]);
       assert.equal(result.exitCode,old.status,`mixed input ${i}: ${args}`); assert.equal(formatMdSection(result.data),old.stdout,`mixed input ${i}: ${args}`);
     }

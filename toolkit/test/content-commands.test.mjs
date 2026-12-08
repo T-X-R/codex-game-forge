@@ -6,8 +6,8 @@ test('documented CLI examples use real leaves, options and argument counts', () 
   for (const example of [
     'game-forge --help', 'game-forge version --json',
     'game-forge init <directory> --engine web --dry-run',
-    'node .game-studio/run.cjs config get [KEY] --json',
-    'node .game-studio/run.cjs config set platform.targets \'["PC","Web"]\'',
+    'node .game-forge/run.cjs config get [KEY] --json',
+    'node .game-forge/run.cjs config set platform.targets \'["PC","Web"]\'',
     'game-forge capture prototypes/<name> --log "Enter ArrowRight:1.5 wait:1" --seed=7',
     'game-forge attach --project "a game 测试" --dry-run',
     'game-forge schema config get',
@@ -33,8 +33,8 @@ test('fenced examples support continuations and quoted shell punctuation without
 });
 
 test('only explicit complete toolkit command examples are checked, with source line diagnostics', () => {
-  const text = 'Historical game-forge vanished is prose.\n`node .game-studio/run.cjs` is the launcher.\n' +
-    '`npm test` is external.\n``game-forge removed --json``\n```sh\nnode .game-studio/run.cjs status --removed\n```';
+  const text = 'Historical game-forge vanished is prose.\n`node .game-forge/run.cjs` is the launcher.\n' +
+    '`npm test` is external.\n``game-forge removed --json``\n```sh\nnode .game-forge/run.cjs status --removed\n```';
   const issues = commandIssues(text);
   assert.equal(issues.length, 2);
   assert.match(issues[0].message, /line 4:/);
@@ -42,12 +42,9 @@ test('only explicit complete toolkit command examples are checked, with source l
 });
 
 
-test('obsolete terminal commands are rejected while Skill and runtime identifiers remain valid', () => {
-  assert.deepEqual(commandIssues('Use `$game-studio-prototype` or `node .game-studio/run.cjs version --json`.'), []);
-  for (const body of ['Run `game-studio version --json`.', '```sh\n$ game-studio init demo --engine web\n```']) {
-    const issues = commandIssues(body);
-    assert.equal(issues.length, 1);
-    assert.equal(issues[0].code, 'INVALID_COMMAND_EXAMPLE');
-    assert.match(issues[0].message, /Use game-forge/);
+test('current terminal commands and project runtime commands validate against the same registry', () => {
+  for (const body of ['Run `game-forge version --json`.', '```sh\n$ game-forge init demo --engine web\n```', 'Use `node .game-forge/run.cjs version --json`.']) {
+    assert.deepEqual(commandIssues(body), []);
   }
+  assert.ok(commandIssues('Run `game-forge missing-operation --json`.').some(issue => issue.code === 'INVALID_COMMAND_EXAMPLE'));
 });

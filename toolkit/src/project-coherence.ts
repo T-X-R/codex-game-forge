@@ -3,7 +3,7 @@ import { lstat, open, opendir, realpath } from 'node:fs/promises';
 import { isAbsolute, join, delimiter } from 'node:path';
 import { homedir } from 'node:os';
 import { parseConfig, type Json, type Setting } from './config.js';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { canonicalRoot, safePath } from './files.js';
 import { resolveEngineRow, excludedCodeDirectories } from './engine.js';
 import { resolveCommand } from './run-tests.js';
@@ -159,9 +159,9 @@ async function shape(root: string, layout: Record<string, Json>) {
 }
 
 export async function inspectProjectCoherence(input: string, options: { probe?: boolean; timeoutMs?: number } = {}) {
-  const root = await canonicalRoot(input); if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Project root must be a directory');
+  const root = await canonicalRoot(input); if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Project root must be a directory');
   const timeoutMs = options.timeoutMs ?? 10000;
-  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 60000) throw new StudioError('INVALID_ARGUMENT', 'Probe timeout must be 100–60000 milliseconds');
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 60000) throw new ForgeError('INVALID_ARGUMENT', 'Probe timeout must be 100–60000 milliseconds');
   const observations: Observation[] = [], probes: { source: string; executable: string; args: string[]; exitCode: number | null; signal: string | null; stdout: string; stderr: string }[] = [];
   const add = (check: string, state: State, declared: unknown, observed: unknown, sources: string[], reason: string) => observations.push({ check, state, declared, observed, sources, reason });
   const result = { project: root, qualityAssessed: false as const, exitCode: 0, observations, probes, candidates: [] as Candidate[],
@@ -170,10 +170,10 @@ export async function inspectProjectCoherence(input: string, options: { probe?: 
     effects: options.probe ? 'May invoke one selected Godot/Unity editor version command. No project writes or configured build/test command execution by this helper; the selected executable may have side effects.' : 'Static reads only; no process is launched.' };
   const configRead = await readProject(root, 'project.yaml');
   if (configRead.state === 'missing') { add('engine', 'NOT_CHECKED', null, null, ['project.yaml'], 'No project.yaml'); return result; }
-  if (configRead.content === null) throw new StudioError('INVALID_CONFIG', configRead.reason!, 1);
+  if (configRead.content === null) throw new ForgeError('INVALID_CONFIG', configRead.reason!, 1);
   let config: Record<string, Json>;
   try { config = record(parseConfig(configRead.content, 'project.yaml').toJS({ maxAliasCount: 50 }))!; if (!config) throw new Error('Expected a mapping'); }
-  catch (error) { throw new StudioError('INVALID_CONFIG', (error as Error).message, 1); }
+  catch (error) { throw new ForgeError('INVALID_CONFIG', (error as Error).message, 1); }
   const engine = record(config.engine) ?? {}; const name = typeof engine.name === 'string' ? engine.name.toLowerCase() : '';
   if (!Object.hasOwn(engines, name)) { add('engine', 'NOT_CHECKED', engine.name ?? null, null, ['project.yaml:engine.name'], 'Engine is missing or unsupported'); return result; }
   const declared = engine.version ?? null;
@@ -184,7 +184,7 @@ export async function inspectProjectCoherence(input: string, options: { probe?: 
     if (value === undefined || value === null || typeof value === 'string' && !value.trim()) return { command: null, source: `project.yaml:commands.${kind}`, reason: 'No declared command; engine-table examples are not configured commands' };
     return resolveCommand(root, kind);
   };
-  if (config.commands !== undefined && config.commands !== null && !record(config.commands)) throw new StudioError('INVALID_CONFIG', 'commands must be a mapping', 1);
+  if (config.commands !== undefined && config.commands !== null && !record(config.commands)) throw new ForgeError('INVALID_CONFIG', 'commands must be a mapping', 1);
   const commands = { build: await declaredCommand('build'), test: await declaredCommand('test') };
   if (name === 'web') result.web = (await detectWeb(root)).data;
   const verfile = `docs/engine-reference/${name}/VERSION.md`, reference = await readProject(root, verfile);

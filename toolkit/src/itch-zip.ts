@@ -1,7 +1,7 @@
 import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { crc32, deflateRawSync, inflateRawSync } from 'node:zlib';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { hash, readText, safePath } from './files.js';
 import { applyInstall, describePlan, type InstallPlan } from './install.js';
 import { metadata } from './metadata.js';
@@ -12,8 +12,8 @@ export interface ZipFile { path: string; bytes: Buffer; mode?: number }
 export const sourceLimits = { files: 1000, unpackedBytes: 500_000_000, singleFileBytes: 200_000_000 } as const;
 const max32 = 0xffff_ffff;
 const max16 = 0xffff;
-function invalid(message: string): never { throw new StudioError('ZIP_INVALID', message, 4); }
-function formatLimit(message: string): never { throw new StudioError('ASSESSMENT_INCOMPLETE', `ZIP input boundary: ${message}`, 3); }
+function invalid(message: string): never { throw new ForgeError('ZIP_INVALID', message, 4); }
+function formatLimit(message: string): never { throw new ForgeError('ASSESSMENT_INCOMPLETE', `ZIP input boundary: ${message}`, 3); }
 function zipName(name: string) {
   if (!name || name.includes('\\') || name.includes(':') || name.includes('\0') || name.split('/').some(part => !part || part === '.' || part === '..')) invalid(`Unsafe ZIP entry path: ${name}`);
   if (Buffer.byteLength(name) > max16) formatLimit('UTF-8 entry name exceeds 65535 bytes');
@@ -104,9 +104,9 @@ export function verifyWebZip(archive: Buffer, expectedFiles: { path: string; byt
   const end = archive.length - 22;
   if (archive.readUInt32LE(end) !== 0x06054b50 || archive.readUInt16LE(end + 20) !== 0) invalid('Missing canonical end record');
   if (archive.readUInt16LE(end + 4) || archive.readUInt16LE(end + 6)) invalid('Split archives are unsupported');
-  const legacyCount = archive.readUInt16LE(end + 10), legacyLength = archive.readUInt32LE(end + 12), legacyStart = archive.readUInt32LE(end + 16);
-  if (legacyCount !== archive.readUInt16LE(end + 8)) invalid('Central directory counts disagree');
-  let count = legacyCount, length = legacyLength, start = legacyStart, centralEnd = end;
+  const standardCount = archive.readUInt16LE(end + 10), standardLength = archive.readUInt32LE(end + 12), standardStart = archive.readUInt32LE(end + 16);
+  if (standardCount !== archive.readUInt16LE(end + 8)) invalid('Central directory counts disagree');
+  let count = standardCount, length = standardLength, start = standardStart, centralEnd = end;
   let zip64 = end >= 20 && archive.readUInt32LE(end - 20) === 0x07064b50;
   if (zip64) {
     const locator = end - 20;
@@ -115,9 +115,9 @@ export function verifyWebZip(archive: Buffer, expectedFiles: { path: string; byt
     if (at + 56 !== locator || at < 0 || archive.readUInt32LE(at) !== 0x06064b50 || read64(archive, at + 4) !== 44) invalid('Invalid ZIP64 end record bounds/size');
     if (archive.readUInt16LE(at + 14) !== 45 || archive.readUInt32LE(at + 16) || archive.readUInt32LE(at + 20)) invalid('Invalid ZIP64 end version/disks');
     count = read64(archive, at + 32); length = read64(archive, at + 40); start = read64(archive, at + 48); centralEnd = at;
-    if (count !== read64(archive, at + 24) || (legacyCount !== max16 && legacyCount !== count) ||
-      (legacyLength !== max32 && legacyLength !== length) || (legacyStart !== max32 && legacyStart !== start)) invalid('ZIP64 and legacy end fields disagree');
-  } else if (legacyCount === max16 || legacyLength === max32 || legacyStart === max32) invalid('Missing ZIP64 end record');
+    if (count !== read64(archive, at + 24) || (standardCount !== max16 && standardCount !== count) ||
+      (standardLength !== max32 && standardLength !== length) || (standardStart !== max32 && standardStart !== start)) invalid('ZIP64 and standard ZIP end fields disagree');
+  } else if (standardCount === max16 || standardLength === max32 || standardStart === max32) invalid('Missing ZIP64 end record');
   if (count !== expectedFiles.length || start + length !== centralEnd || start < 0 || start > centralEnd) invalid('Central directory count or boundary mismatch');
   let at = start, localEnd = 0;
   const entries: { path: string; bytes: number; sha256: string; crc32: number }[] = [];
@@ -169,7 +169,7 @@ async function info(path: string) {
 export async function planItchZip(projectInput: string, options: ItchZipOptions = {}) {
   const project = await realpath(projectInput), dist = options.dist ?? 'dist', output = options.output ?? `${basename(project)}-web.zip`;
   const folder = await safePath(project, dist), target = await safePath(project, output);
-  if (target === folder || output.startsWith(`${dist}/`)) throw new StudioError('INVALID_ARGUMENT', 'ZIP output must be outside its build directory');
+  if (target === folder || output.startsWith(`${dist}/`)) throw new ForgeError('INVALID_ARGUMENT', 'ZIP output must be outside its build directory');
   const plan: InstallPlan = { project, version: metadata.version, changes: [] }, rows: Row[] = [];
   const limits = { source: 'retained itch-zip.sh thresholds; not a current platform guarantee', ...sourceLimits };
   const files: { path: string; bytes: number; sha256: string; mode: number }[] = [];
@@ -191,7 +191,7 @@ export async function planItchZip(projectInput: string, options: ItchZipOptions 
         const absolute = await safePath(project, `${dist}/${child}`);
         if (entry.isDirectory()) await walk(child);
         else if (entry.isFile()) { const details = await lstat(absolute); listing.push({ path: child, bytes: details.size, mode: details.mode }); }
-        else throw new StudioError('UNSAFE_PATH', `Only regular build files can be archived: ${dist}/${child}`, 4);
+        else throw new ForgeError('UNSAFE_PATH', `Only regular build files can be archived: ${dist}/${child}`, 4);
       }
     }
     await walk(''); listing.sort((a, b) => Buffer.compare(Buffer.from(a.path), Buffer.from(b.path))); rows.push(...itchLimitRows(listing));
@@ -200,7 +200,7 @@ export async function planItchZip(projectInput: string, options: ItchZipOptions 
       const buffers: ZipFile[] = [];
       for (const file of listing) {
         const bytes = await readFile(await safePath(project, `${dist}/${file.path}`));
-        if (bytes.length !== file.bytes) throw new StudioError('FILE_CONFLICT', `Build file changed while reading: ${file.path}`, 4);
+        if (bytes.length !== file.bytes) throw new ForgeError('FILE_CONFLICT', `Build file changed while reading: ${file.path}`, 4);
         buffers.push({ path: file.path, bytes, mode: file.mode }); files.push({ ...file, sha256: hash(bytes) });
       }
       const archive = encodeWebZip(buffers); verifyWebZip(archive, files);
@@ -211,7 +211,7 @@ export async function planItchZip(projectInput: string, options: ItchZipOptions 
       plan.changes.push({ path: output, before, after: archive.toString('base64'), encoding: 'base64' });
       rows.push(['tool', 'node', 'node:zlib deflateRaw/crc32; ZIP32/ZIP64'], ['zip', output, String(zipBytes)], ['entries', String(files.length), 'yes']);
     } catch (error) {
-      if (!(error instanceof StudioError) || error.exitCode !== 3) throw error;
+      if (!(error instanceof ForgeError) || error.exitCode !== 3) throw error;
       reason = error.message;
     }
   }
@@ -224,8 +224,8 @@ export async function exportItchZip(projectInput: string, options: ItchZipOption
   const { plan, ...data } = result;
   let readback: ReturnType<typeof verifyWebZip> | null = null;
   if (!dryRun && !result.exitCode) {
-    if (!expectPlan || !/^[a-f0-9]{64}$/.test(expectPlan)) throw new StudioError('INVALID_ARGUMENT', 'Preview with --dry-run, then use --expect-plan <planHash>');
-    if (expectPlan !== result.planHash) throw new StudioError('FILE_CONFLICT', 'Build files or ZIP destination changed since preview', 4);
+    if (!expectPlan || !/^[a-f0-9]{64}$/.test(expectPlan)) throw new ForgeError('INVALID_ARGUMENT', 'Preview with --dry-run, then use --expect-plan <planHash>');
+    if (expectPlan !== result.planHash) throw new ForgeError('FILE_CONFLICT', 'Build files or ZIP destination changed since preview', 4);
     await applyInstall(plan);
     const actual = await readFile(await safePath(plan.project, result.output));
     if (hash(actual) !== result.archiveHash) invalid('Written archive differs from the reviewed ZIP bytes');

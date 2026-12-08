@@ -8,10 +8,10 @@ import { stringify } from 'yaml';
 import { runProcess } from '../../dist/process.js';
 
 export async function godotScenario() {
-  const executable = process.env.GAME_STUDIO_GODOT;
-  const addon = process.env.GAME_STUDIO_GDUNIT4;
+  const executable = process.env.GAME_FORGE_GODOT;
+  const addon = process.env.GAME_FORGE_GDUNIT4;
   if (!executable || !addon) {
-    console.error('NOT ASSESSED: set GAME_STUDIO_GODOT and GAME_STUDIO_GDUNIT4 (local addons/gdUnit4 directory).');
+    console.error('NOT ASSESSED: set GAME_FORGE_GODOT and GAME_FORGE_GDUNIT4 (local addons/gdUnit4 directory).');
     process.exit(3);
   }
   const version = await runProcess(executable, ['--version']);

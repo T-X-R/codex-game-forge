@@ -1,3 +1,0 @@
-# SYNTHETIC player-note exercise — not human observation
-Date2026-12-07; synthetic tester Fixture Reader; candidate1.0.1-rc1; desktop keyboard; duration not recorded.
-Provided statements for report-analysis only: "I could not tell whether a held Space key should keep awarding points"; "On the score regression build, a new press reduced the score". The latter is separately reproduced by actual Node assertions in the hotfix fixture; this source does not prove any human tested it. Hypothesis: distinct press feedback is understandable; no actual human evidence supplied. Frame-rate and memory were not measured; fun/engagement conclusions unknown.

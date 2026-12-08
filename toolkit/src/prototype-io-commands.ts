@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import type { Command, Option } from './commands.js';
-import { success, StudioError } from './contract.js';
+import { success, ForgeError } from './contract.js';
 import { safePath } from './files.js';
 import { resolveProject } from './project.js';
 import { applyInstall, describePlan } from './install.js';
@@ -75,8 +75,8 @@ export const prototypeIoCommands: Record<string, Command> = {
       if (values.input !== undefined) {
         let extra: unknown;
         try { extra = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(await readFile(await safePath(root, values.input as string)))); }
-        catch (error) { if (error instanceof StudioError) throw error; throw new StudioError('INVALID_ARGUMENT', 'Reference input must be a readable UTF-8 JSON array'); }
-        if (!Array.isArray(extra)) throw new StudioError('INVALID_ARGUMENT', 'Reference input must be a JSON array');
+        catch (error) { if (error instanceof ForgeError) throw error; throw new ForgeError('INVALID_ARGUMENT', 'Reference input must be a readable UTF-8 JSON array'); }
+        if (!Array.isArray(extra)) throw new ForgeError('INVALID_ARGUMENT', 'Reference input must be a JSON array');
         inputs.push(...extra);
       }
       const { plan, ...data } = await saveReferences(root, inputs, { dryRun: !!values['dry-run'] });

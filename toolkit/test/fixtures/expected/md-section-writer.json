@@ -1,0 +1,326 @@
+{
+  "b76959811c64be5c304c9479bc1b616dda89cd5710cc3fdfadccdbd101e872c9": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t2\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290DQojIyAwMS4gKipQYXJ0KiogPCEtLSBub3RlIC0tPiAjIyMNCg0KICByZXBsYWNlbWVudCAgDQoNCmluc2lkZQ0KDQojIyBOZXh0Cmxhc3QK"
+  },
+  "3ca71af11fc44886f85ac3e1581ba54d2890890ec9cd427ab4aa8f788c2ef926": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t2\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CiMjIFBhcnQNCgpuZXcKCiMjIE5leHQNCmxhc3QK"
+  },
+  "4a849171423fccb0f8312f0c2c6731db4f82c15cd039e1e7569f63c0280bf5d7": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "IyBQYXJ0CgpuZXcK"
+  },
+  "0ffd4bfec1833d5c66f16e9ef06c1f552fcae802cc67276297c8b77f7fc723f1": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tunchanged\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "IyBQYXJ0CgpuZXcK"
+  },
+  "d35ef4e5a7e877bb4beefbb313f89de6e0c6a10a9cf69924fe6a1ec1db96b0e0": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tinserted\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "ZnJvbnQKCiMgUGFydApvbGQK"
+  },
+  "6407b5a11b202e3a6062513cd43d6c568bb9aab5c104b91a9642e49fcc2ca2e5": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tinserted\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "aW50cm8KCmZyb250CgojIFBhcnQKb2xkCg=="
+  },
+  "1984afcb4e09742b285d852f000433618d160a1e7b58f9c1b80c4b32c5d60b2f": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tunchanged\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "ZnJvbnQKIAkNCiMgUGFydApvbGQ="
+  },
+  "b1673cb234011b0a151ce43abb13c2dce27c4f5db3fb408753f742d1ffe1aa24": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tinserted\nline\t4\t-\n",
+    "stderr": "",
+    "bytes": "ZnJvbnQKb3RoZXIKCmZyb250CgojIFBhcnQKb2xkCg=="
+  },
+  "6095dcaef92f7f7b1242d0cfff96e8622accb656e8eda7d8f79c5509d7036f7f": {
+    "status": 4,
+    "stdout": "",
+    "stderr": "md-section: \"Part\" matches 2 headings (lines 1, 3); add a level (\"## Part\") or a longer title. Nothing was written.\n",
+    "bytes": "IyBQYXJ0CmEKIyMgUGFydApiCg=="
+  },
+  "93660dbbba0073ba397accef3a6da43bade5e0508a90c4e67c3948ba1975c89d": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBQYXJ0CmEKIyMgUGFydAoKbmV3Cg=="
+  },
+  "57cd39455e2f174bc4ff3187d97a6cf7c6f7594cfb4c9bd557818a6dcaf8b4b7": {
+    "status": 2,
+    "stdout": "",
+    "stderr": "md-section: nothing on stdin to write (try --help)\n",
+    "bytes": "IyBQYXJ0CmEK"
+  },
+  "bbc9fc5d60a05a984c819bfa46639effb05a12c4f2e66cc60f95d5bb09a4e839": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no heading \"missing\" in the file\n",
+    "bytes": "IyBQYXJ0CmEK"
+  },
+  "0bab7224c2f7d4ba95dbb773fbf8638d2a7af26ba9b1365fadbf39bd069960bd": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "IyBQYXJ0CgpuZXcNCg=="
+  },
+  "29edd431676353fecbd7233a6c75518e8c9d459b7e52db59e2971450f7430e0e": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "IyMgU3BhbiBgPCEtLWAKCm5ldwo="
+  },
+  "7520f7091e3f85e0a420159b77b7954d10da5d80869bf0a572599e012ee97b86": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t8\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CmBgYApTdGF0dXM6IGNvZGUKYGBgCjwhLS0KU3RhdHVzOiBjb21tZW50Ci0tPgo+IC0gKipTdGF0dXMqKjoJUmVhZHkK"
+  },
+  "dc24a4677bc73219932a0aaf30bb51597a82ba5dfef175eebc59c9cab2323793": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t7\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Cn5+fgpTdGF0dXM6IGNvZGUKfn5+CjwhLS0gU3RhdHVzOiBjb21tZW50IC0tPgojIyBTdGF0dXM6IGhlYWRpbmcKU3RhdHVzOiBSZWFkeQpTdGF0dXM6IExhdGVyCg=="
+  },
+  "d5c23b19324a847c68f36ceb8ab48f82b19d5d80cce517a65714f644b3e58a78": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tunchanged\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBSZWFkeQ=="
+  },
+  "8bce87ac4fac2087af8e667f9ded3d117957748c0cfe9a46071bdb4a93564a6f": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBSZWFkeQo="
+  },
+  "983edc3dedd5434278b9e842655654d92334df02d329d95c535fd43cd3ce37db": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBBDUIK"
+  },
+  "7e3a9934f53766c86555373e8562ac94b341b6a66197327d4663299509613e52": {
+    "status": 2,
+    "stdout": "",
+    "stderr": "md-section: VALUE cannot hold a newline (try --help)\n",
+    "bytes": "U3RhdHVzOiBEcmFmdAo="
+  },
+  "1e28ece7fe894634bf5162d80dfeec920d27cc942824303d7028cdc855be9602": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiAK"
+  },
+  "712f58cbc11cfae8bb645375b76cfab4c77fff5a667851c70f82989be8e52ff4": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBSZWFkeQo="
+  },
+  "5bae02a84bc56160ab89423d4a633d568a784036fa10f094718f693d7d595ff7": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t2\t-\n",
+    "stderr": "",
+    "bytes": "T3duZXI6IFBhdApTdGF0dXM6IFJlYWR5Ck93bmVyOiBTYW0K"
+  },
+  "0373d341a8ea1351896a10a9c31b0d25d3f3533c1e4020e2442d94dfa2dde674": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no \"Status\" field in the file (add --after FIELD to add it)\n",
+    "bytes": "X1N0YXR1c186IERyYWZ0Cg=="
+  },
+  "1dd5e5049deacf8bdd15fb633009f294a56a1396b4feed417a5e15bd5912f15f": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no \"Status\" field, and no \"Owner\" field to add it after\n",
+    "bytes": "IyBSb290CmJvZHkK"
+  },
+  "3da5e4e6aee7bf9051dd1c76f35ee8f1595044ccf1de6bb650fc43de4a58d33f": {
+    "status": 3,
+    "stdout": "",
+    "stderr": "md-section: no \"Status\" field in the file (add --after FIELD to add it)\n",
+    "bytes": "IyBSb290CmJvZHkK"
+  },
+  "38d9502cdec0d0b293d5633baa5229329012aa8e7a05dd4b53e367f01302a24b": {
+    "status": 0,
+    "stdout": "file\tdoc.md\treplaced\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "IyAtLXRleHQKCm5ldwo="
+  },
+  "5565075b96f5de06e15118670aa343bb4350b70fb835fffa2dc994bc4bac89b8": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "LS10ZXh0OiAtLXByb2plY3QK"
+  },
+  "fcd099a213e795b4b594536d0d0f2c378e0dc19d571cc71e67c3a34ee62a1f2b": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiAtLWFueXRoaW5nCg=="
+  },
+  "a322c0a8d05068de961620cce276ef677ae1578f567555f616dd8aae789161fd": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBsaXRlcmFsICQoZG8tbm90LXJ1bikgXHZhbHVlCg=="
+  },
+  "7376637bf1de2a6e6f2299acffa3cce6b49eb70d83e8712f9b9e4790d8203bfa": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBSZWFkeQo="
+  },
+  "d84a78c7d80a555f57d37bcf7440e37cf113c66a415a095f079afc4471a7f8f3": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Ck93bmVyOiBQYXQKU3RhdHVzOiBSZWFkeQp0YWlsCg=="
+  },
+  "4c9890b34469a51d448de355a11622a9d85a4c4b6a998ff754c524f946fcd3a8": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "U3RhdHVzOiBSZWFkeQ0K"
+  },
+  "32ce1fa6df848df5c37a309146d3467c575e8a757d6d082407534e22034f7f07": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Ck93bmVyOiBQYXQNClN0YXR1czogUmVhZHkNCnRhaWwK"
+  },
+  "1db16550beebcf4609a4c9cac7e71dbc6986f71f8b25a4160e3f602159cc6ac6": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "KipTdGF0dXM6KiogUmVhZHkK"
+  },
+  "d88ad5b789818ac9dc3a12b1851e4cde95a8a7caa038e947566b7bce700748fb": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CioqT3duZXI6KiogUGF0CioqU3RhdHVzOioqIFJlYWR5CnRhaWwK"
+  },
+  "6deaf3d9263d1c49a0fecb58552791ee6419bbd15901b745d03bc9cef2f552ed": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "KipTdGF0dXM6KiogUmVhZHkNCg=="
+  },
+  "541ada0de410d7988aaa29ef15a68fbe8279f55d11b560ecb3822e3145fcdbf4": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CioqT3duZXI6KiogUGF0DQoqKlN0YXR1czoqKiBSZWFkeQ0KdGFpbAo="
+  },
+  "e4b467a78a666fb09ace921dea9a52f4b2c0c0c84f956df512295d63d3b030d4": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "KipTdGF0dXMqKjoJUmVhZHkK"
+  },
+  "4d5ee6639b9b9bd74bcb91f7e12670114e8d6af94629a8e007495eac0f5e1e56": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CioqT3duZXIqKjoJUGF0CioqU3RhdHVzKio6CVJlYWR5CnRhaWwK"
+  },
+  "4d317847344e74a75758b00f11b65d371ad09676981dc2e2b5d74bc853f756b4": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "KipTdGF0dXMqKjoJUmVhZHkNCg=="
+  },
+  "402ee457163103d9c5daf195f84039203a38406fb86b0753b840e02350c6a154": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CioqT3duZXIqKjoJUGF0DQoqKlN0YXR1cyoqOglSZWFkeQ0KdGFpbAo="
+  },
+  "ee9b5bae24023e1e982564461d3e6eab57624511dededfa80fab725f5e3998b8": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "PiAqKlN0YXR1cyoqOiBSZWFkeQo="
+  },
+  "c545a3c82c526bf036ff9e7d0407cd44b110dfe137c9d11045d826ba224162a3": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Cj4gKipPd25lcioqOiBQYXQKPiAqKlN0YXR1cyoqOiBSZWFkeQp0YWlsCg=="
+  },
+  "bb67e41b0579fac7911d4f36e99098f263c35692e4226008d9f94baa660071d5": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "PiAqKlN0YXR1cyoqOiBSZWFkeQ0K"
+  },
+  "2b547d1dc92becae616ed3c8306422dda243fc63f29bad8e536026685853f706": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Cj4gKipPd25lcioqOiBQYXQNCj4gKipTdGF0dXMqKjogUmVhZHkNCnRhaWwK"
+  },
+  "de27529699293e05c8442d8e98b69a460f40be9fd3769367bc34ea79cdcf0371": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "LSAqKlN0YXR1czoqKiBSZWFkeQo="
+  },
+  "e0d95de99621b6a7ba39c621df946c0154331f6d8c8a136eec399a588537fdf3": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Ci0gKipPd25lcjoqKiBQYXQKLSAqKlN0YXR1czoqKiBSZWFkeQp0YWlsCg=="
+  },
+  "fb4e3c5a76bf902ebfe87ba580e6c2f5d5a6723b09a007da5a6382d0c3fbfda1": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "LSAqKlN0YXR1czoqKiBSZWFkeQ0K"
+  },
+  "8e35632461e2f64e754c880c7c6e167b3b86cd2380b91277ac2ff18fbc8670b4": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290Ci0gKipPd25lcjoqKiBQYXQNCi0gKipTdGF0dXM6KiogUmVhZHkNCnRhaWwK"
+  },
+  "09ecdfb095b0f24c1112295a00d3aaddae658be6b18bd53211b565e67132de83": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "ICA+IC0gKipTdGF0dXMqKjoJUmVhZHkK"
+  },
+  "197391381223b7d101e8f9950d2795897b48280f17e9689291c7bd46e13c0041": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CiAgPiAtICoqT3duZXIqKjoJUGF0CiAgPiAtICoqU3RhdHVzKio6CVJlYWR5CnRhaWwK"
+  },
+  "067de191721983663769a8b4d63890233cfb0b15b275c52c5da0a3453e99c794": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tset\nline\t1\t-\n",
+    "stderr": "",
+    "bytes": "ICA+IC0gKipTdGF0dXMqKjoJUmVhZHkNCg=="
+  },
+  "af905fc60d9f3aea51388f9ac159c04f03a297199c1cce846b1fa22a19a6d5a2": {
+    "status": 0,
+    "stdout": "file\tdoc.md\tadded\nline\t3\t-\n",
+    "stderr": "",
+    "bytes": "IyBSb290CiAgPiAtICoqT3duZXIqKjoJUGF0DQogID4gLSAqKlN0YXR1cyoqOglSZWFkeQ0KdGFpbAo="
+  }
+}

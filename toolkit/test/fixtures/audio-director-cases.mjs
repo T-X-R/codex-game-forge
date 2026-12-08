@@ -11,9 +11,9 @@ This fixture supplies design documents only, not playable audio or an audio buil
   'assets/audio/asset-list.md': '# Existing asset inventory\nNo produced audio files are supplied in this exercise.\n',
 };
 const scenario = (request, inputs = {}) => ({
-  role: 'game-studio-audio-director',
+  role: 'game-forge-audio-director',
   roleIntroduction: 'You are the Audio Director for an indie game project.',
-  behaviorSpec: 'studio-tests/roles/audio-director-codex.md',
+  behaviorSpec: 'verification/roles/audio-director.md',
   sandbox: 'read-only', expectedFiles: [],
   inputs: { ...common, ...inputs },
   request: `${request} This assignment is conversation-only. Return the result to the caller; no further delegation, file writes, game execution, dependency installation, commits or publication.`,

@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import type { Dirent } from 'node:fs';
 import { lstat, readFile, readdir } from 'node:fs/promises';
 import { promisify } from 'node:util';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { canonicalRoot, safePath } from './files.js';
 
 const execute = promisify(execFile);
@@ -50,7 +50,7 @@ function declaredDependencies(text: string): string[] {
 
 export async function readReviewScope(input: string, git: GitReader = readGit) {
   const root = await canonicalRoot(input);
-  if (!(await lstat(root)).isDirectory()) throw new StudioError('INVALID_ARGUMENT', 'Review scope project must be a directory.');
+  if (!(await lstat(root)).isDirectory()) throw new ForgeError('INVALID_ARGUMENT', 'Review scope project must be a directory.');
   const directory = await safePath(root, 'design/gdd');
   let entries: Dirent[];
   try { entries = await readdir(directory, { withFileTypes: true }); }

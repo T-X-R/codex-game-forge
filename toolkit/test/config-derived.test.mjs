@@ -21,11 +21,11 @@ test('gate defaults distinguish story config review from smoke-check blocking wi
   assert.equal((await readSettings(root, ['testing.strict.logic'])).settings['testing.strict.logic'].value, null);
 });
 
-test('gate levels preserve local and legacy strictness provenance, including explicit false', async t => {
-  const root = await fixture(t, 'testing:\n  strict: true\n', 'testing:\n  strict:\n    logic: false\n    config: false\n    visual: invalid\n');
+test('gate levels preserve project and local strictness provenance, including explicit false', async t => {
+  const root = await fixture(t, 'testing:\n  strict:\n    visual: true\n', 'testing:\n  strict:\n    logic: false\n    config: false\n    visual: invalid\n');
   const { settings, warnings } = await readSettings(root, ['gate_level']);
   assert.deepEqual(settings.gate_level.value.logic, { level: 'advisory', source: 'project.local.yaml' });
-  assert.deepEqual(settings.gate_level.value.visual, { level: 'blocking', source: 'project.yaml:testing.strict' });
+  assert.deepEqual(settings.gate_level.value.visual, { level: 'blocking', source: 'project.yaml' });
   assert.deepEqual(settings.gate_level.value.config, { level: 'advisory', source: 'project.local.yaml', smokeCheck: 'advisory' });
   assert.ok(warnings.some(w => /testing.strict.visual/.test(w)));
   assert.equal((await readSettings(root, ['testing.strict.unknown'])).settings['testing.strict.unknown'].value, null);
@@ -45,15 +45,15 @@ test('review gates follow full, lean and solo modes with rigor and local precede
     { skillGates: 'skip', phaseGates: 'skip', reviewMode: 'solo' });
 });
 
-test('engine values combine explicit fields and legacy preferences without inventing a default engine', async t => {
+test('engine values use explicit project fields without inventing a default engine', async t => {
   const root = await fixture(t, 'engine:\n  version: "4.8"\n');
   assert.equal((await readSettings(root, ['engine_values'])).settings.engine_values.value.name.value, null);
   await mkdir(join(root, 'docs'));
   await writeFile(join(root, 'docs/technical-preferences.md'), '- **Engine**: Godot 4.7\n- **Language**: GDScript\n');
   const { settings } = await readSettings(root, ['engine_values', 'engine.version']);
-  assert.deepEqual(settings.engine_values.value.name, { value: 'Godot', source: 'docs/technical-preferences.md' });
+  assert.deepEqual(settings.engine_values.value.name, { value: null, source: 'unset' });
   assert.deepEqual(settings.engine_values.value.version, { value: '4.8', source: 'project.yaml' });
-  assert.deepEqual(settings.engine_values.value.language, { value: 'GDScript', source: 'docs/technical-preferences.md' });
+  assert.deepEqual(settings.engine_values.value.language, { value: null, source: 'unset' });
   assert.deepEqual(Object.keys(settings).sort(), ['engine.version', 'engine_values']);
 });
 
@@ -79,21 +79,6 @@ test('input methods combine platform support and primary aliases exactly once', 
   }
 });
 
-test('legacy input methods only apply when the platform block is absent', async t => {
-  const root = await fixture(t);
-  let result = (await readSettings(root, ['input_methods'])).settings.input_methods;
-  assert.deepEqual(result, { value: { methods: null, primary: null }, source: 'unset' });
-  await mkdir(join(root, 'docs'));
-  await writeFile(join(root, 'docs/technical-preferences.md'), '- **Input Methods**: Keyboard + Mouse, Gamepad, Controller\n- **Primary Input**: Gamepad\n');
-  result = (await readSettings(root, ['input_methods'])).settings.input_methods;
-  assert.deepEqual(result, { value: { methods: ['keyboard/mouse', 'gamepad'], primary: 'Gamepad' }, source: 'docs/technical-preferences.md' });
-  for (const block of ['{}', 'null', '{targets: [], gamepad_support: None}']) {
-    await writeFile(join(root, 'project.yaml'), `platform: ${block}\n`);
-    assert.deepEqual((await readSettings(root, ['input_methods'])).settings.input_methods,
-      { value: { methods: [], primary: null }, source: 'project.yaml:platform' });
-  }
-});
-
 test('specialist summaries use engine primary and preserve explicit null and shared selections', async t => {
   const root = await fixture(t, 'engine:\n  name: Godot\nspecialists:\n  code: godot-csharp-specialist\n  shader: null\n  additional: [technical-artist]\n',
     'specialists:\n  code: ignored-specialist\n');
@@ -110,8 +95,8 @@ test('specialist summaries use engine primary and preserve explicit null and sha
   }
   await writeFile(join(root, 'project.yaml'), '{}');
   const fallback = (await readSettings(root, ['specialists'])).settings.specialists.value;
-  assert.deepEqual(fallback.primary, { value: 'lead-programmer', source: 'docs/technical-preferences.md' });
-  assert.equal(fallback.shader.value, 'godot-shader-specialist');
+  assert.deepEqual(fallback.primary, { value: null, source: 'unset' });
+  assert.equal(fallback.shader.value, null);
 });
 
 test('malformed input support and specialist lists cannot masquerade as usable summaries', async t => {

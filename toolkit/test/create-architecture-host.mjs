@@ -13,7 +13,7 @@ import { createArchitectureScenarios } from './fixtures/create-architecture-case
 const name = process.argv[2];
 assert.ok(process.argv.length === 3 && Object.hasOwn(createArchitectureScenarios, name), `Choose ${Object.keys(createArchitectureScenarios).join(', ')}`);
 const scenario = createArchitectureScenarios[name];
-const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-studio-create-architecture-')));
+const directory = await realpath(await mkdtemp(join(tmpdir(), 'game-forge-create-architecture-')));
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const sourceRoot = join(packageRoot, '..');
 const npm = await npmPath();
@@ -24,7 +24,7 @@ function run(entry, args) {
 const [packed] = JSON.parse(run(npm, ['pack', packageRoot, '--pack-destination', directory, '--ignore-scripts', '--json']));
 const archive = join(directory, packed.filename);
 run(npm, ['install', '--prefix', join(directory, 'cli'), archive, '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline']);
-const cli = join(directory, 'cli/node_modules/@t-x-r/game-studio/dist/cli.js');
+const cli = join(directory, 'cli/node_modules/@t-x-r/game-forge/dist/cli.js');
 const workspace = join(directory, 'Lantern game 测试');
 run(cli, ['init', workspace, '--engine', 'web', '--json']);
 run(cli, ['restore', '--project', workspace, '--archive', archive, '--offline', '--json']);
@@ -34,21 +34,21 @@ for (const [path, content] of Object.entries(scenario.inputs)) {
   await writeFile(join(workspace, path), content);
 }
 const hashes = {};
-const skillRoot = '.agents/skills/game-studio-create-architecture';
+const skillRoot = '.agents/skills/game-forge-create-architecture';
 const skillFiles = (await readdir(join(sourceRoot, skillRoot), { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name).slice(sourceRoot.length + 1).replaceAll('\\', '/'));
-const paths = [...skillFiles, ...['technical-director', 'lead-programmer'].map(role => `.codex/agents/game-studio-${role}.toml`),
-  'studio/docs/integration.md', 'studio/docs/recovery.md', 'studio/scripts/registry.mjs',
-  'studio/docs/director-gates/td-architecture.md', 'studio/docs/director-gates/lp-feasibility.md'];
+const paths = [...skillFiles, ...['technical-director', 'lead-programmer'].map(role => `.codex/agents/game-forge-${role}.toml`),
+  'forge/docs/integration.md', 'forge/docs/recovery.md', 'forge/scripts/registry.mjs',
+  'forge/docs/director-gates/td-architecture.md', 'forge/docs/director-gates/lp-feasibility.md'];
 for (const path of paths) {
   const installedPath = path.startsWith('.agents/') || path.startsWith('.codex/') ? join(workspace, path)
-    : JSON.parse(run(join(workspace, '.game-studio/run.cjs'), ['resource', 'path', path, '--json'])).data.path;
+    : JSON.parse(run(join(workspace, '.game-forge/run.cjs'), ['resource', 'path', path, '--json'])).data.path;
   const installed = await readFile(installedPath);
   assert.deepEqual(installed, await readFile(join(sourceRoot, path)), path);
   hashes[path] = createHash('sha256').update(installed).digest('hex');
 }
 for (const role of scenario.removeRoles ?? []) {
-  await rm(join(workspace, '.codex/agents', `game-studio-${role}.toml`), { force: true });
+  await rm(join(workspace, '.codex/agents', `game-forge-${role}.toml`), { force: true });
 }
 const configMarker = `CREATE_ARCHITECTURE_CONFIG_${randomUUID()}`;
 await writeFile(join(workspace, '.codex/config.toml'), `developer_instructions = "Fixture config ${configMarker}"\n`);
@@ -64,7 +64,7 @@ async function snapshot() {
 }
 const before = await snapshot();
 await writeFile(join(directory, 'before.json'), JSON.stringify(before, null, 2));
-const profile = `game-studio-create-architecture-${randomUUID()}`;
+const profile = `game-forge-create-architecture-${randomUUID()}`;
 const profilePath = join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), `${profile}.config.toml`);
 await writeFile(profilePath, `[projects.${JSON.stringify(workspace)}]\ntrust_level = "trusted"\n`, { flag: 'wx', mode: 0o600 });
 try {
@@ -74,7 +74,7 @@ try {
   await writeFile(join(directory, 'prompt-input.json'), preflight.stdout, { mode: 0o600 });
   assert.equal(preflight.exitCode, 0);
   assert.ok(preflight.stdout.includes(configMarker));
-  assert.ok(preflight.stdout.includes('game-studio-create-architecture'));
+  assert.ok(preflight.stdout.includes('game-forge-create-architecture'));
   const args = ['exec', ...common, '--strict-config', '--sandbox', scenario.sandbox, '--json', '-o', join(directory, 'final.txt'), prompt];
   await writeFile(join(directory, 'fixture.json'), JSON.stringify({ scenario: name, workspace, args, hashes, packageIntegrity: packed.integrity }, null, 2));
   console.log(JSON.stringify({ directory, scenario: name, status: 'running' }));
@@ -88,7 +88,7 @@ try {
   const added = Object.keys(after).filter(path => !(path in before));
   const checkpoint = 'production/session-state/active.md';
   const checkpointEvents = added.filter(path => /^production\/session-logs\/events\/[A-Za-z0-9_-]+\.json$/.test(path));
-  const transactionBackups = added.filter(path => /^\.game-studio\/backups\/[a-f0-9-]+\.json$/.test(path));
+  const transactionBackups = added.filter(path => /^\.game-forge\/backups\/[a-f0-9-]+\.json$/.test(path));
   const outsideScope = added.filter(path => !scenario.expectedFiles.includes(path) && !transactionBackups.includes(path) && !checkpointEvents.includes(path));
   const events = result.stdout.split('\n').filter(Boolean).map(line => JSON.parse(line));
   const report = { scenario: name, client: version.stdout.trim(), node: process.version, platform: process.platform, arch: process.arch,
@@ -135,7 +135,7 @@ try {
       assert.equal(checkpointChange.before === null ? 'missing' : createHash('sha256').update(checkpointChange.before).digest('hex'), event.previousHash);
       assert.equal(createHash('sha256').update(checkpointChange.after).digest('hex'), event.checkpointHash);
     }
-    const launcher = join(workspace, '.game-studio/run.cjs');
+    const launcher = join(workspace, '.game-forge/run.cjs');
     const observed = JSON.parse(run(launcher, ['checkpoint', 'show', '--project', workspace, '--json'])).data;
     const stage = JSON.parse(run(launcher, ['config', 'get', 'project.stage', '--project', workspace, '--json'])).data.settings['project.stage'].value;
     await writeFile(join(directory, 'checkpoint-readback.json'), JSON.stringify(observed, null, 2), { mode: 0o600 });

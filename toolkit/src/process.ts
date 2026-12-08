@@ -1,9 +1,9 @@
 import { spawn, execFile } from 'node:child_process';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 
 export async function runProcess(executable: string, args: string[], options: { cwd?: string; timeoutMs?: number; windowsVerbatimArguments?: boolean; env?: NodeJS.ProcessEnv } = {}) {
   const timeoutMs = options.timeoutMs ?? 60_000;
-  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new StudioError('INVALID_ARGUMENT', 'Process timeout must be positive');
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new ForgeError('INVALID_ARGUMENT', 'Process timeout must be positive');
   return new Promise<{ exitCode: number; signal: NodeJS.Signals | null; stdout: string; stderr: string }>((resolve, reject) => {
     const child = spawn(executable, args, { cwd: options.cwd, env: options.env, shell: false, windowsVerbatimArguments: options.windowsVerbatimArguments,
       detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -21,7 +21,7 @@ export async function runProcess(executable: string, args: string[], options: { 
     function cleanup() { clearTimeout(timer); process.off('SIGINT', interrupt); process.off('SIGTERM', interrupt); }
     child.stdout.on('data', chunk => { stdout += chunk.toString(); if (stdout.length + stderr.length > 4 * 1024 * 1024) stop(1); });
     child.stderr.on('data', chunk => { stderr += chunk.toString(); if (stdout.length + stderr.length > 4 * 1024 * 1024) stop(1); });
-    child.once('error', error => { cleanup(); reject(new StudioError('DEPENDENCY_MISSING', `Cannot launch ${executable}: ${error.message}`, 3)); });
+    child.once('error', error => { cleanup(); reject(new ForgeError('DEPENDENCY_MISSING', `Cannot launch ${executable}: ${error.message}`, 3)); });
     child.once('close', (code, signal) => { cleanup(); resolve({ exitCode: stopped ?? code ?? 1, signal, stdout, stderr }); });
   });
 }

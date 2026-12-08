@@ -16,8 +16,8 @@ async function fixture(t, config = 'schema_version: 1\nengine:\n  name: Web\n') 
 }
 async function put(root,path,text='') { await mkdir(join(root,path,'..'),{recursive:true}); await writeFile(join(root,path),text); }
 const event=(root,event,extra={})=>({event,sessionId:'session-a',cwd:root,...extra});
-const start=(root,id,extra={})=>event(root,'SubagentStart',{agentId:id,agentType:'game-studio-qa-tester',...extra});
-const stop=(root,id,extra={})=>event(root,'SubagentStop',{agentId:id,agentType:'game-studio-qa-tester',stopHookActive:false,...extra});
+const start=(root,id,extra={})=>event(root,'SubagentStart',{agentId:id,agentType:'game-forge-qa-tester',...extra});
+const stop=(root,id,extra={})=>event(root,'SubagentStop',{agentId:id,agentType:'game-forge-qa-tester',stopHookActive:false,...extra});
 async function events(root) { const dir=join(root,'production/session-logs/events'); return Promise.all((await readdir(dir)).filter(n=>n.startsWith('lifecycle-')).map(async n=>JSON.parse(await readFile(join(dir,n),'utf8')))); }
 
 test('startup retains base Git/config/sprint context with session state off, without writes',async t=>{
@@ -123,18 +123,6 @@ test('state off disables audit/archive/compaction writes while unsafe event dest
  assert.deepEqual(await readdir(outside),['project.yaml']);
 });
 
-
-test('legacy recovery and configuration are surfaced without fake migration, and custom invalid roots are not Fresh',async t=>{
- const root=await fixture(t);await rm(join(root,'project.yaml'));
- await put(root,'production/session-state/active.md','# Historical notes\nKeep this context\n');
- await put(root,'production/review-mode.txt','solo\n');
- const result=await startupHandler.run(event(root,'SessionStart',{source:'resume'}),root);
- assert.match(result.context,/Legacy notes preview/);assert.match(result.context,/Keep this context/);
- assert.match(result.context,/Legacy configuration without project.yaml/);assert.doesNotMatch(result.context,/NEW PROJECT/);
- await writeFile(join(root,'project.yaml'),'engine:\n  code_root: ../escape\n');
- const invalid=await startupHandler.run(event(root,'SessionStart',{source:'startup'}),root);
- assert.match(invalid.context,/Code root: NOT ASSESSED/);assert.doesNotMatch(invalid.context,/NEW PROJECT/);
-});
 
 test('resumed child stop with changed message remains a separate uncertain observation',async t=>{
  const root=await fixture(t);

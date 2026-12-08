@@ -38,7 +38,7 @@ const controls = [];
 async function check(name, processExit) {
   const output = `production/qa/evidence/control-${name}-${randomUUID()}`;
   const command = config.commands.test.slice(0, -reportArgument.length) + `-rd res://${output}/gdunit`;
-  const execution = await runProcess(process.execPath, [join(workspace, '.game-studio/run.cjs'), 'test',
+  const execution = await runProcess(process.execPath, [join(workspace, '.game-forge/run.cjs'), 'test',
     '--command', command, '--output', `${output}/command`, '--timeout', '120000', '--json'], { cwd: workspace, timeoutMs: 150000 });
   const report = JSON.parse(await readFile(join(workspace, output, 'command/report.json'), 'utf8'));
   const stdout = (await readFile(join(workspace, output, 'command/stdout.log'), 'utf8')).replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '');

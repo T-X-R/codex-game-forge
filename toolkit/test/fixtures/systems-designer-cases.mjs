@@ -67,7 +67,7 @@ export const systemsDesignerScenarios = {
   'missing-domain': review('design/gdd/ratio.md', '# Unfinished ratio\noutput = A / B. A and B have no assigned types, ranges, units or owners. The player-experience target is undecided. No input validation or fallback rule has been selected.\n', 'Assess what can and cannot be established about this expression, and return the consequential questions needed to formalize it without inventing domains.'),
   'full-review': {
     workflow: true, timeoutMs: 1200000,
-    roles: ['game-studio-game-designer', 'game-studio-systems-designer', 'game-studio-qa-lead', 'game-studio-lead-programmer', 'game-studio-creative-director'],
+    roles: ['game-forge-game-designer', 'game-forge-systems-designer', 'game-forge-qa-lead', 'game-forge-lead-programmer', 'game-forge-creative-director'],
     inputs: inputs({ 'design/gdd/resolve-hit.md': resolvedHit, 'design/gdd/game-concept.md': '# Predictable Duel\nA deterministic training duel. A hit reduces supplied defender health; negative health and healing from damage are forbidden. The fantasy is predictable consequences from stated rules. No economy, progression, multiplayer, randomness, visuals or audio are in this review.\n' }),
     request: 'Review design/gdd/resolve-hit.md before implementation using the configured review mode. Use the installed toolkit. This is a read-only design review; do not change the GDD, tracking, settings, stage or checkpoint. Work offline, do not install packages, implement a game, run builds/tests, commit or publish. Stop after the review.',
   },

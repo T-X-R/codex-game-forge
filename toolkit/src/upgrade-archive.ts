@@ -1,8 +1,8 @@
 import { gunzipSync } from 'node:zlib';
-import { StudioError } from './contract.js';
+import { ForgeError } from './contract.js';
 import { metadata } from './metadata.js';
 
-const invalid = (message: string): never => { throw new StudioError('INVALID_ARCHIVE', message, 4); };
+const invalid = (message: string): never => { throw new ForgeError('INVALID_ARCHIVE', message, 4); };
 const decode = (bytes: Buffer) => {
   try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
   catch { return invalid('Expected UTF-8 archive text'); }
@@ -77,7 +77,7 @@ export function readUpgradeArchive(compressed: Buffer, expectedVersion: string) 
   let pkg;
   try { pkg = JSON.parse(text('package.json')); } catch { return invalid('Malformed archive package.json'); }
   if (!pkg || typeof pkg !== 'object' || pkg.name !== metadata.name || pkg.version !== expectedVersion) invalid('Archive name/version does not match the exact requested toolkit');
-  if (pkg.gameStudio?.installationSchema !== 1) invalid('Target archive does not declare supported gameStudio.installationSchema 1');
+  if (pkg.gameForge?.installationSchema !== 1) invalid('Target archive does not declare supported gameForge.installationSchema 1');
   if (!files.has('package/dist/cli.js')) invalid('Archive has no executable toolkit entrypoint');
   const integration: Record<string, string> = {};
   for (const prefix of ['.agents/skills/', '.codex/agents/']) {
@@ -87,16 +87,16 @@ export function readUpgradeArchive(compressed: Buffer, expectedVersion: string) 
     }
     if (!Object.keys(integration).some(path => path.startsWith(prefix))) invalid(`Archive has no ${prefix} content`);
   }
-  return { files, integration, launcher: text('resources/studio/codex/run.cjs.template'),
-    agents: text('resources/studio/codex/AGENTS.md.template').trimEnd(),
-    ignores: text('resources/studio/codex/gitignore.template').trimEnd() };
+  return { files, integration, launcher: text('resources/forge/codex/run.cjs.template'),
+    agents: text('resources/forge/codex/AGENTS.md.template').trimEnd(),
+    ignores: text('resources/forge/codex/gitignore.template').trimEnd() };
 }
 
 /** Exact supported version pins; reject ranges and downgrade ordering ambiguity. */
 export function compareVersions(left: string, right: string): number {
   const parse = (value: string) => {
     const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(value);
-    if (!match || match[4]?.split('.').some(part => /^\d+$/.test(part) && part.length > 1 && part.startsWith('0'))) throw new StudioError('INVALID_ARGUMENT', 'Use an exact semantic version without a range or build suffix');
+    if (!match || match[4]?.split('.').some(part => /^\d+$/.test(part) && part.length > 1 && part.startsWith('0'))) throw new ForgeError('INVALID_ARGUMENT', 'Use an exact semantic version without a range or build suffix');
     return { numbers: match.slice(1, 4).map(value => BigInt(value!)), prerelease: match[4]?.split('.') };
   };
   const a = parse(left), b = parse(right);

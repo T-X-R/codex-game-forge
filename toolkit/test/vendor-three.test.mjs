@@ -6,10 +6,10 @@ import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { runInNewContext } from 'node:vm';
 import { vendorThree, threePins } from '../dist/vendor-three.js';
-import { StudioError } from '../dist/contract.js';
+import { ForgeError } from '../dist/contract.js';
 const license='MIT License\nCopyright fixture author\nPermission is hereby granted, free of charge, to any person obtaining a copy';
 async function fixture(t){const root=await mkdtemp(join(tmpdir(),'studio-three-test-'));t.after(()=>rm(root,{recursive:true,force:true}));await mkdir(join(root,'prototypes/game'),{recursive:true});return root}
-const noNpm=async()=>{throw new StudioError('DEPENDENCY_MISSING','npm unavailable',3)};
+const noNpm=async()=>{throw new ForgeError('DEPENDENCY_MISSING','npm unavailable',3)};
 function io(overrides={}) {return {npmPath:noNpm,runProcess:async()=>{throw new Error('Unexpected process')},fetch:async()=>{throw new Error('Unexpected fetch')},...overrides}}
 async function http(t, mutate){
  const requests=[];const server=createServer((req,res)=>{requests.push(req.url);if(mutate)mutate(req,res);else if(req.url.endsWith('/LICENSE'))res.end(license);else if(req.url.endsWith('/three.core.js'))res.end('export const REVISION="186";');else if(req.url.endsWith('/three.module.js'))res.end('export {REVISION} from "./three.core.js";');else{res.statusCode=404;res.end('missing')}});

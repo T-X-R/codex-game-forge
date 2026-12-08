@@ -1,7 +1,0 @@
-Reading additional input from stdin...
-2026-12-07T10:18:45.529215Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: Game Studio hook NOT ASSESSED: Pinned hook returned malformed output. Command: *** Begin Patch
-*** Update File: /private/tmp/game-studio-hook-broken-NlEKhH/Broken runtime game/allowed.txt
-@@
--original
-+changed
-*** End Patch

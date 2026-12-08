@@ -2,7 +2,7 @@ import { copyFile, chmod, cp, mkdir, rm, access } from 'node:fs/promises';
 const resources = new URL('./resources/', import.meta.url);
 await rm(resources, { recursive: true, force: true });
 await mkdir(resources, { recursive: true });
-for (const path of ['studio', '.agents/skills', '.codex/agents']) {
+for (const path of ['forge', '.agents/skills', '.codex/agents']) {
   const source = new URL(`../${path}`, import.meta.url);
   try { await access(source); }
   catch (error) { if (error.code === 'ENOENT') continue; throw error; }
