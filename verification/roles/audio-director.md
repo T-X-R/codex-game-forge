@@ -1,6 +1,6 @@
 # Codex Audio Director acceptance
 
-workflow row **A005** verified at tasks/workflow-inventory.md:111; source category
+Current role and specification targets are listed in `verification/catalog.yaml`:
 spec: `verification/agents/leads/audio-director.md`. Targets:
 `.codex/agents/game-forge-audio-director.toml` and
 `verification/roles/audio-director.md`.
@@ -12,7 +12,7 @@ Full source role and five-case spec read on 2026-11-13:
 - Role SHA256: `34843b1df941705c6e070d53dbd85a9c5969302b25243de57a8789533817fb9f`.
 - Source spec SHA256: `1af7969527fb9844f727f370ecf2750b79978d317304baddbf114d2b603a4696`.
 
-Related context inspected: tasks/plan.md:226,315–321; the native Creative, Art and
+Related context: the native Creative, Art and
 Technical Director TOMLs and directors-codex.md; retained team-audio Skill,
 sound-bible template and Sound Designer role. These identify ownership/dependencies;
 they do not authorize importing the whole team workflow into this role.

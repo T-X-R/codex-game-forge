@@ -1,6 +1,6 @@
 # Codex GDScript Specialist acceptance
 
-workflow **A015**, confirmed in tasks/workflow-inventory.md and catalog target
+Current role and specification targets are listed in `verification/catalog.yaml`:
 `.codex/agents/game-forge-godot-gdscript-specialist.toml`.
 Original: `verification/agents/engine/godot/godot-gdscript-specialist.md`.
 Source SHA256: `9c151d5a77d483e85dae2ea37a1c847e63e49741bcd6efb3c16731ac205c88c1`.
@@ -10,8 +10,8 @@ Status: **partial; all native cases NOT RUN / NOT ASSESSED**. Source coverage
 and TOML checks do not prove runtime decisions or successful engine compilation.
 This source role has no gate. It may author actual GDScript features within the
 assignment, unlike the parent Godot architecture specialist. The role is included
-in the package and catalog as partial. Integration evidence is tracked separately
-in docs/implementation-status.md; no native or engine result is implied here.
+in the package and catalog. This specification does not establish native host
+execution or engine results; those require actual observed checks.
 
 ## Host translation and ownership
 

@@ -1,6 +1,6 @@
 # Codex Godot Specialist acceptance
 
-workflow row **A017**, confirmed in tasks/workflow-inventory.md. Source role:
+Current role and specification targets are listed in `verification/catalog.yaml`:
 `verification/agents/engine/godot/godot-specialist.md`. Catalog target:
 `.codex/agents/game-forge-godot-specialist.toml`.
 
@@ -177,4 +177,4 @@ gate resource or public command is required for this two-file role slice.
 
 The isolated candidate review performed no engine-reference refresh, dependency
 installation, global host configuration or native run. Integration and package
-evidence is tracked separately in docs/implementation-status.md.
+evidence requires actual observed host and engine checks.

@@ -1,6 +1,6 @@
 # Codex Accessibility Specialist acceptance
 
-workflow row **A001**, verified at tasks/workflow-inventory.md:107. Sources:
+Current role and specification targets are listed in `verification/catalog.yaml`:
 `verification/agents/qa/accessibility-specialist.md`. Target native role:
 `.codex/agents/game-forge-accessibility-specialist.toml`.
 
