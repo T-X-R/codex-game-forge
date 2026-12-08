@@ -1,6 +1,6 @@
 # Codex Godot GDExtension Specialist acceptance
 
-workflow **A014**, verified in tasks/workflow-inventory.md. Source role:
+Current role and specification targets are listed in `verification/catalog.yaml`:
 Original spec: `verification/agents/engine/godot/godot-gdextension-specialist.md`.
 Candidate: `.codex/agents/game-forge-godot-gdextension-specialist.toml`.
 Hashes, source coverage and independent reviews are recorded in the

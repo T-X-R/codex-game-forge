@@ -21,9 +21,10 @@ The foundation does not change configuration or trust state. The installer is
 an explicit setup/removal operation that preserves unrelated configuration and
 does not grant trust. Launcher failure handling, handler ownership, patch
 reconstruction, command checks and lifecycle persistence have focused coverage;
-real host delivery remains required before T16/T17 can be accepted. Advisory write/registry
-or push findings must not be reported as blocked operations. Group the required
-native host assertions in Phase B/C under the [test policy](../tasks/plan.md#core-suite-and-timing).
+real host delivery remains required before claiming observed host support.
+Advisory write/registry or push findings must not be reported as blocked operations.
+Select native host assertions for affected behavior and explicit support claims
+as described in [contributor guidance](../CONTRIBUTING.md).
 The existing two authorized fixture Hooks do not authorize trusting a new
 production Hook.
 

@@ -32,3 +32,9 @@ Preserve game files, unrelated configuration and credentials. Verify dry runs,
 conflicts, failure recovery and actual installed-package behavior when affected.
 Do not add dependencies, host services or publication steps without task scope.
 PR descriptions should explain the problem, resulting behavior, checks and limits.
+
+Keep internal task plans, local execution records, session state, environment
+files, caches and generated test/build outputs out of contributions. Commit
+source, reusable templates, test fixtures, workflow specifications and public
+documentation. Sanitized environment examples may be committed as `.env.example`,
+`.env.sample` or `.env.template`.

@@ -1,7 +1,9 @@
 # Codex Game Forge
 
 This is an independent game-development toolkit for Codex desktop and Codex CLI.
-The product contract and current work are in `tasks/plan.md` and `tasks/todo.md`.
+The product contract is documented in README.md and contributor guidance in
+CONTRIBUTING.md. Internal plans and execution records stay local and are not
+required to build or use the toolkit.
 
 Work on the toolkit under `toolkit/`; root `src/` is reserved for games created
 from the template. Canonical Skills live in `.agents/skills`, role profiles in

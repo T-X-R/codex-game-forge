@@ -1,15 +1,15 @@
 # Codex Skill and Role Quality Rubric
 
-This is the Codex migration rubric for the categories in `catalog.yaml`.
-Source names below identify the retained workflows; their active names and paths
-are the catalog's `target` fields. Category metrics preserve domain
-The domain policy is in `tasks/plan.md` sections 6–7; its 2026-12-03 execution
-revision and section 10 govern test scheduling and acceptance scope. Review all
-applicable instruction metrics during implementation. Select live assertions for
-integrated core testing and the final gap review; this rubric is a coverage pool,
-not a requirement to run every metric/client/engine combination before developing
-the next item. Unexecuted metrics remain NOT ASSESSED, with required gaps and
-optional deeper coverage distinguished. Preserve the actual domain requirements.
+This rubric defines instruction and behavior criteria for Forge workflows and
+roles. The current `verification/catalog.yaml` identifies their categories,
+targets and specifications; an installed workflow may inspect the selected
+project's own catalog. Internal maintainer plans are not required inputs.
+
+Review applicable instruction metrics when changing content. Select live cases
+for changed behavior, known defects and explicit support claims. This rubric is
+a coverage pool, not a requirement to run every client/engine combination for
+each change. Unexecuted observations remain NOT ASSESSED. Preserve domain
+requirements and distinguish instruction review from observed execution.
 
 Record two separate assessments per applicable metric:
 

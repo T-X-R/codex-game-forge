@@ -17,6 +17,13 @@ production/session-logs/
 production/session-state/
 .scratch/
 
+# === Maintainer-local records and experiments ===
+/tasks/
+/docs/implementation-status.md
+/.local/
+/tmp/
+/toolkit/tmp/
+
 # === Local sandboxes and scratch work ===
 examples/
 sandbox/
@@ -126,8 +133,10 @@ node_modules/
 
 # === Secrets and Environment ===
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 *.pem
 *.key
 credentials.json
@@ -165,6 +174,12 @@ $RECYCLE.BIN/
 # the project root. Anchored so a reports/ folder elsewhere stays tracked.
 /reports/
 /test-results/
+/coverage/
+/playwright-report/
+/toolkit/reports/
+/toolkit/test-results/
+/toolkit/coverage/
+/toolkit/playwright-report/
 
 # Locally built CLI installation archives
 /t-x-r-game-forge-*.tgz

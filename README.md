@@ -94,7 +94,7 @@ writes the game and coordinates available native roles. Use `game-forge schema
 - Root `src/`, `design/` and `production/`: game template locations.
 
 See [configuration](forge/docs/configuration.md), [recovery](forge/docs/recovery.md),
-[contributing](CONTRIBUTING.md) and [current verification](docs/implementation-status.md).
+[contributing](CONTRIBUTING.md) and [workflow specifications](verification/README.md).
 
 ## License
 
